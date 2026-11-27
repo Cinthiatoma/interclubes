@@ -40,7 +40,7 @@ select.field{appearance:auto}
 .btn.del{background:none;color:var(--mag);min-height:40px;font-size:14px}
 .btn[disabled]{opacity:.5;cursor:default}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
-.chip{white-space:nowrap;flex:none;border:1.5px solid #d6e2f3;background:#fff;border-radius:99px;padding:5px 13px;font:600 13px Poppins,sans-serif;color:var(--blue);cursor:pointer;min-height:36px}
+.chip{-webkit-appearance:none;appearance:none;margin:0;display:inline-flex;align-items:center;justify-content:center;height:36px;line-height:1;white-space:nowrap;flex:0 0 auto;border:1.5px solid #d6e2f3;background:#fff;border-radius:18px;padding:0 13px;font:600 13px Poppins,sans-serif;color:var(--blue);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .chip.main{background:var(--sky);border-color:var(--sky);color:#fff}
 .chip.sec{background:var(--skybg);border-color:#bfe2f5;color:var(--skyink)}
@@ -112,7 +112,7 @@ details.acc[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
 .msg.err{background:#F6E6F2;color:var(--mag)}.msg.ok{background:#E3F3F4;color:#1b6b72}
 .empty{text-align:center;color:var(--mute);padding:28px 10px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px;max-width:90vw}
-.sec{font:700 14px Poppins,sans-serif;margin:22px 4px 6px;color:var(--ink)}
+.sect{font:700 14px Poppins,sans-serif;margin:22px 4px 6px;color:var(--ink)}
 .row2{display:flex;gap:8px}.row2>*{flex:1}
 /* login */
 .login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#E3F2FB 0%,#F5F5F5 55%)}
@@ -406,7 +406,7 @@ function viewFicha(pid){
     <div class="lb">Categoria principal (só uma)</div><div class="chips" id="cm"></div>
     <div class="lb">Também joga em (quantas quiser)</div><div class="chips" id="ca"></div>
     <button class="btn" id="sv">Salvar</button>
-    ${novo?'':`<div class="sec">Acesso ao app</div><div class="me" id="acc">${acc?`
+    ${novo?'':`<div class="sect">Acesso ao app</div><div class="me" id="acc">${acc?`
       <div class="ro" style="box-shadow:none;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username)}</b></div>
       <label class="item" style="border:0;min-height:44px;padding:4px 0"><span class="g">Administradora</span><input type="checkbox" id="adm" ${acc.is_admin?'checked':''} style="width:22px;height:22px"></label>
       <label class="lb">Nova senha provisória</label><div class="row2"><input class="field" id="np" autocomplete="off" placeholder="mínimo 6"><button class="btn" id="spw" style="margin:0;flex:0 0 96px">Definir</button></div>
@@ -419,7 +419,7 @@ function viewFicha(pid){
       <button class="btn" id="mk">Criar acesso</button>`}<div id="am"></div></div>
     <button class="btn del" id="dl">Excluir jogadora</button>`}`});
   const chips=()=>{ $('#cm').innerHTML=cats.map(c=>`<button class="chip ${c===main?'main':''}" data-m="${esc(c)}">${esc(c)}</button>`).join('');
-    $('#ca').innerHTML=cats.filter(c=>c!==main).map(c=>`<button class="chip ${also.has(c)?'sec':''}" data-a="${esc(c)}">${esc(c)}</button>`).join('');
+    $('#ca').innerHTML=cats.filter(c=>c!==main).map(c=>`<button class="chip ${also.has(c)?'sec':''}" data-a="${esc(c)}">${also.has(c)?'✓ ':''}${esc(c)}</button>`).join('');
     $$('[data-m]').forEach(b=>b.onclick=()=>{ main = main===b.dataset.m?null:b.dataset.m; also.delete(main); chips(); });
     $$('[data-a]').forEach(b=>b.onclick=()=>{ const c=b.dataset.a; also.has(c)?also.delete(c):also.add(c); chips(); }); };
   chips();
@@ -456,9 +456,9 @@ function viewCadCats(){
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
   frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('c')}
     <div class="card">${cats.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g"><b style="font:700 15px Poppins,sans-serif">${esc(c)}</b><small>${inCat(c).length} jogadoras</small></span><span class="go">›</span></a>`).join('')||'<div class="empty">Nenhuma categoria.</div>'}</div>
-    ${off.length?`<div class="sec">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
+    ${off.length?`<div class="sect">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
     <div class="row2" style="margin-top:12px"><input class="field" id="nc" placeholder="Sigla, ex.: 3F3D" autocapitalize="characters"><button class="btn" id="add" style="margin:0;flex:0 0 120px">+ Categoria</button></div>
-    <div class="sec">Edição</div>
+    <div class="sect">Edição</div>
     <select class="field" id="ed">${S.editions.map(e=>`<option value="${e.id}" ${E()&&e.id===E().id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>
     <button class="btn g" id="ne">Criar Interclubes ${(S.editions[0]&&S.editions[0].year||new Date().getFullYear())+1}</button>
     <p class="hint">A nova edição copia as categorias e as jogadoras de cada uma. Anuidades e jogos começam do zero.</p>`});
