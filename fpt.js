@@ -103,7 +103,7 @@ export async function fptDraw(tid, catId, clubRe, entries){
   const club = [...names].find(isClub) || null;
   const out = {title: rg.categoria || '', entries: entries || names.size, rounds:R, club, games:[], matches, source:'fpt'};
   if (!club || group) return out;
-  // jogos da Cooper, rodada a rodada, até perder
+  // jogos do Cooper, rodada a rodada, até perder
   for (let r=1; r<=R; r++){
     const k = M[r-1].findIndex((m, kk) => { const a=label(r,kk,'1'), b=label(r,kk,'2'); return [a,b].some(x => x && x.split(' ou ').some(isClub)); });
     if (k < 0) continue;

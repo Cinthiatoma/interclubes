@@ -571,7 +571,7 @@ function viewChaves(){
   const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c));
   frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('k')}
     ${S.admin?`<div class="sect" style="margin-top:4px">Importar do site da FPT</div>
-    <div class="me" style="margin-top:4px"><p class="hint" style="margin-top:0">Cole o link dos torneios (simples e duplas). O app traz as chaves femininas inteiras e os jogos da ${CLUB}.</p>
+    <div class="me" style="margin-top:4px"><p class="hint" style="margin-top:0">Cole o link dos torneios (simples e duplas). O app traz as chaves femininas inteiras e os jogos do ${CLUB}.</p>
     <textarea class="field" id="fl" rows="3" style="font-size:14px" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…">${esc(fptLinks().join('\n'))}</textarea>
     <button class="btn" id="fb">Buscar chaves</button><div id="fr"></div></div>
     <div class="sect">Ou enviar o PDF</div>
@@ -604,15 +604,23 @@ async function fptSearch(){
         found.push({...c, tname:t.name, draw:d, ok: !!(d&&c.cat&&cats.includes(c.cat))}); } }
   }catch(e){ console.error(e); box.innerHTML=`<div class="msg err">Não consegui ler o site da FPT agora (${esc(e.message||e)}). Tente de novo mais tarde ou envie o PDF.</div>`; b.disabled=false; b.textContent='Buscar chaves'; return; }
   b.disabled=false; b.textContent='Buscar de novo';
-  S.fptFound=found;
+  S.fptFound=found; fptRender();
+}
+function fptRender(){
+  const found=S.fptFound||[], box=$('#fr'), cats=E()?E().cats:[];
   const row=(f,i)=>{ const d=f.draw; const why=!d?'sem chave publicada':!f.cat||!cats.includes(f.cat)?'categoria não existe no app':'';
-    const coop=d&&d.club?(d.games.filter(g=>g.slot).length?d.games.filter(g=>g.slot).map(g=>g.round+(g.won===true?' ✓':g.won===false?' ✕':'')).join(' · '):'Cooper inscrita'):d?'sem Cooper':'';
+    const coop=d&&d.club?(d.games.filter(g=>g.slot).length?d.games.filter(g=>g.slot).map(g=>g.round+(g.won===true?' ✓':g.won===false?' ✕':'')).join(' · '):'Cooper inscrito'):d?'sem Cooper':'';
     return `<label class="item" style="cursor:${f.ok?'pointer':'default'}"><span class="g"><b style="font:700 14px Poppins,sans-serif">${esc(f.cat||'—')}</b> <span style="font-size:13px">${esc(f.desc)}</span><small>${why?esc(why):`${d.matches.length} jogos · ${esc(coop)}`}</small></span>${f.ok?`<input type="checkbox" data-fi="${i}" checked style="width:22px;height:22px;accent-color:var(--blue)">`:''}</label>`; };
-  const ok=found.filter(f=>f.ok).length;
-  box.innerHTML=`<div class="card" style="box-shadow:none;border:1px solid var(--line);margin-top:10px">${found.map(row).join('')}</div>
+  found.forEach(f=>{ f.coop=!!(f.draw&&f.draw.club); });
+  const only=localStorage.getItem('ic_fpt_only')!=='0';
+  const shown=found.map((f,i)=>({f,i})).filter(x=>!only||x.f.coop);
+  const ok=shown.filter(x=>x.f.ok).length;
+  box.innerHTML=`<div class="chips" style="margin-top:10px"><button class="chip ${only?'on':''}" data-o="1">Só com o ${CLUB} (${found.filter(f=>f.coop).length})</button><button class="chip ${only?'':'on'}" data-o="0">Todas (${found.length})</button></div>
+    <div class="card" style="box-shadow:none;border:1px solid var(--line);margin-top:6px">${shown.map(x=>row(x.f,x.i)).join('')||'<div class="empty">Nenhuma chave com o '+CLUB+'.</div>'}</div>
     ${ok?`<button class="btn" id="fi">Importar chaves marcadas</button>`:'<p class="hint">Nenhuma chave nova para importar.</p>'}`;
   const upd=()=>{ const n=$$('[data-fi]:checked').length; const x=$('#fi'); if(x){ x.disabled=!n; x.textContent=n?`Importar ${n} chave${n>1?'s':''}`:'Marque alguma chave'; } };
   $$('[data-fi]').forEach(x=>x.onchange=upd); upd();
+  $$('[data-o]').forEach(x=>x.onclick=()=>{ localStorage.setItem('ic_fpt_only',x.dataset.o); fptRender(); });
   if($('#fi')) $('#fi').onclick=fptImport;
 }
 async function fptImport(){
@@ -652,7 +660,7 @@ async function readPdf(file, cat){
 }
 function oppPlace(g){ const opp=(g.opp||'').split(' ou ')[0]; return g.home===true?CLUB:g.home===false&&!/ ou /.test(g.opp)?opp.replace(/-[A-Z]$/,''):''; }
 function bracketOf(cat){ const m=S.cmeta.find(x=>x.cat===cat); try{ return m&&m.notes&&m.notes.startsWith('{') ? JSON.parse(m.notes).bracket : null; }catch{ return null; } }
-function coopLine(gs){ // uma linha: situação da Cooper na chave
+function coopLine(gs){ // uma linha: situação do Cooper na chave
   const fmt=g=>[g.round, g.date?wdd(g.date):'', g.time].filter(Boolean).join(' · ');
   const next=gs.find(g=>!g.result); const last=[...gs].reverse().find(g=>g.result);
   if(next) return `<b>${CLUB} vs ${esc(next.opp||'?')}</b><small>Próximo jogo: ${esc(fmt(next))}${next.place?' · '+esc(next.place):''}</small>`;
@@ -677,7 +685,7 @@ function viewChave(cat){
   frame({tab:'cad', back:'#cad/chaves', sub:'Chaves', title:cat, body:`
     ${gs.length?`<div class="kline">${coopLine(gs)}</div>`:''}
     ${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver PDF'+(m.draw_name?' · '+esc(m.draw_name):''):'Ver no site da FPT'}</a>`:'<p class="hint">Ainda sem chave para esta categoria.</p>'}
-    <label class="up" style="margin-top:10px"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>${m&&m.draw_url?'Enviar chave atualizada (PDF)':'+ Enviar chave (PDF)'}</b><small>Os jogos da ${CLUB} são lidos do PDF</small></label><div id="um"></div>
+    <label class="up" style="margin-top:10px"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>${m&&m.draw_url?'Enviar chave atualizada (PDF)':'+ Enviar chave (PDF)'}</b><small>Os jogos do ${CLUB} são lidos do PDF</small></label><div id="um"></div>
     <a class="btn g" href="#editar/novo/${encodeURIComponent(cat)}">+ Adicionar jogo à mão</a>
     ${b?`<div class="sect">Chave</div>${bracketHtml(b, cat+(drawName(b)?' · '+drawName(b):''), {sub:b.entries+' clubes'})}`:''}`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], cat);
@@ -691,7 +699,7 @@ function viewConferir(){
   const todo=gs.map((g,i)=>({g,i})).filter(x=>x.g.date&&!x.g.result);
   frame({tab:'cad', back:'#cad/chaves', sub:file.name, title:'Conferir chave', body:`
     <label class="lb" style="margin-top:0">Categoria desta chave</label><select class="field" id="cat"><option value="">Escolha…</option>${cats.map(c=>`<option ${c===S.pending.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
-    ${res.club?'':`<div class="msg err">Não achei a ${CLUB} nesta chave. Dá para publicar só a chave.</div>`}
+    ${res.club?'':`<div class="msg err">Não achei o ${CLUB} nesta chave. Dá para publicar só a chave.</div>`}
     ${bracketHtml(res, drawName(res)||'Chave', {open:true})}
     <button class="btn" id="pub">Confirmar e publicar</button><label class="btn g"><input type="file" id="pdf" accept="application/pdf,.pdf" style="display:none">Trocar PDF</label><div id="um"></div>`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], $('#cat').value||null);
