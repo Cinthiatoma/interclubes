@@ -94,6 +94,15 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .lg-go{background:var(--teal)}.lg-hint{margin:0;text-align:center;font-size:13px;color:var(--mute)}
 .lg-link{border:0;background:none;color:var(--teal);font:600 14px "Open Sans",sans-serif;cursor:pointer;padding:10px;text-decoration:underline}
 .lg-who{margin:0 0 4px;text-align:center;font-size:15px}
+
+.dg.today .sec,.dg.next .sec{color:var(--teal)}
+.tag-hoje,.tag-prox{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;vertical-align:1px}
+.tag-hoje{background:var(--green);color:#fff}.tag-prox{background:#e3ecef;color:var(--teal)}
+.dg.today .gcard{border:2px solid var(--teal);box-shadow:0 4px 14px rgba(30,61,70,.14)}
+.dg.next .gcard{border-color:#b9c7cc;box-shadow:0 2px 8px rgba(30,61,70,.08)}
+.dg.past .gcard{opacity:.5;filter:grayscale(.7);box-shadow:none}.dg.past .gcard:hover,.dg.past .gcard:focus-visible{opacity:.85;filter:none}
+.dg.past .sec{opacity:.7}
+.pastdiv{margin:28px 2px 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -792,7 +801,9 @@ function vHoje() {
     const foot = [partner.length ? 'com ' + partner.map(short).join(' / ') : '', m.note ? m.note.replace('To finish', 'termina') : '', m.manual ? 'incluído por você' : ''].filter(Boolean).join(' · ');
     return `<button class="gcard" data-d="${d}" data-i="${i}">${timeBox(m)}<span><span class="meta">${esc([m.event, OPROUND[m.round] || m.round].filter(Boolean).join(' · '))}</span><span class="n"><span class="vs">vs</span>${esc(opp.map(short).join(' / ') || 'a definir')}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></button>`;
   };
-  main.innerHTML = `<div class="chips" style="margin-bottom:6px"><button class="chip act" id="swt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Trocar torneio</button><button class="chip act" id="swa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Trocar atleta</button></div>` + (shown.length ? '' : '<p class="empty">Nenhum jogo com horário confirmado.</p>') + shown.map(({ d, ms }) => `<div class="sec" style="${d === t ? 'color:var(--teal)' : ''}">${esc(dayLong(d))}${d === t ? ' · hoje' : ''}</div>${ms.map((m, i) => row(m, i, d)).join('')}`).join('');
+  main.innerHTML = `<div class="chips" style="margin-bottom:6px"><button class="chip act" id="swt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Trocar torneio</button><button class="chip act" id="swa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Trocar atleta</button></div>` + (shown.length ? '' : '<p class="empty">Nenhum jogo com horário confirmado.</p>') + shown.map(({ d, ms }, j) => { const st = d === t ? 'today' : d > t ? 'next' : 'past'; const prev = j ? shown[j - 1].d : null;
+      const div = st === 'past' && (j === 0 || prev >= t) && shown.some(x => x.d >= t) ? '<div class="pastdiv">Já jogados</div>' : '';
+      return `${div}<div class="dg ${st}"><div class="sec">${esc(dayLong(d))}${st === 'today' ? ' <span class="tag-hoje">Hoje</span>' : st === 'next' ? ' <span class="tag-prox">Próximo</span>' : ''}</div>${ms.map((m, i) => row(m, i, d)).join('')}</div>`; }).join('');
   $('#swa').onclick = () => { S.aq = ''; go('atleta', {}); };
   $('#swt').onclick = () => go('torneio', {});
   main.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => {
