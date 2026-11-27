@@ -1,11 +1,10 @@
--- Interclubes: cole tudo no Supabase em SQL Editor > New query > Run.
--- Antes de rodar, troque SEU_EMAIL_AQUI (linha logo abaixo) pelo e-mail que você vai usar para entrar como administradora.
+-- Interclubes: cole TUDO no Supabase em SQL Editor > New query e clique em Run, sem nada selecionado.
+-- Não precisa editar nada aqui. O seu e-mail de administradora entra depois, num comando de uma linha.
 
 create extension if not exists pgcrypto;
 
 -- ===== Administradoras =====
 create table if not exists admins (email text primary key);
-insert into admins(email) values (lower('SEU_EMAIL_AQUI')) on conflict do nothing;
 
 create or replace function is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
