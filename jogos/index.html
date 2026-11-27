@@ -614,13 +614,13 @@ function resultText(x) {
 
 // ---------- rendering ----------
 const main = $('#main');
-function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', DB.admin || S.view === 'login'); $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
+function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', S.view === 'login'); $('#lgh').textContent = DB.admin ? 'Sair' : 'Entrar'; $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
 function setTabs() { $('#tabs').classList.toggle('hide', !T); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab && S.view !== 'torneio')); }
 function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
 function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); render(); }
 $('#back').addEventListener('click', back);
 $('#tsw').addEventListener('click', () => go('torneio', {}));
-$('#lgh').addEventListener('click', () => go('login', {}));
+$('#lgh').addEventListener('click', async () => { if (!DB.admin) return go('login', {}); await DB.logout(); S.stack = []; if (['ops', 'add', 'manual', 'mtorneio'].includes(S.view)) { S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; } render(); });
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
   S.stack = []; S.tab = b.dataset.tab;
   S.view = S.tab === 'add' ? 'ops' : S.tab;
