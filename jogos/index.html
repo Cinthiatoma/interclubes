@@ -784,7 +784,8 @@ function vHoje() {
   const keyOf = m => m.event + '|' + norm(OPROUND[m.round] || m.round) + '|' + [...m.a, ...m.b].map(norm).sort().join(',');
   const lastDay = {}; days.forEach(x => x.ms.forEach(m => { lastDay[keyOf(m)] = x.d; }));
   days.forEach(x => { x.ms = x.ms.filter(m => lastDay[keyOf(m)] === x.d); });
-  const shown = days.filter(x => x.ms.length);
+  // most recent first: newest day on top, and the latest match of each day first
+  const shown = days.filter(x => x.ms.length).reverse(); shown.forEach(x => x.ms.reverse());
   const row = (m, i, d) => {
     const mine = m.a.some(n => norm(n) === k) ? m.a : m.b, opp = mine === m.a ? m.b : m.a;
     const partner = mine.filter(n => norm(n) !== k);
