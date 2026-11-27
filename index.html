@@ -42,8 +42,9 @@ select.field{appearance:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
 .chip{-webkit-appearance:none;appearance:none;margin:0;display:inline-flex;align-items:center;justify-content:center;height:36px;line-height:1;white-space:nowrap;flex:0 0 auto;border:1.5px solid #d6e2f3;background:#fff;border-radius:18px;padding:0 13px;font:600 13px Poppins,sans-serif;color:var(--blue);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.chip.main{background:var(--sky);border-color:var(--sky);color:#fff}
-.chip.sec{background:var(--skybg);border-color:#bfe2f5;color:var(--skyink)}
+.chip.main{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip.sec{background:var(--blue);border-color:var(--blue);color:#fff}
+#cg .chip:not(.sec):not(.main){border-color:#d5dae1;color:var(--mute);font-weight:500}
 .tabs2{display:flex;gap:6px;margin:0 0 12px}
 .tabs2 a{flex:1;text-align:center;border-radius:12px;padding:8px 0;font:600 13px Poppins,sans-serif;background:#fff;color:var(--blue);border:1.5px solid #d6e2f3;text-decoration:none}
 .tabs2 a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -424,7 +425,7 @@ function viewFicha(pid){
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
     <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
     <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
-    <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Toque uma vez para incluir (azul claro, ✓) e de novo para marcar como prioritária (azul forte, <span class="star">★</span>). Um terceiro toque tira.</p><div id="cg"></div>
+    <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Cinza: não joga. Toque uma vez para incluir (azul com ✓) e de novo para marcar como prioritária (<span class="star">★</span>). Um terceiro toque tira.</p><div id="cg"></div>
     <button class="btn" id="sv">Salvar</button>
     ${novo?'':`<div class="sect">Acesso ao app</div><div class="me" id="acc">${acc?`
       <div class="ro" style="box-shadow:none;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username)}</b></div>
