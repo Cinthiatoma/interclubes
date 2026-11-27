@@ -67,6 +67,7 @@ select.field{appearance:auto}
 .g3 .gs{width:92px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-left:1.5px solid var(--line);margin:10px 0;padding:0 6px;text-align:center}
 .g3 .gs .st{white-space:normal;justify-content:center;line-height:1.2;font-size:11px;padding:3px 7px;max-width:100%}
 .gcw{display:flex;align-items:stretch}
+.mc.past{opacity:.55;box-shadow:0 2px 8px -6px rgba(29,34,40,.3)}.mc.past .dA{background:#9AA3AE}.mc.past .mine{color:#9AA3AE}
 .dA{width:72px;flex:none;background:var(--blue);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0}
 .dA small{font:700 11px Roboto,sans-serif;letter-spacing:1px;opacity:.85}.dA b{font:700 26px/1 Poppins,sans-serif;margin:2px 0}.dA i{font:600 11px Roboto,sans-serif;font-style:normal;opacity:.85}
 .dA .h{margin-top:6px;background:rgba(255,255,255,.18);border-radius:8px;padding:2px 7px;font:700 13px Poppins,sans-serif}
@@ -277,7 +278,8 @@ function gameCard(g, o={}){
   const pl=(g.place||'').trim(), op=g.opp||'?', base=x=>x.replace(/-[A-Z]$/,'').toUpperCase();
   const atHome=pl&&base(pl)===base(CLUB), atOpp=pl&&!atHome&&base(pl)===base(op.split(' ou ')[0]);
   const pin='<span class="pin">📍</span>';
-  return `<a class="mc" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
+  const past=g.date&&g.date<isoToday();
+  return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
   <div class="top"><span class="mcat">${esc(g.cat)}</span>${mine&&!o.nostar?'<span class="mine">★</span>':''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
   <div class="tms">${atHome?pin:''}${CLUB}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">📍 ${esc(pl)}</div>`:''}</div>
   <div class="gs">${pillFor(g, o.pid||S.me)||''}${o.noarrow?'':'<span class="go">›</span>'}</div></div>
@@ -354,7 +356,7 @@ function viewGame(id){
   const block = (a, title, ic, sym) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a).sort(cmpP);
     return `<div class="sub2"><span class="ic ${ic}">${sym}</span>${title}<i>${ps.length}</i></div><div class="card">${ps.map(p=>`<button class="nm ${S.admin?'adm':''}" data-p="${p.id}">${pc(p)?`<span class="pcat ${pcCls(pc(p))}">${esc(pc(p))}</span>`:''}${esc(p.name)}${isMain(p.id,g.cat)?' <span class="star">★</span>':''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<div class="hint">Ninguém</div>'}</div>`; };
   frame({tab:'cal', back:'#cal', sub:`${g.round?g.round+' · ':''}${wdd(g.date)}`, title:'Jogadoras disponíveis',
-    body: gameCard(g,{nostar:true,noarrow:true}).replace('<a class="mc" href="#jogo/'+g.id+'">','<div class="mc">').replace(/<\/a>$/,'</div>') +
+    body: gameCard(g,{nostar:true,noarrow:true}).replace(/^<a class="mc[^"]*" href="[^"]*">/,'<div class="mc">').replace(/<\/a>$/,'</div>') +
     (amIn ? (g.poll_open ? `<div class="me"><div class="lb">Você pode jogar?</div><div class="vote">${[['sim','Vou'],['talvez','Talvez'],['nao','Não vou']].map(([a,l])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${l}</button>`).join('')}</div></div>` : `<div class="msg ok">A enquete deste jogo está fechada.${my?' Sua resposta: '+({sim:'vou',talvez:'talvez',nao:'não vou'}[my])+'.':''}</div>`) : '') +
     (S.admin?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
     block('sim','Vão','sim','✓') + block('talvez','Talvez','t','?') + block('nao','Não vão','nao','✕') + block('none','Sem resposta','none','·') +
