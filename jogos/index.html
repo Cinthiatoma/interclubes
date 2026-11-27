@@ -5,11 +5,10 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meus jogos</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20180%20180%22%3E%3Crect%20width=%22180%22%20height=%22180%22%20rx=%2240%22%20fill=%22%231e3d46%22/%3E%3Crect%20x=%2234%22%20y=%2244%22%20width=%22112%22%20height=%22100%22%20rx=%2218%22%20fill=%22%23fff%22/%3E%3Crect%20x=%2234%22%20y=%2244%22%20width=%22112%22%20height=%2230%22%20rx=%2218%22%20fill=%22%234abf33%22/%3E%3Crect%20x=%2234%22%20y=%2260%22%20width=%22112%22%20height=%2214%22%20fill=%22%234abf33%22/%3E%3Crect%20x=%2258%22%20y=%2232%22%20width=%2210%22%20height=%2224%22%20rx=%225%22%20fill=%22%23fff%22/%3E%3Crect%20x=%22112%22%20y=%2232%22%20width=%2210%22%20height=%2224%22%20rx=%225%22%20fill=%22%23fff%22/%3E%3Ccircle%20cx=%2290%22%20cy=%22110%22%20r=%2224%22%20fill=%22%23d7e94a%22/%3E%3Cpath%20d=%22M75.12%2091.28Q88.8%20110%2075.12%20128.72M104.88%2091.28Q91.2%20110%20104.88%20128.72%22%20fill=%22none%22%20stroke=%22%231e3d46%22%20stroke-width=%222.5%22%20stroke-linecap=%22round%22/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1e3d46">
+<meta name="theme-color" content="#0d4354">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Meus Jogos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +98,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .is-home .bar,.is-home .tabs{display:none!important}
 .hm{min-height:100vh;margin:-18px -20px -120px;background:var(--bg);padding:0 0 48px}
 .hm-in{padding:0 16px;margin-top:-46px;position:relative}
-.hm-top{text-align:center;color:#fff;background:var(--teal);padding:calc(40px + env(safe-area-inset-top)) 20px 70px}.hm-top img{border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hm-top{text-align:center;color:#fff;background:linear-gradient(180deg,#0d4354,#0a3a4a);padding:calc(40px + env(safe-area-inset-top)) 20px 70px}.hm-top img{display:block;margin:0 auto;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .hm-top h1{font:700 clamp(20px,6.2vw,24px)/1.25 "Open Sans",sans-serif;margin:12px 0 4px}.hm-top p{margin:0 auto;max-width:300px;opacity:.85;font-size:14px}
 .hm-acc{position:absolute;top:-6px;right:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:0 14px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer}
 .hm-card{background:#fff;border-radius:20px;padding:16px 14px 8px;box-shadow:0 10px 30px rgba(30,61,70,.12);margin-bottom:16px}
@@ -121,7 +120,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .hm .cad{background:#fff;border:0;box-shadow:0 2px 8px rgba(30,61,70,.06);margin-top:16px}
 .hm-adm{text-align:center;color:var(--mute);font-size:14px;margin-top:20px}
 .is-login .bar,.is-login .tabs{display:none!important}
-.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,var(--teal) 0 300px,var(--bg) 300px);padding:56px 20px 60px}
+.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,#0d4354 0 300px,var(--bg) 300px);padding:56px 20px 60px}
 .lg-top{text-align:center;color:#fff;margin-bottom:22px}.lg-top img{border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .lg-top h1{font:700 26px "Open Sans",sans-serif;margin:14px 0 4px}.lg-top p{margin:0;opacity:.85;font-size:15px}
 .lg-card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(30,61,70,.14);display:grid;gap:12px;max-width:420px;margin:0 auto}
@@ -707,7 +706,7 @@ function render() {
 }
 
 const isClosed = t => { const c = (S.closed || {})[t.id]; if (c === true || c === false) return c; return !!t.end && t.end < todayISO(); };
-const ICON = "icon-180.png";
+const ICON = "logo-mj.png";
 function vTorneio() {
   setBar('Meus jogos', 'Qual torneio?', false);
   const L = allT().slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
@@ -718,7 +717,7 @@ function vTorneio() {
   const dbox = x => { if (!x.start) return '<div class="hc-d"><b>?</b></div>'; const [, m, d] = x.start.split('-'); const e = (x.end || x.start).split('-')[2]; return `<div class="hc-d"><b>${+d}${e !== d ? '–' + +e : ''}</b><span>${MES[+m - 1]}</span></div>`; };
   const card = x => { const [k, lab] = stat(x); const n = x.cats ? x.cats.split(', ').length : 0;
     return `<div class="hc ${k}" role="button" tabindex="0" data-t="${esc(x.id)}">${dbox(x)}<div class="hc-b"><span class="hc-s">${lab}</span><b>${esc(x.name)}</b><small>${esc([x.city, n ? n + (n > 1 ? ' categorias' : ' categoria') : null].filter(Boolean).join(' · '))}</small>${DB.admin ? `<button class="hc-x" data-c="${esc(x.id)}">${isClosed(x) ? 'Reabrir torneio' : 'Encerrar torneio'}</button>` : ''}</div><span class="hc-go" aria-hidden="true">›</span></div>`; };
-  const top = `<div class="hm-top"><img src="${ICON}" alt="" width="64" height="64"><h1>Bem-vindos ao Meus Jogos</h1><p>Horários e chaves dos seus jogos</p></div>`;
+  const top = `<div class="hm-top"><img src="${ICON}" alt="Meus Jogos" width="112" height="112"><h1>Bem-vindos ao Meus Jogos</h1><p>Horários e chaves dos seus jogos</p></div>`;
   let body;
   if (!DB.loaded && !L.length) body = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`;
   else body = `<div class="hm-card"><div class="hm-h">Torneios disponíveis</div>${open.map(card).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}</div>`
@@ -898,7 +897,7 @@ function vOps() {
 
 function vLogin() {
   const back = () => { S.stack = []; if (T) { S.tab = 'hoje'; S.view = 'hoje'; } else S.view = 'torneio'; render(); window.scrollTo(0, 0); };
-  const head = `<div class="lg-top"><img src="${ICON}" alt="" width="76" height="76"><h1>Meus jogos</h1><p>${DB.admin ? 'Você está conectada' : 'Entre para editar torneios e horários'}</p></div>`;
+  const head = `<div class="lg-top"><img src="${ICON}" alt="" width="76" height="76"><h1>Meus Jogos</h1><p>${DB.admin ? 'Você está conectada' : 'Entre para editar torneios e horários'}</p></div>`;
   if (DB.admin) {
     main.innerHTML = `<div class="lg">${head}<div class="lg-card">
       <p class="lg-who">Conectada como <b>${esc(DB.email.split('@')[0])}</b></p>
@@ -1122,7 +1121,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795820116';
+const APPV = '1795820477';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
