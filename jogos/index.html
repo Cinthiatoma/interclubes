@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meus jogos</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%231e3d46%22/%3E%3Cg%20transform%3D%22rotate%28-40%2090%2090%29%22%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2266%22%20rx%3D%2234%22%20ry%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M68%2052h44M64%2066h52M68%2080h44M78%2030v72M90%2024v84M102%2030v72%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2283%22%20y%3D%22108%22%20width%3D%2214%22%20height%3D%2250%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22134%22%20r%3D%2216%22%20fill%3D%22%234abf33%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%231e3d46%22/%3E%3Cg%20transform%3D%22rotate%28-40%2090%2090%29%22%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2266%22%20rx%3D%2234%22%20ry%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M68%2052h44M64%2066h52M68%2080h44M78%2030v72M90%2024v84M102%2030v72%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2283%22%20y%3D%22108%22%20width%3D%2214%22%20height%3D%2250%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22134%22%20r%3D%2216%22%20fill%3D%22%234abf33%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calmo e direto, uma tarefa por tela.
+IDEA: irmão do site da ITF Masters, mesmas cores e fonte.
+PICTURE: o próprio app, coluna de celular centralizada.
+COLOUR and TYPE: petróleo #1e3d46, cinza #707585, fundo #f2f7fa, verde e amarelo só em status; Open Sans 20/15/13.
+LAYOUT: barra petróleo no topo, conteúdo, abas fixas embaixo.
+*/
+:root{color-scheme:light;--bg:#f2f7fa;--paper:#fff;--ink:#2a2c32;--mute:#707585;--line:#e6e9ee;--teal:#1e3d46;--gray:#707585;--soft:#f1f0ed;--green:#4abf33;--win:#2f8a1f;--red:#bd3b2a;--yellow:#f2b705}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif}
+.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 40px -20px rgba(30,61,70,.4)}
+.bar{background:var(--teal);color:#fff;padding:18px 20px 16px;position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center}
+.bar .t{flex:1}
+.tsw{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:0 12px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.bar small{display:block;font-size:13px;opacity:.78}
+.bar h1{margin:2px 0 0;font-size:20px;line-height:1.25;font-weight:700}
+.icon{background:none;border:0;color:#fff;font:inherit;font-size:20px;min-width:44px;min-height:44px;border-radius:12px;cursor:pointer}
+.icon:focus-visible,button:focus-visible,input:focus-visible,.row:focus-visible,.gcard:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+main{flex:1;padding:18px 20px 120px}
+.field{width:100%;border:1.5px solid var(--gray);border-radius:14px;padding:12px 14px;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff}
+.hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.sec{font-size:13px;font-weight:600;color:var(--mute);margin:22px 2px 4px}
+.gcard{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
+.gcard .meta{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;font-weight:600}
+.gcard .n{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.gcard .vs{font-weight:400;color:var(--mute);font-size:14px;margin-right:6px}
+.gcard .p{display:block;font-size:13px;color:var(--mute)}
+.grp{display:flex;align-items:center;gap:10px;font:700 17px "Open Sans",sans-serif;color:var(--teal);margin:26px 2px 10px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+.grp:first-child{margin-top:4px}
+.grp .n{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:52px}
+.row .grow{flex:1}
+.row small,.sub{display:block;color:var(--mute);font-size:13px}
+.star{background:none;border:0;font-size:20px;color:var(--gray);min-width:44px;min-height:44px;cursor:pointer}
+.star.on{color:var(--yellow)}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--gray);color:#fff;font:700 15px "Open Sans",sans-serif;padding:13px;cursor:pointer;min-height:48px}
+.btn.ghost{background:none;color:var(--teal);border:1.5px solid var(--line)}
+.next{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:6px}
+.next small{color:var(--mute);font-size:13px;display:block}
+.next .big{font-size:20px;font-weight:700;line-height:1.25;margin:4px 0}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:10px;padding:2px 10px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.badge.ok::before{background:var(--green)}.badge.pend::before{background:var(--yellow)}.badge.post::before{background:var(--red)}
+.res{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line)}
+.w{color:var(--win);font-weight:700;white-space:nowrap}.l{color:var(--red);font-weight:700;white-space:nowrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:600 13px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:36px}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:14px;overflow-x:auto}
+.seg button{flex:1 0 auto;border:0;background:none;padding:8px 10px;border-radius:10px;font:13px "Open Sans",sans-serif;color:var(--mute);cursor:pointer;min-height:40px;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.match{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.match.me{border:2px solid var(--gray)}
+.side{display:flex;justify-content:space-between;gap:10px}
+.side.win{font-weight:700}
+.match small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.time{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.box{background:var(--teal);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:15px;line-height:1.2}
+.box small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.day{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line)}
+.old{font-size:13px;color:var(--mute);text-decoration:line-through}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.msg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:13px;margin-top:12px}
+nav.tabs{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;padding:0 12px;pointer-events:none;display:flex;justify-content:center}
+nav.tabs .in{pointer-events:auto;display:flex;gap:2px;padding:6px;width:100%;max-width:436px;background:rgba(255,255,255,.84);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(230,233,238,.95);border-radius:24px;box-shadow:0 10px 30px rgba(30,61,70,.16),0 2px 6px rgba(0,0,0,.05)}
+nav.tabs button{flex:1;border:0;background:none;padding:7px 2px 6px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px "Open Sans",sans-serif;color:var(--mute);cursor:pointer;min-height:52px;transition:background .2s,color .2s}
+nav.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+nav.tabs button.on{background:var(--teal);color:#fff}
+nav.tabs button.on svg{transform:translateY(-1px)}
+.hide{display:none}
+@media (prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar"><button class="icon hide" id="back" aria-label="Voltar">‹</button><div class="t"><small id="bsub"></small><h1 id="btitle">Meus jogos</h1></div><button class="tsw hide" id="tsw">Trocar torneio</button></header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<nav class="tabs hide" id="tabs"><div class="in">
+  <button data-tab="hoje"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg><span>Calendário</span></button><button data-tab="buscar"><svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg><span>Chaves</span></button><button data-tab="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Adicionar</span></button>
+</div></nav>
+<input type="file" id="file" accept="application/pdf,.pdf" multiple class="hide">
+<input type="file" id="dfile" accept="application/pdf,.pdf" multiple class="hide">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>const TOURNAMENTS = [];
+const SEED_OPS = [];</script>
+<script>
+// Order of Play parser: takes pdf.js pages [{items:[{str,x,y,w}]}] and returns {date, released, matches}
+function parseOP(pages) {
+  const MON = {JAN:1,FEB:2,MAR:3,APR:4,MAY:5,JUN:6,JUL:7,AUG:8,SEP:9,OCT:10,NOV:11,DEC:12};
+  const pad = n => String(n).padStart(2,'0');
+  let date = null, released = null, tournament = null;
+  const matches = [];
+  for (const pg of pages) {
+    const items = pg.items.filter(i => i.str.trim()).map(i => ({s: i.str.trim(), x: i.x, y: i.y, cx: i.x + i.w/2}));
+    if (!tournament && items.length) tournament = items.slice().sort((a,b)=>b.y-a.y)[0].s;
+    for (const it of items) {
+      const m = it.s.match(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(\d{1,2})\s+([A-Za-z]{3})\w*\s+(\d{4})/);
+      if (m && !date) date = `${m[4]}-${pad(MON[m[3].toUpperCase()])}-${pad(m[2])}`;
+      const r = it.s.match(/^(\d{1,2})\s+([A-Z]{3})\s+(\d{4})\s+(\d{1,2}):(\d{2})$/);
+      if (r && it.y < 120) released = `${r[3]}-${pad(MON[r[2]])}-${pad(r[1])}T${pad(r[4])}:${r[5]}`;
+    }
+    const heads = items.filter(i => /^Quadra\s+\S+|^Court\s+\S+/i.test(i.s)).sort((a,b)=>a.cx-b.cx);
+    if (!heads.length) continue;
+    const top = Math.max(...heads.map(h=>h.y));
+    const footer = items.find(i => /^Last match on any court/i.test(i.s));
+    const bottom = footer ? footer.y : 0;
+    heads.forEach((h, k) => {
+      const lo = k ? (heads[k-1].cx + h.cx)/2 : h.cx - 60;
+      const hi = k < heads.length-1 ? (h.cx + heads[k+1].cx)/2 : h.cx + 60;
+      const col = items.filter(i => i.cx >= lo && i.cx < hi && i.y < top - 2 && i.y > bottom + 2).sort((a,b)=>b.y-a.y || a.x-b.x);
+      let cur = null, order = 0;
+      const flush = () => { if (cur && cur.event) matches.push(finish(cur)); cur = null; };
+      for (const it of col) {
+        const t = it.s.match(/^(Not Before|Starting at|Followed by|After)\s*(\d{1,2}:\d{2})?/i);
+        if (t) { flush(); order++; cur = {court: h.s, kind: t[1].toLowerCase(), time: t[2] || null, order, lines: []}; continue; }
+        if (!cur) continue;
+        const e = it.s.match(/^([MWX][SD])\s*(\d{2})\s*#(\d+)\s+(.+)$/);
+        if (e && !cur.event) { cur.event = e[1] + e[2]; cur.num = +e[3]; cur.round = e[4].trim(); continue; }
+        cur.lines.push(it.s);
+      }
+      flush();
+    });
+  }
+  function finish(c) {
+    const sides = [[], []]; let side = 0; const notes = [];
+    for (const l of c.lines) {
+      if (/^vs\.?$/i.test(l)) { side = 1; continue; }
+      if (/^To finish|^Retired|^W\.?O\.?$/i.test(l)) { notes.push(l); continue; }
+      if (/\([A-Z]{3}\)/.test(l)) { for (const part of l.split('/')) { const n = part.trim(); if (n) sides[side].push(n); } continue; }
+      const arr = sides[side];
+      if (/^or\s/i.test(l) && arr.length) arr[arr.length-1] += ' ' + l; // placeholder "X or Y"
+      else arr.push(l);
+    }
+    const clean = n => n.replace(/\([A-Z]{3}\)/, '').replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim();
+    const seed = n => { const m = n.match(/\[(\d+)\]/); return m ? +m[1] : null; };
+    return {event: c.event, num: c.num, round: c.round, court: c.court, kind: c.kind, time: c.time, order: c.order,
+      a: sides[0].map(clean), b: sides[1].map(clean), seedA: seed(sides[0].join(' ')), seedB: seed(sides[1].join(' ')), note: notes.join(' ')};
+  }
+  return {tournament, date, released, matches};
+}
+
+// ---------- Letzplay ----------
+const LZ = {
+  pad: n => String(n).padStart(2, '0'),
+  title: s => String(s).toLowerCase().replace(/(^|[\s\-'])([a-zà-ú])/g, (m, a, b) => a + b.toUpperCase()),
+  low: s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(),
+  scoreJoin(frags) { // ["6","/2","6","/4"] -> "6/2 6/4"
+    const toks = []; let cur = '';
+    for (const f of frags) {
+      if (cur && !f.startsWith('/') && !cur.endsWith('/') && (/\/\d/.test(cur) || !/^[\d(]/.test(f) || !/^\d/.test(cur))) { toks.push(cur); cur = f; }
+      else cur += f;
+    }
+    if (cur) toks.push(cur);
+    return toks;
+  },
+  // winner-perspective tokens -> {score (side a first, "6-2 6-4"), msg}
+  score(toks, winnerIsB) {
+    const sets = [], msg = [];
+    for (const t of toks) { const m = t.match(/^(\d+)\/(\d+)(\(\d+\))?$/); if (m) sets.push(winnerIsB ? `${m[2]}-${m[1]}` : `${m[1]}-${m[2]}`); else msg.push(t); }
+    const ms = msg.join(' ');
+    return { score: sets.join(' '), msg: /aban|desist|ret/i.test(ms) ? 'Retired' : /w\.?o/i.test(ms) ? 'Walkover' : ms };
+  },
+  matchAbbr(abbr, full) { // "M. MATIAS" vs "Marrie Matias"
+    const a = LZ.low(abbr).split(' '), f = LZ.low(full).split(' ');
+    if (!a.length || !f.length) return false;
+    const sur = a.slice(1).join(' ');
+    return f[0][0] === a[0][0] && (' ' + f.join(' ')).endsWith(' ' + sur);
+  }
+};
+const LZROUND = { 'QF': 'Quarter final', 'QUARTAS': 'Quarter final', 'SF': 'Semi final', 'SEMI': 'Semi final', 'FINAL': 'Final', 'OF': 'Round of 16', 'OITAVAS': 'Round of 16', 'R16': 'Round of 16', 'R32': 'Round of 32', 'R64': 'Round of 64', '1R': 'Round of 32', '2R': 'Round of 16' };
+
+function detectFile(pages) {
+  const all = pages.map(p => p.items.map(i => i.str).join(' ')).join(' ');
+  if (/ORDER OF PLAY/i.test(all)) return 'itf-op';
+  if (/Hor[aá]rios do Torneio/i.test(all) && /Letzplay/i.test(all)) return 'lz-horarios';
+  if (/Letzplay/i.test(all) && /Formato/.test(all) && /Participantes/.test(all)) return 'lz-chave';
+  if (/FEDERA[ÇC][ÃA]O PAULISTA DE T[ÊE]NIS/i.test(all) && /CATEGORIA\s*:/i.test(all) && /TENISTA/i.test(all)) return 'fpt-chave';
+  return null;
+}
+
+function parseLetzDraw(pages) {
+  const it = pages[0].items.filter(i => i.str.trim()).map(i => ({ s: i.str.trim(), x: i.x, y: i.y, w: i.w }));
+  const top = it.slice().sort((a, b) => b.y - a.y || a.x - b.x);
+  const titleIt = top[0];
+  const full = titleIt.s;
+  const near = (label) => { const l = it.find(i => i.s === label); if (!l) return ''; const v = it.filter(i => i.y < l.y && i.y > l.y - 16 && Math.abs((i.x + i.w) - (l.x + l.w)) < 30 || (i.y < l.y && i.y > l.y - 16 && Math.abs(i.x - l.x) < 6)); return v.map(i => i.s).join(' '); };
+  const formato = near('Formato'), periodo = near('Periodo') || near('Período'), liga = near('Liga');
+  const hash = it.find(i => i.s === '#'); if (!hash) throw new Error('sem cabeçalho');
+  const hy = hash.y;
+  const heads = it.filter(i => Math.abs(i.y - hy) < 8 && i.y >= hy && !['#', 'ST', 'RK'].includes(i.s) && !/pontos/i.test(i.s)).sort((a, b) => a.x - b.x);
+  const stX = (it.find(i => i.s === 'ST') || { x: hash.x + 10 }).x, rkX = (it.find(i => i.s === 'RK') || { x: stX + 20 }).x;
+  const colOf = x => { let c = -1; heads.forEach((h, k) => { if (x >= h.x - 4) c = k; }); return c; };
+  const body = it.filter(i => i.y < hy - 15);
+  const DRE = /^(SEG|TER|QUA|QUI|SEX|S[ÁA]B|DOM),?\s*(\d{1,2})\/(\d{1,2})\s*-\s*(\d{1,2}:\d{2})/i;
+  const isScore = s => /^[\d\/()]+$/.test(s) || /^(Aban\.?|W\.?O\.?|Desist\S*|Ret\.?)$/i.test(s);
+  const pm = periodo.match(/(\d{2})\/(\d{2})\/(\d{2,4})/); const yr = pm ? (pm[3].length === 2 ? 2000 + +pm[3] : +pm[3]) : new Date().getFullYear();
+  const iso = (d, m) => `${yr}-${LZ.pad(m)}-${LZ.pad(d)}`;
+  const cols = heads.map(() => ({ names: [], scores: {}, dates: [] }));
+  for (const i of body) {
+    const c = colOf(i.x); if (c < 0) continue;
+    const dm = i.s.match(DRE);
+    if (dm) { cols[c].dates.push({ y: i.y, date: iso(+dm[2], +dm[3]), time: dm[4] }); continue; }
+    if (isScore(i.s)) { const k = Math.round(i.y); (cols[c].scores[k] = cols[c].scores[k] || []).push(i); continue; }
+    if (/[A-Za-zÀ-ú]/.test(i.s)) cols[c].names.push({ y: i.y, s: i.s });
+  }
+  // seeds
+  const seeds = body.filter(i => i.x >= stX - 4 && i.x < rkX - 4 && /^\d+$/.test(i.s));
+  const slots = cols[0].names.sort((a, b) => b.y - a.y).map(n => ({ y: n.y, name: /^BYE$/i.test(n.s) ? null : LZ.title(n.s), seed: (seeds.find(s => Math.abs(s.y - n.y) < 3) || {}).s || null }));
+  const nR = heads.length - 1; // last column is champion
+  const rounds = [];
+  let prev = slots.map(s => ({ y: s.y, name: s.name, seed: s.seed }));
+  const out = [];
+  for (let r = 0; r < nR; r++) {
+    const label = LZROUND[heads[r].s.toUpperCase()] || heads[r].s;
+    const next = [];
+    for (let k = 0; k < prev.length / 2; k++) {
+      const A = prev[2 * k], B = prev[2 * k + 1];
+      const yMid = (A.y + B.y) / 2, span = Math.abs(A.y - B.y);
+      // winner in column r+1
+      const wcol = cols[r + 1];
+      const wn = wcol ? wcol.names.filter(n => Math.abs(n.y - yMid) < span / 2 + 2).sort((a, b) => Math.abs(a.y - yMid) - Math.abs(b.y - yMid))[0] : null;
+      let w = 0;
+      if (!A.name && B.name) w = 2; else if (A.name && !B.name) w = 1;
+      if (wn) { if (A.name && LZ.matchAbbr(wn.s, A.name)) w = 1; else if (B.name && LZ.matchAbbr(wn.s, B.name)) w = 2; }
+      let score = '', msg = '';
+      if (wn && wcol) { const sk = Object.keys(wcol.scores).map(Number).find(y => wn.y - y > 5 && wn.y - y < 16); if (sk !== undefined) { const fr = wcol.scores[sk].sort((a, b) => a.x - b.x).map(i => i.s); const sc = LZ.score(LZ.scoreJoin(fr), w === 2); score = sc.score; msg = sc.msg; } }
+      const dt = cols[r].dates.find(d => d.y < Math.max(A.y, B.y) && d.y > Math.min(A.y, B.y));
+      const dateStr = dt ? `${dt.date.slice(8, 10)}/${dt.date.slice(5, 7)}/${dt.date.slice(0, 4)}` : '';
+      const side = s => s.name ? [s.name + (s.seed ? ` [${s.seed}]` : '')] : [];
+      if (A.name || B.name || r > 0) out.push([label, side(A), side(B), w, score, msg, dateStr, dt ? dt.time : '']);
+      const winner = w === 1 ? A : w === 2 ? B : { name: null, seed: null };
+      next.push({ y: yMid, name: winner.name, seed: winner.seed });
+    }
+    prev = next;
+  }
+  const parts = full.split(' - ');
+  const category = parts.length > 1 ? parts[parts.length - 1].trim() : 'Chave';
+  const tname = parts.length > 1 ? parts.slice(0, -1).join(' - ').trim() : full;
+  const pd = [...periodo.matchAll(/(\d{2})\/(\d{2})\/(\d{2,4})/g)].map(m => `${m[3].length === 2 ? '20' + m[3] : m[3]}-${m[2]}-${m[1]}`);
+  return { tournament: tname, category, liga, formato, periodo, start: pd[0] || null, end: pd[1] || pd[0] || null, rows: out };
+}
+
+function parseLetzSchedule(pages) {
+  const MON = { JAN: 1, FEV: 2, MAR: 3, ABR: 4, MAI: 5, JUN: 6, JUL: 7, AGO: 8, SET: 9, OUT: 10, NOV: 11, DEZ: 12 };
+  let title = '', printed = null; const matches = [];
+  for (const pg of pages) {
+    const it = pg.items.filter(i => i.str.trim()).map(i => ({ s: i.str.trim(), x: i.x, y: i.y, w: i.w }));
+    for (const i of it) {
+      const t = i.s.match(/^Hor[aá]rios do Torneio (.+?) - Letzplay$/i); if (t && !title) title = t[1];
+      const p = i.s.match(/^(\d{2})\/(\d{2})\/(\d{4}),\s*(\d{2}:\d{2})$/); if (p && !printed) printed = `${p[3]}-${p[2]}-${p[1]}T${p[4]}`;
+    }
+    const anchors = it.filter(i => /^(Seg|Ter|Qua|Qui|Sex|S[áa]b|Dom),\s*\d{1,2}\/[A-Za-zç]{3}/i.test(i.s));
+    for (const a of anchors) {
+      const dm = a.s.match(/(\d{1,2})\/([A-Za-zç]{3})\w*\s+[àa]s\s+(\d{1,2}:\d{2})/i);
+      const yrow = it.filter(i => Math.abs(i.y - a.y) < 2.5);
+      const below = it.filter(i => a.y - i.y > 8 && a.y - i.y < 22);
+      const place = below.filter(i => Math.abs(i.x - a.x) < 6).map(i => i.s).join(' ');
+      const jogo = yrow.find(i => /^Jogo\s*#\d+/i.test(i.s));
+      const roundLbl = jogo ? below.filter(i => i.x >= jogo.x - 2 && i.x < jogo.x + 100).sort((x, y) => x.x - y.x).map(i => i.s).join('').replace(/([a-z])([A-Z])/g, '$1 $2') : '';
+      const venc = below.find(i => /^Venc/i.test(i.s));
+      const resX = venc ? venc.x - 3 : Infinity;
+      const pl = yrow.filter(i => jogo && i.x > jogo.x + 60 && i.x < resX).sort((x, y) => x.x - y.x);
+      const groups = []; let g = null;
+      for (const i of pl) { if (!g || i.x - (g.end) > 30) { g = { items: [], end: 0 }; groups.push(g); } g.items.push(i); g.end = i.x + i.w; }
+      const names = groups.map(gr => { const s = gr.items.map(i => i.s).join(' ').replace(/\[\s*\d+\s*\]/, '').replace(/\s+/g, ' ').trim(); return s; }).filter(s => /[A-Za-z]/.test(s));
+      const res = yrow.filter(i => i.x >= resX).sort((x, y) => x.x - y.x).map(i => i.s);
+      if (!dm || names.length < 1) continue;
+      const mon = MON[dm[2].toUpperCase().slice(0, 3)];
+      let yr = printed ? +printed.slice(0, 4) : new Date().getFullYear();
+      const date = `${yr}-${String(mon).padStart(2, '0')}-${String(+dm[1]).padStart(2, '0')}`;
+      matches.push({ date, time: dm[3].padStart(5, '0'), place, num: jogo ? +jogo.s.replace(/\D/g, '') : null, round: roundLbl, a: names[0] ? [names[0]] : [], b: names[1] ? [names[1]] : [], result: res.join(' '), winner: venc ? venc.s.replace(/^Venc\.?:\s*/i, '') : '' });
+    }
+  }
+  const parts = title.split(' - ');
+  // last part = league, the one before = category
+  const liga = parts.length > 2 ? parts[parts.length - 1] : '';
+  const core = parts.length > 2 ? parts.slice(0, -1) : parts;
+  const category = core.length > 1 ? core[core.length - 1].trim() : '';
+  const tname = core.length > 1 ? core.slice(0, -1).join(' - ').trim() : core.join(' - ');
+  return { tournament: tname, category, liga, printed, matches };
+}
+
+// ---------- Federação Paulista de Tênis: printed bracket (teams or players), dates/times inside the bracket ----------
+function parseFPTDraw(pages) {
+  const it = pages[0].items.filter(i => i.str.trim()).map(i => ({ s: i.str.trim().replace(/\s+/g, ' '), x: i.x, y: i.y, w: i.w }));
+  const low = LZ.low;
+  const head = it.find(i => /^TENISTA$/i.test(i.s)) || { x: 116, y: 9999 };
+  const catIt = it.find(i => /^CATEGORIA\s*:/i.test(i.s));
+  const titles = it.filter(i => i.y > head.y + 5 && !/^CATEGORIA/i.test(i.s) && !/FEDERA/i.test(i.s)).sort((a, b) => b.y - a.y);
+  const tname = titles.length ? titles[0].s : 'Torneio FPT';
+  const catFull = catIt ? catIt.s.replace(/^CATEGORIA\s*:\s*/i, '') : 'Chave';
+  const tc = w => w.split(' ').map(x => /^(DE|A|E|DO|DA|DOS|DAS)$/i.test(x) ? x.toLowerCase() : x.charAt(0) + x.slice(1).toLowerCase()).join(' ');
+  const category = tc(catFull.replace(/\bANOS\b/i, '').replace(/\bDE (\d)/i, '$1').trim());
+  // slots: number at the far left, name in the TENISTA column
+  const nums = it.filter(i => i.x < 15 && /^\d+$/.test(i.s) && i.y < head.y).sort((a, b) => b.y - a.y);
+  const slots = [];
+  for (const n of nums) {
+    if (+n.s !== slots.length + 1) break;
+    const nm = it.find(i => Math.abs(i.y - n.y) < 3 && Math.abs(i.x - head.x) < 12);
+    const seed = it.find(i => Math.abs(i.y - n.y) < 3 && i.x > 14 && i.x < 30 && /^\d+$/.test(i.s));
+    slots.push({ y: n.y, name: nm && !/^BYE$/i.test(nm.s) ? nm.s : null, seed: seed ? seed.s : null });
+  }
+  let N = 1; while (N * 2 <= slots.length) N *= 2; slots.length = N;
+  const bottom = slots[N - 1].y - 15;
+  const rx = /^(\d{2})\/(\d{2})(?:\s+(\d{1,2}:\d{2}))?\s*(.*)$/, tx = /^(\d{1,2}:\d{2})\s*(.*)$/, px = /^(#?L\d+\s*)?(LM\d+)?$/i;
+  const body = it.filter(i => i.y > bottom && i.y < head.y && i.x > head.x + 20);
+  const infos = [], places = [], labels = [], scores = [];
+  for (const i of body) {
+    let m;
+    if ((m = i.s.match(rx))) infos.push({ x: i.x, y: i.y, dd: m[1], mm: m[2], time: m[3] || '', place: m[4] || '' });
+    else if ((m = i.s.match(tx))) infos.push({ x: i.x, y: i.y, dd: '', mm: '', time: m[1], place: m[2] || '' });
+    else if (px.test(i.s)) places.push(i);
+    else if (/^\d+\s*x\s*\d+/i.test(i.s)) scores.push(i);
+    else labels.push(i);
+  }
+  for (const inf of infos) { const extra = places.filter(p => Math.abs(p.y - inf.y) < 3 && p.x > inf.x).sort((a, b) => a.x - b.x).map(p => p.s); if (extra.length) inf.place = (inf.place + ' ' + extra.join(' ')).trim(); }
+  // winner columns: first is the leftmost label/score column; step from the date columns
+  const cl = xs => { const c = []; xs.sort((a, b) => a - b).forEach(x => { if (!c.length || x - c[c.length - 1] > 15) c.push(x); }); return c; };
+  const wcols = cl([...labels, ...scores].map(i => i.x));
+  const icols = cl(infos.filter(i => i.dd).map(i => i.x));
+  const diffs = [...icols.slice(1).map((x, k) => x - icols[k]), ...wcols.slice(1).map((x, k) => x - wcols[k])].sort((a, b) => a - b);
+  const step = diffs.length ? diffs[Math.floor((diffs.length - 1) / 2)] : 85;
+  const W1 = wcols.length ? wcols[0] : head.x + 128;
+  const W = r => r === 0 ? head.x : W1 + step * (r - 1);
+  // year: from "Ranking utilizado: dd/mm/yyyy", else this year
+  const rk = it.map(i => i.s.match(/(\d{2})\/(\d{2})\/(\d{4})/)).find(Boolean);
+  const baseY = rk ? +rk[3] : new Date().getFullYear(), baseM = rk ? +rk[2] : 1;
+  const iso = (dd, mm) => `${+mm < baseM ? baseY + 1 : baseY}-${mm}-${dd}`;
+  const abbrScore = (ab, full) => {
+    const sp = v => { const m = v.match(/^(.*?)\s*-\s*([A-Z0-9]{1,6})$/i); return m ? [m[1], m[2].toLowerCase()] : [v, '']; };
+    const [a0, as] = sp(ab), [f0, fs] = sp(full);
+    const a = low(a0).replace(/ /g, ''), words = low(f0).split(' ').filter(Boolean);
+    if (!a || !words.length) return 0;
+    let sc = 0;
+    if (as || fs) sc += as === fs ? 2 : -5;
+    if (words.map(w => w[0]).join('') === a || words.filter(w => w.length > 2).map(w => w[0]).join('') === a) sc += 4;
+    const str = words.join(' '); let k = 0; for (const ch of str) if (ch === a[k]) k++;
+    if (k === a.length) sc += 2;
+    if (words[0][0] === a[0]) sc += 1;
+    if (low(ab) === low(full)) sc += 10;
+    return sc;
+  };
+  const nRounds = Math.log2(N);
+  const label = r => { const left = N >> r; return left === 2 ? 'Final' : left === 4 ? 'Semi final' : left === 8 ? 'Quarter final' : left === 16 ? 'Round of 16' : (nRounds - r >= 6 ? 'Round of 128' : nRounds - r === 5 ? 'Round of 64' : 'Round of 32'); };
+  const out = [], matches = [];
+  let prev = slots;
+  for (let r = 0; r < nRounds; r++) {
+    const next = [];
+    for (let k = 0; k < prev.length / 2; k++) {
+      const A = prev[2 * k], B = prev[2 * k + 1];
+      const yMid = (A.y + B.y) / 2, half = Math.abs(A.y - B.y) / 2;
+      const near = (l, x0, x1) => l.filter(i => i.x > x0 && i.x < x1 && Math.abs(i.y - yMid) < half).sort((a, b) => Math.abs(a.y - yMid) - Math.abs(b.y - yMid))[0];
+      const inf = near(infos, W(r) + 20, W(r + 1) - 5);
+      const wn = near(labels, W(r + 1) - 15, W(r + 1) + 15);
+      let w = 0;
+      if (wn && A.name && B.name) { const sa = abbrScore(wn.s, A.name), sb = abbrScore(wn.s, B.name); w = sa > sb ? 1 : sb > sa ? 2 : 0; }
+      else if (A.name && !B.name && (r === 0 || wn)) w = 1; else if (B.name && !A.name && (r === 0 || wn)) w = 2;
+      let score = '';
+      const sc = wn && scores.find(i => Math.abs(i.x - wn.x) < 15 && wn.y - i.y > 4 && wn.y - i.y < 18);
+      if (sc && w) { const m = sc.s.match(/(\d+)\s*x\s*(\d+)/i); score = w === 2 ? `${m[2]}-${m[1]}` : `${m[1]}-${m[2]}`; }
+      const dateStr = inf && inf.dd ? `${inf.dd}/${inf.mm}/${iso(inf.dd, inf.mm).slice(0, 4)}` : '';
+      const side = s => s.name ? [s.name + (s.seed ? ` [${s.seed}]` : '')] : [];
+      if (A.name || B.name || r > 0) out.push([label(r), side(A), side(B), w, score, '', dateStr, inf ? inf.time : '']);
+      if (inf && inf.dd && (A.name && B.name || r > 0 && (A.name || B.name))) matches.push({ date: iso(inf.dd, inf.mm), time: inf.time, place: inf.place, round: label(r), a: A.name ? [A.name] : [], b: B.name ? [B.name] : [], w });
+      const win = w === 1 ? A : w === 2 ? B : { name: null, seed: null };
+      next.push({ y: yMid, name: win.name, seed: win.seed });
+    }
+    prev = next;
+  }
+  const ds = matches.map(m => m.date).sort();
+  return { tournament: tname, category, categoryFull: catFull, rows: out, matches, start: ds[0] || null, end: ds[ds.length - 1] || null };
+}
+if (typeof module !== 'undefined') module.exports = { parseOP, parseLetzDraw, parseLetzSchedule, parseFPTDraw, detectFile };
+
+</script>
+<script>
+{
+// ---------- helpers ----------
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\[[^\]]*\]/g,'').replace(/\([^)]*\)/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+const clean = s => String(s||'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
+const seedOf = s => { const m = String(s||'').match(/\[(\d+)/); return m ? +m[1] : null; };
+const short = n => { if (T && T.teams) return clean(n); const p = clean(n).split(' '); if (p.length < 2) return clean(n); const up = p.slice(1).filter(x => x === x.toUpperCase() && /[A-Z]/.test(x)); const sur = (up.length ? up : p.slice(1)).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' '); return p[0].charAt(0).toUpperCase() + '. ' + sur; };
+const pad = n => String(n).padStart(2,'0');
+const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const WDL = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
+const dayLabel = iso => { const [y,m,d] = iso.split('-').map(Number); const dt = new Date(y, m-1, d); return `${WD[dt.getDay()]} ${pad(d)}/${pad(m)}`; };
+const dayLong = iso => { const [y,m,d] = iso.split('-').map(Number); const dt = new Date(y, m-1, d); return `${WDL[dt.getDay()]}, ${pad(d)}/${pad(m)}`; };
+const siteDate = s => { const m = String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+const ROUNDS = {'Round of 128':'1ª rodada','Round of 64':'1ª rodada','Round of 32':'2ª rodada','Round of 16':'Oitavas','Quarter final':'Quartas','Semi final':'Semi','Final':'Final'};
+const RORDER = ['Round of 128','Round of 64','Round of 32','Round of 16','Quarter final','Semi final','Final'];
+const roundPT = r => ROUNDS[r] || r.replace(/^Round (\d+)/, 'Rodada $1');
+const roundIdx = r => { const i = RORDER.indexOf(r); if (i >= 0) return i; const m = r.match(/(\d+)/); return 100 + (m ? +m[1] : 0); };
+const EVT = {MS:'Simples masculino',WS:'Simples feminino',MD:'Duplas masculinas',WD:'Duplas femininas',XD:'Duplas mistas'};
+const evtName = code => /^[MWX][SD]\d/.test(code) ? (EVT[code.slice(0,2)] || '') + ' ' + code.slice(2) + '+' : code;
+const allT = () => [...TOURNAMENTS, ...S.uts];
+const slug = s => norm(s).replace(/ /g, '-');
+const OPROUND = {QF:'Quartas',SF:'Semi',Final:'Final',F:'Final',R16:'Oitavas',R32:'2ª rodada'};
+
+// ---------- storage: this device keeps favorites, "sou eu", filters; Supabase keeps tournaments and OPs ----------
+const SB_URL = 'https://yvicepvgbooqmdjtrbuv.supabase.co', SB_KEY = 'sb_publishable_4f7F0EIsRcyPNWoB27HC8w_pw9ESLYn';
+const sb = window.supabase ? window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: true, autoRefreshToken: true } }) : null;
+const store = {
+  local(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem('mj:'+k) || 'null'); localStorage.setItem('mj:'+k, JSON.stringify(v)); } catch (e) { return null; } },
+  async get(k) { return this.local(k); },
+  async set(k, val) { this.local(k, val); if (k === 'ops' || k === 'uts') return DB.sync(); }
+};
+const TCOLS = ['id', 'itfId', 'name', 'city', 'dates', 'start', 'end', 'updatedLabel', 'url', 'draws'];
+const DB = {
+  admin: false, email: '', loaded: false, error: '', snap: { t: new Map(), d: new Map(), o: new Map() }, chain: Promise.resolve(), lastLoad: 0,
+  async all(table, cols, order) {
+    const out = []; for (let i = 0; ; i += 1000) {
+      const { data, error } = await sb.from(table).select(cols).order(order).range(i, i + 999);
+      if (error) throw error; out.push(...data); if (data.length < 1000) return out;
+    }
+  },
+  tRow(t) { const extra = {}; for (const [k, v] of Object.entries(t)) if (!TCOLS.includes(k)) extra[k] = v;
+    return { id: t.id, nome: t.name || '', cidade: t.city || null, datas: t.dates || null, inicio: t.start || null, fim: t.end || null, url: t.url || null, itf_id: t.itfId || null, atualizado: t.updatedLabel || null, extra }; },
+  dKey: (tid, nome) => tid + '\u0001' + nome,
+  takeSnap() {
+    const s = { t: new Map(), d: new Map(), o: new Map() };
+    for (const t of S.uts) { s.t.set(t.id, JSON.stringify(this.tRow(t))); for (const [k, rows] of Object.entries(t.draws || {})) s.d.set(this.dKey(t.id, k), JSON.stringify(rows)); }
+    for (const o of S.ops) if (o.dbid) s.o.set(o.dbid, !!o.hidden);
+    this.snap = s;
+  },
+  async load() {
+    if (!sb) { this.error = 'Sem conexão com o servidor.'; return false; }
+    try {
+      const [ts, cs, js, ps, gs] = await Promise.all([
+        this.all('jg_torneios', '*', 'id'), this.all('jg_chaves', 'id,torneio_id,nome', 'id'),
+        this.all('jg_jogos_chave', 'chave_id,posicao,rodada,lado_a,lado_b,vencedor,placar,aviso,data,hora', 'id'),
+        this.all('jg_programacoes', '*', 'id'),
+        this.all('jg_jogos', 'id,programacao_id,categoria,numero,rodada,quadra,tipo,hora,ordem,lado_a,lado_b,cabeca_a,cabeca_b,obs', 'id')]);
+      const T2 = ts.map(r => Object.assign({}, r.extra || {}, { id: r.id, itfId: r.itf_id || '', name: r.nome, city: r.cidade || '', dates: r.datas || '', start: r.inicio, end: r.fim, updatedLabel: r.atualizado || '', url: r.url || '', draws: {} }));
+      const byT = new Map(T2.map(t => [t.id, t])), byC = new Map();
+      for (const c of cs) { const t = byT.get(c.torneio_id); if (!t) continue; const rows = []; t.draws[c.nome] = rows; byC.set(c.id, rows); }
+      js.sort((a, b) => a.chave_id - b.chave_id || a.posicao - b.posicao);
+      for (const j of js) { const rows = byC.get(j.chave_id); if (rows) rows.push([j.rodada || '', j.lado_a || [], j.lado_b || [], j.vencedor ?? 0, j.placar || '', j.aviso || '', j.data || '', j.hora || '']); }
+      const O2 = ps.map(p => ({ id: 'db' + p.id, dbid: p.id, tid: p.torneio_id, file: p.arquivo || '', date: p.data, released: p.publicada || '', uploadedAt: p.enviada_em, scope: p.escopo || undefined, hidden: p.oculta || undefined, manual: p.manual || undefined, fromDraw: p.da_chave || undefined, matches: [] }));
+      const byP = new Map(O2.map(o => [o.dbid, o]));
+      for (const g of gs) { const o = byP.get(g.programacao_id); if (!o) continue; o.matches.push({ event: g.categoria || '', num: g.numero, round: g.rodada || '', court: g.quadra || '', kind: g.tipo || '', time: g.hora, order: g.ordem, a: g.lado_a || [], b: g.lado_b || [], seedA: g.cabeca_a, seedB: g.cabeca_b, note: g.obs || '', ...(o.manual ? { manual: true } : {}) }); }
+      S.uts = T2; S.ops = O2; this.takeSnap(); this.loaded = true; this.error = ''; this.lastLoad = Date.now();
+      store.local('uts', S.uts); store.local('ops', S.ops);
+      return true;
+    } catch (e) { this.error = 'Não consegui carregar os dados agora. Mostrando a última versão salva neste aparelho.'; return false; }
+  },
+  async session() {
+    if (!sb) return;
+    try { const { data } = await sb.auth.getSession(); const u = data && data.session && data.session.user;
+      this.email = u ? u.email : ''; this.admin = false;
+      if (u) { const r = await sb.rpc('jg_eh_admin'); this.admin = !r.error && r.data === true; }
+    } catch (e) { this.admin = false; }
+  },
+  async login(user, pw) {
+    const u = String(user || '').trim(); const email = u.includes('@') ? u : u.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase() + '@interclubes.local';
+    const r = await sb.auth.signInWithPassword({ email, password: pw });
+    if (r.error) return /invalid/i.test(r.error.message) ? 'Usuário ou senha incorretos.' : 'Não consegui entrar: ' + r.error.message;
+    await this.session(); if (!this.admin) { await sb.auth.signOut(); this.email = ''; return 'Esse login não tem permissão para editar o app.'; }
+    return '';
+  },
+  async logout() { try { await sb.auth.signOut({ scope: 'local' }); } catch (e) {} this.admin = false; this.email = ''; },
+  toast(msg) { let el = document.getElementById('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; el.setAttribute('role', 'status'); el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:50;background:#7a1f1f;color:#fff;padding:12px 14px;border-radius:12px;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.25)'; document.body.appendChild(el); el.onclick = () => el.remove(); } el.textContent = msg; },
+  sync() { this.chain = this.chain.then(() => this._sync()).catch(e => { this.toast('Não consegui salvar no servidor (' + (e && e.message || e) + '). Toque para fechar e tente de novo.'); }); return this.chain; },
+  async _sync() {
+    if (!sb) return; if (!this.loaded) { this.toast('Ainda carregando os dados do servidor. Tente de novo em instantes.'); return; }
+    if (!this.admin) { this.toast('Entre com seu login para salvar alterações.'); return; }
+    const ck = r => { if (r.error) throw r.error; return r.data; };
+    const ins = async (table, rows) => { for (let i = 0; i < rows.length; i += 500) ck(await sb.from(table).insert(rows.slice(i, i + 500))); };
+    const old = this.snap, seenT = new Set(), seenD = new Set();
+    for (const t of S.uts) {
+      seenT.add(t.id); const row = this.tRow(t), js = JSON.stringify(row);
+      if (old.t.get(t.id) !== js) ck(await sb.from('jg_torneios').upsert(row));
+      for (const [nome, rows] of Object.entries(t.draws || {})) {
+        const k = this.dKey(t.id, nome); seenD.add(k); if (old.d.get(k) === JSON.stringify(rows)) continue;
+        ck(await sb.from('jg_chaves').delete().eq('torneio_id', t.id).eq('nome', nome));
+        const c = ck(await sb.from('jg_chaves').insert({ torneio_id: t.id, nome }).select('id').single());
+        await ins('jg_jogos_chave', rows.map((r, i) => ({ chave_id: c.id, posicao: i, rodada: r[0] || null, lado_a: r[1] || [], lado_b: r[2] || [], vencedor: Number(r[3]) || 0, placar: r[4] || null, aviso: r[5] || null, data: r[6] || null, hora: r[7] || null })));
+      }
+    }
+    for (const k of old.d.keys()) if (!seenD.has(k)) { const [tid, nome] = k.split('\u0001'); if (seenT.has(tid)) ck(await sb.from('jg_chaves').delete().eq('torneio_id', tid).eq('nome', nome)); }
+    for (const id of old.t.keys()) if (!seenT.has(id)) ck(await sb.from('jg_torneios').delete().eq('id', id));
+    const seenO = new Set();
+    for (const o of S.ops) {
+      if (o.dbid) { seenO.add(o.dbid); if (old.o.has(o.dbid) && old.o.get(o.dbid) !== !!o.hidden) ck(await sb.from('jg_programacoes').update({ oculta: !!o.hidden }).eq('id', o.dbid)); continue; }
+      const p = ck(await sb.from('jg_programacoes').insert({ torneio_id: o.tid, arquivo: o.file || null, data: o.date || null, publicada: o.released || null, enviada_em: o.uploadedAt || new Date().toISOString(), escopo: o.scope || null, oculta: !!o.hidden, manual: !!o.manual, da_chave: !!o.fromDraw }).select('id').single());
+      await ins('jg_jogos', (o.matches || []).map(m => ({ programacao_id: p.id, categoria: m.event || null, numero: m.num ?? null, rodada: m.round || null, quadra: m.court || null, tipo: m.kind || null, hora: m.time || null, ordem: m.order ?? null, lado_a: m.a || [], lado_b: m.b || [], cabeca_a: m.seedA ?? null, cabeca_b: m.seedB ?? null, obs: m.note || null })));
+      o.dbid = p.id; o.id = 'db' + p.id; seenO.add(p.id);
+    }
+    for (const id of old.o.keys()) if (!seenO.has(id)) ck(await sb.from('jg_programacoes').delete().eq('id', id));
+    this.takeSnap(); store.local('uts', S.uts); store.local('ops', S.ops);
+  }
+};
+
+// ---------- state ----------
+const S = { tid: null, tab: 'buscar', view: 'torneio', stack: [], player: null, draw: null, round: null, q: '', day: null, onlyFav: true, favs: [], me: null, ops: [], uts: [], openDay: null, notice: '', tnotice: '', closed: {} };
+
+// ---------- tournament model ----------
+let T = null, PLAYERS = [], DRAWS = [];
+function loadTournament(t) {
+  T = t; DRAWS = [];
+  const pmap = new Map();
+  for (const [key, rows] of Object.entries(t.draws)) {
+    const code = key.split(' - ')[0]; const label = key.split(' - ')[1] || '';
+    const matches = rows.map((r, i) => ({ id: key + '#' + i, draw: key, code, round: r[0], a: r[1], b: r[2], w: r[3], score: r[4], msg: r[5], date: siteDate(r[6]), time: r[7] || '' }));
+    const rounds = [...new Set(matches.map(m => m.round))].sort((x, y) => roundIdx(x) - roundIdx(y));
+    DRAWS.push({ key, code, label, matches, rounds });
+    for (const m of matches) for (const side of [m.a, m.b]) side.forEach((n, j) => {
+      if (/^Group [A-Z] #/.test(n)) return;
+      const k = norm(n); if (!k) return;
+      const p = pmap.get(k) || { name: clean(n), key: k, events: new Map() };
+      const partner = side.length > 1 ? clean(side[1 - j]) : null;
+      if (!p.events.has(code) || partner) p.events.set(code, partner);
+      pmap.set(k, p);
+    });
+  }
+  for (const o of S.ops) if (o.tid === t.id && o.manual) for (const m of o.matches) for (const side of [m.a, m.b]) side.forEach((n, j) => {
+    const k = norm(n); if (!k) return;
+    const p = pmap.get(k) || { name: clean(n), key: k, events: new Map() };
+    const code = m.event || 'Jogo'; if (!p.events.has(code)) p.events.set(code, side.length > 1 ? clean(side[1 - j]) : null);
+    pmap.set(k, p);
+  });
+  DRAWS.sort((x, y) => x.code.slice(2).localeCompare(y.code.slice(2)) || x.code.localeCompare(y.code) || x.key.localeCompare(y.key));
+  PLAYERS = [...pmap.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+const findPlayer = name => PLAYERS.find(p => p.key === norm(name));
+
+// ---------- OPs ----------
+function opsForTournament() { return [...SEED_OPS.filter(o => o.tid === S.tid), ...S.ops.filter(o => o.tid === S.tid)]; }
+function inUse() { // latest version per day (and per category for files that cover one category)
+  const by = {};
+  for (const o of opsForTournament()) { if (o.hidden) continue; const k = o.date + '|' + (o.scope || '*'); (by[k] = by[k] || []).push(o); }
+  const res = {};
+  for (const [k, list] of Object.entries(by)) {
+    list.sort((a, b) => (b.released || '').localeCompare(a.released || '') || (b.uploadedAt || '').localeCompare(a.uploadedAt || ''));
+    const d = k.split('|')[0];
+    if (!res[d]) res[d] = { use: { file: list[0].file, released: list[0].released, matches: [...list[0].matches] }, old: list.slice(1), parts: [list[0]] };
+    else { const u = res[d].use; u.file += ' + ' + list[0].file; u.matches.push(...list[0].matches); if ((list[0].released || '') > (u.released || '')) u.released = list[0].released; res[d].old.push(...list.slice(1)); res[d].parts.push(list[0]); }
+  }
+  return res;
+}
+function sideHas(side, k) { return side.some(n => norm(n) === k); }
+function opFind(m) { // find schedule entries for a site match in OPs in use
+  const U = inUse(); const keysA = m.a.map(norm), keysB = m.b.map(norm); const hits = [];
+  for (const [d, v] of Object.entries(U)) for (const om of v.use.matches) {
+    if (om.event !== m.code) continue;
+    const oa = om.a.map(norm), ob = om.b.map(norm);
+    const known = [...keysA, ...keysB].filter(Boolean);
+    if (!known.length) continue;
+    const all = [...oa, ...ob];
+    const ok = known.every(k => all.includes(k)) || (keysA.length && keysB.length && keysA.some(k => all.includes(k)) && keysB.some(k => all.includes(k)));
+    if (ok) hits.push({ date: d, om, op: v.use });
+  }
+  hits.sort((x, y) => y.date.localeCompare(x.date));
+  return hits;
+}
+function opDates() { const U = inUse(); return Object.keys(U).filter(d => U[d].parts.some(p => !p.manual)).sort(); }
+// status of a match without result
+function schedule(m) {
+  const hits = opFind(m); const dates = opDates(); const newest = dates[dates.length - 1];
+  if (!hits.length) return { kind: 'aguardando' };
+  const h = hits[0];
+  if (newest && h.date < newest && !(T && T.drawDates)) return { kind: 'adiado', h };
+  return { kind: 'marcado', h };
+}
+// W.O. that the site shows without date and that never appeared in any OP is not trusted (Cinthia's rule)
+const woUnconfirmed = m => /walkover/i.test(m.msg || '') && !m.date && m.a.length && m.b.length && !opFind(m).length;
+const W = m => woUnconfirmed(m) ? 0 : m.w;
+const timeText = om => om.kind === 'followed by' ? 'Em seguida' : (om.time || '');
+const timeBox = om => om.kind === 'followed by' ? `<div class="box">Em<small>seguida</small></div>` : `<div class="box">${esc(om.time || '?')}${om.kind === 'not before' ? '<small>não antes</small>' : ''}</div>`;
+
+// ---------- player matches ----------
+function playerMatches(p) {
+  const out = [];
+  for (const d of DRAWS) for (const m of d.matches) {
+    const inA = sideHas(m.a, p.key), inB = sideHas(m.b, p.key);
+    if (!inA && !inB) continue;
+    const mine = inA ? m.a : m.b, opp = inA ? m.b : m.a; const myIdx = inA ? 1 : 2;
+    if (!opp.length && m.w) continue; // bye
+    out.push({ m, d, mine, opp, myIdx, partner: mine.length > 1 ? mine.find(n => norm(n) !== p.key) : null });
+  }
+  return out;
+}
+function oppLabel(x) {
+  if (x.opp.length) return x.opp.map(n => short(n)).join(' / ');
+  // who comes from previous round
+  const prev = x.d.rounds[x.d.rounds.indexOf(x.m.round) - 1];
+  const cand = x.d.matches.filter(mm => mm.round === prev && !W(mm) && mm.a.length && mm.b.length && !sideHas(mm.a, norm(x.mine[0])) && !sideHas(mm.b, norm(x.mine[0])));
+  if (cand.length === 1) { const c = cand[0]; return 'vencedor de ' + c.a.map(n => short(n).split(' ').slice(1).join(' ')).join('/') + ' × ' + c.b.map(n => short(n).split(' ').slice(1).join(' ')).join('/'); }
+  return 'a definir';
+}
+function resultText(x) {
+  const m = x.m; const won = m.w === x.myIdx;
+  let sc = m.score;
+  if (sc && x.myIdx === 2) sc = sc.split(' ').map(s => s.split('-').reverse().join('-')).join(' ');
+  if (/walkover/i.test(m.msg)) sc = 'W.O.';
+  else if (/retired/i.test(m.msg)) sc = (sc ? sc + ' ' : '') + 'desist.';
+  return { won, txt: (won ? 'V' : 'D') + (sc ? ' · ' + sc : '') };
+}
+
+// ---------- rendering ----------
+const main = $('#main');
+function setBar(sub, title, back) { $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
+function setTabs() { $('#tabs').classList.toggle('hide', !T); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab && S.view !== 'torneio')); }
+function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
+function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); render(); }
+$('#back').addEventListener('click', back);
+$('#tsw').addEventListener('click', () => go('torneio', {}));
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  S.stack = []; S.tab = b.dataset.tab;
+  S.view = S.tab === 'add' ? 'ops' : S.tab;
+  render(); window.scrollTo(0, 0);
+}));
+
+function render() {
+  setTabs();
+  const v = S.view;
+  if (v === 'login') return vLogin();
+  if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)) return vLogin();
+  if (v === 'torneio') return vTorneio();
+  if (v === 'buscar') return vBuscar();
+  if (v === 'chave') return vChave();
+  if (v === 'hoje') return vHoje();
+  if (v === 'atleta') return vAtleta();
+  if (v === 'ops') return vOps();
+  if (v === 'add') return vOps();
+  if (v === 'manual') return vManual();
+  if (v === 'mtorneio') return vMTorneio();
+}
+
+const isClosed = t => { const c = (S.closed || {})[t.id]; if (c === true || c === false) return c; return !!t.end && t.end < todayISO(); };
+function vTorneio() {
+  setBar('Meus jogos', 'Qual torneio?', !!T && S.stack.length > 0);
+  const L = allT().slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  const open = L.filter(t => !isClosed(t)), done = L.filter(isClosed);
+  const row = (x, closed) => `<div class="row" role="button" tabindex="0" data-t="${esc(x.id)}"><span class="grow">${esc(x.name)}<small>${esc([x.dates, x.city, x.cats ? x.cats : null].filter(Boolean).join(' · '))}</small></span><button class="chip" data-c="${esc(x.id)}">${closed ? 'Reabrir' : 'Encerrar'}</button></div>`;
+  if (!DB.loaded && !L.length) { main.innerHTML = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`; return; }
+  main.innerHTML = `<div class="grp" style="margin-top:4px">Em andamento<span class="n">${open.length}</span></div>${open.map(x => row(x, false)).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}`
+    + (done.length ? `<div class="grp">Encerrados<span class="n">${done.length}</span></div>${done.map(x => row(x, true)).join('')}` : '')
+    + (DB.error ? `<div class="msg" role="status">${esc(DB.error)}</div>` : '')
+    + `<p class="empty" style="margin-top:28px">${DB.admin ? `Editando como ${esc(DB.email.split('@')[0])} · <button class="chip" id="lgout">Sair</button>` : '<button class="chip" id="lgin">Entrar para editar</button>'}</p>`;
+  if ($('#lgin')) $('#lgin').onclick = () => go('login', {});
+  if ($('#lgout')) $('#lgout').onclick = async () => { await DB.logout(); render(); };
+  main.querySelectorAll('[data-t]').forEach(r => { const go2 = e => { if (e.target.closest('[data-c]')) return; openTournament(r.dataset.t); }; r.addEventListener('click', go2); r.addEventListener('keydown', e => { if (e.key === 'Enter') go2(e); }); });
+  main.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); const t = allT().find(x => x.id === b.dataset.c); const now = isClosed(t);
+    S.closed = Object.assign({}, S.closed, { [t.id]: !now }); store.set('closed', S.closed); vTorneio();
+  }));
+}
+function openTournament(id) { const t = allT().find(x => x.id === id); if (!t) return; S.tid = id; loadTournament(t); store.set('tid', id); S.stack = []; S.q = ''; S.aq = ''; S.tab = 'hoje'; S.view = 'atleta'; render(); }
+function startView() { const has = S.sel && findPlayer(S.sel) || S.me && findPlayer(S.me) || S.favs.some(f => findPlayer(f)); S.tab = 'hoje'; S.view = has ? 'hoje' : 'atleta'; }
+
+function vBuscar() {
+  setBar(T.name, 'Chaves', false);
+  main.innerHTML = DRAWS.length ? `<div id="pl"></div>` : `<p class="empty">Este torneio ainda não tem chaves. Para incluir, use Adicionar › Enviar PDF da chave.</p>`; if (!DRAWS.length) return; const q = { value: '', addEventListener() {} };
+  const draw = () => {
+    const t = ''; let list = [];
+    $('#pl').innerHTML = '' +
+      (list.length ? list.map(p => `<div class="row" role="button" tabindex="0" data-p="${esc(p.name)}"><span class="grow">${esc(p.name)}<small>${esc([...p.events.keys()].join(' · '))}</small></span><button class="star ${S.favs.some(f => norm(f) === p.key) ? 'on' : ''}" data-f="${esc(p.name)}" aria-label="Favorito">★</button></div>`).join('')
+        : (t ? '<p class="empty">Ninguém com esse nome neste torneio.</p>' : ''))
+      + (() => { const k = S.sel ? norm(S.sel) : ''; const isMine = d => k && d.matches.some(m => [...m.a, ...m.b].some(n => norm(n) === k));
+        const mine = DRAWS.filter(isMine), rest = DRAWS.filter(d => !isMine(d)); const li = l => l.map(d => `<button class="row" data-dk="${esc(d.key)}"><span class="grow">${esc(d.code)}${/Group|Playoff/.test(d.label) ? ' · ' + esc(d.label.replace('Group', 'Grupo').replace('Singles Playoff', 'Final dos grupos')) : ''}${evtName(d.code) !== d.code ? `<small>${esc(evtName(d.code))}</small>` : ''}</span><span aria-hidden="true">›</span></button>`).join('');
+        return (mine.length ? `<div class="grp">Chaves de ${esc(clean(S.sel))}<span class="n">${mine.length}</span></div>` + li(mine) : '') + (rest.length ? `<div class="grp">${mine.length ? 'Outras chaves' : 'Chaves'}<span class="n">${rest.length}</span></div>` + li(rest) : ''); })();
+    $('#pl').querySelectorAll('[data-dk]').forEach(b => b.addEventListener('click', () => go('chave', { draw: b.dataset.dk, round: null, player: S.sel })));
+    $('#pl').querySelectorAll('[data-p]').forEach(r => { const open = e => { if (e.target.closest('[data-f]')) return; S.sel = r.dataset.p; store.set('sel', S.sel); S.day = null; S.stack = []; S.tab = 'hoje'; S.view = 'hoje'; render(); window.scrollTo(0, 0); }; r.addEventListener('click', open); r.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
+    $('#pl').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.f); draw(); }));
+  };
+  q.addEventListener('input', () => { S.q = q.value; draw(); }); draw();
+}
+function vAtleta() {
+  setBar(T.name, 'Qual atleta?', S.stack.length > 0);
+  main.innerHTML = `<input class="field" id="aq" placeholder="Buscar atleta" value="${esc(S.aq || '')}" autocomplete="off" aria-label="Nome do atleta"><div id="al"></div>`;
+  const q = $('#aq'); const draw = () => {
+    const t = norm(q.value);
+    let list = t ? PLAYERS.filter(p => t.split(' ').every(w => p.key.includes(w))).slice(0, 30) : S.favs.map(findPlayer).filter(Boolean);
+    $('#al').innerHTML = (!t ? (list.length ? '<div class="sec">Favoritos</div>' : (PLAYERS.length ? '<p class="hint">Digite o nome do atleta para ver o calendário dele.</p>' : '<p class="empty">Ainda não há atletas neste torneio. Cadastre os jogos em Adicionar.</p>')) : '') +
+      (list.length ? list.map(p => `<div class="row" role="button" tabindex="0" data-p="${esc(p.name)}"><span class="grow">${esc(p.name)}<small>${esc([...p.events.keys()].join(' · '))}</small></span><button class="star ${S.favs.some(f => norm(f) === p.key) ? 'on' : ''}" data-f="${esc(p.name)}" aria-label="Favorito">★</button></div>`).join('')
+        : (t ? '<p class="empty">Ninguém com esse nome neste torneio.</p>' : ''))
+      + (!t && list.length ? '<p class="hint">Toque na estrela para guardar um atleta nos favoritos.</p>' : '');
+    $('#al').querySelectorAll('[data-p]').forEach(r => { const open = e => { if (e.target.closest('[data-f]')) return; S.sel = r.dataset.p; store.set('sel', S.sel); S.stack = []; S.tab = 'hoje'; S.view = 'hoje'; render(); window.scrollTo(0, 0); }; r.addEventListener('click', open); r.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
+    $('#al').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.f); draw(); }));
+  };
+  q.addEventListener('input', () => { S.aq = q.value; draw(); }); draw();
+}
+function toggleFav(name) { const k = norm(name); S.favs = S.favs.some(f => norm(f) === k) ? S.favs.filter(f => norm(f) !== k) : [...S.favs, name]; store.set('favs', S.favs); }
+
+function vPlayer() {
+  const p = findPlayer(S.player);
+  if (!p) { setBar(T.name, 'Meus jogos', S.stack.length > 0); main.innerHTML = `<p class="empty">${esc(S.player || 'Você')} não está nas chaves deste torneio.</p><button class="btn" id="gob">Buscar outro nome</button>`; $('#gob').onclick = () => { S.tab = 'buscar'; S.view = 'buscar'; render(); }; return; }
+  const isMe = norm(S.me) === p.key; const fav = S.favs.some(f => norm(f) === p.key);
+  setBar([...p.events.keys()].join(' · '), p.name, S.stack.length > 0);
+  const ms = playerMatches(p);
+  const pending = ms.filter(x => !W(x.m)).map(x => ({ x, s: schedule(x.m) }));
+  pending.sort((a, b) => (a.s.h ? a.s.h.date : '9') .localeCompare(b.s.h ? b.s.h.date : '9') || ((a.s.h && a.s.h.om.order) || 9) - ((b.s.h && b.s.h.om.order) || 9));
+  const played = ms.filter(x => W(x.m)).sort((a, b) => (b.m.date || '').localeCompare(a.m.date || '') || roundIdx(b.m.round) - roundIdx(a.m.round));
+  const nextCard = ({ x, s }, first) => {
+    const prevMine = x.d.matches.find(mm => roundIdx(mm.round) < roundIdx(x.m.round) && !W(mm) && mm.a.length && mm.b.length && (sideHas(mm.a, p.key) || sideHas(mm.b, p.key)));
+    const who = (prevMine ? `Se vencer a ${roundPT(prevMine.round).toLowerCase()} · ` : '') + (x.partner ? `com ${short(x.partner)} · ` : '') + 'vs ' + oppLabel(x);
+    const woNote = woUnconfirmed(x.m) ? ' O site marca W.O., mas o jogo não apareceu em nenhum OP.' : '';
+    let big, foot, badge = '';
+    if (s.kind === 'marcado') { const om = s.h.om; big = `${dayLabel(s.h.date)} · ${timeText(om) === 'Em seguida' ? 'em seguida' : (om.kind === 'not before' ? 'não antes de ' : '') + om.time}`; foot = `${om.court}${om.kind === 'followed by' ? ' · depois do jogo anterior na quadra' : ''}`; badge = '<span class="badge ok">No OP</span>'; }
+    else if (s.kind === 'adiado') { big = 'Adiado'; foot = `Estava no OP de ${dayLabel(s.h.date)} e saiu do OP seguinte. Aguardando novo OP.`; badge = '<span class="badge post">Adiado</span>'; }
+    else { big = T.itfId ? 'Aguardando OP' : 'Aguardando horário'; foot = (T.itfId ? 'Data e horário saem no próximo OP.' : 'Ainda sem data e horário.') + woNote; badge = '<span class="badge pend">Pendente</span>'; }
+    return `<button class="row" data-d="${esc(x.d.key)}" data-r="${esc(x.m.round)}" style="display:block;border:0;padding:0;margin-bottom:10px"><div class="next" style="${first ? '' : 'background:#fff;border:1px solid var(--line)'}"><small>${first ? 'Próximo jogo · ' : ''}${esc(x.d.code)} ${esc(roundPT(x.m.round))}</small><div class="big">${esc(big)}</div><small>${esc(who)}</small><small style="margin-top:6px">${esc(foot)}</small><div style="margin-top:8px">${badge}</div></div></button>`;
+  };
+  main.innerHTML = `
+    <div class="chips" style="margin-bottom:14px">${[...p.events.entries()].map(([c, par]) => `<button class="chip" data-code="${esc(c)}">${esc(c)}${par ? ' · com ' + esc(short(par)) : ''}</button>`).join('')}</div>
+    ${pending.length ? pending.map((e, i) => nextCard(e, i === 0)).join('') : `<div class="next"><small>Próximo jogo</small><div class="big">Nenhum jogo pendente</div></div>`}
+    ${played.length ? '<div class="sec">Resultados</div>' + played.map(x => { const r = resultText(x); return `<button class="row res" data-d="${esc(x.d.key)}" data-r="${esc(x.m.round)}"><span class="grow">${esc(x.d.code)} ${esc(roundPT(x.m.round))}<small>${x.partner ? 'com ' + esc(short(x.partner)) + ' · ' : ''}contra ${esc(x.opp.map(short).join(' / '))}${x.m.date ? ' · ' + esc(dayLabel(x.m.date)) : ''}</small></span><span class="${r.won ? 'w' : 'l'}">${esc(r.txt)}</span></button>`; }).join('') : ''}
+    <div style="display:flex;gap:10px;margin-top:22px">
+      <button class="btn ghost" id="fav">${fav ? '★ Nos favoritos' : '☆ Favoritar'}</button>
+    </div>`;
+  main.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => go('chave', { draw: b.dataset.d, round: b.dataset.r })));
+  main.querySelectorAll('[data-code]').forEach(b => b.addEventListener('click', () => { const d = DRAWS.find(x => x.code === b.dataset.code && x.matches.some(m => sideHas(m.a, p.key) || sideHas(m.b, p.key))) || DRAWS.find(x => x.code === b.dataset.code); go('chave', { draw: d.key, round: null }); }));
+  $('#fav').onclick = () => { toggleFav(p.name); vPlayer(); };
+  if ($('#me')) $('#me').onclick = () => { S.me = p.name; store.set('me', S.me); if (!S.favs.some(f => norm(f) === p.key)) toggleFav(p.name); vPlayer(); };
+}
+
+function vChave() {
+  const d = DRAWS.find(x => x.key === S.draw); if (!d) return back();
+  const pk = S.player ? norm(S.player) : null;
+  if (!S.round || !d.rounds.includes(S.round)) {
+    const mine = pk && d.matches.filter(m => (sideHas(m.a, pk) || sideHas(m.b, pk)) && m.a.length && m.b.length);
+    const pend = d.rounds.find(r => d.matches.some(m => m.round === r && !W(m) && (m.a.length || m.b.length)));
+    S.round = (mine && mine.length ? mine.sort((a, b) => roundIdx(b.round) - roundIdx(a.round))[0].round : null) || pend || d.rounds[d.rounds.length - 1];
+  }
+  setBar(evtName(d.code) + (d.label && !/Main Draw/.test(d.label) ? ' · ' + d.label.replace('Group', 'Grupo').replace('Singles Playoff', 'Final dos grupos') : ''), d.code, true);
+  const ms = d.matches.filter(m => m.round === S.round && (m.a.length || m.b.length));
+  const sideHtml = (side, won, other, done) => `<div class="side ${won ? 'win' : ''}"><span>${side.length ? side.map(n => (pk && norm(n) === pk ? '<b>' + esc(short(n)) + '</b>' : esc(short(n))) + (seedOf(n) ? ' [' + seedOf(n) + ']' : '')).join(' / ') : (other && done ? 'Bye' : 'A definir')}</span></div>`;
+  main.innerHTML = `<div class="seg" role="tablist">${d.rounds.map(r => `<button role="tab" class="${r === S.round ? 'on' : ''}" data-r="${esc(r)}">${esc(roundPT(r))}</button>`).join('')}</div>
+    ${ms.map(m => {
+      const me = pk && (sideHas(m.a, pk) || sideHas(m.b, pk));
+      let foot = '';
+      if (W(m)) { foot = (/walkover/i.test(m.msg) ? 'W.O.' : (m.score || '')) + (/retired/i.test(m.msg) ? ' · desistência' : '') + (m.date ? ' · ' + dayLabel(m.date) + (m.time ? ' ' + m.time : '') : ''); if (!m.a.length || !m.b.length) foot = 'Bye'; }
+      else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' }; foot = s.kind === 'marcado' ? `${dayLabel(s.h.date)} · ${timeText(s.h.om)} · ${s.h.om.court}` : s.kind === 'adiado' ? 'Adiado, aguardando novo OP' : (T.itfId ? 'Aguardando OP' : 'Aguardando horário'); if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
+      return `<div class="match ${me ? 'me' : ''}">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<small>${esc(foot)}</small></div>`;
+    }).join('') || '<p class="empty">Sem jogos nesta rodada.</p>'}
+    <p class="hint">Fonte: ${T.itfId ? 'site da ITF Masters' : 'arquivo enviado'}, ${esc(T.updatedLabel)}.</p>`;
+  main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
+}
+
+function vHoje() {
+  if (!S.sel || !findPlayer(S.sel)) S.sel = S.me && findPlayer(S.me) ? S.me : (S.favs.find(f => findPlayer(f)) || null);
+  if (!S.sel) { S.view = 'atleta'; return vAtleta(); }
+  const k = norm(S.sel);
+  setBar(T.name, clean(S.sel), false);
+  const U = inUse(); const t = todayISO();
+  const days = Object.keys(U).sort().map(d => {
+    const ms = U[d].use.matches.filter(m => [...m.a, ...m.b].some(n => norm(n) === k));
+    const eff = new Map(); { const last = {}; U[d].use.matches.forEach((m, i) => { if (m.time) last[m.court] = m.time; eff.set(m, (m.time || last[m.court] || '99:99')); }); }
+    ms.sort((a, b) => eff.get(a).localeCompare(eff.get(b)));
+    return { d, ms };
+  });
+  // a match that moved to another day (rain, postponement) shows only on its latest day
+  const keyOf = m => m.event + '|' + norm(OPROUND[m.round] || m.round) + '|' + [...m.a, ...m.b].map(norm).sort().join(',');
+  const lastDay = {}; days.forEach(x => x.ms.forEach(m => { lastDay[keyOf(m)] = x.d; }));
+  days.forEach(x => { x.ms = x.ms.filter(m => lastDay[keyOf(m)] === x.d); });
+  const shown = days.filter(x => x.ms.length);
+  const row = (m, i, d) => {
+    const mine = m.a.some(n => norm(n) === k) ? m.a : m.b, opp = mine === m.a ? m.b : m.a;
+    const partner = mine.filter(n => norm(n) !== k);
+    const foot = [partner.length ? 'com ' + partner.map(short).join(' / ') : '', m.note ? m.note.replace('To finish', 'termina') : '', m.manual ? 'incluído por você' : ''].filter(Boolean).join(' · ');
+    return `<button class="gcard" data-d="${d}" data-i="${i}">${timeBox(m)}<span><span class="meta">${esc([m.event, OPROUND[m.round] || m.round].filter(Boolean).join(' · '))}</span><span class="n"><span class="vs">vs</span>${esc(opp.map(short).join(' / ') || 'a definir')}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></button>`;
+  };
+  main.innerHTML = `<div class="chips" style="margin-bottom:6px"><button class="chip" id="swt">Trocar torneio</button><button class="chip" id="swa">Trocar atleta</button></div>` + (shown.length ? '' : '<p class="empty">Nenhum jogo com horário confirmado.</p>') + shown.map(({ d, ms }) => `<div class="sec" style="${d === t ? 'color:var(--teal)' : ''}">${esc(dayLong(d))}${d === t ? ' · hoje' : ''}</div>${ms.map((m, i) => row(m, i, d)).join('')}`).join('');
+  $('#swa').onclick = () => { S.aq = ''; go('atleta', {}); };
+  $('#swt').onclick = () => go('torneio', {});
+  main.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => {
+    const day = shown.find(x => x.d === b.dataset.d); const om = day.ms[+b.dataset.i]; const ks = [...om.a, ...om.b].map(norm);
+    const d = DRAWS.find(x => x.code === om.event && x.matches.some(m => [...m.a, ...m.b].some(n => ks.includes(norm(n)))));
+    if (!d) return;
+    const m = d.matches.find(mm => !W(mm) && [...mm.a, ...mm.b].some(n => ks.includes(norm(n))));
+    go('chave', { draw: d.key, round: m ? m.round : null, player: S.sel });
+  }));
+}
+
+function vOps() {
+  setBar(T.name, 'Adicionar', false);
+  const U = inUse(); const days = [];
+  for (let d = new Date(T.start + 'T12:00'); d <= new Date(T.end + 'T12:00'); d.setDate(d.getDate() + 1)) days.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
+  Object.keys(U).forEach(d => { if (!days.includes(d) && U[d].parts.some(p => !p.manual)) days.push(d); }); days.sort().reverse();
+  const manual = S.ops.filter(o => o.tid === S.tid && o.manual);
+  main.innerHTML = `<div class="grp" style="margin-top:4px">Torneio</div>
+    <button class="btn ghost" id="itf">Buscar no site da ITF</button>
+    <button class="btn ghost" id="dpdf" style="margin-top:10px">Enviar PDF da chave</button>
+    <button class="btn ghost" id="mt" style="margin-top:10px">Novo torneio</button>
+    ${S.tnotice ? `<div class="msg" role="status">${esc(S.tnotice)}</div>` : ''}
+    <div class="grp">Dia e horário dos jogos</div>
+    <button class="btn" id="up">Enviar PDF de horários</button>
+    <button class="btn ghost" id="man" style="margin-top:10px">Novo jogo</button>
+    ${S.notice ? `<div class="msg" role="status">${esc(S.notice)}</div>` : ''}
+    <p class="empty" style="margin-top:18px">Tudo o que você envia aqui fica salvo no servidor e aparece para todo mundo que abre o app. · <button class="chip" id="lgout2">Sair</button></p>
+    ${manual.length ? '<div class="sec">Jogos que você incluiu</div>' + manual.sort((a, b) => (a.date + a.matches[0].time).localeCompare(b.date + b.matches[0].time)).map(o => { const m = o.matches[0]; return `<div class="day"><span>${esc(dayLabel(o.date))} · ${esc(m.time)}<small class="sub">${esc(m.a.join(' / '))} × ${esc(m.b.join(' / ') || 'a definir')}${m.court ? ' · ' + esc(m.court) : ''}</small></span><button class="chip" data-del="${esc(o.id)}">Apagar</button></div>`; }).join('') : ''}`;
+  $('#up').onclick = () => $('#file').click();
+  $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; render(); };
+  $('#man').onclick = () => go('manual', {});
+  $('#itf').onclick = () => go('torneio', {});
+  $('#dpdf').onclick = () => $('#dfile').click();
+  $('#mt').onclick = () => go('mtorneio', {});
+  main.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
+    if (b.dataset.armed) { S.ops = S.ops.filter(o => o.id !== b.dataset.del); await store.set('ops', S.ops); S.notice = 'Jogo apagado.'; vOps(); }
+    else { b.dataset.armed = '1'; b.textContent = 'Confirmar'; }
+  }));
+}
+
+function vLogin() {
+  setBar('Meus jogos', 'Entrar para editar', true); if (!S.stack.length) $('#back').classList.add('hide');
+  main.innerHTML = `<form id="lf" style="display:grid;gap:12px" autocomplete="on">
+    <p class="empty" style="text-align:left;margin:0">Só a organizadora edita os torneios e horários. Use o mesmo usuário e senha do app do Interclubes.</p>
+    <label>Usuário<input class="field" id="lu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required placeholder="Ex.: cinthia.toma"></label>
+    <label>Senha<input class="field" id="lp" type="password" name="password" autocomplete="current-password" required></label>
+    <div id="lm"></div>
+    <button class="btn" id="lgo" type="submit">Entrar</button>
+  </form>`;
+  main.querySelectorAll('label').forEach(l => l.style.cssText = 'font-size:13px;color:var(--mute);display:grid;gap:4px');
+  $('#lf').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('#lgo'); b.disabled = true; b.textContent = 'Entrando…';
+    const err = await DB.login($('#lu').value, $('#lp').value);
+    if (err) { b.disabled = false; b.textContent = 'Entrar'; $('#lm').innerHTML = `<div class="msg" role="alert">${esc(err)}</div>`; return; }
+    S.stack = []; if (T) { S.tab = 'add'; S.view = 'ops'; } else S.view = 'torneio'; render(); window.scrollTo(0, 0);
+  });
+}
+
+function vManual() {
+  setBar(T.name, 'Novo jogo', true);
+  const cats = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])];
+  const me = S.sel || S.me || '';
+  main.innerHTML = `<form id="mf" style="display:grid;gap:12px">
+    <label>Torneio<select class="field" name="tid" id="mtid" required>${tOpts(S.tid)}</select></label>
+    <label>Data<input class="field" type="date" name="date" required value="${esc(todayISO())}"></label>
+    <label>Horário<input class="field" type="time" name="time" required></label>
+    <label>Local ou quadra<input class="field" name="court" placeholder="Ex.: Quadra 3"></label>
+    <label>Categoria<input class="field" name="event" list="cats" placeholder="Ex.: WS45"><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
+    <label>Atleta (e parceiro, se for dupla)<input class="field" name="a" required value="${esc(clean(me))}" placeholder="Ex.: Cinthia Toma / Marcelo Corsini"></label>
+    <label>Adversário(s)<input class="field" name="b" placeholder="Ex.: Thania Melhem"></label>
+    <label>Fase<input class="field" name="round" placeholder="Ex.: Semi"></label>
+    <button class="btn" type="submit">Salvar jogo</button>
+  </form>`;
+  main.querySelectorAll('label').forEach(l => l.style.cssText = 'font-size:13px;color:var(--mute);display:grid;gap:4px');
+  $('#mtid').onchange = e => { switchT(e.target.value); setBar(T.name, 'Novo jogo', true); $('#cats').innerHTML = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])].map(c => `<option value="${esc(c)}">`).join(''); };
+  $('#mf').addEventListener('submit', async e => {
+    e.preventDefault(); const f = new FormData(e.target); const g = k => String(f.get(k) || '').trim();
+    const split = v => v.split('/').map(x => x.trim()).filter(Boolean);
+    const id = 'm' + Date.now(); if (!g('tid')) return; switchT(g('tid'));
+    S.ops.push({ id, tid: S.tid, manual: true, scope: id, file: 'cadastro manual', date: g('date'), released: '', uploadedAt: new Date().toISOString(),
+      matches: [{ event: g('event'), num: null, round: g('round'), court: g('court'), kind: 'starting at', time: g('time'), order: 0, a: split(g('a')), b: split(g('b')), note: '', manual: true }] });
+    await store.set('ops', S.ops); loadTournament(T);
+    S.notice = `Jogo de ${dayLabel(g('date'))} às ${g('time')} salvo.`; S.stack = []; S.view = 'ops'; S.tab = 'add'; render();
+  });
+}
+
+$('#file').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  S.notice = 'Lendo ' + files.length + ' arquivo(s)...'; vOps();
+  const msgs = []; let lastDraw = null;
+  for (const f of files) {
+    try {
+      const pages = await readPDF(f); const type = detectFile(pages);
+      if (type === 'lz-chave') { const id = importDraw(pages, f, msgs); if (id) { lastDraw = id; } continue; }
+      if (type === 'fpt-chave') { const id = importFPT(pages, f, msgs); if (id) { lastDraw = id; } continue; }
+      if (type === 'lz-horarios') {
+        const r = parseLetzSchedule(pages);
+        if (!r.matches.length) { msgs.push(`${f.name}: não achei jogos nesse arquivo.`); continue; }
+        const ft = allT().find(x => x.id === 'lz-' + slug(r.tournament)) || findT(r.tournament);
+        if (!ft) { msgs.push(askT(f.name, r.tournament)); continue; }
+        const tid = ft.id;
+        const byDate = {};
+        r.matches.forEach((m, i) => { (byDate[m.date] = byDate[m.date] || []).push({ event: r.category, num: m.num, round: m.round, court: m.place, kind: 'starting at', time: m.time, order: i, a: m.a, b: m.b, note: '' }); });
+        for (const [d, list] of Object.entries(byDate)) S.ops.push({ tid, scope: r.category, file: f.name, date: d, released: r.printed, uploadedAt: new Date().toISOString(), matches: list });
+        msgs.push(`${f.name}: ${r.category}, ${r.matches.length} jogos em ${Object.keys(byDate).length} dia(s), no torneio ${ft.name}.`);
+        continue;
+      }
+      const r = parseOP(pages);
+      if (!r.date || !r.matches.length) { msgs.push(`${f.name}: não reconheci o arquivo. Aceito o OP da ITF e os horários da Letzplay.`); continue; }
+      const ft = findT(r.tournament);
+      if (!ft) { msgs.push(askT(f.name, r.tournament)); continue; }
+      if (ft.id !== S.tid) switchT(ft.id);
+      const prev = inUse()[r.date];
+      S.ops.push({ tid: ft.id, file: f.name, date: r.date, released: r.released, uploadedAt: new Date().toISOString(), matches: r.matches });
+      const now = inUse()[r.date];
+      msgs.push(`${f.name}: ${dayLabel(r.date)}, ${r.matches.length} jogos${prev && now.parts.some(p => p.file === f.name) && !now.old.some(o => o.file === f.name) ? (prev ? ', substitui a versão anterior' : '') : prev ? ', mas a versão que já existe é mais nova' : ''}.`);
+    } catch (err) { msgs.push(`${f.name}: não consegui ler o PDF.`); }
+  }
+  await store.set('ops', S.ops);
+  if (lastDraw) { await store.set('uts', S.uts); if (S.tid === lastDraw) loadTournament(allT().find(x => x.id === lastDraw)); else msgs.push('Para ver essa chave, toque em Trocar torneio.'); }
+  S.notice = msgs.join(' '); vOps();
+});
+
+$('#dfile').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  S.tnotice = 'Lendo ' + files.length + ' arquivo(s)...'; if (S.view === 'torneio') vTorneio(); else if (S.view === 'ops') vOps();
+  const msgs = []; let lastId = null;
+  for (const f of files) {
+    try {
+      const pages = await readPDF(f); const type = detectFile(pages);
+      if (type === 'fpt-chave') { const id = importFPT(pages, f, msgs); if (id) lastId = id; continue; }
+      if (type !== 'lz-chave') { msgs.push(`${f.name}: não reconheci como chave${type ? ' (parece um arquivo de horários, envie em Enviar PDF de horários)' : ''}.`); continue; }
+      const id = importDraw(pages, f, msgs); if (id) lastId = id;
+    } catch (err) { msgs.push(`${f.name}: não consegui ler o PDF.`); }
+  }
+  await store.set('uts', S.uts);
+  S.tnotice = msgs.join(' ');
+  await store.set('ops', S.ops);
+  if (lastId) { if (S.tid === lastId) loadTournament(allT().find(x => x.id === lastId)); }
+  if (S.view === 'torneio') vTorneio(); else render();
+});
+function findT(name) {
+  const n = norm(name || ''); if (!n) return null;
+  const L = allT();
+  return L.find(t => norm(t.name) === n) || L.find(t => { const tn = norm(t.name); return tn && (n.includes(tn) || tn.includes(n)); }) || null;
+}
+const askT = (file, name) => `${file}: não encontrei ${name ? 'o torneio "' + name + '"' : 'o torneio desse arquivo'} no app. Cadastre o torneio em Novo torneio${name ? ' com esse nome' : ''} e envie o arquivo de novo.`;
+function tOpts(sel) { return allT().map(t => `<option value="${esc(t.id)}"${t.id === sel ? ' selected' : ''}>${esc(t.name)}${t.dates ? ' · ' + esc(t.dates) : ''}</option>`).join(''); }
+function switchT(id) { const t = allT().find(x => x.id === id); if (!t || id === S.tid) return; S.tid = id; loadTournament(t); store.set('tid', id); }
+function vMTorneio() {
+  setBar(T ? T.name : 'Meus jogos', 'Novo torneio', true);
+  main.innerHTML = `<form id="tf" style="display:grid;gap:12px">
+    <label>Nome do torneio<input class="field" name="name" required placeholder="Ex.: Open do Clube"></label>
+    <label>Local<input class="field" name="city" placeholder="Ex.: Clube Pinheiros, São Paulo"></label>
+    <label>Primeiro dia<input class="field" type="date" name="start" required value="${esc(todayISO())}"></label>
+    <label>Último dia<input class="field" type="date" name="end" required value="${esc(todayISO())}"></label>
+    <label>Categorias<input class="field" name="cats" placeholder="Ex.: WS45, WD40"></label>
+    <button class="btn" type="submit">Salvar torneio</button>
+  </form>`;
+  main.querySelectorAll('label').forEach(l => l.style.cssText = 'font-size:13px;color:var(--mute);display:grid;gap:4px');
+  $('#tf').addEventListener('submit', async e => {
+    e.preventDefault(); const f = new FormData(e.target); const g = k => String(f.get(k) || '').trim();
+    let start = g('start'), end = g('end'); if (end < start) [start, end] = [end, start];
+    const now = new Date(); const id = 'mt-' + slug(g('name')) + '-' + now.getTime();
+    const t = { id, itfId: '', manual: true, name: g('name'), city: g('city'), start, end, dates: `${dayLabel(start).slice(4)} a ${dayLabel(end).slice(4)}`,
+      updatedLabel: `${pad(now.getDate())}/${pad(now.getMonth() + 1)} às ${pad(now.getHours())}:${pad(now.getMinutes())}`, catList: g('cats').split(',').map(x => x.trim().toUpperCase()).filter(Boolean), draws: {} };
+    t.cats = t.catList.join(', ');
+    S.uts.push(t); await store.set('uts', S.uts);
+    S.tid = id; loadTournament(t); store.set('tid', id);
+    S.tnotice = ''; S.notice = `Torneio ${t.name} criado. Agora cadastre os jogos.`; S.stack = []; S.tab = 'add'; S.view = 'ops'; render(); window.scrollTo(0, 0);
+  });
+}
+
+function importFPT(pages, f, msgs) {
+  const r = parseFPTDraw(pages);
+  if (!r.rows.some(x => x[1].length && x[2].length)) { msgs.push(`${f.name}: não consegui ler a chave.`); return null; }
+  const id = 'fpt-' + slug(r.tournament);
+  let t = S.uts.find(x => x.id === id);
+  if (!t) { t = { id, itfId: '', name: r.tournament, city: 'Federação Paulista de Tênis', dates: '', start: r.start, end: r.end, updatedLabel: '', draws: {} }; S.uts.push(t); }
+  t.draws[r.category + ' - Chave'] = r.rows; t.drawDates = true;
+  const names = r.rows.flatMap(x => [...x[1], ...x[2]]); t.teams = /interclub/i.test(r.tournament) || names.filter(n => /\b(clube|club|country|t[eê]nis|esporte)\b/i.test(n)).length > names.length / 2;
+  if (r.start && (!t.start || r.start < t.start)) t.start = r.start;
+  if (r.end && (!t.end || r.end > t.end)) t.end = r.end;
+  t.dates = t.start ? `${dayLabel(t.start).slice(4)} a ${dayLabel(t.end || t.start).slice(4)}` : '';
+  const now = new Date(); t.updatedLabel = `${pad(now.getDate())}/${pad(now.getMonth() + 1)} às ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  t.cats = Object.keys(t.draws).map(k => k.split(' - ')[0]).join(', ');
+  // the dates and times come inside the bracket: they replace this category's earlier ones
+  const scope = 'fpt:' + r.category;
+  S.ops = S.ops.filter(o => !(o.tid === id && o.scope === scope));
+  const byDate = {};
+  r.matches.forEach((m, i) => { (byDate[m.date] = byDate[m.date] || []).push({ event: r.category, num: null, round: ROUNDS[m.round] || m.round, court: m.place, kind: 'starting at', time: m.time, order: i, a: m.a, b: m.b, note: '' }); });
+  for (const [d, list] of Object.entries(byDate)) S.ops.push({ tid: id, scope, fromDraw: true, file: f.name, date: d, released: now.toISOString(), uploadedAt: now.toISOString(), matches: list });
+  msgs.push(`${f.name}: ${r.tournament}, categoria ${r.category}, ${r.matches.length} jogos com data e horário.`);
+  return id;
+}
+function importDraw(pages, f, msgs) {
+      const r = parseLetzDraw(pages);
+      if (!r.rows.length) { msgs.push(`${f.name}: não consegui ler a chave.`); return null; }
+      const id = 'lz-' + slug(r.tournament);
+      let t = S.uts.find(x => x.id === id);
+      if (!t) { t = { id, itfId: '', name: r.tournament, city: r.liga || '', dates: '', start: r.start, end: r.end, updatedLabel: '', draws: {} }; S.uts.push(t); }
+      t.draws[r.category + ' - ' + (r.formato || 'Chave')] = r.rows;
+      if (r.start && (!t.start || r.start < t.start)) t.start = r.start;
+      if (r.end && (!t.end || r.end > t.end)) t.end = r.end;
+      t.dates = t.start ? `${dayLabel(t.start).slice(4)} a ${dayLabel(t.end || t.start).slice(4)}` : '';
+      const now = new Date(); t.updatedLabel = `${pad(now.getDate())}/${pad(now.getMonth() + 1)} às ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      t.cats = Object.keys(t.draws).map(k => k.split(' - ')[0]).join(', ');
+      msgs.push(`${f.name}: ${r.tournament}, categoria ${r.category}, ${r.rows.filter(x => x[1].length && x[2].length).length} jogos.`);
+  return id;
+}
+
+let pdfReady = null;
+function loadPdfJs() {
+  if (pdfReady) return pdfReady;
+  if (window.pdfjsLib && window.pdfjsLib.getDocument) return (pdfReady = Promise.resolve(window.pdfjsLib));
+  const add = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); });
+  const base = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+  pdfReady = add(base + 'pdf.min.js').then(() => add(base + 'pdf.worker.min.js')).then(() => { window.pdfjsLib.GlobalWorkerOptions.workerSrc = base + 'pdf.worker.min.js'; return window.pdfjsLib; });
+  pdfReady.catch(() => { pdfReady = null; });
+  return pdfReady;
+}
+async function readPDF(file) {
+  const lib = await loadPdfJs();
+  const doc = await lib.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+  const pages = [];
+  for (let i = 1; i <= doc.numPages; i++) { const tc = await (await doc.getPage(i)).getTextContent(); pages.push({ items: tc.items.map(it => ({ str: it.str, x: it.transform[4], y: it.transform[5], w: it.width })) }); }
+  return pages;
+}
+
+// ---------- start ----------
+async function refresh() {
+  const ok = await DB.load();
+  if (S.tid && allT().some(t => t.id === S.tid)) loadTournament(allT().find(t => t.id === S.tid));
+  else if (S.tid && ok) { S.tid = null; T = null; S.view = 'torneio'; }
+  else if (!S.tid) { const lt = store.local('tid'); if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); startView(); } }
+  render();
+}
+(async () => {
+  const lt = store.local('tid'); const lf = store.local('favs'); const lm = store.local('me'); const lo = store.local('ops'); const lu = store.local('uts'); const ls = store.local('sel'); const lc = store.local('closed'); if (lc) S.closed = lc;
+  if (lu) S.uts = lu; if (ls) S.sel = ls; if (lf) S.favs = lf; if (lm) S.me = lm; if (lo) S.ops = lo;
+  if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); startView(); }
+  render();
+  await DB.session();
+  await refresh();
+  if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { DB.admin = false; DB.email = ''; render(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - DB.lastLoad > 60000) DB.chain.then(refresh); });
+})();
+}
+</script>
+</body>
+</html>

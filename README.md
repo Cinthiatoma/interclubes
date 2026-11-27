@@ -12,3 +12,6 @@ App do time para o Interclubes da FPT: calendário de jogos, enquete de presenç
 3. `supabase_v2.sql`: versão 2 (login por usuário, ficha, anuidade, categoria principal, chaves). Rode uma vez no SQL Editor.
 4. Primeira administradora, à parte, trocando usuário e senha:
    `select bootstrap_admin('cinthia.toma', 'SenhaProvisoria1', 'Cinthia Toma');`
+
+## Meus jogos (pasta `jogos/`)
+App separado para acompanhar chaves e horários de torneios. Usa as tabelas `jg_*` do mesmo Supabase (leitura pública, edição só para quem está em `jg_admins`) e o mesmo login.
