@@ -42,17 +42,15 @@ select.field{appearance:auto}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
 .chip{-webkit-appearance:none;appearance:none;margin:0;display:inline-flex;align-items:center;justify-content:center;height:36px;line-height:1;white-space:nowrap;flex:0 0 auto;border:1.5px solid #d6e2f3;background:#fff;border-radius:18px;padding:0 13px;font:600 13px Poppins,sans-serif;color:var(--blue);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.chip.main{background:var(--blue);border-color:var(--blue);color:#fff}
-.chip.sec{background:var(--blue);border-color:var(--blue);color:#fff}
-#cg .chip{border-color:#d5dae1;color:var(--mute);background:#fff}
-#cg .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
-#cg .chip{width:100%;justify-content:space-between;padding:0 5px 0 12px}
-#cg .chip.inc{border-color:var(--blue);color:var(--blue)}
-#cg .chip.pri{background:var(--blue);border-color:var(--blue);color:#fff}
-#cg .chip .sb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:50%;margin-left:6px;font-size:13px;line-height:1}
-#cg .chip .sb{background:#eef1f5;color:#c3cad4}
-#cg .chip.inc .sb{background:#5082CA;color:#fff}
-#cg .chip.pri .sb{background:#fff;color:var(--org)}
+.cg .chip{border-color:#d5dae1;color:var(--mute);background:#fff}
+.chips.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.cg .chip{width:100%;justify-content:space-between;padding:0 5px 0 12px}.cg .chip.ro{cursor:default}
+.cg .chip.inc{border-color:var(--blue);color:var(--blue)}
+.cg .chip.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.cg .chip .sb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:50%;margin-left:6px;font-size:13px;line-height:1}
+.cg .chip .sb{background:#eef1f5;color:#c3cad4}
+.cg .chip.inc .sb{background:#5082CA;color:#fff}
+.cg .chip.pri .sb{background:#fff;color:var(--org)}
 .tabs2{display:flex;gap:6px;margin:0 0 12px}
 .tabs2 a{flex:1;text-align:center;border-radius:12px;padding:8px 0;font:600 13px Poppins,sans-serif;background:#fff;color:var(--blue);border:1.5px solid #d6e2f3;text-decoration:none}
 .tabs2 a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -66,7 +64,6 @@ select.field{appearance:auto}
 .mh{display:flex;align-items:center;gap:6px;padding:10px 12px 0}
 .mcat{background:var(--skybg);color:var(--skyink);font:700 13px Poppins,sans-serif;border-radius:8px;padding:2px 10px}
 .star{color:var(--org);font-weight:700}
-.chip.main .star{color:var(--org);background:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-right:2px}
 .mine{font:700 14px Poppins,sans-serif;color:var(--org);white-space:nowrap}
 .mpl{margin-left:auto;font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:10px 12px 12px;text-align:center}
@@ -123,7 +120,7 @@ details.acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
 .msg.err{background:#F6E6F2;color:var(--mag)}.msg.ok{background:#E3F3F4;color:#1b6b72}
 .empty{text-align:center;color:var(--mute);padding:28px 10px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px;max-width:90vw}
-.kh{display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:#fff;border-radius:12px;padding:9px 14px;margin:22px 0 10px;font:700 15px Poppins,sans-serif;letter-spacing:.2px}.kh i{font-style:normal;font-weight:600;font-size:12px;background:rgba(255,255,255,.18);border-radius:10px;padding:2px 9px}
+.kh.sm{padding:6px 12px;font-size:13px;margin:14px 0 8px;border-radius:10px}.kh{display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:#fff;border-radius:12px;padding:9px 14px;margin:22px 0 10px;font:700 15px Poppins,sans-serif;letter-spacing:.2px}.kh i{font-style:normal;font-weight:600;font-size:12px;background:rgba(255,255,255,.18);border-radius:10px;padding:2px 9px}
 .sect{font:700 14px Poppins,sans-serif;margin:22px 4px 6px;color:var(--ink)}
 .row2{display:flex;gap:8px}.row2>*{flex:1 1 0;min-width:0}
 input.field[type=date],input.field[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;line-height:22px}
@@ -390,10 +387,13 @@ function viewPlayerGames(pid){
   const cats = catsOf(pid).map(r=>r.cat); const today=isoToday();
   const gs = S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
   frame({tab:'jog', back:'#jogadoras', sub:p.cls?'Classe '+p.cls:'Jogadora', title:p.name, body:`
-    ${cats.length?KINDS.map(([k,l])=>{ const cs=[...mainsOf(pid),...alsoOf(pid)].filter(c=>kindOf(c)===k); return cs.length?`<div class="kh" style="margin:14px 0 8px">${l}<i>${cs.length}</i></div><div class="chips">${cs.map(c=>`<span class="chip ${isMain(pid,c)?'main':'sec'}">${isMain(pid,c)?'<span class="star">★</span> ':''}${esc(c)}</span>`).join('')}</div>`:''; }).join(''):'<div class="lb">Categorias nesta edição</div><span class="hint">Nenhuma</span>'}
+    ${catChipsRO(pid)}
     <div class="grp">Jogos que pode jogar<i>${gs.length}</i></div>${gs.map(g=>gameCard(g,{date:true,pid,nostar:true})).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}`});
 }
 /* ===== 6 · categorias ===== */
+const pl=(n,w)=>n+' '+w+(n===1?'':'s');
+function catChipsRO(pid){ const all=[...mainsOf(pid),...alsoOf(pid)]; if(!all.length) return '<div class="lb">Categorias nesta edição</div><span class="hint">Nenhuma</span>';
+  return KINDS.map(([k,l])=>{ const cs=sortCats(all.filter(c=>kindOf(c)===k)); return cs.length?`<div class="kh sm">${l}<i>${cs.length}</i></div><div class="chips cg">${cs.map(c=>`<span class="chip ro ${isMain(pid,c)?'pri':'inc'}">${esc(c)}<span class="sb">★</span></span>`).join('')}</div>`:''; }).join(''); }
 function viewCats(){
   const cats = E()?E().cats:[];
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
@@ -430,8 +430,7 @@ function viewFicha(pid){
       <div class="ro"><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div>
       <div class="ro"><span>ID Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div>
       <div class="ro"><span>Anuidade ${E()?E().year||'':''}</span>${feePaid(pid)?'<span class="st ok">Ativo</span>':'<span class="st x">Inativo</span>'}</div>
-      <div class="lb">Categorias prioritárias</div><div class="chips">${m.map(c=>`<span class="chip main"><span class="star">★</span> ${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
-      <div class="lb">Outras categorias</div><div class="chips">${a.map(c=>`<span class="chip sec">${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
+      ${catChipsRO(pid)}
       <p class="hint" style="margin-top:16px">Algo errado? Fale com a administração do time.</p>`}); return; }
   const novo = pid==='novo'; const p = novo ? {name:'',birth_date:'',reg:''} : P(pid); if(!p) return route('#cad');
   const cats=E()?E().cats:[]; const st = {}; if(!novo) catsOf(pid).forEach(r=>st[r.cat]=r.main?'main':'also'); let paid = novo?false:feePaid(pid);
@@ -457,7 +456,7 @@ function viewFicha(pid){
       <button class="btn" id="mk">Criar acesso</button>`}<div id="am"></div></div>
     <button class="btn del" id="dl">Excluir jogadora</button>`}`});
   const chips=()=>{ $('#cg').innerHTML=KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); if(!cs.length) return '';
-      return `<div class="lb" style="margin-top:6px">${l}</div><div class="chips">${cs.map(c=>`<span class="chip ${st[c]==='main'?'pri':st[c]==='also'?'inc':''}" role="button" tabindex="0" data-c="${esc(c)}">${esc(c)}<span class="sb" role="button" aria-label="Prioritária" data-s="${esc(c)}">★</span></span>`).join('')}</div>`; }).join('');
+      return `<div class="kh sm">${l}</div><div class="chips cg">${cs.map(c=>`<span class="chip ${st[c]==='main'?'pri':st[c]==='also'?'inc':''}" role="button" tabindex="0" data-c="${esc(c)}">${esc(c)}<span class="sb" role="button" aria-label="Prioritária" data-s="${esc(c)}">★</span></span>`).join('')}</div>`; }).join('');
     $$('#cg [data-c]').forEach(b=>b.onclick=ev=>{ const c=b.dataset.c;
       if(ev.target.dataset.s){ st[c] = st[c]==='main'?'also':'main'; }
       else if(st[c]) Reflect.deleteProperty(st,c); else st[c]='also';
@@ -495,7 +494,7 @@ function viewCadCats(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
   frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('c')}
-    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div><div class="card">${cs.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g"><b style="font:700 15px Poppins,sans-serif">${esc(c)}</b><small>${inCat(c).length} jogadoras · ${S.roster.filter(r=>r.cat===c&&r.main).length} prioritárias</small></span><span class="go">›</span></a>`).join('')}</div>`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
+    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div><div class="card">${cs.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g"><b style="font:700 15px Poppins,sans-serif">${esc(c)}</b><small>${pl(inCat(c).length,'jogadora')} · ${S.roster.filter(r=>r.cat===c&&r.main).length} <span class="star">★</span></small></span><span class="go">›</span></a>`).join('')}</div>`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
     ${off.length?`<div class="sect">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
     <div class="row2" style="margin-top:12px"><input class="field" id="nc" placeholder="Sigla, ex.: 3F3D" autocapitalize="characters"><button class="btn" id="add" style="margin:0;flex:0 0 120px">+ Categoria</button></div>
     <div class="sect">Edição</div>
@@ -571,7 +570,7 @@ function viewChaves(){
     ${withB.map(c=>{ const b=bracketOf(c); const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
       return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
     ${without.length?`<div class="sect">Sem chave</div>${without.map(c=>{ const n=S.games.filter(g=>g.cat===c).length;
-      return `<a class="krow" href="#chave/${encodeURIComponent(c)}"><div class="g"><b>${esc(c)}</b><small>${n?n+' jogo'+(n===1?'':'s')+' à mão':inCat(c).length+' jogadoras'}</small></div><span class="go">›</span></a>`; }).join('')}`:''}`});
+      return `<a class="krow" href="#chave/${encodeURIComponent(c)}"><div class="g"><b>${esc(c)}</b><small>${n?n+' jogo'+(n===1?'':'s')+' à mão':pl(inCat(c).length,'jogadora')}</small></div><span class="go">›</span></a>`; }).join('')}`:''}`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
 }
 let pdfjsLib=null;
