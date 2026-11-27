@@ -561,7 +561,7 @@ function viewCatAdd(cat){
 /* ===== 11 · chaves (admin) ===== */
 function viewChaves(){
   if(!S.admin) return route('#cal');
-  const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c)), without=cats.filter(c=>!bracketOf(c));
+  const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c));
   frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('k')}
     <div class="sect" style="margin-top:4px">Enviar chave</div>
     <label class="up"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>+ Enviar chave (PDF)</b><small>O PDF da FPT de uma categoria</small></label>
@@ -569,8 +569,7 @@ function viewChaves(){
     <div class="sect">Chaves<i style="font-style:normal;float:right;color:var(--mute);font:500 13px Roboto">${withB.length}</i></div>
     ${withB.map(c=>{ const b=bracketOf(c); const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
       return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
-    ${without.length?`<div class="sect">Sem chave</div>${without.map(c=>{ const n=S.games.filter(g=>g.cat===c).length;
-      return `<a class="krow" href="#chave/${encodeURIComponent(c)}"><div class="g"><b>${esc(c)}</b><small>${n?n+' jogo'+(n===1?'':'s')+' à mão':pl(inCat(c).length,'jogadora')}</small></div><span class="go">›</span></a>`; }).join('')}`:''}`});
+`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
 }
 let pdfjsLib=null;
