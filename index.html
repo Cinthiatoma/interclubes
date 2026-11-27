@@ -404,7 +404,7 @@ function viewCats(){
   const isFav=c=>favs.includes(c);
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
     return `<details class="acc" ${ret===c?'open':''} data-c="${esc(c)}"><summary><button class="fav ${isFav(c)?'on':''}" data-fav="${esc(c)}" aria-label="Favoritar">${isFav(c)?'♥':'♡'}</button><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
-    ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" style="margin-bottom:10px" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}
+    ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" style="margin-bottom:10px" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}
     ${L.map(p=>`<a class="nm2" href="#jog/${p.id}"><span>${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</span><span class="go">›</span></a>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}</div></details>`; };
   frame({tab:'cats', sub:edName(), title:'Categorias', body: (()=>{ const fv=sortCats(cats.filter(isFav)); return (fv.length?`<div class="kh">Favoritas<i>${fv.length}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k&&!isFav(c)); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div>${cs.map(one).join('')}`:''; }).join(''); })() || '<div class="empty">Nenhuma categoria.</div>'});
   $$('[data-fav]').forEach(b=>b.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); const c=b.dataset.fav; favs=isFav(c)?favs.filter(x=>x!==c):[...favs,c]; localStorage.setItem(fk,JSON.stringify(favs)); viewCats(); });
@@ -570,15 +570,67 @@ function viewCatAdd(cat){
 function viewChaves(){
   const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c));
   frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('k')}
-    ${S.admin?`<div class="sect" style="margin-top:4px">Enviar chave</div>
+    ${S.admin?`<div class="sect" style="margin-top:4px">Importar do site da FPT</div>
+    <div class="me" style="margin-top:4px"><p class="hint" style="margin-top:0">Cole o link dos torneios (simples e duplas). O app traz as chaves femininas inteiras e os jogos da ${CLUB}.</p>
+    <textarea class="field" id="fl" rows="3" style="font-size:14px" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…">${esc(fptLinks().join('\n'))}</textarea>
+    <button class="btn" id="fb">Buscar chaves</button><div id="fr"></div></div>
+    <div class="sect">Ou enviar o PDF</div>
     <label class="up"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>+ Enviar chave (PDF)</b><small>O PDF da FPT de uma categoria</small></label>
     <div id="um"></div>`:''}
     <div class="sect">Chaves<i style="font-style:normal;float:right;color:var(--mute);font:500 13px Roboto">${withB.length}</i></div>
     ${withB.map(c=>{ const b=bracketOf(c); const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
-      return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:S.admin?`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`:((S.cmeta.find(x=>x.cat===c)||{}).draw_url?`<a class="btn g" href="${esc((S.cmeta.find(x=>x.cat===c)||{}).draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:'')}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
+      return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:S.admin?`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`:((S.cmeta.find(x=>x.cat===c)||{}).draw_url?`<a class="btn g" href="${esc((S.cmeta.find(x=>x.cat===c)||{}).draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:'')}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
 `});
   if($('#pdf')) $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
+  if($('#fb')) $('#fb').onclick=fptSearch;
   const out=$('#out'); if(out) out.onclick=logout;
+}
+/* ===== importar do site da FPT ===== */
+const FPT_DEFAULT=['https://fpt.tenisintegrado.com.br/classes/tournament/23189/draws/762','https://fpt.tenisintegrado.com.br/classes/tournament/23473/draws/762'];
+function fptLinks(){ try{ const v=JSON.parse(localStorage.getItem('ic_fpt')||'null'); if(Array.isArray(v)&&v.length) return v; }catch(e){} return FPT_DEFAULT; }
+let FPT=null;
+async function fptSearch(){
+  const b=$('#fb'), box=$('#fr'); const links=$('#fl').value.split(/\s+/).filter(Boolean);
+  FPT = FPT || await import('./fpt.js?v=1');
+  const ids=[...new Set(links.map(FPT.fptTournamentId).filter(Boolean))];
+  if(!ids.length) return toast('Cole o link de um torneio da FPT');
+  localStorage.setItem('ic_fpt', JSON.stringify(links));
+  b.disabled=true; b.textContent='Buscando…'; box.innerHTML='';
+  const cats=E()?E().cats:[]; const found=[];
+  try{
+    for(const tid of ids){ const t=await FPT.fptTournament(tid);
+      for(const c of t.cats){ b.textContent=`Buscando… ${c.cat||c.desc}`;
+        const d=await FPT.fptDraw(tid, c.id, CLUB_RE, c.entries);
+        found.push({...c, tname:t.name, draw:d, ok: !!(d&&c.cat&&cats.includes(c.cat))}); } }
+  }catch(e){ console.error(e); box.innerHTML=`<div class="msg err">Não consegui ler o site da FPT agora (${esc(e.message||e)}). Tente de novo mais tarde ou envie o PDF.</div>`; b.disabled=false; b.textContent='Buscar chaves'; return; }
+  b.disabled=false; b.textContent='Buscar de novo';
+  S.fptFound=found;
+  const row=(f,i)=>{ const d=f.draw; const why=!d?'sem chave publicada':!f.cat||!cats.includes(f.cat)?'categoria não existe no app':'';
+    const coop=d&&d.club?(d.games.filter(g=>g.slot).length?d.games.filter(g=>g.slot).map(g=>g.round+(g.won===true?' ✓':g.won===false?' ✕':'')).join(' · '):'Cooper inscrita'):d?'sem Cooper':'';
+    return `<label class="item" style="cursor:${f.ok?'pointer':'default'}"><span class="g"><b style="font:700 14px Poppins,sans-serif">${esc(f.cat||'—')}</b> <span style="font-size:13px">${esc(f.desc)}</span><small>${why?esc(why):`${d.matches.length} jogos · ${esc(coop)}`}</small></span>${f.ok?`<input type="checkbox" data-fi="${i}" checked style="width:22px;height:22px;accent-color:var(--blue)">`:''}</label>`; };
+  const ok=found.filter(f=>f.ok).length;
+  box.innerHTML=`<div class="card" style="box-shadow:none;border:1px solid var(--line);margin-top:10px">${found.map(row).join('')}</div>
+    ${ok?`<button class="btn" id="fi">Importar chaves marcadas</button>`:'<p class="hint">Nenhuma chave nova para importar.</p>'}`;
+  const upd=()=>{ const n=$$('[data-fi]:checked').length; const x=$('#fi'); if(x){ x.disabled=!n; x.textContent=n?`Importar ${n} chave${n>1?'s':''}`:'Marque alguma chave'; } };
+  $$('[data-fi]').forEach(x=>x.onchange=upd); upd();
+  if($('#fi')) $('#fi').onclick=fptImport;
+}
+async function fptImport(){
+  const sel=$$('[data-fi]:checked').map(x=>S.fptFound[+x.dataset.fi]); if(!sel.length) return;
+  const b=$('#fi'); b.disabled=true; b.textContent='Importando…';
+  const y=(E()&&E().year)||new Date().getFullYear();
+  const ok=await run(async()=>{ const eid=E().id;
+    for(const f of sel){ const res=f.draw, cat=f.cat;
+      const bracket={title:res.title,entries:res.entries,rounds:res.rounds,matches:res.matches,source:'fpt'};
+      const c=await sb.from('categories').upsert({edition_id:eid,cat,draw_url:f.url,draw_name:'Site da FPT',draw_at:new Date().toISOString(),notes:JSON.stringify({bracket})}); if(c.error) throw c.error;
+      const rows=res.games.map(g=>{ const date=g.slot&&g.slot.day?`${y}-${pad(g.slot.month)}-${pad(g.slot.day)}`:null; if(!date) return null;
+        const old=S.games.find(x=>x.cat===cat&&x.round_no===g.round_no);
+        return {edition_id:eid,cat,round_no:g.round_no,round:g.round,date,time:g.slot.time||'',opp:g.opp,next:g.next||'',venue:'',
+          place:(old&&old.place)||oppPlace(g), result:g.score?(g.won?'Vitória ':'Derrota ')+g.score:null}; }).filter(Boolean);
+      if(rows.length){ const r=await sb.from('games').upsert(rows,{onConflict:'edition_id,cat,round_no'}); if(r.error) throw r.error; }
+    }
+    await loadEdition(); }, `${sel.length} chave${sel.length>1?'s':''} importada${sel.length>1?'s':''}`);
+  if(ok){ S.fptFound=null; viewChaves(); } else { b.disabled=false; b.textContent='Tentar de novo'; }
 }
 let pdfjsLib=null;
 async function pdfItems(file){
@@ -624,7 +676,7 @@ function viewChave(cat){
   const m=S.cmeta.find(x=>x.cat===cat); const gs=S.games.filter(g=>g.cat===cat).sort((a,b)=>(a.round_no||0)-(b.round_no||0)||a.date.localeCompare(b.date)); const b=bracketOf(cat);
   frame({tab:'cad', back:'#cad/chaves', sub:'Chaves', title:cat, body:`
     ${gs.length?`<div class="kline">${coopLine(gs)}</div>`:''}
-    ${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver PDF${m.draw_name?' · '+esc(m.draw_name):''}</a>`:'<p class="hint">Ainda sem chave para esta categoria.</p>'}
+    ${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver PDF'+(m.draw_name?' · '+esc(m.draw_name):''):'Ver no site da FPT'}</a>`:'<p class="hint">Ainda sem chave para esta categoria.</p>'}
     <label class="up" style="margin-top:10px"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>${m&&m.draw_url?'Enviar chave atualizada (PDF)':'+ Enviar chave (PDF)'}</b><small>Os jogos da ${CLUB} são lidos do PDF</small></label><div id="um"></div>
     <a class="btn g" href="#editar/novo/${encodeURIComponent(cat)}">+ Adicionar jogo à mão</a>
     ${b?`<div class="sect">Chave</div>${bracketHtml(b, cat+(drawName(b)?' · '+drawName(b):''), {sub:b.entries+' clubes'})}`:''}`});

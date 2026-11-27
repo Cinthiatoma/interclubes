@@ -36,7 +36,8 @@ export function fptMapCat(desc, duplas){
     if (/60/.test(d)) age = '4';
     else if (/\b50\b/.test(d)) age = '3';
     else if (/\b35\b/.test(d)) age = '2';
-    else if (/\b13\b|\b11\b/.test(d)) age = /infantil/.test(d) ? null : '1';
+    else if (/\b11\b|infantil/.test(d)) age = null;
+    else if (/\b13\b/.test(d)) age = '1';
     if (age === null) return null;
   }
   return cls + age + (duplas ? 'D' : '');
@@ -67,7 +68,8 @@ export async function fptDraw(tid, catId, clubRe, entries){
   const cols = rg.caixas[0].dados_caixa || [];
   const R = cols.length; if (!R) return null;
   const isClub = s => !!s && (clubRe.test(s) || /^CAC\b/.test(s));
-  const roundName = r => { const d=R-r; return d===0?'Final':d===1?'Semifinal':d===2?'Quartas':d===3?'Oitavas':r+'ª rodada'; };
+  const group = R===1 && (cols[0].dados_sub_caixa||[]).length>1;
+  const roundName = r => { if (group) return 'Jogos'; const d=R-r; return d===0?'Final':d===1?'Semifinal':d===2?'Quartas':d===3?'Oitavas':r+'ª rodada'; };
   // nomes de cada lado; lados vazios herdam do jogo anterior
   const M = cols.map(c => c.dados_sub_caixa || []);
   const side = (m, s) => { const p = (m.participantes||{})[s] || []; const n = p.map(x=>up(x.nome)).filter(Boolean).join('/'); return n || null; };
@@ -100,7 +102,7 @@ export async function fptDraw(tid, catId, clubRe, entries){
   const names = new Set(); matches.forEach(m => [m.a, m.b].forEach(x => x.split(' ou ').forEach(y => { if (y!=='A definir') names.add(y); })));
   const club = [...names].find(isClub) || null;
   const out = {title: rg.categoria || '', entries: entries || names.size, rounds:R, club, games:[], matches, source:'fpt'};
-  if (!club) return out;
+  if (!club || group) return out;
   // jogos da Cooper, rodada a rodada, até perder
   for (let r=1; r<=R; r++){
     const k = M[r-1].findIndex((m, kk) => { const a=label(r,kk,'1'), b=label(r,kk,'2'); return [a,b].some(x => x && x.split(' ou ').some(isClub)); });
