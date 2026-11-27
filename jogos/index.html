@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus jogos</title>
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0d4354">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meus Jogos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -25,7 +26,7 @@ LAYOUT: barra petróleo no topo, conteúdo, abas fixas embaixo.
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif}
 .app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 40px -20px rgba(30,61,70,.4)}
-.bar{background:var(--teal);color:#fff;padding:18px 20px 16px;position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center}
+.bar{background:var(--teal);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 16px;position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center}
 .bar .t{flex:1}
 .tsw{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.18);color:#fff;border-radius:99px;padding:0 12px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
 .bar small{display:block;font-size:13px;opacity:.78}
@@ -120,7 +121,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .hm .cad{background:#fff;border:0;box-shadow:0 2px 8px rgba(30,61,70,.06);margin-top:16px}
 .hm-adm{text-align:center;color:var(--mute);font-size:14px;margin-top:20px}
 .is-login .bar,.is-login .tabs{display:none!important}
-.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,#0d4354 0 300px,var(--bg) 300px);padding:56px 20px 60px}
+.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,#0d4354 0 300px,var(--bg) 300px);padding:calc(56px + env(safe-area-inset-top)) 20px 60px}
 .lg-top{text-align:center;color:#fff;margin-bottom:22px}.lg-top img{border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .lg-top h1{font:700 26px "Open Sans",sans-serif;margin:14px 0 4px}.lg-top p{margin:0;opacity:.85;font-size:15px}
 .lg-card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(30,61,70,.14);display:grid;gap:12px;max-width:420px;margin:0 auto}
@@ -140,7 +141,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .dg.past .gcard{opacity:.5;filter:grayscale(.7);box-shadow:none}.dg.past .gcard:hover,.dg.past .gcard:focus-visible{opacity:.85;filter:none}
 .dg.past .sec{opacity:.7}
 .pastdiv{margin:28px 2px 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-@media (max-width:380px){.bar{padding:14px 14px 12px;gap:8px}.bar h1{font-size:18px}.tsw{padding:0 10px;font-size:12px;min-height:32px}main{padding-left:14px;padding-right:14px}.hm{margin-left:-14px;margin-right:-14px}.lg{margin-left:-14px;margin-right:-14px}}
+@media (max-width:380px){.bar{padding:calc(14px + env(safe-area-inset-top)) 14px 12px;gap:8px}.bar h1{font-size:18px}.tsw{padding:0 10px;font-size:12px;min-height:32px}main{padding-left:14px;padding-right:14px}.hm{margin-left:-14px;margin-right:-14px}.lg{margin-left:-14px;margin-right:-14px}}
 </style>
 </head>
 <body>
@@ -691,6 +692,7 @@ function render() {
   setTabs();
   const v = S.view;
   document.body.classList.toggle('is-home', v === 'torneio');
+  { const top = (v === 'torneio' || v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v))) ? '#0d4354' : '#1e3d46'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
   document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)));
   if (v === 'login') return vLogin();
   if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)) return vLogin();
@@ -1121,7 +1123,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795820477';
+const APPV = '1795820961';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
