@@ -1,5 +1,6 @@
 // Lê a chave (PDF da FPT) a partir dos textos com posição {x,y,s}; y cresce para baixo.
 function parseDraw(items, clubRe){
+  const pad2=n=>String(n).padStart(2,'0');
   const T = items.map(i=>({x:i.x,y:i.y,s:i.s.trim()})).filter(i=>i.s);
   const head = T.find(i=>/^TENISTA$/i.test(i.s));
   const foot = T.find(i=>/Cabe[çc]as de chave|LOCAL DE JOGOS/i.test(i.s));
@@ -55,17 +56,33 @@ function parseDraw(items, clubRe){
     if (r===0){ const e=entries[k]; return (!e||/^BYE$/i.test(e)) ? null : {full:e, short:initials(e), pos:[k]}; }
     const res=result(r,k);
     if (res.name){ const a=who(r-1,2*k), b=who(r-1,2*k+1); const nm=res.name.toLowerCase().replace(/\s/g,'');
-      const pick=[a,b].find(x=>x&&(x.short.toLowerCase().replace(/-/g,'')===nm.replace(/-/g,'')||x.full.toLowerCase().includes(res.name.toLowerCase())));
+      const plain=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+      const subseq=(n,f)=>{ let i=0; for(const ch of f){ if(ch===n[i]) i++; } return i===n.length; };
+      const pick=[a,b].find(x=>x&&(x.short.toLowerCase().replace(/-/g,'')===nm.replace(/-/g,'')||x.full.toLowerCase().includes(res.name.toLowerCase())))
+        || ([a,b].filter(x=>x&&subseq(plain(res.name),plain(x.full))).length===1 ? [a,b].find(x=>x&&subseq(plain(res.name),plain(x.full))) : null);
       return {full:pick?pick.full:res.name, short:ab(res.name), pos:pick?pick.pos:[]}; }
     const a=who(r-1,2*k), b=who(r-1,2*k+1);
     if (!a&&!b) return null; if (!a) return b; if (!b) return a;
     return null; // indefinido
   }
-  function label(r,k){ const w=who(r,k); if(w) return w.short;
-    if(r===0) return null; const a=label(r-1,2*k), b=label(r-1,2*k+1); return [a,b].filter(Boolean).join(' ou ')||null; }
+  function label(r,k){ const w=who(r,k);
+    if(w){ if(r===0){ const res=result(1,k>>1), w1=res.name?who(1,k>>1):null; if(w1&&w1.pos.includes(k)) return ab(res.name); } return w.short; }
+    if(r===0) return null; const a=label(r-1,2*k), b=label(r-1,2*k+1);
+    if(a&&b&&(a.includes(' ou ')||b.includes(' ou ')||a==='A definir'||b==='A definir')) return 'A definir';
+    return [a,b].filter(Boolean).join(' ou ')||null; }
   const roundName = r=>{ const d=R-r; return d===0?'Final':d===1?'Semifinal':d===2?'Quartas':d===3?'Oitavas':r+'ª rodada'; };
   const ci = entries.findIndex(e=>clubRe.test(e));
-  const out = {title, entries:N, rounds:R, club: ci>=0?entries[ci]:null, games:[]};
+  // chave toda: todas as partidas de todas as rodadas
+  const matches=[];
+  for (let r=1;r<=R;r++) for (let k=0;k<N/2**r;k++){
+    const a=label(r-1,2*k), b=label(r-1,2*k+1); if(!a||!b) continue;
+    const s=slot(r,k), res=result(r,k), w=res.name?who(r,k):null;
+    const mineSide = ci>=0 ? ((ci>>(r-1))===2*k ? 'a' : (ci>>(r-1))===2*k+1 ? 'b' : null) : null;
+    const alive = mineSide && (r===1 || ((who(r-1,ci>>(r-1))||{pos:[]}).pos.includes(ci)));
+    matches.push({r, round:roundName(r), a, b, date: s&&s.day?pad2(s.day)+'/'+pad2(s.month):null, time:s?s.time:null, venue:s?s.venue:'',
+      winner: w?w.short:(res.name?ab(res.name):null), score:res.score, mine: alive?mineSide:null});
+  }
+  const out = {title, entries:N, rounds:R, club: ci>=0?entries[ci]:null, games:[], matches};
   if (ci<0) return out;
   for (let r=1; r<=R; r++){
     const k = ci>>r, mine = (ci>>(r-1)), sib = mine^1;
