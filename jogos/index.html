@@ -662,7 +662,7 @@ function resultText(x) {
 
 // ---------- rendering ----------
 const main = $('#main');
-function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', S.view === 'login'); $('#lgh').textContent = DB.admin ? 'Conta' : 'Entrar'; $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
+function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', S.view === 'login'); $('#lgh').textContent = DB.admin ? 'Conta' : 'Entrar'; $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje' || S.tab === 'add'); }
 function setTabs() { $('#tabs').classList.toggle('hide', !T); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab && S.view !== 'torneio')); }
 function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
 function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); render(); }
@@ -863,7 +863,6 @@ function vOps() {
   main.innerHTML = `<div class="grp" style="margin-top:4px">Torneio</div>
     <button class="btn" id="itfup">Atualizar chaves pelo site da ITF</button>
     ${/[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || '') ? '' : `<input class="field" id="itflink" style="margin-top:10px" placeholder="Cole o link do torneio no site da ITF" autocomplete="off">`}
-    <button class="btn ghost" id="itf" style="margin-top:10px">Trocar de torneio</button>
     <button class="btn ghost" id="dpdf" style="margin-top:10px">Enviar PDF da chave</button>
     <button class="btn ghost" id="mt" style="margin-top:10px">Novo torneio</button>
     ${S.tnotice ? `<div class="msg" role="status">${esc(S.tnotice)}</div>` : ''}
@@ -877,7 +876,6 @@ function vOps() {
   $('#itfup').onclick = () => updateITF();
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; render(); };
   $('#man').onclick = () => go('manual', {});
-  $('#itf').onclick = () => go('torneio', {});
   $('#dpdf').onclick = () => $('#dfile').click();
   $('#mt').onclick = () => go('mtorneio', {});
   main.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
