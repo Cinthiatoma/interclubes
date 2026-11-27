@@ -111,6 +111,7 @@ details.acc summary{list-style:none;display:flex;align-items:center;gap:8px;padd
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary b{font:700 16px Poppins,sans-serif}
 details.acc summary span{margin-left:auto;color:var(--mute);font-size:13px}
+details.acc summary span.star{color:var(--org);margin:0;font-size:13px}
 details.acc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px 6px;transition:transform .15s}
 details.acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
 .fav{background:none;border:0;padding:0 2px;margin:-6px 0 -6px -4px;width:32px;height:32px;font-size:20px;line-height:1;color:#b9c0ca;cursor:pointer;flex:none}.fav.on{color:var(--mag)}
@@ -519,13 +520,19 @@ function viewCadCats(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
   frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('c')}
-    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div><div class="card">${cs.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g"><b style="font:700 15px Poppins,sans-serif">${esc(c)}</b><small>${pl(inCat(c).length,'jogadora')} · ${S.roster.filter(r=>r.cat===c&&r.main).length} <span class="star">★</span></small></span><span class="go">›</span></a>`).join('')}</div>`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
+    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div>${cs.map(c=>{ const L=inCat(c).sort((x,y)=>(isMain(y.id,c)-isMain(x.id,c))||x.name.localeCompare(y.name)); const nm=S.roster.filter(r=>r.cat===c&&r.main).length;
+      return `<details class="acc" data-k="${esc(c)}" ${sessionStorage.getItem('ic_cadret')===c?'open':''}><summary><b>${esc(c)}</b><span>${pl(L.length,'jogadora')} · ${nm} <span class="star">★</span></span></summary><div class="accb">
+      ${L.map(p=>`<a class="nm2" href="#ficha/${p.id}"><span>${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</span><span class="go">›</span></a>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
+      <div class="row2" style="margin-top:8px"><a class="btn g" style="margin:0" href="#cat/${encodeURIComponent(c)}/add">+ Jogadora</a><a class="btn g" style="margin:0" href="#cat/${encodeURIComponent(c)}">Editar categoria</a></div></div></details>`; }).join('')}`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
     ${off.length?`<div class="sect">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
     <div class="row2" style="margin-top:12px"><input class="field" id="nc" placeholder="Sigla, ex.: 3F3D" autocapitalize="characters"><button class="btn" id="add" style="margin:0;flex:0 0 120px">+ Categoria</button></div>
     <div class="sect">Edição</div>
     <select class="field" id="ed">${S.editions.map(e=>`<option value="${e.id}" ${E()&&e.id===E().id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>
     <button class="btn g" id="ne">Criar Interclubes ${(S.editions[0]&&S.editions[0].year||new Date().getFullYear())+1}</button>
     <p class="hint">A nova edição copia as categorias e as jogadoras de cada uma. Anuidades e jogos começam do zero.</p>`});
+  sessionStorage.setItem('ic_cadret','');
+  $$('details.acc[data-k]').forEach(d=>{ d.ontoggle=()=>{ if(d.open) $$('details.acc[data-k]').forEach(o=>{ if(o!==d) o.open=false; }); };
+    d.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>sessionStorage.setItem('ic_cadret',d.dataset.k))); });
   $('#add').onclick=()=>run(async()=>{ const c=$('#nc').value.trim().toUpperCase(); if(!c) return; if(cats.includes(c)) throw new Error('Essa categoria já existe');
     const nc=[...cats,c]; const r=await sb.from('editions').update({cats:nc}).eq('id',E().id); if(r.error) throw r.error; E().cats=nc; viewCadCats(); },'Categoria criada');
   $('#ed').onchange=()=>run(async()=>{ localStorage.setItem('ic_ed',$('#ed').value); S.edition=S.editions.find(e=>e.id===$('#ed').value); await loadEdition(); viewCadCats(); });
