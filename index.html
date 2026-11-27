@@ -498,15 +498,14 @@ function viewCat(cat){
   frame({tab:'cad', back:'#cad/cats', sub:'Cadastro · Categorias', title:cat, body:`
     <label class="lb">Sigla</label><input class="field" id="sg" value="${esc(cat)}" autocapitalize="characters">
     <div class="lb">Nesta edição</div><div class="seg2"><button id="on" class="${act?'on':''}">Ativa</button><button id="off" class="${act?'':'on t'}">Fora</button></div>
-    <div class="lb">Jogadoras <span style="float:right">${L.length}</span></div><p class="hint" style="margin-top:0">Toque no nome para marcar ou tirar a <span class="star">★</span> de prioritária.</p>
+    <div class="lb">Jogadoras <span style="float:right">${L.length}</span></div><p class="hint" style="margin-top:0">Para mudar a <span class="star">★</span> de prioritária, toque no nome e ajuste na ficha da jogadora.</p>
     <div class="card">${L.map(p=>`<div class="item" style="cursor:default"><button class="g" data-t="${p.id}" style="background:none;border:0;text-align:left;padding:0;cursor:pointer;font-size:15px">${esc(p.name)}${isMain(p.id,cat)?' <span class="star">★</span>':''}</button><button class="rm" data-r="${p.id}" aria-label="Tirar">✕</button></div>`).join('')||'<div class="hint">Nenhuma jogadora.</div>'}</div>
     <a class="btn g" href="#cat/${encodeURIComponent(cat)}/add">+ Adicionar jogadora</a>
     <button class="btn" id="sv">Salvar</button>
     <button class="btn del" id="dl">${hasGames?'Excluir categoria (tem jogos: exclua os jogos antes)':'Excluir categoria'}</button>`});
   $('#on').onclick=()=>{ act=true; $('#on').className='on'; $('#off').className=''; };
   $('#off').onclick=()=>{ act=false; $('#off').className='on t'; $('#on').className=''; };
-  $$('[data-t]').forEach(b=>b.onclick=()=>run(async()=>{ const pid=b.dataset.t, eid=E().id; const r=await sb.from('roster').update({main:!isMain(pid,cat)}).match({edition_id:eid,player_id:pid,cat}); if(r.error) throw r.error;
-    await loadEdition(); viewCat(cat); }));
+  $$('[data-t]').forEach(b=>b.onclick=()=>{ location.hash='#ficha/'+b.dataset.t; });
   $$('[data-r]').forEach(b=>arm(b,'Tirar?',()=>run(async()=>{ const r=await sb.from('roster').delete().match({edition_id:E().id,cat,player_id:b.dataset.r}); if(r.error) throw r.error; await loadEdition(); viewCat(cat); },'Retirada da categoria')));
   $('#sv').onclick=()=>run(async()=>{ let c=cat; const n=$('#sg').value.trim().toUpperCase();
     if(n&&n!==cat){ const r=await sb.rpc('rename_cat',{p_edition:E().id,p_old:cat,p_new:n}); if(r.error) throw r.error; c=n; }
