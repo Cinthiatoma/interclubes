@@ -1085,16 +1085,17 @@ async function refresh() {
   const ok = await DB.load();
   if (S.tid && allT().some(t => t.id === S.tid)) loadTournament(allT().find(t => t.id === S.tid));
   else if (S.tid && ok) { S.tid = null; T = null; S.view = 'torneio'; }
-  else if (!S.tid) { const lt = store.local('tid'); if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); startView(); } }
+  else if (!S.tid) { const lt = store.local('tid'); if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); } }
   render();
 }
 (async () => {
   const lt = store.local('tid'); const lf = store.local('favs'); const lm = store.local('me'); const lo = store.local('ops'); const lu = store.local('uts'); const ls = store.local('sel'); const lc = store.local('closed'); if (lc) S.closed = lc;
   if (lu) S.uts = lu; if (ls) S.sel = ls; if (lf) S.favs = lf; if (lm) S.me = lm; if (lo) S.ops = lo;
-  if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); startView(); }
-  render();
+  if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); }
+  S.view = 'torneio'; render();
   await DB.session();
   await refresh();
+  if (DB.admin && T && S.view === 'torneio' && !S.stack.length) { startView(); render(); }
   if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { DB.admin = false; DB.email = ''; render(); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - DB.lastLoad > 60000) DB.chain.then(refresh); });
 })();
