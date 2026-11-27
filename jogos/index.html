@@ -87,6 +87,27 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .hide,.tabs button.hide{display:none}
 @media (prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 
+.is-home .bar,.is-home .tabs{display:none!important}
+.hm{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,var(--teal) 0 250px,var(--bg) 250px);padding:22px 16px 48px}
+.hm-top{position:relative;text-align:center;color:#fff;padding:28px 8px 24px}.hm-top img{border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.hm-top h1{font:700 24px "Open Sans",sans-serif;margin:12px 0 4px}.hm-top p{margin:0 auto;max-width:300px;opacity:.85;font-size:14px}
+.hm-acc{position:absolute;top:-6px;right:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:0 14px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer}
+.hm-card{background:#fff;border-radius:20px;padding:16px 14px 8px;box-shadow:0 10px 30px rgba(30,61,70,.12);margin-bottom:16px}
+.hm-h{font:700 13px "Open Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 4px 10px}
+.hc{display:flex;align-items:center;gap:14px;padding:12px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:12px}.hm-h+.hc{border-top:0}
+.hc:hover{background:var(--bg)}.hc:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.hc-d{flex:none;width:58px;height:58px;border-radius:14px;background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.hc-d b{font-size:16px}.hc-d span{font-size:12px;text-transform:uppercase;opacity:.8}
+.hc.done .hc-d{background:#c5ccd3}.hc.done{opacity:.75}
+.hc-b{flex:1;display:flex;flex-direction:column}.hc-b b{font-size:16px;color:var(--ink)}.hc-b small{color:var(--mute);font-size:13px}
+.hc-s{align-self:flex-start;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-bottom:3px;background:#e3ecef;color:var(--teal)}
+.hc.live .hc-s{background:var(--green);color:#fff}.hc.done .hc-s{background:var(--line);color:var(--mute)}
+.hc-go{color:var(--mute);font-size:22px;padding:0 4px}
+.hm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.hm-steps div{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;font-size:12.5px;line-height:1.3;color:var(--ink);box-shadow:0 2px 8px rgba(30,61,70,.06)}
+.hm-steps i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#e3ecef;color:var(--teal);font:700 13px "Open Sans",sans-serif}
+.hm .cad{background:#fff;border:0;box-shadow:0 2px 8px rgba(30,61,70,.06);margin-top:16px}
+.hm-adm{text-align:center;color:var(--mute);font-size:14px;margin-top:20px}
 .is-login .bar,.is-login .tabs{display:none!important}
 .lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,var(--teal) 0 300px,var(--bg) 300px);padding:56px 20px 60px}
 .lg-top{text-align:center;color:#fff;margin-bottom:22px}.lg-top img{border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
@@ -657,6 +678,7 @@ document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click',
 function render() {
   setTabs();
   const v = S.view;
+  document.body.classList.toggle('is-home', v === 'torneio');
   document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)));
   if (v === 'login') return vLogin();
   if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)) return vLogin();
@@ -672,18 +694,28 @@ function render() {
 }
 
 const isClosed = t => { const c = (S.closed || {})[t.id]; if (c === true || c === false) return c; return !!t.end && t.end < todayISO(); };
+const ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%231e3d46%22/%3E%3Cg%20transform%3D%22rotate%28-40%2090%2090%29%22%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2266%22%20rx%3D%2234%22%20ry%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M68%2052h44M64%2066h52M68%2080h44M78%2030v72M90%2024v84M102%2030v72%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2283%22%20y%3D%22108%22%20width%3D%2214%22%20height%3D%2250%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22134%22%20r%3D%2216%22%20fill%3D%22%234abf33%22/%3E%3C/svg%3E";
 function vTorneio() {
-  setBar('Meus jogos', 'Qual torneio?', !!T && S.stack.length > 0);
+  setBar('Meus jogos', 'Qual torneio?', false);
   const L = allT().slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  const td = todayISO();
+  const stat = x => isClosed(x) ? ['done', 'Encerrado'] : (x.start && x.start > td ? ['soon', 'Em breve'] : ['live', 'Em andamento']);
   const open = L.filter(t => !isClosed(t)), done = L.filter(isClosed);
-  const row = (x, closed) => `<div class="row" role="button" tabindex="0" data-t="${esc(x.id)}"><span class="grow">${esc(x.name)}<small>${esc([x.dates, x.city, x.cats ? x.cats : null].filter(Boolean).join(' · '))}</small></span>${DB.admin ? `<button class="chip" data-c="${esc(x.id)}">${closed ? 'Reabrir' : 'Encerrar'}</button>` : '<span class="go" aria-hidden="true">›</span>'}</div>`;
-  if (!DB.loaded && !L.length) { main.innerHTML = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`; return; }
-  main.innerHTML = (DB.admin ? '' : `<div class="wel"><h2>Bem-vindos ao Meus Jogos</h2><p>Escolha um torneio para ver o calendário dos atletas e as chaves.</p></div>`)
-    + `<div class="grp" style="margin-top:${DB.admin ? 4 : 22}px">${DB.admin ? 'Em andamento' : 'Torneios disponíveis'}<span class="n">${open.length}</span></div>${open.map(x => row(x, false)).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}`
-    + (done.length ? `<div class="grp">Encerrados<span class="n">${done.length}</span></div>${done.map(x => row(x, true)).join('')}` : '')
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const dbox = x => { if (!x.start) return '<div class="hc-d"><b>?</b></div>'; const [, m, d] = x.start.split('-'); const e = (x.end || x.start).split('-')[2]; return `<div class="hc-d"><b>${+d}${e !== d ? '–' + +e : ''}</b><span>${MES[+m - 1]}</span></div>`; };
+  const card = x => { const [k, lab] = stat(x); const n = x.cats ? x.cats.split(', ').length : 0;
+    return `<div class="hc ${k}" role="button" tabindex="0" data-t="${esc(x.id)}">${dbox(x)}<div class="hc-b"><span class="hc-s">${lab}</span><b>${esc(x.name)}</b><small>${esc([x.city, n ? n + (n > 1 ? ' categorias' : ' categoria') : null].filter(Boolean).join(' · '))}</small></div>`
+      + (DB.admin ? `<button class="chip" data-c="${esc(x.id)}">${isClosed(x) ? 'Reabrir' : 'Encerrar'}</button>` : '<span class="hc-go" aria-hidden="true">›</span>') + '</div>'; };
+  const top = `<div class="hm-top"><img src="${ICON}" alt="" width="64" height="64"><h1>Bem-vindos ao Meus Jogos</h1><p>Horários e chaves dos seus jogos nos torneios ITF Masters</p></div>`;
+  let body;
+  if (!DB.loaded && !L.length) body = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`;
+  else body = `<div class="hm-card"><div class="hm-h">Torneios disponíveis</div>${open.map(card).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}</div>`
+    + (done.length ? `<div class="hm-card"><div class="hm-h">Encerrados</div>${done.map(card).join('')}</div>` : '')
     + (DB.error ? `<div class="msg" role="status">${esc(DB.error)}</div>` : '')
-    + `<p class="empty" style="margin-top:28px${DB.admin ? '' : ';display:none'}">${DB.admin ? `Editando como ${esc(DB.email.split('@')[0])} · <button class="chip" id="lgout">Sair</button>` : ''}</p>`
-    + (DB.admin ? '' : `<div class="cad"><b>Quer cadastrar um torneio?</b><span>Para cadastrar torneios e jogos é necessário entrar com sua conta.</span><button class="btn" id="lgin">Entrar</button></div>`);
+    + (DB.admin ? `<p class="hm-adm">Editando como <b>${esc(DB.email.split('@')[0])}</b> · <button class="chip" id="lgout">Sair</button></p>`
+      : `<div class="hm-steps"><div><i>1</i>Escolha o torneio</div><div><i>2</i>Busque o atleta</div><div><i>3</i>Veja horários e chaves</div></div>`
+      + `<div class="cad"><b>Quer cadastrar um torneio?</b><span>Para cadastrar torneios e jogos é necessário entrar com sua conta.</span><button class="btn" id="lgin">Entrar</button></div>`);
+  main.innerHTML = `<div class="hm">${top}${body}</div>`;
   if ($('#lgin')) $('#lgin').onclick = () => go('login', {});
   if ($('#lgout')) $('#lgout').onclick = async () => { await DB.logout(); render(); };
   main.querySelectorAll('[data-t]').forEach(r => { const go2 = e => { if (e.target.closest('[data-c]')) return; openTournament(r.dataset.t); }; r.addEventListener('click', go2); r.addEventListener('keydown', e => { if (e.key === 'Enter') go2(e); }); });
@@ -855,7 +887,6 @@ function vOps() {
 }
 
 function vLogin() {
-  const ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%231e3d46%22/%3E%3Cg%20transform%3D%22rotate%28-40%2090%2090%29%22%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2266%22%20rx%3D%2234%22%20ry%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M68%2052h44M64%2066h52M68%2080h44M78%2030v72M90%2024v84M102%2030v72%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2283%22%20y%3D%22108%22%20width%3D%2214%22%20height%3D%2250%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22134%22%20r%3D%2216%22%20fill%3D%22%234abf33%22/%3E%3C/svg%3E";
   const back = () => { S.stack = []; if (T) { S.tab = 'hoje'; S.view = 'hoje'; } else S.view = 'torneio'; render(); window.scrollTo(0, 0); };
   const head = `<div class="lg-top"><img src="${ICON}" alt="" width="76" height="76"><h1>Meus jogos</h1><p>${DB.admin ? 'Você está conectada' : 'Entre para editar torneios e horários'}</p></div>`;
   if (DB.admin) {
