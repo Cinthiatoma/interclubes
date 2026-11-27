@@ -44,7 +44,13 @@ select.field{appearance:auto}
 .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
 .chip.main{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.sec{background:var(--blue);border-color:var(--blue);color:#fff}
-#cg .chip:not(.sec):not(.main){border-color:#d5dae1;color:var(--mute);font-weight:500}
+#cg .chip{border-color:#d5dae1;color:var(--mute);background:#fff}
+#cg .chip.inc,#cg .chip.pri{padding-right:5px}
+#cg .chip.inc{border-color:var(--blue);color:var(--blue)}
+#cg .chip.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+#cg .chip .sb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:50%;margin-left:6px;font-size:13px;line-height:1}
+#cg .chip.inc .sb{background:var(--blue);color:#fff}
+#cg .chip.pri .sb{background:#fff;color:var(--org)}
 .tabs2{display:flex;gap:6px;margin:0 0 12px}
 .tabs2 a{flex:1;text-align:center;border-radius:12px;padding:8px 0;font:600 13px Poppins,sans-serif;background:#fff;color:var(--blue);border:1.5px solid #d6e2f3;text-decoration:none}
 .tabs2 a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -425,7 +431,7 @@ function viewFicha(pid){
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
     <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
     <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
-    <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Cinza: não joga. Toque uma vez para incluir (azul com ✓) e de novo para marcar como prioritária (<span class="star">★</span>). Um terceiro toque tira.</p><div id="cg"></div>
+    <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Toque no nome para incluir ou tirar a categoria. Toque na estrela para marcar como prioritária (azul com <span class="star">★</span>).</p><div id="cg"></div>
     <button class="btn" id="sv">Salvar</button>
     ${novo?'':`<div class="sect">Acesso ao app</div><div class="me" id="acc">${acc?`
       <div class="ro" style="box-shadow:none;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username)}</b></div>
@@ -440,8 +446,11 @@ function viewFicha(pid){
       <button class="btn" id="mk">Criar acesso</button>`}<div id="am"></div></div>
     <button class="btn del" id="dl">Excluir jogadora</button>`}`});
   const chips=()=>{ $('#cg').innerHTML=KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); if(!cs.length) return '';
-      return `<div class="lb" style="margin-top:6px">${l}</div><div class="chips">${cs.map(c=>`<button class="chip ${st[c]==='main'?'main':st[c]==='also'?'sec':''}" data-c="${esc(c)}">${st[c]==='main'?'<span class="star">★</span> ':st[c]==='also'?'✓ ':''}${esc(c)}</button>`).join('')}</div>`; }).join('');
-    $$('#cg [data-c]').forEach(b=>b.onclick=()=>{ const c=b.dataset.c; const nx = !st[c]?'also':st[c]==='also'?'main':null; if(nx) st[c]=nx; else Reflect.deleteProperty(st,c); chips(); }); };
+      return `<div class="lb" style="margin-top:6px">${l}</div><div class="chips">${cs.map(c=>`<span class="chip ${st[c]==='main'?'pri':st[c]==='also'?'inc':''}" role="button" tabindex="0" data-c="${esc(c)}">${esc(c)}${st[c]?`<span class="sb" role="button" aria-label="Prioritária" data-s="${esc(c)}">★</span>`:''}</span>`).join('')}</div>`; }).join('');
+    $$('#cg [data-c]').forEach(b=>b.onclick=ev=>{ const c=b.dataset.c;
+      if(ev.target.dataset.s){ st[c] = st[c]==='main'?'also':'main'; }
+      else if(st[c]) Reflect.deleteProperty(st,c); else st[c]='also';
+      chips(); }); };
   chips();
   $('#bd').oninput=()=>{ const v=$('#bd').value; $('#ag').textContent=v?ageOf(v)+' anos':''; };
   $('#fp').onclick=()=>{ paid=true; $('#fp').className='on'; $('#fn').className=''; };
