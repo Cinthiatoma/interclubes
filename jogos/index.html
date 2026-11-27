@@ -29,6 +29,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",sy
 .icon:focus-visible,button:focus-visible,input:focus-visible,.row:focus-visible,.gcard:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 main{flex:1;padding:18px 20px 120px}
 .field{width:100%;border:1.5px solid var(--gray);border-radius:14px;padding:12px 14px;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff}
+.wel{background:var(--teal);color:#fff;border-radius:16px;padding:18px 18px 16px;margin:4px 0 6px}
+.wel h2{margin:0 0 4px;font:700 20px "Open Sans",sans-serif}.wel p{margin:0;font-size:14px;opacity:.85}
+.row .go{color:var(--mute);font-size:20px;padding:0 4px}
+.cad{display:flex;flex-direction:column;gap:6px;margin:30px 0 10px;padding:16px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);font-size:14px}
+.cad b{color:var(--teal);font-size:15px}.cad .btn{margin-top:6px;background:var(--teal)}
 .hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .sec{font-size:13px;font-weight:600;color:var(--mute);margin:22px 2px 4px}
 .gcard{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
@@ -671,12 +676,14 @@ function vTorneio() {
   setBar('Meus jogos', 'Qual torneio?', !!T && S.stack.length > 0);
   const L = allT().slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
   const open = L.filter(t => !isClosed(t)), done = L.filter(isClosed);
-  const row = (x, closed) => `<div class="row" role="button" tabindex="0" data-t="${esc(x.id)}"><span class="grow">${esc(x.name)}<small>${esc([x.dates, x.city, x.cats ? x.cats : null].filter(Boolean).join(' · '))}</small></span><button class="chip" data-c="${esc(x.id)}">${closed ? 'Reabrir' : 'Encerrar'}</button></div>`;
+  const row = (x, closed) => `<div class="row" role="button" tabindex="0" data-t="${esc(x.id)}"><span class="grow">${esc(x.name)}<small>${esc([x.dates, x.city, x.cats ? x.cats : null].filter(Boolean).join(' · '))}</small></span>${DB.admin ? `<button class="chip" data-c="${esc(x.id)}">${closed ? 'Reabrir' : 'Encerrar'}</button>` : '<span class="go" aria-hidden="true">›</span>'}</div>`;
   if (!DB.loaded && !L.length) { main.innerHTML = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`; return; }
-  main.innerHTML = `<div class="grp" style="margin-top:4px">Em andamento<span class="n">${open.length}</span></div>${open.map(x => row(x, false)).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}`
+  main.innerHTML = (DB.admin ? '' : `<div class="wel"><h2>Bem-vindos ao Meus Jogos</h2><p>Escolha um torneio para ver o calendário dos atletas e as chaves.</p></div>`)
+    + `<div class="grp" style="margin-top:${DB.admin ? 4 : 22}px">${DB.admin ? 'Em andamento' : 'Torneios disponíveis'}<span class="n">${open.length}</span></div>${open.map(x => row(x, false)).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}`
     + (done.length ? `<div class="grp">Encerrados<span class="n">${done.length}</span></div>${done.map(x => row(x, true)).join('')}` : '')
     + (DB.error ? `<div class="msg" role="status">${esc(DB.error)}</div>` : '')
-    + `<p class="empty" style="margin-top:28px">${DB.admin ? `Editando como ${esc(DB.email.split('@')[0])} · <button class="chip" id="lgout">Sair</button>` : '<button class="chip" id="lgin">Entrar para editar</button>'}</p>`;
+    + `<p class="empty" style="margin-top:28px${DB.admin ? '' : ';display:none'}">${DB.admin ? `Editando como ${esc(DB.email.split('@')[0])} · <button class="chip" id="lgout">Sair</button>` : ''}</p>`
+    + (DB.admin ? '' : `<div class="cad"><b>Quer cadastrar um torneio?</b><span>Para cadastrar torneios e jogos é necessário entrar com sua conta.</span><button class="btn" id="lgin">Entrar</button></div>`);
   if ($('#lgin')) $('#lgin').onclick = () => go('login', {});
   if ($('#lgout')) $('#lgout').onclick = async () => { await DB.logout(); render(); };
   main.querySelectorAll('[data-t]').forEach(r => { const go2 = e => { if (e.target.closest('[data-c]')) return; openTournament(r.dataset.t); }; r.addEventListener('click', go2); r.addEventListener('keydown', e => { if (e.key === 'Enter') go2(e); }); });
