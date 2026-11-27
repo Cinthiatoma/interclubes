@@ -97,7 +97,7 @@ export async function fptDraw(tid, catId, clubRe, entries){
     const dt = dateOf(m);
     const mine = isClub(a) || (a.split(' ou ').some(isClub)) ? 'a' : isClub(b) || b.split(' ou ').some(isClub) ? 'b' : null;
     matches.push({r, round:roundName(r), a, b, date: dt ? pad2(dt.day)+'/'+pad2(dt.month) : null, time: timeOf(m), venue:'',
-      winner: winnerOf(m), score: scoreOf(m), mine});
+      winner: winnerOf(m), score: scoreOf(m), mine, host: m.local_mandante==1||m.local_mandante=='1' ? 'a' : m.local_mandante==2||m.local_mandante=='2' ? 'b' : null});
   });
   const names = new Set(); matches.forEach(m => [m.a, m.b].forEach(x => x.split(' ou ').forEach(y => { if (y!=='A definir') names.add(y); })));
   const club = [...names].find(isClub) || null;

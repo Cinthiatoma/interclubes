@@ -146,7 +146,7 @@ input.field::-webkit-date-and-time-value{text-align:left}
 .lgt{font:italic 800 34px Montserrat,sans-serif;letter-spacing:.5px;background:linear-gradient(90deg,#1399D7,#2A66BF 55%,#3F3F9A);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 6px;margin:0}
 .lgcard{background:#fff;margin:0 18px;border-radius:20px;padding:18px 16px 10px;box-shadow:0 10px 26px -12px rgba(29,34,40,.35)}
  .bl{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
-.bl .tA{text-align:right}.bl b{font-weight:700}.bl .sc{font:700 12px Roboto,sans-serif;color:var(--mute);background:#F1F3F5;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.bl .tA{text-align:right}.bl .pin{font-size:11px;margin-right:2px}.bl b{font-weight:700}.bl .sc{font:700 12px Roboto,sans-serif;color:var(--mute);background:#F1F3F5;border-radius:99px;padding:2px 8px;white-space:nowrap}
 .bl small{grid-column:1/-1;text-align:center;color:var(--mute);font-size:12px;margin-top:-4px}
 .bl.my{background:#FFF4EB;border-radius:10px;border-top-color:transparent;padding:8px 6px}.bl .w{color:var(--teal)}.bl .l{color:var(--mute)}
 .kline{background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 4px 12px -8px rgba(29,34,40,.3);font-size:14px}
@@ -700,10 +700,11 @@ function bracketHtml(b, label, opts={}){
   const fm=b.matches.find(m=>m.mine); const cs=fm?fm[fm.mine]:null; const nm=t=>t&&cs?t.split(' ou ').map(x=>x===cs?CLUB:x).join(' ou '):t;
   const rounds=[...new Set(b.matches.map(m=>m.r))];
   const openR=(b.matches.find(m=>m.mine&&!m.winner)||{}).r;
-  const side=(m,t,x)=>{ const w=m.winner&&m.winner===t; const lost=m.winner&&!w; return `<span class="${x}${w?' w':''}${lost?' l':''}">${w?'<b>':''}${esc(t)}${w?'</b>':''}</span>`; };
+  const hostOf=m=>m.host||(/LM1/.test(m.venue||'')?'a':/LM2/.test(m.venue||'')?'b':null);
+  const side=(m,t,x,h)=>{ const w=m.winner&&m.winner===t; const lost=m.winner&&!w; return `<span class="${x}${w?' w':''}${lost?' l':''}">${h?'<span class="pin">📍</span>':''}${w?'<b>':''}${esc(t)}${w?'</b>':''}</span>`; };
   return `<details class="acc" id="vc" ${opts.open?'open':''}><summary><b>${esc(label||'Chave')}</b><span>${esc(opts.sub||b.entries+' clubes')}</span></summary><div class="accb">${opts.top||''}
     ${rounds.map(r=>{ const ms=b.matches.filter(m=>m.r===r); return `<details class="acc" style="box-shadow:none;margin:6px 0;background:#F7F8FA" ${r===openR?'open':''}><summary><b style="font-size:14px">${esc(ms[0].round)}</b><span>${ms.length} jogo${ms.length>1?'s':''}</span></summary><div class="accb">
-      ${ms.map(m=>`<div class="bl ${m.mine?'my':''}">${side({...m,winner:nm(m.winner)},nm(m.a),'tA')}<span class="sc">${esc(m.score||'vs')}</span>${side({...m,winner:nm(m.winner)},nm(m.b),'tB')}<small>${[m.date,m.time].filter(Boolean).join(' · ')||'Data a definir'}</small></div>`).join('')}</div></details>`; }).join('')}
+      ${ms.map(m=>`<div class="bl ${m.mine?'my':''}">${side({...m,winner:nm(m.winner)},nm(m.a),'tA',hostOf(m)==='a')}<span class="sc">${esc(m.score||'vs')}</span>${side({...m,winner:nm(m.winner)},nm(m.b),'tB',hostOf(m)==='b')}<small>${[m.date,m.time].filter(Boolean).join(' · ')||'Data a definir'}</small></div>`).join('')}</div></details>`; }).join('')}
   ${opts.bottom||''}</div></details>`;
 }
 function viewChave(cat){
