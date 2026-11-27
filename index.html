@@ -63,7 +63,7 @@ select.field{appearance:auto}
 .g3 .gm{flex:1;min-width:0;padding:10px 10px 10px 12px}
 .g3 .gm .top{display:flex;align-items:center;gap:6px}.g3 .gm .rd{margin-left:auto;font-size:12px;color:var(--mute)}
 .g3 .gm .tms{font:700 16px/1.25 Poppins,sans-serif;margin:6px 0 2px}.g3 .gm .tms span{font:600 12px Roboto,sans-serif;color:var(--mute);margin:0 5px}
-.g3 .gm .loc{font-size:13px;color:var(--mute)}
+.g3 .gm .tms .pin{font-size:13px;margin:0 3px 0 0;color:inherit}.g3 .gm .loc{font-size:13px;color:var(--mute)}
 .g3 .gs{width:92px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-left:1.5px solid var(--line);margin:10px 0;padding:0 6px;text-align:center}
 .g3 .gs .st{white-space:normal;justify-content:center;line-height:1.2;font-size:11px;padding:3px 7px;max-width:100%}
 .gcw{display:flex;align-items:stretch}
@@ -287,7 +287,10 @@ function gameCard3(g, o={}){
   const mine = myCats().includes(g.cat); const v=localStorage.getItem('ic_card3');
   return `<a class="mc" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
   <div class="top"><span class="mcat">${esc(g.cat)}</span>${mine&&!o.nostar?'<span class="mine">★</span>':''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
-  <div class="tms">${CLUB}<span>vs</span>${esc(g.opp||'?')}</div>${g.place?`<div class="loc">📍 ${esc(g.place)}</div>`:''}</div>
+  ${(()=>{ const pl=(g.place||'').trim(), op=g.opp||'?', base=s=>s.replace(/-[A-Z]$/,'').toUpperCase();
+    const atHome=pl&&base(pl)===base(CLUB), atOpp=pl&&!atHome&&base(pl)===base(op.split(' ou ')[0]);
+    const pin='<span class="pin">📍</span>';
+    return `<div class="tms">${atHome?pin:''}${CLUB}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">📍 ${esc(pl)}</div>`:''}`; })()}</div>
   <div class="gs">${pillFor(g, o.pid||S.me)||''}${o.noarrow?'':'<span class="go">›</span>'}</div></div>
   ${v==='2'&&g.next?`<div class="mnx"><span class="sp">Próximo: ${esc(g.next)}</span></div>`:''}</a>`;
 }
