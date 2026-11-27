@@ -84,7 +84,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 </head>
 <body>
 <div class="app">
-  <header class="bar"><button class="icon hide" id="back" aria-label="Voltar">‹</button><div class="t"><small id="bsub"></small><h1 id="btitle">Meus jogos</h1></div><button class="tsw hide" id="tsw">Trocar torneio</button></header>
+  <header class="bar"><button class="icon hide" id="back" aria-label="Voltar">‹</button><div class="t"><small id="bsub"></small><h1 id="btitle">Meus jogos</h1></div><button class="tsw hide" id="tsw">Trocar torneio</button><button class="tsw hide" id="lgh">Entrar</button></header>
   <main id="main" tabindex="-1"></main>
 </div>
 <nav class="tabs hide" id="tabs"><div class="in">
@@ -613,12 +613,13 @@ function resultText(x) {
 
 // ---------- rendering ----------
 const main = $('#main');
-function setBar(sub, title, back) { $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
+function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', DB.admin || S.view === 'login'); $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
 function setTabs() { $('#tabs').classList.toggle('hide', !T); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab && S.view !== 'torneio')); }
 function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
 function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); render(); }
 $('#back').addEventListener('click', back);
 $('#tsw').addEventListener('click', () => go('torneio', {}));
+$('#lgh').addEventListener('click', () => go('login', {}));
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
   S.stack = []; S.tab = b.dataset.tab;
   S.view = S.tab === 'add' ? 'ops' : S.tab;
