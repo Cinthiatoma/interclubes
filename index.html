@@ -375,7 +375,7 @@ function viewSearch(){
   frame({tab:'jog', sub:edName(), title:'Jogadoras', body:`<input class="field" id="q" type="search" placeholder="Buscar pelo nome" value="${esc(q)}" autocomplete="off"><div id="res"></div>`});
   const draw=()=>{ const t=norm($('#q').value); sessionStorage.setItem('ic_q',$('#q').value);
     const list=S.players.filter(p=>!t||norm(p.name).includes(t)).filter(p=>t||catsOf(p.id).length);
-    $('#res').innerHTML = `<div class="card">${list.map(p=>{ return `<a class="item" href="#jog/${p.id}"><span class="g">${esc(p.name)}<small>${esc(catSummary(p.id))||'Sem categoria nesta edição'}</small></span><span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrado.</div>'}</div>`; };
+    $('#res').innerHTML = `<div class="card">${list.map(p=>{ return `<a class="item" href="#jog/${p.id}"><span class="g">${esc(p.name)}</span><span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrado.</div>'}</div>`; };
   $('#q').oninput=draw; draw();
 }
 /* ===== 5 · jogos da jogadora ===== */
