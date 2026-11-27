@@ -325,7 +325,7 @@ function viewGame(id){
   const g = S.games.find(x=>x.id===id); if(!g){ frame({tab:'cal',title:'Jogo',back:'#cal',body:'<div class="empty">Jogo não encontrado.</div>'}); return; }
   const L = inCat(g.cat); const amIn = S.me && L.some(p=>p.id===S.me); const my = S.me?voteOf(g.id,S.me):null;
   const block = (a, title, ic, sym) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a);
-    return `<div class="sub2"><span class="ic ${ic}">${sym}</span>${title}<i>${ps.length}</i></div><div class="card">${ps.map(p=>`<button class="nm ${S.admin?'adm':''}" data-p="${p.id}">${esc(p.name)}${isMain(p.id,g.cat)?'':'<small>também joga</small>'}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<div class="hint">Ninguém</div>'}</div>`; };
+    return `<div class="sub2"><span class="ic ${ic}">${sym}</span>${title}<i>${ps.length}</i></div><div class="card">${ps.map(p=>`<button class="nm ${S.admin?'adm':''}" data-p="${p.id}">${esc(p.name)}${isMain(p.id,g.cat)?' <span class="star">★</span>':''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<div class="hint">Ninguém</div>'}</div>`; };
   frame({tab:'cal', back:'#cal', sub:`${g.round?g.round+' · ':''}${wdd(g.date)}`, title:'Jogadoras disponíveis',
     body: gameCard(g,{nostar:true,noarrow:true}).replace('<a class="mc" href="#jogo/'+g.id+'">','<div class="mc">').replace(/<\/a>$/,'</div>') +
     (amIn ? (g.poll_open ? `<div class="me"><div class="lb">Você pode jogar?</div><div class="vote">${[['sim','Vou'],['talvez','Talvez'],['nao','Não vou']].map(([a,l])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${l}</button>`).join('')}</div></div>` : `<div class="msg ok">A enquete deste jogo está fechada.${my?' Sua resposta: '+({sim:'vou',talvez:'talvez',nao:'não vou'}[my])+'.':''}</div>`) : '') +
@@ -422,7 +422,7 @@ function viewFicha(pid){
       <div class="ro"><span>ID Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div>
       <div class="ro"><span>Anuidade ${E()?E().year||'':''}</span>${feePaid(pid)?'<span class="st ok">Paga</span>':'<span class="st x">Pendente</span>'}</div>
       <div class="lb">Categorias prioritárias</div><div class="chips">${m.map(c=>`<span class="chip main"><span class="star">★</span> ${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
-      <div class="lb">Também joga em</div><div class="chips">${a.map(c=>`<span class="chip sec">${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
+      <div class="lb">Outras categorias</div><div class="chips">${a.map(c=>`<span class="chip sec">${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
       <p class="hint" style="margin-top:16px">Algo errado? Fale com a administração do time.</p>`}); return; }
   const novo = pid==='novo'; const p = novo ? {name:'',birth_date:'',reg:''} : P(pid); if(!p) return route('#cad');
   const cats=E()?E().cats:[]; const st = {}; if(!novo) catsOf(pid).forEach(r=>st[r.cat]=r.main?'main':'also'); let paid = novo?false:feePaid(pid);
@@ -536,11 +536,11 @@ function viewCatAdd(cat){
   const sel=new Set(); let asMain=false;
   frame({tab:'cad', back:'#cat/'+encodeURIComponent(cat), sub:'Categoria '+cat, title:'Adicionar jogadora', body:`
     <input class="field" id="q" type="search" placeholder="Buscar no cadastro" autocomplete="off"><div id="res"></div>
-    <div class="lb">Entram na ${esc(cat)} como</div><div class="seg2"><button id="pm">Prioritária</button><button id="pa" class="on">Também joga</button></div>
+    <div class="lb">Entram na ${esc(cat)} como</div><div class="seg2"><button id="pm">Com <span class="star">★</span></button><button id="pa" class="on">Sem ★</button></div>
     <button class="btn" id="go" disabled>Adicionar</button><a class="btn g" href="#ficha/novo">+ Cadastrar jogadora nova</a>`});
   const draw=()=>{ const t=norm($('#q').value); const L=S.players.filter(p=>!t||norm(p.name).includes(t));
     $('#res').innerHTML=`<div class="card" style="max-height:46vh;overflow:auto">${L.map(p=>{ const done=catsOf(p.id).some(r=>r.cat===cat); const m=mainsOf(p.id).join(', ');
-      return `<button class="item" data-p="${p.id}" ${done?'disabled':''}><span class="g">${esc(p.name)}<small>${done?'já está na '+esc(cat):m?'prioritária: '+esc(m):'sem categoria'}</small></span><span class="ck ${done?'done':sel.has(p.id)?'on':''}">${done||sel.has(p.id)?'✓':''}</span></button>`; }).join('')}</div>`;
+      return `<button class="item" data-p="${p.id}" ${done?'disabled':''}><span class="g">${esc(p.name)}<small>${done?'já está na '+esc(cat):m?'★ '+esc(m):'sem categoria'}</small></span><span class="ck ${done?'done':sel.has(p.id)?'on':''}">${done||sel.has(p.id)?'✓':''}</span></button>`; }).join('')}</div>`;
     $$('[data-p]').forEach(b=>b.onclick=()=>{ const id=b.dataset.p; sel.has(id)?sel.delete(id):sel.add(id); draw(); });
     $('#go').disabled=!sel.size; $('#go').textContent=sel.size?`Adicionar ${sel.size} jogadora${sel.size>1?'s':''}`:'Adicionar'; };
   $('#q').oninput=draw; draw();
