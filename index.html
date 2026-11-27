@@ -402,11 +402,11 @@ function viewCats(){
 /* ===== 7 · cadastro ===== */
 function cadTabs(on){ return `<div class="tabs2"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a><a href="${S.admin?'#cad/cats':'#cats'}" class="${on==='c'?'on':''}">Categorias</a>${S.admin?`<a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a>`:''}</div>`; }
 function viewCad(){
-  const f = sessionStorage.getItem('ic_cf')||'all', q=sessionStorage.getItem('ic_cq')||'';
+  let f = sessionStorage.getItem('ic_cf')||'all'; if(f==='pend') f='all'; const q=sessionStorage.getItem('ic_cq')||'';
   const pend = S.players.filter(p=>catsOf(p.id).length&&!feePaid(p.id)).length;
   frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('j')}
     <input class="field" id="q" type="search" placeholder="Buscar por nome ou código FPT" value="${esc(q)}" autocomplete="off">
-    <div class="chips" style="margin-top:8px"><button class="chip ${f==='all'?'on':''}" data-f="all">Todas (${S.players.length})</button><button class="chip ${f==='pend'?'on':''}" data-f="pend">Anuidade pendente (${pend})</button>${S.admin?`<button class="chip ${f==='sem'?'on':''}" data-f="sem">Sem categoria</button>`:''}</div>
+    <div class="chips" style="margin-top:8px"><button class="chip ${f==='all'?'on':''}" data-f="all">Todas (${S.players.length})</button>${S.admin?`<button class="chip ${f==='sem'?'on':''}" data-f="sem">Sem categoria</button>`:''}</div>
     <div id="res"></div>${S.admin?'<a class="btn" href="#ficha/novo">+ Nova jogadora</a>':''}`});
   const out=$('#out'); if(out) out.onclick=logout;
   const draw=()=>{ const t=norm($('#q').value); sessionStorage.setItem('ic_cq',$('#q').value);
@@ -414,7 +414,7 @@ function viewCad(){
     if(f==='pend') L=L.filter(p=>catsOf(p.id).length&&!feePaid(p.id)); if(f==='sem') L=L.filter(p=>!catsOf(p.id).length);
     $('#res').innerHTML=`<div class="card">${L.map(p=>{ const inEd=catsOf(p.id).length;
       const info=p.age!=null?p.age+' anos':'';
-      return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${inEd?(feePaid(p.id)?'<span class="st ok">Paga</span>':'<span class="st x">Pendente</span>'):''}<span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
+      return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${inEd?(feePaid(p.id)?'<span class="st ok">Ativo</span>':'<span class="st x">Inativo</span>'):''}<span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
   $('#q').oninput=draw; $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_cf',b.dataset.f); viewCad(); }); draw();
 }
 /* ===== 8 · ficha ===== */
@@ -424,7 +424,7 @@ function viewFicha(pid){
       <div class="ro"><span>Idade</span><b>${p.age!=null?p.age+' anos':'—'}</b></div>
       <div class="ro"><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div>
       <div class="ro"><span>ID Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div>
-      <div class="ro"><span>Anuidade ${E()?E().year||'':''}</span>${feePaid(pid)?'<span class="st ok">Paga</span>':'<span class="st x">Pendente</span>'}</div>
+      <div class="ro"><span>Anuidade ${E()?E().year||'':''}</span>${feePaid(pid)?'<span class="st ok">Ativo</span>':'<span class="st x">Inativo</span>'}</div>
       <div class="lb">Categorias prioritárias</div><div class="chips">${m.map(c=>`<span class="chip main"><span class="star">★</span> ${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
       <div class="lb">Outras categorias</div><div class="chips">${a.map(c=>`<span class="chip sec">${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
       <p class="hint" style="margin-top:16px">Algo errado? Fale com a administração do time.</p>`}); return; }
