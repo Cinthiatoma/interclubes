@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interclubes</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231e3d46'/%3E%3Ccircle cx='90' cy='90' r='46' fill='none' stroke='%23fff' stroke-width='9'/%3E%3Cpath d='M58 58c18 18 18 46 0 64M122 58c-18 18-18 46 0 64' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='136' cy='136' r='16' fill='%234abf33'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f2f7fa;--paper:#fff;--ink:#2a2c32;--mute:#707585;--line:#e6e9ee;--teal:#1e3d46;--soft:#f1f0ed;--green:#4abf33;--win:#2f8a1f;--red:#bd3b2a;--yellow:#f2b705}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif}
+.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 40px -20px rgba(30,61,70,.4)}
+.bar{background:var(--teal);color:#fff;padding:16px 16px 14px 20px;position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center}
+.bar .t{flex:1}
+.bar small{display:block;font-size:13px;opacity:.78}
+.bar h1{margin:2px 0 0;font-size:20px;line-height:1.25;font-weight:700}
+.icon{background:none;border:0;color:#fff;font:inherit;font-size:22px;min-width:44px;min-height:44px;border-radius:12px;cursor:pointer}
+.tsw{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:0 12px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+main{flex:1;padding:18px 20px 120px}
+.field{width:100%;border:1.5px solid var(--mute);border-radius:14px;padding:12px 14px;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff}
+textarea.field{min-height:140px;font-size:14px}
+label.lb{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 2px 4px}
+.hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.sec{font-size:13px;font-weight:600;color:var(--mute);margin:22px 2px 4px}
+.grp{display:flex;align-items:center;gap:10px;font:700 16px "Open Sans",sans-serif;color:var(--teal);margin:24px 2px 8px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+.grp .n{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}
+.game{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:none}
+.box{background:var(--teal);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:15px;line-height:1.2}
+.box small{display:block;font-size:12px;font-weight:600;opacity:.85}
+.game .cat{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;font-weight:700}
+.game .n{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.game .p{display:block;font-size:13px;color:var(--mute)}
+.cnt{font-size:13px;font-weight:700;color:var(--win);white-space:nowrap;text-align:right}
+.cnt small{display:block;color:var(--mute);font-weight:600;font-size:12px}
+.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:52px;text-decoration:none}
+.row .grow{flex:1}
+.row small,.sub{display:block;color:var(--mute);font-size:13px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--teal);color:#fff;font:700 15px "Open Sans",sans-serif;padding:13px;cursor:pointer;min-height:48px;margin-top:10px;text-decoration:none}
+.btn.ghost{background:none;color:var(--teal);border:1.5px solid var(--line)}
+.btn.danger{background:none;color:var(--red);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.btns{display:flex;gap:8px}.btns .btn{flex:1}
+.next{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:6px}
+.next small{color:var(--mute);font-size:13px;display:block}
+.next .big{font-size:20px;font-weight:700;line-height:1.25;margin:4px 0}
+.kv{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;font-size:14px;margin-top:8px}
+.kv b{color:var(--mute);font-weight:600}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:10px;padding:2px 10px;background:#fff;border:1px solid var(--line);white-space:nowrap}
+.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute)}
+.badge.sim::before{background:var(--green)}.badge.talvez::before{background:var(--yellow)}.badge.nao::before{background:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
+.chips.x{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips.x .chip{flex:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:600 13px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:14px 0}
+.seg button{flex:1;border:0;background:none;padding:8px 10px;border-radius:10px;font:13px "Open Sans",sans-serif;color:var(--mute);cursor:pointer;min-height:40px}
+.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.vote button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 4px;font:700 15px "Open Sans",sans-serif;cursor:pointer;min-height:52px;color:var(--ink)}
+.vote button.sim.on{background:var(--green);border-color:var(--green);color:#fff}
+.vote button.nao.on{background:var(--red);border-color:var(--red);color:#fff}
+.vote button.talvez.on{background:var(--yellow);border-color:var(--yellow);color:#2a2c32}
+.mini{display:flex;gap:4px}
+.mini button{border:1px solid var(--line);background:#fff;border-radius:10px;font:700 12px "Open Sans",sans-serif;min-width:40px;min-height:36px;cursor:pointer;color:var(--mute)}
+.mini button.sim.on{background:var(--green);color:#fff;border-color:var(--green)}
+.mini button.nao.on{background:var(--red);color:#fff;border-color:var(--red)}
+.mini button.talvez.on{background:var(--yellow);color:#2a2c32;border-color:var(--yellow)}
+.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px;text-align:center}
+.tally div{background:var(--soft);border-radius:12px;padding:8px 4px;font-size:12px;color:var(--mute);font-weight:600}
+.tally b{display:block;font-size:22px;color:var(--ink)}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.msg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
+.msg.err{background:#fbeae7;color:var(--red)}
+.msg.ok{background:#eaf6e6;color:var(--win)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+nav.tabs{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;padding:0 12px;pointer-events:none;display:flex;justify-content:center}
+nav.tabs .in{pointer-events:auto;display:flex;gap:2px;padding:6px;width:100%;max-width:436px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(30,61,70,.16)}
+nav.tabs a{flex:1;padding:7px 2px 6px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px "Open Sans",sans-serif;color:var(--mute);min-height:52px;text-decoration:none}
+nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs a.on{background:var(--teal);color:#fff}
+.hide{display:none!important}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <button class="icon hide" id="back" aria-label="Voltar">‹</button>
+    <div class="t"><small id="bsub">Interclubes</small><h1 id="btitle">Carregando…</h1></div>
+    <button class="tsw hide" id="edsw">Trocar</button>
+    <a class="icon" id="admbtn" href="#admin" aria-label="Administração" title="Administração" style="display:flex;align-items:center;justify-content:center;text-decoration:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<nav class="tabs"><div class="in">
+  <a href="#cal" data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendário</span></a>
+  <a href="#buscar" data-tab="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Jogadoras</span></a>
+  <a href="#cats" data-tab="cats"><svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg><span>Categorias</span></a>
+</div></nav>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const main = $('#main');
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const DEFAULT_CATS = ['PF2D','PF2','PF3','1F2D','1F2','2F2D','2F3D','2F3','3F2D','4F2D','4F3D'];
+const DOW = ['DOMINGO','SEGUNDA','TERÇA','QUARTA','QUINTA','SEXTA','SÁBADO'];
+const DOWs = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const ANS = {sim:'Vou', nao:'Não vou', talvez:'Talvez'};
+const LS = {get(k,d){try{const v=localStorage.getItem('ic_'+k);return v==null?d:JSON.parse(v)}catch{return d}}, set(k,v){try{localStorage.setItem('ic_'+k,JSON.stringify(v))}catch{}}};
+
+const cfg = window.INTERCLUBES_CONFIG || {};
+let sb = null;
+const S = {editions:[], eid:null, games:[], roster:[], cats:[], players:[], votes:[], admin:false, email:null, loaded:false, err:null};
+
+const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const dt = iso => { const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d); };
+const ddmm = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7) : '';
+const hfmt = t => !t ? '' : (t.endsWith(':00') ? String(+t.slice(0,2))+'h' : t+'h');
+const ed = () => S.editions.find(e=>e.id===S.eid);
+const pById = id => S.players.find(p=>p.id===id);
+const catPlayers = cat => S.roster.filter(r=>r.cat===cat).map(r=>pById(r.player_id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+const playerCats = pid => S.roster.filter(r=>r.player_id===pid).map(r=>r.cat);
+const gVotes = gid => S.votes.filter(v=>v.game_id===gid);
+const siteUrl = () => location.href.split('#')[0];
+
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
+async function copy(text){
+  try { await navigator.clipboard.writeText(text); }
+  catch { const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch{} ta.remove(); }
+  toast('Copiado');
+}
+function bar(sub, title, back){
+  $('#bsub').textContent = sub; $('#btitle').textContent = title;
+  $('#back').classList.toggle('hide', !back);
+  $('#back').onclick = () => history.length>1 ? history.back() : (location.hash = back||'#cal');
+  $('#edsw').classList.toggle('hide', !!back || S.editions.length<2 && !S.admin);
+}
+function setTab(t){ document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on', a.dataset.tab===t)); }
+
+// ---------- dados ----------
+async function loadAll(){
+  const [e, p] = await Promise.all([
+    sb.from('editions').select('*').order('year',{ascending:false}),
+    S.admin ? sb.from('players').select('*') : sb.from('players_public').select('*'),
+  ]);
+  if (e.error) throw e.error; if (p.error) throw p.error;
+  S.editions = e.data; S.players = p.data;
+  const saved = LS.get('eid');
+  S.eid = (S.editions.find(x=>x.id===saved)||S.editions[0]||{}).id || null;
+  await loadEdition();
+}
+async function loadEdition(){
+  if (!S.eid){ S.games=[];S.roster=[];S.cats=[];S.votes=[]; return; }
+  const [g, r, c] = await Promise.all([
+    sb.from('games').select('*').eq('edition_id',S.eid).order('date').order('time'),
+    sb.from('roster').select('*').eq('edition_id',S.eid),
+    sb.from('categories').select('*').eq('edition_id',S.eid),
+  ]);
+  for (const x of [g,r,c]) if (x.error) throw x.error;
+  S.games=g.data; S.roster=r.data; S.cats=c.data;
+  const ids = S.games.map(x=>x.id);
+  S.votes = [];
+  for (let i=0;i<ids.length;i+=100){
+    const v = await sb.from('votes').select('*').in('game_id', ids.slice(i,i+100));
+    if (v.error) throw v.error; S.votes.push(...v.data);
+  }
+}
+async function reloadVotes(gid){
+  const v = await sb.from('votes').select('*').eq('game_id',gid);
+  if (!v.error){ S.votes = S.votes.filter(x=>x.game_id!==gid).concat(v.data); }
+}
+async function run(fn, okMsg){
+  try { await fn(); if (okMsg) toast(okMsg); return true; }
+  catch(e){ toast('Erro: '+(e.message||e)); return false; }
+}
+
+// ---------- telas ----------
+function gameCard(g, pid){
+  const d = dt(g.date), vs = gVotes(g.id), yes = vs.filter(v=>v.answer==='sim').length, tot = catPlayers(g.cat).length;
+  let right = `<span class="cnt">${yes}<small>de ${tot}</small></span>`;
+  if (pid){ const mv = vs.find(v=>v.player_id===pid); right = mv ? `<span class="badge ${mv.answer}">${ANS[mv.answer]}</span>` : `<span class="badge">Responder</span>`; }
+  return `<a class="game" href="#jogo/${g.id}"><span class="box">${esc(ddmm(g.date))}<small>${DOWs[d.getDay()]} ${esc(g.time||'')}</small></span>
+    <span><span class="cat">${esc(g.cat)}${g.round?' · '+esc(g.round):''}</span><span class="n">x ${esc(g.opp||'a definir')}</span><span class="p">${esc(g.place||'Local a definir')}${g.result?' · '+esc(g.result):''}</span></span>${right}</a>`;
+}
+
+function viewCal(){
+  setTab('cal'); const e = ed();
+  bar(e ? 'Clube: '+e.club : 'Interclubes', e ? e.name : 'Interclubes');
+  if (!e){ main.innerHTML = `<p class="empty">Nenhuma edição cadastrada ainda.</p>${S.admin?'<a class="btn" href="#admin">Criar edição</a>':''}`; return; }
+  const when = LS.get('when','prox'), t = today();
+  const cat = LS.get('catf','');
+  let gs = S.games.filter(g => when==='prox' ? g.date>=t : g.date<t);
+  if (cat) gs = gs.filter(g=>g.cat===cat);
+  if (when!=='prox') gs = gs.slice().reverse();
+  const next = S.games.find(g=>g.date>=t);
+  let h = '';
+  if (next && when==='prox' && !cat){
+    const d=dt(next.date);
+    h += `<a href="#jogo/${next.id}" style="text-decoration:none;color:inherit"><div class="next"><small>Próximo jogo</small><div class="big">${esc(next.cat)} x ${esc(next.opp||'a definir')}</div><small>${DOWs[d.getDay()]} ${esc(ddmm(next.date))} às ${esc(next.time||'?')} · ${esc(next.place||'local a definir')}</small></div></a>`;
+  }
+  h += `<div class="seg"><button data-w="prox" class="${when==='prox'?'on':''}">Próximos</button><button data-w="ant" class="${when!=='prox'?'on':''}">Anteriores</button></div>`;
+  h += `<div class="chips x"><button class="chip ${!cat?'on':''}" data-c="">Todas</button>${e.cats.map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+  if (!gs.length) h += `<p class="empty">${when==='prox'?'Nenhum jogo marcado.':'Nenhum jogo anterior.'}</p>`;
+  let last='';
+  for (const g of gs){
+    if (g.date!==last){ const d=dt(g.date); h += `<div class="grp">${DOW[d.getDay()].charAt(0)+DOW[d.getDay()].slice(1).toLowerCase()} ${esc(ddmm(g.date))}</div>`; last=g.date; }
+    h += gameCard(g);
+  }
+  if (S.admin){
+    h += `<a class="btn" href="#novo">+ Novo jogo</a><button class="btn ghost" id="wa">Copiar calendário para o WhatsApp</button>`;
+  }
+  main.innerHTML = h;
+  main.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{LS.set('when',b.dataset.w);viewCal()});
+  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{LS.set('catf',b.dataset.c);viewCal()});
+  const wa=$('#wa'); if (wa) wa.onclick=()=>copy(waCalendar());
+}
+
+function waCalendar(){
+  const t = today(); const gs = S.games.filter(g=>g.date>=t);
+  let out=[], day='', time='';
+  for (const g of gs){
+    if (g.date!==day){ const d=dt(g.date); out.push((out.length?'\n':'')+`📅 ${DOW[d.getDay()]} ${ddmm(g.date)} - ${hfmt(g.time)}`); day=g.date; time=g.time; out.push(''); }
+    else if (g.time!==time){ out.push(hfmt(g.time)); out.push(''); time=g.time; }
+    out.push(`=> ${g.cat} - ${g.opp||'?'}`, `Local: ${g.place||'?'}`, `Próx: ${g.next||'???'}`, '');
+  }
+  return out.join('\n').trim() || 'Nenhum jogo marcado.';
+}
+function waPoll(g){
+  const d=dt(g.date);
+  return `🎾 ${g.cat} x ${g.opp||'?'}\n📅 ${DOW[d.getDay()].charAt(0)+DOW[d.getDay()].slice(1).toLowerCase()} ${ddmm(g.date)} às ${g.time||'?'}\n📍 ${g.place||'?'}\n\nConfirme se você pode jogar:\n${siteUrl()}#jogo/${g.id}`;
+}
+function waList(g){
+  const ps = catPlayers(g.cat), vs = gVotes(g.id);
+  const by = a => ps.filter(p=>vs.find(v=>v.player_id===p.id&&v.answer===a)).map(p=>'• '+p.name).join('\n') || '—';
+  const none = ps.filter(p=>!vs.find(v=>v.player_id===p.id)).map(p=>'• '+p.name).join('\n') || '—';
+  return `${g.cat} x ${g.opp||'?'} (${ddmm(g.date)} ${g.time||''})\n\n✅ Vão:\n${by('sim')}\n\n🤔 Talvez:\n${by('talvez')}\n\n❌ Não vão:\n${by('nao')}\n\n⏳ Sem resposta:\n${none}`;
+}
+
+function viewGame(id){
+  setTab('cal'); const g = S.games.find(x=>x.id===id);
+  if (!g){ bar('Jogo','Não encontrado',true); main.innerHTML='<p class="empty">Jogo não encontrado. Ele pode ser de outra edição.</p>'; return; }
+  const d = dt(g.date), ps = catPlayers(g.cat), vs = gVotes(g.id);
+  bar(g.cat, 'x '+(g.opp||'a definir'), '#cal');
+  const c = a => vs.filter(v=>v.answer===a).length;
+  let h = `<div class="next"><small>${DOW[d.getDay()].charAt(0)+DOW[d.getDay()].slice(1).toLowerCase()}</small><div class="big">${esc(ddmm(g.date))} às ${esc(g.time||'?')}</div>
+    <div class="kv"><b>Local</b><span>${esc(g.place||'a definir')}</span><b>Próximo</b><span>${esc(g.next||'???')}</span>${g.round?`<b>Rodada</b><span>${esc(g.round)}</span>`:''}${g.result?`<b>Placar</b><span>${esc(g.result)}</span>`:''}${g.notes?`<b>Obs.</b><span>${esc(g.notes)}</span>`:''}</div></div>`;
+  h += `<div class="tally"><div><b>${c('sim')}</b>Vão</div><div><b>${c('talvez')}</b>Talvez</div><div><b>${c('nao')}</b>Não vão</div><div><b>${ps.length-vs.length}</b>Faltam</div></div>`;
+
+  // votação da jogadora
+  const me = LS.get('me', null);
+  const meIn = me && ps.find(p=>p.id===me.id);
+  if (!g.poll_open) h += `<div class="msg">A enquete deste jogo está fechada.</div>`;
+  else {
+    h += `<div class="sec">Você pode jogar?</div>`;
+    h += `<select class="field" id="who"><option value="">Escolha seu nome</option>${ps.map(p=>`<option value="${esc(p.id)}" ${meIn&&me.id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
+    h += `<div id="regw" class="${meIn&&me.reg?'hide':''}"><label class="lb" for="reg">Seu Registro FPT (só na primeira vez)</label><input class="field" id="reg" inputmode="numeric" autocomplete="off" value="${meIn&&me.reg?esc(me.reg):''}"></div>`;
+    const mv = meIn && vs.find(v=>v.player_id===me.id);
+    h += `<div class="vote">${['sim','talvez','nao'].map(a=>`<button class="${a} ${mv&&mv.answer===a?'on':''}" data-a="${a}">${ANS[a]}</button>`).join('')}</div><div id="vmsg"></div>`;
+  }
+
+  // lista
+  h += `<div class="grp">Jogadoras da ${esc(g.cat)}<span class="n">${ps.length}</span></div>`;
+  if (!ps.length) h += `<p class="hint">Nenhuma jogadora cadastrada nesta categoria.${S.admin?` <a href="#cat/${encodeURIComponent(g.cat)}">Cadastrar</a>`:''}</p>`;
+  const order = {sim:0,talvez:1,nao:2};
+  const sorted = ps.slice().sort((a,b)=>{const va=vs.find(v=>v.player_id===a.id),vb=vs.find(v=>v.player_id===b.id);return (va?order[va.answer]:3)-(vb?order[vb.answer]:3)||a.name.localeCompare(b.name,'pt')});
+  for (const p of sorted){
+    const v = vs.find(x=>x.player_id===p.id);
+    h += `<div class="row" style="cursor:default"><span class="grow">${esc(p.name)}<small>${esc(p.cls||'')}</small></span>`;
+    if (S.admin) h += `<span class="mini" data-p="${esc(p.id)}">${['sim','talvez','nao'].map(a=>`<button class="${a} ${v&&v.answer===a?'on':''}" data-a="${a}" title="${ANS[a]}">${a==='sim'?'Vou':a==='nao'?'Não':'?'}</button>`).join('')}</span>`;
+    else h += v ? `<span class="badge ${v.answer}">${ANS[v.answer]}</span>` : `<span class="badge">Sem resposta</span>`;
+    h += `</div>`;
+  }
+  if (S.admin){
+    h += `<div class="sec">Administração</div>
+      <button class="btn" id="cpoll">Copiar convite da enquete (WhatsApp)</button>
+      <button class="btn ghost" id="clist">Copiar lista de confirmadas</button>
+      <div class="btns"><a class="btn ghost" href="#editar/${g.id}">Editar jogo</a><button class="btn ghost" id="tpoll">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button></div>`;
+  } else {
+    h += `<button class="btn ghost" id="cpoll">Copiar link deste jogo</button>`;
+  }
+  main.innerHTML = h;
+
+  const who=$('#who');
+  if (who) who.onchange=()=>{ const m=LS.get('me',null); const keep = m&&m.id===who.value&&m.reg; $('#regw').classList.toggle('hide',!!keep); if(!keep) $('#reg').value=''; };
+  main.querySelectorAll('.vote button').forEach(b=>b.onclick=async()=>{
+    const pid=who.value, reg=($('#reg').value||'').trim() || (LS.get('me',{})||{}).reg || '';
+    const vm=$('#vmsg');
+    if (!pid){ vm.innerHTML='<div class="msg err">Escolha seu nome na lista.</div>'; return; }
+    if (!reg){ $('#regw').classList.remove('hide'); vm.innerHTML='<div class="msg err">Informe seu Registro FPT.</div>'; return; }
+    b.disabled=true;
+    const r = await sb.rpc('cast_vote',{p_game:g.id,p_player:pid,p_reg:reg,p_answer:b.dataset.a});
+    b.disabled=false;
+    if (r.error){ vm.innerHTML=`<div class="msg err">${esc(r.error.message)}</div>`; if(/Registro/.test(r.error.message)){LS.set('me',{id:pid});$('#regw').classList.remove('hide');} return; }
+    LS.set('me',{id:pid,reg}); await reloadVotes(g.id); viewGame(id); toast('Resposta registrada');
+  });
+  main.querySelectorAll('.mini button').forEach(b=>b.onclick=async()=>{
+    const pid=b.parentElement.dataset.p, a=b.dataset.a, cur=gVotes(g.id).find(v=>v.player_id===pid);
+    await run(async()=>{
+      const r = cur&&cur.answer===a ? await sb.from('votes').delete().match({game_id:g.id,player_id:pid}) : await sb.from('votes').upsert({game_id:g.id,player_id:pid,answer:a,updated_at:new Date().toISOString()});
+      if (r.error) throw r.error; await reloadVotes(g.id); viewGame(id);
+    });
+  });
+  const cp=$('#cpoll'); if(cp) cp.onclick=()=>copy(S.admin?waPoll(g):siteUrl()+'#jogo/'+g.id);
+  const cl=$('#clist'); if(cl) cl.onclick=()=>copy(waList(g));
+  const tp=$('#tpoll'); if(tp) tp.onclick=()=>run(async()=>{const r=await sb.from('games').update({poll_open:!g.poll_open}).eq('id',g.id); if(r.error) throw r.error; g.poll_open=!g.poll_open; viewGame(id);});
+}
+
+function viewEdit(id){
+  setTab('cal'); if (!S.admin){ location.hash='#admin'; return; }
+  const g = id ? S.games.find(x=>x.id===id) : {cat:'',date:today(),time:'14:00',place:'',opp:'',next:'',round:'',result:'',notes:'',poll_open:true};
+  if (!g){ main.innerHTML='<p class="empty">Jogo não encontrado.</p>'; return; }
+  bar(ed().name, id?'Editar jogo':'Novo jogo', id?'#jogo/'+id:'#cal');
+  const f=(k,l,type='text',ph='')=>`<label class="lb" for="f_${k}">${l}</label><input class="field" id="f_${k}" type="${type}" value="${esc(g[k]||'')}" placeholder="${esc(ph)}">`;
+  main.innerHTML = `<form id="gf">
+    <label class="lb" for="f_cat">Categoria</label><select class="field" id="f_cat">${ed().cats.map(c=>`<option ${g.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    <div class="btns"><div style="flex:1">${f('date','Data','date')}</div><div style="flex:1">${f('time','Hora','time')}</div></div>
+    ${f('opp','Adversário','text','ex. CAP-B')}${f('place','Local','text','ex. Cooper')}${f('next','Próximo jogo','text','ex. 21/11 - NCC-B x CCP, ou FINAL')}
+    ${f('round','Rodada (opcional)','text','ex. Quartas')}${f('result','Placar (opcional)','text','ex. 2x0')}${f('notes','Observações (opcional)')}
+    <button class="btn" type="submit">Salvar</button>
+    ${id?'<button class="btn danger" type="button" id="del">Excluir jogo</button>':''}
+  </form>`;
+  $('#gf').onsubmit = async ev => {
+    ev.preventDefault();
+    const v = k => $('#f_'+k).value.trim();
+    const row = {edition_id:S.eid, cat:v('cat'), date:v('date'), time:v('time'), opp:v('opp'), place:v('place'), next:v('next'), round:v('round'), result:v('result'), notes:v('notes')};
+    if (!row.date){ toast('Informe a data'); return; }
+    let newId=id;
+    const ok = await run(async()=>{
+      if (id){ const r=await sb.from('games').update(row).eq('id',id); if(r.error) throw r.error; }
+      else { const r=await sb.from('games').insert(row).select().single(); if(r.error) throw r.error; newId=r.data.id; }
+      await loadEdition();
+    },'Jogo salvo');
+    if (ok) location.hash='#jogo/'+newId;
+  };
+  const del=$('#del'); if(del){ let armed=false; del.onclick=async()=>{ if(!armed){armed=true;del.textContent='Toque de novo para excluir';return;} if(await run(async()=>{const r=await sb.from('games').delete().eq('id',id); if(r.error) throw r.error; await loadEdition();},'Jogo excluído')) location.hash='#cal'; }; }
+}
+
+function viewSearch(){
+  setTab('buscar'); const e=ed(); bar(e?e.name:'Interclubes','Jogadoras');
+  const q = LS.get('q','');
+  main.innerHTML = `<input class="field" id="q" type="search" placeholder="Digite um nome" value="${esc(q)}" autocomplete="off"><p class="hint">Mostra as categorias e os jogos de cada jogadora nesta edição.</p><div id="res"></div>${S.admin?'<a class="btn ghost" href="#nova-jogadora">+ Cadastrar jogadora</a>':''}`;
+  const draw=()=>{
+    const qq=norm($('#q').value); LS.set('q',$('#q').value);
+    const inEd = new Set(S.roster.map(r=>r.player_id));
+    let ps = S.players.filter(p=>!qq || norm(p.name).includes(qq));
+    if (!qq) ps = ps.filter(p=>inEd.has(p.id));
+    ps.sort((a,b)=>a.name.localeCompare(b.name,'pt'));
+    $('#res').innerHTML = ps.length ? ps.map(p=>`<a class="row" href="#jog/${p.id}"><span class="grow">${esc(p.name)}<small>${esc(p.cls||'')} · ${esc(playerCats(p.id).join(', ')||'sem categoria nesta edição')}</small></span>›</a>`).join('') : '<p class="empty">Ninguém encontrado.</p>';
+  };
+  $('#q').oninput=draw; draw();
+}
+
+function viewPlayer(pid){
+  setTab('buscar'); const p=pById(pid);
+  if (!p){ bar('Jogadora','Não encontrada',true); main.innerHTML='<p class="empty">Jogadora não encontrada.</p>'; return; }
+  bar(p.cls ? 'Classe '+p.cls : 'Jogadora', p.name, '#buscar');
+  const cats = playerCats(pid), t=today();
+  const gs = S.games.filter(g=>cats.includes(g.cat));
+  const up = gs.filter(g=>g.date>=t), past = gs.filter(g=>g.date<t).reverse();
+  let h = `<div class="sec">Categorias nesta edição</div><div class="chips">${cats.length?cats.map(c=>`<a class="chip" href="#cat/${encodeURIComponent(c)}">${esc(c)}</a>`).join(''):'<span class="hint">Nenhuma</span>'}</div>`;
+  h += `<div class="grp">Jogos que pode jogar<span class="n">${up.length}</span></div>${up.length?up.map(g=>gameCard(g,pid)).join(''):'<p class="hint">Nenhum jogo marcado nas categorias dela.</p>'}`;
+  if (past.length) h += `<div class="grp">Jogos anteriores<span class="n">${past.length}</span></div>${past.map(g=>gameCard(g,pid)).join('')}`;
+  if (S.admin){
+    h += `<div class="sec">Administração</div><div class="kv"><b>Registro</b><span>${esc(p.reg||'—')}</span><b>ID TI</b><span>${esc(p.tid||'—')}</span></div>
+      <div class="sec">Categorias (toque para incluir ou tirar)</div><div class="chips">${ed().cats.map(c=>`<button class="chip ${cats.includes(c)?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+      <a class="btn ghost" href="#editar-jogadora/${p.id}">Editar dados</a>`;
+  }
+  main.innerHTML = h;
+  main.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>run(async()=>{
+    const c=b.dataset.c, has=playerCats(pid).includes(c);
+    const r = has ? await sb.from('roster').delete().match({edition_id:S.eid,cat:c,player_id:pid}) : await sb.from('roster').insert({edition_id:S.eid,cat:c,player_id:pid});
+    if (r.error) throw r.error; await loadEdition(); viewPlayer(pid);
+  }));
+}
+
+function viewPlayerEdit(pid){
+  setTab('buscar'); if (!S.admin){ location.hash='#admin'; return; }
+  const p = pid ? pById(pid) : {name:'',cls:'',reg:'',tid:''};
+  if (!p){ main.innerHTML='<p class="empty">Jogadora não encontrada.</p>'; return; }
+  bar('Jogadoras', pid?'Editar jogadora':'Nova jogadora', pid?'#jog/'+pid:'#buscar');
+  const f=(k,l,im='')=>`<label class="lb" for="f_${k}">${l}</label><input class="field" id="f_${k}" ${im?'inputmode="numeric"':''} value="${esc(p[k]||'')}">`;
+  main.innerHTML = `<form id="pf">${f('name','Nome completo')}${f('cls','Classe FPT (ex. PF2)')}${f('reg','Registro FPT','n')}${f('tid','ID Tênis Integrado','n')}
+    <p class="hint">O Registro FPT é a senha que a jogadora usa para responder as enquetes. Ele não aparece para o público.</p>
+    <button class="btn" type="submit">Salvar</button>${pid?'<button class="btn danger" type="button" id="del">Excluir jogadora</button>':''}</form>`;
+  $('#pf').onsubmit=async ev=>{ ev.preventDefault();
+    const row={name:$('#f_name').value.trim(),cls:$('#f_cls').value.trim().toUpperCase(),reg:$('#f_reg').value.trim(),tid:$('#f_tid').value.trim()};
+    if(!row.name){toast('Informe o nome');return;}
+    let nid=pid;
+    if (await run(async()=>{ if(pid){const r=await sb.from('players').update(row).eq('id',pid); if(r.error) throw r.error;} else {const r=await sb.from('players').insert(row).select().single(); if(r.error) throw r.error; nid=r.data.id;} await loadAll(); },'Salvo')) location.hash='#jog/'+nid;
+  };
+  const del=$('#del'); if(del){let armed=false; del.onclick=async()=>{ if(!armed){armed=true;del.textContent='Toque de novo: apaga de todas as edições';return;} if(await run(async()=>{const r=await sb.from('players').delete().eq('id',pid); if(r.error) throw r.error; await loadAll();},'Excluída')) location.hash='#buscar'; };}
+}
+
+function viewCats(){
+  setTab('cats'); const e=ed(); bar(e?e.name:'Interclubes','Categorias');
+  if (!e){ main.innerHTML='<p class="empty">Nenhuma edição cadastrada.</p>'; return; }
+  const t=today();
+  main.innerHTML = e.cats.map(c=>{
+    const n=catPlayers(c).length, nx=S.games.find(g=>g.cat===c&&g.date>=t);
+    return `<a class="row" href="#cat/${encodeURIComponent(c)}"><span class="grow"><b>${esc(c)}</b><small>${n} jogadora${n===1?'':'s'} · ${nx?'próximo '+esc(ddmm(nx.date))+' x '+esc(nx.opp||'?'):'sem jogo marcado'}</small></span>›</a>`;
+  }).join('') + (S.admin?'<p class="hint">Para incluir ou tirar categorias desta edição, use a tela de administração.</p>':'');
+}
+
+function viewCat(cat){
+  setTab('cats'); const e=ed();
+  if (!e || !e.cats.includes(cat)){ bar('Categoria',cat,true); main.innerHTML='<p class="empty">Categoria não existe nesta edição.</p>'; return; }
+  bar(e.name, cat, '#cats');
+  const ps=catPlayers(cat), info=S.cats.find(x=>x.cat===cat)||{}, gs=S.games.filter(g=>g.cat===cat);
+  let h = '';
+  if (info.draw_url && /^https:\/\//.test(info.draw_url)) h += `<a class="btn ghost" href="${esc(info.draw_url)}" target="_blank" rel="noopener">Ver chave (FPT)</a>`;
+  if (info.notes) h += `<div class="msg">${esc(info.notes)}</div>`;
+  h += `<div class="grp">Jogos<span class="n">${gs.length}</span></div>${gs.length?gs.map(g=>gameCard(g)).join(''):'<p class="hint">Nenhum jogo cadastrado.</p>'}`;
+  h += `<div class="grp">Jogadoras<span class="n">${ps.length}</span></div>`;
+  h += ps.length ? ps.map(p=>`<div class="row"><a class="grow" href="#jog/${p.id}" style="text-decoration:none;color:inherit">${esc(p.name)}<small>${esc(p.cls||'')}${S.admin&&p.reg?' · Reg. '+esc(p.reg):''}</small></a>${S.admin?`<button class="chip" data-rm="${esc(p.id)}">Tirar</button>`:''}</div>`).join('') : '<p class="hint">Nenhuma jogadora cadastrada.</p>';
+  if (S.admin){
+    h += `<div class="sec">Incluir jogadoras</div>
+      <textarea class="field" id="bulk" placeholder="Cole aqui as linhas da planilha:&#10;Registro FPT, ID Tênis Integrado, Nome completo, Classe FPT"></textarea>
+      <p class="hint">Pode copiar direto do Excel. Quem já está cadastrada (mesmo Registro FPT) é só incluída na categoria; quem é nova é cadastrada.</p>
+      <button class="btn" id="addb">Incluir na ${esc(cat)}</button>
+      <div class="sec">Chave e observações</div>
+      <input class="field" id="durl" placeholder="Link da chave no site da FPT (https://…)" value="${esc(info.draw_url||'')}">
+      <textarea class="field" id="dnotes" style="min-height:70px;margin-top:8px" placeholder="Observações da categoria">${esc(info.notes||'')}</textarea>
+      <button class="btn ghost" id="savei">Salvar chave e observações</button>`;
+  }
+  main.innerHTML=h;
+  main.querySelectorAll('[data-rm]').forEach(b=>{let armed=false; b.onclick=()=>{ if(!armed){armed=true;b.textContent='Confirmar';return;} run(async()=>{const r=await sb.from('roster').delete().match({edition_id:S.eid,cat,player_id:b.dataset.rm}); if(r.error) throw r.error; await loadEdition(); viewCat(cat);}); };});
+  const addb=$('#addb'); if(addb) addb.onclick=()=>run(async()=>{
+    const lines=$('#bulk').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+    let added=0;
+    for (const l of lines){
+      const parts = l.includes('\t') ? l.split('\t') : l.split(/\s*[;,]\s*/);
+      const cells = parts.map(x=>x.trim()).filter(x=>x!=='');
+      if (/registro/i.test(l)) continue;
+      let reg='',tid='',name='',cls='';
+      const nums = cells.filter(x=>/^\d+$/.test(x)), txt = cells.filter(x=>!/^\d+$/.test(x));
+      reg=nums[0]||''; tid=nums[1]||'';
+      cls = txt.length>1 && /^[A-Z0-9]{2,4}$/i.test(txt[txt.length-1]) ? txt.pop().toUpperCase() : '';
+      name = txt.join(' ').trim();
+      if (!name) continue;
+      let p = reg ? S.players.find(x=>x.reg===reg) : S.players.find(x=>norm(x.name)===norm(name));
+      if (!p){ const r=await sb.from('players').insert({reg,tid,name,cls}).select().single(); if(r.error) throw r.error; p=r.data; S.players.push(p); }
+      const r2=await sb.from('roster').upsert({edition_id:S.eid,cat,player_id:p.id}); if(r2.error) throw r2.error; added++;
+    }
+    await loadEdition(); viewCat(cat); toast(added+' incluída(s)');
+  });
+  const si=$('#savei'); if(si) si.onclick=()=>run(async()=>{const r=await sb.from('categories').upsert({edition_id:S.eid,cat,draw_url:$('#durl').value.trim(),notes:$('#dnotes').value.trim()}); if(r.error) throw r.error; await loadEdition(); viewCat(cat);},'Salvo');
+}
+
+function viewEditions(){
+  setTab(''); bar('Interclubes','Edições','#cal');
+  let h = S.editions.map(e=>`<button class="row" data-e="${esc(e.id)}"><span class="grow"><b>${esc(e.name)}</b><small>${e.cats.length} categorias</small></span>${e.id===S.eid?'<span class="badge sim">Aberta</span>':''}</button>`).join('');
+  if (S.admin) h += `<a class="btn ghost" href="#admin">Criar nova edição</a>`;
+  main.innerHTML = h || '<p class="empty">Nenhuma edição.</p>';
+  main.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>run(async()=>{S.eid=b.dataset.e; LS.set('eid',S.eid); await loadEdition(); location.hash='#cal';}));
+}
+
+function viewAdmin(){
+  setTab(''); bar('Interclubes','Administração','#cal');
+  if (!S.email){
+    main.innerHTML = `<p>Entre com o seu e-mail de administradora. Você vai receber um link de acesso.</p>
+      <form id="lf"><input class="field" id="em" type="email" placeholder="seu@email.com" required autocomplete="email"><button class="btn" type="submit">Enviar link de acesso</button></form><div id="lm"></div>
+      <p class="hint">Jogadoras não precisam entrar: elas respondem as enquetes direto no link do jogo.</p>`;
+    $('#lf').onsubmit=async ev=>{ev.preventDefault(); const r=await sb.auth.signInWithOtp({email:$('#em').value.trim(),options:{emailRedirectTo:siteUrl()}}); $('#lm').innerHTML = r.error?`<div class="msg err">${esc(r.error.message)}</div>`:'<div class="msg ok">Link enviado. Abra o e-mail neste mesmo aparelho.</div>';};
+    return;
+  }
+  if (!S.admin){
+    main.innerHTML = `<div class="msg err">O e-mail ${esc(S.email)} não está na lista de administradoras.</div><button class="btn ghost" id="out">Sair</button>`;
+    $('#out').onclick=async()=>{await sb.auth.signOut(); location.reload();}; return;
+  }
+  const e=ed(), prev=S.editions[0];
+  const y = (prev&&prev.year?prev.year+1:new Date().getFullYear()+1);
+  let h = `<p class="hint">Conectada como ${esc(S.email)}.</p>`;
+  if (e){
+    h += `<div class="grp">Categorias de ${esc(e.name)}</div><div class="chips">${e.cats.map(c=>`<button class="chip on" data-rc="${esc(c)}" title="Tirar">${esc(c)} ✕</button>`).join('')}</div>
+      <div class="btns" style="margin-top:8px"><input class="field" id="nc" placeholder="Nova categoria, ex. 3F3D" style="flex:2"><button class="btn" id="addc" style="flex:1;margin:0">Incluir</button></div>`;
+  }
+  h += `<div class="grp">Nova edição</div>
+    <label class="lb" for="ny">Ano</label><input class="field" id="ny" type="number" value="${y}">
+    <label class="lb"><input type="checkbox" id="cpr"> Copiar as listas de jogadoras de ${esc(prev?prev.name:'—')}</label>
+    <p class="hint">As categorias vêm iguais às da edição anterior (ou a lista padrão). Os jogos começam vazios.</p>
+    <button class="btn" id="mk">Criar edição</button>
+    <button class="btn ghost" id="out">Sair</button>`;
+  main.innerHTML=h;
+  main.querySelectorAll('[data-rc]').forEach(b=>{let armed=false; b.onclick=()=>{ if(!armed){armed=true;b.textContent='Tirar '+b.dataset.rc+'?';return;} run(async()=>{const cats=e.cats.filter(c=>c!==b.dataset.rc); const r=await sb.from('editions').update({cats}).eq('id',e.id); if(r.error) throw r.error; e.cats=cats; viewAdmin();}); };});
+  const addc=$('#addc'); if(addc) addc.onclick=()=>run(async()=>{const c=$('#nc').value.trim().toUpperCase(); if(!c||e.cats.includes(c)) return; const cats=[...e.cats,c]; const r=await sb.from('editions').update({cats}).eq('id',e.id); if(r.error) throw r.error; e.cats=cats; viewAdmin();},'Categoria incluída');
+  $('#mk').onclick=()=>run(async()=>{
+    const year=+$('#ny').value; if(!year) return;
+    const r=await sb.from('editions').insert({name:'Interclubes '+year,year,club:prev?prev.club:'Cooper',cats:prev?prev.cats:DEFAULT_CATS}).select().single(); if(r.error) throw r.error;
+    if ($('#cpr').checked && prev){ const rr=await sb.from('roster').select('*').eq('edition_id',prev.id); if(rr.error) throw rr.error; if(rr.data.length){ const ins=await sb.from('roster').insert(rr.data.map(x=>({edition_id:r.data.id,cat:x.cat,player_id:x.player_id}))); if(ins.error) throw ins.error; } }
+    S.eid=r.data.id; LS.set('eid',S.eid); await loadAll(); location.hash='#cal';
+  },'Edição criada');
+  $('#out').onclick=async()=>{await sb.auth.signOut(); location.reload();};
+}
+
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1)||'cal');
+  const [v, a] = [h.split('/')[0], h.split('/').slice(1).join('/')];
+  window.scrollTo(0,0);
+  if (S.err){ bar('Interclubes','Ops'); main.innerHTML=`<div class="msg err">${esc(S.err)}</div>`; return; }
+  if (!S.loaded){ main.innerHTML='<p class="empty">Carregando…</p>'; return; }
+  ({cal:viewCal, jogo:()=>viewGame(a), novo:()=>viewEdit(null), editar:()=>viewEdit(a), buscar:viewSearch, jog:()=>viewPlayer(a),
+    'nova-jogadora':()=>viewPlayerEdit(null), 'editar-jogadora':()=>viewPlayerEdit(a), cats:viewCats, cat:()=>viewCat(a), edicoes:viewEditions, admin:viewAdmin}[v] || viewCal)();
+}
+
+$('#edsw').onclick = () => location.hash = '#edicoes';
+window.addEventListener('hashchange', route);
+
+async function boot(){
+  route();
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase){ S.err = 'O app ainda não está configurado (falta o endereço do banco de dados em config.js).'; route(); return; }
+  sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+  try {
+    const { data } = await sb.auth.getSession();
+    S.email = data.session?.user?.email || null;
+    if (S.email){ const a = await sb.rpc('is_admin'); S.admin = !!a.data; }
+    $('#admbtn').style.opacity = S.admin ? '1' : '.6';
+    await loadAll(); S.loaded = true;
+  } catch(e){ S.err = 'Não foi possível carregar os dados: '+(e.message||e); }
+  route();
+  sb.auth.onAuthStateChange((ev)=>{ if (ev==='SIGNED_IN' && !S.email) location.reload(); });
+}
+boot();
+}
+</script>
+</body>
+</html>
