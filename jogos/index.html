@@ -81,6 +81,19 @@ nav.tabs button.on{background:var(--teal);color:#fff}
 nav.tabs button.on svg{transform:translateY(-1px)}
 .hide,.tabs button.hide{display:none}
 @media (prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
+
+.is-login .bar,.is-login .tabs{display:none!important}
+.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,var(--teal) 0 300px,var(--bg) 300px);padding:56px 20px 60px}
+.lg-top{text-align:center;color:#fff;margin-bottom:22px}.lg-top img{border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.lg-top h1{font:700 26px "Open Sans",sans-serif;margin:14px 0 4px}.lg-top p{margin:0;opacity:.85;font-size:15px}
+.lg-card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(30,61,70,.14);display:grid;gap:12px;max-width:420px;margin:0 auto}
+.lg-f{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px;background:#fff}.lg-f:focus-within{border-color:var(--teal)}
+.lg-f svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lg-f input{flex:1;border:0;outline:0;font:16px "Open Sans",sans-serif;color:var(--ink);background:none;min-height:48px}
+.lg-eye{border:0;background:none;color:var(--mute);font:600 13px "Open Sans",sans-serif;cursor:pointer;padding:8px 4px}
+.lg-go{background:var(--teal)}.lg-hint{margin:0;text-align:center;font-size:13px;color:var(--mute)}
+.lg-link{border:0;background:none;color:var(--teal);font:600 14px "Open Sans",sans-serif;cursor:pointer;padding:10px;text-decoration:underline}
+.lg-who{margin:0 0 4px;text-align:center;font-size:15px}
 </style>
 </head>
 <body>
@@ -614,13 +627,13 @@ function resultText(x) {
 
 // ---------- rendering ----------
 const main = $('#main');
-function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', S.view === 'login'); $('#lgh').textContent = DB.admin ? 'Sair' : 'Entrar'; $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
+function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', S.view === 'login'); $('#lgh').textContent = DB.admin ? 'Conta' : 'Entrar'; $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje'); }
 function setTabs() { $('#tabs').classList.toggle('hide', !T); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab && S.view !== 'torneio')); }
 function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
 function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); render(); }
 $('#back').addEventListener('click', back);
 $('#tsw').addEventListener('click', () => go('torneio', {}));
-$('#lgh').addEventListener('click', async () => { if (!DB.admin) return go('login', {}); await DB.logout(); S.stack = []; if (['ops', 'add', 'manual', 'mtorneio'].includes(S.view)) { S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; } render(); });
+$('#lgh').addEventListener('click', () => go('login', {}));
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
   S.stack = []; S.tab = b.dataset.tab;
   S.view = S.tab === 'add' ? 'ops' : S.tab;
@@ -630,6 +643,7 @@ document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click',
 function render() {
   setTabs();
   const v = S.view;
+  document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)));
   if (v === 'login') return vLogin();
   if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)) return vLogin();
   if (v === 'torneio') return vTorneio();
@@ -822,15 +836,29 @@ function vOps() {
 }
 
 function vLogin() {
-  setBar('Meus jogos', 'Entrar para editar', true); if (!S.stack.length) $('#back').classList.add('hide');
-  main.innerHTML = `<form id="lf" style="display:grid;gap:12px" autocomplete="on">
-    <p class="empty" style="text-align:left;margin:0">Só a organizadora edita os torneios e horários. Use o mesmo usuário e senha do app do Interclubes.</p>
-    <label>Usuário<input class="field" id="lu" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required placeholder="Ex.: cinthia.toma"></label>
-    <label>Senha<input class="field" id="lp" type="password" name="password" autocomplete="current-password" required></label>
+  const ICON = "data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20180%20180%22%3E%3Crect%20width%3D%22180%22%20height%3D%22180%22%20rx%3D%2240%22%20fill%3D%22%231e3d46%22/%3E%3Cg%20transform%3D%22rotate%28-40%2090%2090%29%22%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2266%22%20rx%3D%2234%22%20ry%3D%2244%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%229%22/%3E%3Cpath%20d%3D%22M68%2052h44M64%2066h52M68%2080h44M78%2030v72M90%2024v84M102%2030v72%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20opacity%3D%22.55%22/%3E%3Crect%20x%3D%2283%22%20y%3D%22108%22%20width%3D%2214%22%20height%3D%2250%22%20rx%3D%226%22%20fill%3D%22%23fff%22/%3E%3C/g%3E%3Ccircle%20cx%3D%22136%22%20cy%3D%22134%22%20r%3D%2216%22%20fill%3D%22%234abf33%22/%3E%3C/svg%3E";
+  const back = () => { S.stack = []; if (T) { S.tab = 'hoje'; S.view = 'hoje'; } else S.view = 'torneio'; render(); window.scrollTo(0, 0); };
+  const head = `<div class="lg-top"><img src="${ICON}" alt="" width="76" height="76"><h1>Meus jogos</h1><p>${DB.admin ? 'Você está conectada' : 'Entre para editar torneios e horários'}</p></div>`;
+  if (DB.admin) {
+    main.innerHTML = `<div class="lg">${head}<div class="lg-card">
+      <p class="lg-who">Conectada como <b>${esc(DB.email.split('@')[0])}</b></p>
+      ${T ? '<button class="btn lg-go" id="lga" type="button">Ir para Adicionar</button>' : ''}
+      <button class="btn ghost" id="lgs" type="button">Sair</button>
+      <button class="lg-link" id="lgb" type="button">Voltar ao app</button></div></div>`;
+    if ($('#lga')) $('#lga').onclick = () => { S.stack = []; S.tab = 'add'; S.view = 'ops'; render(); window.scrollTo(0, 0); };
+    $('#lgs').onclick = async () => { await DB.logout(); back(); };
+    $('#lgb').onclick = back; return;
+  }
+  main.innerHTML = `<div class="lg">${head}<form class="lg-card" id="lf" autocomplete="on">
+    <label class="lg-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="lu" name="username" aria-label="Usuário" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required placeholder="Usuário"></label>
+    <label class="lg-f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="lp" type="password" name="password" aria-label="Senha" autocomplete="current-password" required placeholder="Senha"><button type="button" class="lg-eye" id="lge" aria-label="Mostrar senha">ver</button></label>
     <div id="lm"></div>
-    <button class="btn" id="lgo" type="submit">Entrar</button>
-  </form>`;
-  main.querySelectorAll('label').forEach(l => l.style.cssText = 'font-size:13px;color:var(--mute);display:grid;gap:4px');
+    <button class="btn lg-go" id="lgo" type="submit">Entrar</button>
+    <p class="lg-hint">Use o mesmo usuário e senha do app do Interclubes.</p>
+    <button class="lg-link" id="lgb" type="button">Continuar sem entrar</button>
+  </form></div>`;
+  $('#lge').onclick = () => { const p = $('#lp'); p.type = p.type === 'password' ? 'text' : 'password'; $('#lge').textContent = p.type === 'password' ? 'ver' : 'ocultar'; };
+  $('#lgb').onclick = back;
   $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); const b = $('#lgo'); b.disabled = true; b.textContent = 'Entrando…';
     const err = await DB.login($('#lu').value, $('#lp').value);
