@@ -71,7 +71,9 @@ main{flex:1;padding:18px 20px 120px}
 .match{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px}
 .match.me{border:2px solid var(--gray)}
 .side{display:flex;justify-content:space-between;gap:10px}
-.side.win{font-weight:700}
+.side{padding:2px 6px;margin:0 -6px;border-radius:8px}
+.side.win{font-weight:700;color:var(--win);background:#eaf6e6}.side.win span::after{content:" ✓";font-weight:700}
+.match.fin .side:not(.win){color:var(--mute)}
 .match small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
 .time{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .box{background:var(--teal);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:15px;line-height:1.2}
@@ -815,7 +817,7 @@ function vChave() {
       let foot = '';
       if (W(m)) { foot = (/walkover/i.test(m.msg) ? 'W.O.' : (m.score || '')) + (/retired/i.test(m.msg) ? ' · desistência' : '') + (m.date ? ' · ' + dayLabel(m.date) + (m.time ? ' ' + m.time : '') : ''); if (!m.a.length || !m.b.length) foot = 'Bye'; }
       else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' }; foot = s.kind === 'marcado' ? `${dayLabel(s.h.date)} · ${timeText(s.h.om)} · ${s.h.om.court}` : s.kind === 'adiado' ? 'Adiado, aguardando novo OP' : (T.itfId ? 'Aguardando OP' : 'Aguardando horário'); if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
-      return `<div class="match ${me ? 'me' : ''}">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<small>${esc(foot)}</small></div>`;
+      return `<div class="match ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<small>${esc(foot)}</small></div>`;
     }).join('') || '<p class="empty">Sem jogos nesta rodada.</p>'}
     <p class="hint">Fonte: ${T.itfId ? 'site da ITF Masters' : 'arquivo enviado'}, ${esc(T.updatedLabel)}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
@@ -1115,7 +1117,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795814616';
+const APPV = '1795814953';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
