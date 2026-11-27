@@ -794,7 +794,9 @@ function vOps() {
   Object.keys(U).forEach(d => { if (!days.includes(d) && U[d].parts.some(p => !p.manual)) days.push(d); }); days.sort().reverse();
   const manual = S.ops.filter(o => o.tid === S.tid && o.manual);
   main.innerHTML = `<div class="grp" style="margin-top:4px">Torneio</div>
-    <button class="btn ghost" id="itf">Buscar no site da ITF</button>
+    <button class="btn" id="itfup">Atualizar chaves pelo site da ITF</button>
+    ${/[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || '') ? '' : `<input class="field" id="itflink" style="margin-top:10px" placeholder="Cole o link do torneio no site da ITF" autocomplete="off">`}
+    <button class="btn ghost" id="itf" style="margin-top:10px">Trocar de torneio</button>
     <button class="btn ghost" id="dpdf" style="margin-top:10px">Enviar PDF da chave</button>
     <button class="btn ghost" id="mt" style="margin-top:10px">Novo torneio</button>
     ${S.tnotice ? `<div class="msg" role="status">${esc(S.tnotice)}</div>` : ''}
@@ -805,6 +807,7 @@ function vOps() {
     <p class="empty" style="margin-top:18px">Tudo o que você envia aqui fica salvo no servidor e aparece para todo mundo que abre o app. · <button class="chip" id="lgout2">Sair</button></p>
     ${manual.length ? '<div class="sec">Jogos que você incluiu</div>' + manual.sort((a, b) => (a.date + a.matches[0].time).localeCompare(b.date + b.matches[0].time)).map(o => { const m = o.matches[0]; return `<div class="day"><span>${esc(dayLabel(o.date))} · ${esc(m.time)}<small class="sub">${esc(m.a.join(' / '))} × ${esc(m.b.join(' / ') || 'a definir')}${m.court ? ' · ' + esc(m.court) : ''}</small></span><button class="chip" data-del="${esc(o.id)}">Apagar</button></div>`; }).join('') : ''}`;
   $('#up').onclick = () => $('#file').click();
+  $('#itfup').onclick = () => updateITF();
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; render(); };
   $('#man').onclick = () => go('manual', {});
   $('#itf').onclick = () => go('torneio', {});
@@ -832,6 +835,29 @@ function vLogin() {
     if (err) { b.disabled = false; b.textContent = 'Entrar'; $('#lm').innerHTML = `<div class="msg" role="alert">${esc(err)}</div>`; return; }
     S.stack = []; if (T) { S.tab = 'add'; S.view = 'ops'; } else S.view = 'torneio'; render(); window.scrollTo(0, 0);
   });
+}
+
+async function updateITF() {
+  const b = $('#itfup'); const link = $('#itflink') ? $('#itflink').value : '';
+  const id = (String(T.itfId || link).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i) || [])[0];
+  if (!id) { S.tnotice = 'Cole o link do torneio no site da ITF (o endereço tem um código como 6B36933E-E046-...).'; return vOps(); }
+  b.disabled = true; b.textContent = 'Buscando no site da ITF…';
+  let r;
+  try { const res = await sb.functions.invoke('jg-itf', { body: { id } }); r = res.data; if (res.error) { let m = ''; try { m = (await res.error.context.json()).error; } catch (e) {} throw new Error(m || res.error.message); } }
+  catch (e) { S.tnotice = 'Não consegui buscar no site da ITF: ' + (e.message || e); return vOps(); }
+  if (!r || !r.draws || !Object.keys(r.draws).length) { S.tnotice = 'O site da ITF não devolveu nenhuma chave. Nada foi alterado.'; return vOps(); }
+  const old = T.draws || {}; const keys = Object.keys(r.draws);
+  const changed = keys.filter(k => JSON.stringify(old[k]) !== JSON.stringify(r.draws[k]));
+  const added = keys.filter(k => !old[k]).length, gone = Object.keys(old).filter(k => !r.draws[k]).length;
+  const now = new Date();
+  T.draws = r.draws; T.itfId = id.toUpperCase();
+  if (!T.url) T.url = 'https://itfmasters.tournamentsoftware.com/sport/draws.aspx?id=' + T.itfId;
+  T.updatedLabel = `${pad(now.getDate())}/${pad(now.getMonth() + 1)} às ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+  loadTournament(T);
+  S.tnotice = 'Salvando…'; vOps();
+  await store.set('uts', S.uts);
+  S.tnotice = changed.length ? `Chaves atualizadas: ${changed.length} de ${keys.length} mudaram${added ? `, ${added} nova(s)` : ''}${gone ? `, ${gone} saiu(íram)` : ''}.` : `Tudo igual ao site da ITF (${keys.length} chaves).`;
+  vOps();
 }
 
 function vManual() {
