@@ -123,6 +123,7 @@ details.acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
 .msg.err{background:#F6E6F2;color:var(--mag)}.msg.ok{background:#E3F3F4;color:#1b6b72}
 .empty{text-align:center;color:var(--mute);padding:28px 10px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px;max-width:90vw}
+.kh{display:flex;align-items:center;justify-content:space-between;background:var(--blue);color:#fff;border-radius:12px;padding:9px 14px;margin:22px 0 10px;font:700 15px Poppins,sans-serif;letter-spacing:.2px}.kh i{font-style:normal;font-weight:600;font-size:12px;background:rgba(255,255,255,.18);border-radius:10px;padding:2px 9px}
 .sect{font:700 14px Poppins,sans-serif;margin:22px 4px 6px;color:var(--ink)}
 .row2{display:flex;gap:8px}.row2>*{flex:1 1 0;min-width:0}
 input.field[type=date],input.field[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;line-height:22px}
@@ -394,7 +395,7 @@ function viewCats(){
     return `<details class="acc" ${sessionStorage.getItem('ic_acc')===c?'open':''} data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
     ${L.map(p=>`<div class="nm2">${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</div>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
     ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}</div></details>`; };
-  frame({tab:'cats', sub:edName(), title:'Categorias', body: KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="sect">${l}</div>${cs.map(one).join('')}`:''; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
+  frame({tab:'cats', sub:edName(), title:'Categorias', body: KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div>${cs.map(one).join('')}`:''; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
   $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ sessionStorage.setItem('ic_acc',d.dataset.c); $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
 }
 
@@ -489,7 +490,7 @@ function viewCadCats(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
   frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('c')}
-    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="sect" style="margin-top:6px">${l}</div><div class="card">${cs.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g"><b style="font:700 15px Poppins,sans-serif">${esc(c)}</b><small>${inCat(c).length} jogadoras · ${S.roster.filter(r=>r.cat===c&&r.main).length} prioritárias</small></span><span class="go">›</span></a>`).join('')}</div>`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
+    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div><div class="card">${cs.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g"><b style="font:700 15px Poppins,sans-serif">${esc(c)}</b><small>${inCat(c).length} jogadoras · ${S.roster.filter(r=>r.cat===c&&r.main).length} prioritárias</small></span><span class="go">›</span></a>`).join('')}</div>`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
     ${off.length?`<div class="sect">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
     <div class="row2" style="margin-top:12px"><input class="field" id="nc" placeholder="Sigla, ex.: 3F3D" autocapitalize="characters"><button class="btn" id="add" style="margin:0;flex:0 0 120px">+ Categoria</button></div>
     <div class="sect">Edição</div>
