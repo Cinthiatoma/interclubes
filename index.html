@@ -368,7 +368,7 @@ function viewCats(){
   frame({tab:'cats', sub:edName(), title:'Categorias', body: cats.map(c=>{ const L=inCat(c); const m=S.cmeta.find(x=>x.cat===c);
     return `<details class="acc" ${sessionStorage.getItem('ic_acc')===c?'open':''} data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
     ${L.map(p=>`<div class="nm2">${esc(p.name)}${mainOf(p.id)===c?'':'<small>também joga</small>'}</div>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
-    ${bracketHtml(bracketOf(c))}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}</div></details>`; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
+    ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}</div></details>`; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
   $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ sessionStorage.setItem('ic_acc',d.dataset.c); $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
 }
 
@@ -532,14 +532,16 @@ function viewCatAdd(cat){
 /* ===== 11 · chaves (admin) ===== */
 function viewChaves(){
   if(!S.admin) return route('#cal');
-  const cats=E()?E().cats:[];
+  const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c)), without=cats.filter(c=>!bracketOf(c));
   frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('k')}
+    <div class="sect" style="margin-top:4px">Enviar chave</div>
     <label class="up"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>+ Enviar chave (PDF)</b><small>O PDF da FPT de uma categoria</small></label>
     <div id="um"></div>
-    ${cats.map(c=>{ const m=S.cmeta.find(x=>x.cat===c); const n=S.games.filter(g=>g.cat===c).length;
-      const st = m&&m.draw_url ? '<span class="st ok">✓ Na chave</span>' : n ? '<span class="st t">Jogos à mão</span>' : '<span class="st none">Sem chave</span>';
-      const sub = m&&m.draw_at ? `Enviada ${ddmm(m.draw_at.slice(0,10))} · ${n} jogo${n===1?'':'s'} da ${CLUB}` : n ? `${n} jogo${n===1?'':'s'}` : `${inCat(c).length} jogadoras`;
-      return `<a class="krow" href="#chave/${encodeURIComponent(c)}"><div class="g"><b>${esc(c)}</b><small>${sub}</small></div>${st}<span class="go">›</span></a>`; }).join('')}`});
+    <div class="sect">Chaves<i style="font-style:normal;float:right;color:var(--mute);font:500 13px Roboto">${withB.length}</i></div>
+    ${withB.map(c=>{ const b=bracketOf(c); const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
+      return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
+    ${without.length?`<div class="sect">Sem chave</div>${without.map(c=>{ const n=S.games.filter(g=>g.cat===c).length;
+      return `<a class="krow" href="#chave/${encodeURIComponent(c)}"><div class="g"><b>${esc(c)}</b><small>${n?n+' jogo'+(n===1?'':'s')+' à mão':inCat(c).length+' jogadoras'}</small></div><span class="go">›</span></a>`; }).join('')}`:''}`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
 }
 let pdfjsLib=null;
@@ -569,26 +571,27 @@ function coopLine(gs){ // uma linha: situação da Cooper na chave
   if(last) return `<b>${/^v/i.test(last.result)?'Campeã!':'Eliminada'} · ${esc(last.round||'')}</b><small>${esc(last.result)} contra ${esc(last.opp||'')}</small>`;
   return `<b>${CLUB} não está nesta chave</b>`;
 }
-function bracketHtml(b){
+function drawName(b){ const t=((b&&b.title)||'').split(' · ').slice(-1)[0].replace(/^CATEGORIA:\s*/i,''); return t? t.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,c)=>a+c.toUpperCase()).replace(/ (De|Do|Da|A|E|Anos)\b/g,m=>m.toLowerCase()) : ''; }
+function bracketHtml(b, label, opts={}){
   if(!b||!b.matches||!b.matches.length) return '';
   const fm=b.matches.find(m=>m.mine); const cs=fm?fm[fm.mine]:null; const nm=t=>t&&cs?t.split(' ou ').map(x=>x===cs?CLUB:x).join(' ou '):t;
   const rounds=[...new Set(b.matches.map(m=>m.r))];
   const openR=(b.matches.find(m=>m.mine&&!m.winner)||{}).r;
   const side=(m,t,x)=>{ const w=m.winner&&m.winner===t; const lost=m.winner&&!w; return `<span class="${x}${w?' w':''}${lost?' l':''}">${w?'<b>':''}${esc(t)}${w?'</b>':''}</span>`; };
-  return `<details class="acc" id="vc"><summary><b>Ver chave toda</b><span>${b.entries} clubes</span></summary><div class="accb">
+  return `<details class="acc" id="vc" ${opts.open?'open':''}><summary><b>${esc(label||'Chave')}</b><span>${esc(opts.sub||b.entries+' clubes')}</span></summary><div class="accb">${opts.top||''}
     ${rounds.map(r=>{ const ms=b.matches.filter(m=>m.r===r); return `<details class="acc" style="box-shadow:none;margin:6px 0;background:#F7F8FA" ${r===openR?'open':''}><summary><b style="font-size:14px">${esc(ms[0].round)}</b><span>${ms.length} jogo${ms.length>1?'s':''}</span></summary><div class="accb">
       ${ms.map(m=>`<div class="bl ${m.mine?'my':''}">${side({...m,winner:nm(m.winner)},nm(m.a),'tA')}<span class="sc">${esc(m.score||'vs')}</span>${side({...m,winner:nm(m.winner)},nm(m.b),'tB')}<small>${[m.date,m.time].filter(Boolean).join(' · ')||'Data a definir'}</small></div>`).join('')}</div></details>`; }).join('')}
-  </div></details>`;
+  ${opts.bottom||''}</div></details>`;
 }
 function viewChave(cat){
   if(!S.admin) return route('#cal');
-  const m=S.cmeta.find(x=>x.cat===cat); const gs=S.games.filter(g=>g.cat===cat).sort((a,b)=>(a.round_no||0)-(b.round_no||0)||a.date.localeCompare(b.date));
+  const m=S.cmeta.find(x=>x.cat===cat); const gs=S.games.filter(g=>g.cat===cat).sort((a,b)=>(a.round_no||0)-(b.round_no||0)||a.date.localeCompare(b.date)); const b=bracketOf(cat);
   frame({tab:'cad', back:'#cad/chaves', sub:'Chaves', title:cat, body:`
     ${gs.length?`<div class="kline">${coopLine(gs)}</div>`:''}
-    ${bracketHtml(bracketOf(cat))}
     ${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver PDF${m.draw_name?' · '+esc(m.draw_name):''}</a>`:'<p class="hint">Ainda sem chave para esta categoria.</p>'}
     <label class="up" style="margin-top:10px"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>${m&&m.draw_url?'Enviar chave atualizada (PDF)':'+ Enviar chave (PDF)'}</b><small>Os jogos da ${CLUB} são lidos do PDF</small></label><div id="um"></div>
-    <a class="btn g" href="#editar/novo/${encodeURIComponent(cat)}">+ Adicionar jogo à mão</a>`});
+    <a class="btn g" href="#editar/novo/${encodeURIComponent(cat)}">+ Adicionar jogo à mão</a>
+    ${b?`<div class="sect">Chave</div>${bracketHtml(b, cat+(drawName(b)?' · '+drawName(b):''), {sub:b.entries+' clubes'})}`:''}`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], cat);
 }
 function viewConferir(){
@@ -600,11 +603,8 @@ function viewConferir(){
   const todo=gs.map((g,i)=>({g,i})).filter(x=>x.g.date&&!x.g.result);
   frame({tab:'cad', back:'#cad/chaves', sub:file.name, title:'Conferir chave', body:`
     <label class="lb" style="margin-top:0">Categoria desta chave</label><select class="field" id="cat"><option value="">Escolha…</option>${cats.map(c=>`<option ${c===S.pending.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
-    <p class="hint">${esc(res.title.split(' · ').slice(-1)[0]||'')} · ${res.entries} clubes</p>
-    ${res.club?`<div class="kline">${coopLine(gs)}</div>`:`<div class="msg err">Não achei a ${CLUB} nesta chave. Dá para publicar só a chave.</div>`}
-    ${todo.map(({g,i})=>{ const old=S.games.find(x=>x.cat===S.pending.cat&&x.round_no===g.round_no);
-      return `<label class="lb">Local do jogo de ${ddmm(g.date)} (${esc(g.round)})${g.venue?' <span style="font-weight:400">· na chave: '+esc(g.venue)+'</span>':''}</label><input class="field" data-pl="${i}" value="${esc(old&&old.place||oppPlace(g))}" placeholder="Ex.: Cooper, CAP">`; }).join('')}
-    ${bracketHtml(res)}
+    ${res.club?'':`<div class="msg err">Não achei a ${CLUB} nesta chave. Dá para publicar só a chave.</div>`}
+    ${bracketHtml(res, drawName(res)||'Chave', {open:true})}
     <button class="btn" id="pub">Confirmar e publicar</button><label class="btn g"><input type="file" id="pdf" accept="application/pdf,.pdf" style="display:none">Trocar PDF</label><div id="um"></div>`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], $('#cat').value||null);
   $('#cat').onchange=()=>{ S.pending.cat=$('#cat').value; };
