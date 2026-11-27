@@ -2,532 +2,636 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Interclubes</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%231e3d46'/%3E%3Ccircle cx='90' cy='90' r='46' fill='none' stroke='%23fff' stroke-width='9'/%3E%3Cpath d='M58 58c18 18 18 46 0 64M122 58c-18 18-18 46 0 64' fill='none' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='136' cy='136' r='16' fill='%234abf33'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A66BF">
+<title>Interclubes · Cooper Tênis</title>
+<link rel="icon" href="icone.png">
+<link rel="apple-touch-icon" href="icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f2f7fa;--paper:#fff;--ink:#2a2c32;--mute:#707585;--line:#e6e9ee;--teal:#1e3d46;--soft:#f1f0ed;--green:#4abf33;--win:#2f8a1f;--red:#bd3b2a;--yellow:#f2b705}
+:root{color-scheme:light;--bg:#F5F5F5;--ink:#1D2228;--mute:#6B7079;--line:#e6e9ee;--blue:#2A66BF;--sky:#1399D7;--skybg:#E3F2FB;--skyink:#0B5E8E;--mag:#901D78;--org:#F47009;--teal:#248C95;--gray:#8A9099;--graphite:#3B4048}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif}
-.app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 40px -20px rgba(30,61,70,.4)}
-.bar{background:var(--teal);color:#fff;padding:16px 16px 14px 20px;position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center}
-.bar .t{flex:1}
-.bar small{display:block;font-size:13px;opacity:.78}
-.bar h1{margin:2px 0 0;font-size:20px;line-height:1.25;font-weight:700}
-.icon{background:none;border:0;color:#fff;font:inherit;font-size:22px;min-width:44px;min-height:44px;border-radius:12px;cursor:pointer}
-.tsw{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:99px;padding:0 12px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
-main{flex:1;padding:18px 20px 120px}
-.field{width:100%;border:1.5px solid var(--mute);border-radius:14px;padding:12px 14px;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff}
-textarea.field{min-height:140px;font-size:14px}
-label.lb{display:block;font-size:13px;font-weight:600;color:var(--mute);margin:14px 2px 4px}
-.hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
-.sec{font-size:13px;font-weight:600;color:var(--mute);margin:22px 2px 4px}
-.grp{display:flex;align-items:center;gap:10px;font:700 16px "Open Sans",sans-serif;color:var(--teal);margin:24px 2px 8px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
-.grp .n{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}
-.game{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;text-decoration:none}
-.box{background:var(--teal);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:15px;line-height:1.2}
-.box small{display:block;font-size:12px;font-weight:600;opacity:.85}
-.game .cat{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;font-weight:700}
-.game .n{display:block;font-weight:700;font-size:16px;line-height:1.3}
-.game .p{display:block;font-size:13px;color:var(--mute)}
-.cnt{font-size:13px;font-weight:700;color:var(--win);white-space:nowrap;text-align:right}
-.cnt small{display:block;color:var(--mute);font-weight:600;font-size:12px}
-.row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 2px;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:52px;text-decoration:none}
-.row .grow{flex:1}
-.row small,.sub{display:block;color:var(--mute);font-size:13px}
-.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--teal);color:#fff;font:700 15px "Open Sans",sans-serif;padding:13px;cursor:pointer;min-height:48px;margin-top:10px;text-decoration:none}
-.btn.ghost{background:none;color:var(--teal);border:1.5px solid var(--line)}
-.btn.danger{background:none;color:var(--red);border:1.5px solid var(--line)}
+html,body{margin:0;background:#e9ecef}
+body{color:var(--ink);font:15px/1.45 Roboto,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;position:relative;
+  background:linear-gradient(rgba(245,245,245,.92),rgba(245,245,245,.92)),url(espiral.png) center 58%/70% auto no-repeat fixed,var(--bg);box-shadow:0 0 40px -20px rgba(0,0,0,.35)}
+@media(min-width:481px){.app{background-attachment:scroll}}
+.bar{background:var(--blue);color:#fff;padding:14px 14px 16px 20px;position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;border-radius:0 0 22px 22px}
+.bar .t{flex:1}.bar small{display:block;font-size:13px;opacity:.82}
+.bar h1{margin:1px 0 0;font:700 21px/1.2 Poppins,sans-serif}
+.ib{background:none;border:0;color:#fff;font-size:26px;min-width:40px;min-height:44px;border-radius:12px;cursor:pointer;line-height:1;padding:0 6px}
+.ib.txt{font:600 13px Poppins,sans-serif;border:1.5px solid rgba(255,255,255,.5);min-height:34px;border-radius:99px;padding:0 12px}
+main{flex:1;padding:16px 16px 110px}
+nav.tabs{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;display:flex;justify-content:space-around;background:#fff;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font:500 12px Roboto,sans-serif;color:var(--mute);text-decoration:none;padding:4px 10px;border-radius:12px;min-width:64px}
+nav.tabs a.on{background:var(--blue);color:#fff;font-weight:700}
+nav.tabs svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.hint{font-size:13px;color:var(--mute);margin:8px 2px}
+.lb{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:14px 2px 5px}
+.field{width:100%;border:1.5px solid #d5dae1;border-radius:14px;padding:11px 13px;font-size:16px;background:#fff;min-height:46px}
+select.field{appearance:auto}
+.grp{display:flex;align-items:center;gap:8px;font:700 15px Poppins,sans-serif;margin:18px 4px 6px}
+.grp i{font-style:normal;margin-left:auto;font:600 13px Roboto,sans-serif;color:var(--mute)}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 15px Poppins,sans-serif;padding:12px;cursor:pointer;min-height:48px;margin-top:10px;text-decoration:none}
+.btn.g{background:#fff;color:var(--blue);border:1.5px solid #d6e2f3}
+.btn.del{background:none;color:var(--mag);min-height:40px;font-size:14px}
 .btn[disabled]{opacity:.5;cursor:default}
-.btns{display:flex;gap:8px}.btns .btn{flex:1}
-.next{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:6px}
-.next small{color:var(--mute);font-size:13px;display:block}
-.next .big{font-size:20px;font-weight:700;line-height:1.25;margin:4px 0}
-.kv{display:grid;grid-template-columns:72px 1fr;gap:4px 10px;font-size:14px;margin-top:8px}
-.kv b{color:var(--mute);font-weight:600}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:10px;padding:2px 10px;background:#fff;border:1px solid var(--line);white-space:nowrap}
-.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute)}
-.badge.sim::before{background:var(--green)}.badge.talvez::before{background:var(--yellow)}.badge.nao::before{background:var(--red)}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 0}
-.chips.x{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips.x .chip{flex:none}
-.chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:600 13px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:36px;text-decoration:none;display:inline-flex;align-items:center}
-.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-.seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin:14px 0}
-.seg button{flex:1;border:0;background:none;padding:8px 10px;border-radius:10px;font:13px "Open Sans",sans-serif;color:var(--mute);cursor:pointer;min-height:40px}
-.seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.vote button{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 4px;font:700 15px "Open Sans",sans-serif;cursor:pointer;min-height:52px;color:var(--ink)}
-.vote button.sim.on{background:var(--green);border-color:var(--green);color:#fff}
-.vote button.nao.on{background:var(--red);border-color:var(--red);color:#fff}
-.vote button.talvez.on{background:var(--yellow);border-color:var(--yellow);color:#2a2c32}
-.mini{display:flex;gap:4px}
-.mini button{border:1px solid var(--line);background:#fff;border-radius:10px;font:700 12px "Open Sans",sans-serif;min-width:40px;min-height:36px;cursor:pointer;color:var(--mute)}
-.mini button.sim.on{background:var(--green);color:#fff;border-color:var(--green)}
-.mini button.nao.on{background:var(--red);color:#fff;border-color:var(--red)}
-.mini button.talvez.on{background:var(--yellow);color:#2a2c32;border-color:var(--yellow)}
-.tally{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 4px;text-align:center}
-.tally div{background:var(--soft);border-radius:12px;padding:8px 4px;font-size:12px;color:var(--mute);font-weight:600}
-.tally b{display:block;font-size:22px;color:var(--ink)}
-.empty{color:var(--mute);text-align:center;padding:30px 10px}
-.msg{background:var(--soft);border-radius:14px;padding:12px 14px;font-size:14px;margin-top:12px}
-.msg.err{background:#fbeae7;color:var(--red)}
-.msg.ok{background:#eaf6e6;color:var(--win)}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--teal);color:#fff;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:9;box-shadow:0 6px 20px rgba(0,0,0,.2)}
-nav.tabs{position:fixed;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));z-index:3;padding:0 12px;pointer-events:none;display:flex;justify-content:center}
-nav.tabs .in{pointer-events:auto;display:flex;gap:2px;padding:6px;width:100%;max-width:436px;background:rgba(255,255,255,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:24px;box-shadow:0 10px 30px rgba(30,61,70,.16)}
-nav.tabs a{flex:1;padding:7px 2px 6px;border-radius:18px;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 12px "Open Sans",sans-serif;color:var(--mute);min-height:52px;text-decoration:none}
-nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs a.on{background:var(--teal);color:#fff}
-.hide{display:none!important}
-a{color:var(--teal)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0}
+.chip{white-space:nowrap;flex:none;border:1.5px solid #d6e2f3;background:#fff;border-radius:99px;padding:5px 13px;font:600 13px Poppins,sans-serif;color:var(--blue);cursor:pointer;min-height:36px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.chip.main{background:var(--sky);border-color:var(--sky);color:#fff}
+.chip.sec{background:var(--skybg);border-color:#bfe2f5;color:var(--skyink)}
+.tabs2{display:flex;gap:6px;margin:0 0 12px}
+.tabs2 a{flex:1;text-align:center;border-radius:12px;padding:8px 0;font:600 13px Poppins,sans-serif;background:#fff;color:var(--blue);border:1.5px solid #d6e2f3;text-decoration:none}
+.tabs2 a.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.seg2{display:flex;gap:6px}
+.seg2 button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 0;font:600 14px Poppins,sans-serif;cursor:pointer;min-height:44px}
+.seg2 button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.seg2 button.on.x{background:var(--mag);border-color:var(--mag)}
+.seg2 button.on.t{background:var(--gray);border-color:var(--gray)}
+/* cartão de jogo */
+.mc{display:block;border-radius:16px;margin:10px 0;overflow:hidden;background:#fff;color:inherit;text-decoration:none;box-shadow:0 8px 22px -10px rgba(29,34,40,.38),0 2px 6px rgba(29,34,40,.07)}
+.mh{display:flex;align-items:center;gap:6px;padding:10px 12px 0}
+.mcat{background:var(--skybg);color:var(--skyink);font:700 13px Poppins,sans-serif;border-radius:8px;padding:2px 10px}
+.mine{font:700 14px Poppins,sans-serif;color:var(--org);white-space:nowrap}
+.mpl{margin-left:auto;font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:10px 12px 12px;text-align:center}
+.tm{font:700 18px/1.15 Poppins,sans-serif}
+.vx{font-size:12px;font-weight:700;color:var(--mute);background:#F1F3F5;border-radius:99px;padding:4px 8px}
+.mnx{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:#F7F8FA;font-size:13px;padding:8px 12px;color:var(--mute)}
+.mnx .sp{margin-right:auto}
+.go{font-weight:700;font-size:18px;line-height:1;color:var(--mute)}
+.st{display:inline-flex;align-items:center;gap:4px;font:700 12px Roboto,sans-serif;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.st.ok{background:#E3F3F4;color:var(--teal)}.st.x{background:#F6E6F2;color:var(--mag)}.st.t{background:#EEF0F2;color:#5c6168}
+.st.pend{background:var(--mag);color:#fff}.st.none{background:#EEF0F2;color:var(--mute)}
+.st.win{background:var(--teal);color:#fff}.st.loss{background:#EEF0F2;color:var(--graphite)}
+/* listas */
+.item{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 4px;min-height:54px;cursor:pointer;color:inherit;text-decoration:none}
+.item .g{flex:1}.item small{display:block;color:var(--mute);font-size:13px}
+.card{background:#fff;border-radius:16px;padding:6px 14px;margin:8px 0;box-shadow:0 4px 14px -8px rgba(29,34,40,.3)}
+.card .item:last-child{border-bottom:0}
+.me{background:#fff;border-radius:16px;padding:12px 14px;margin:12px 0;box-shadow:0 4px 14px -8px rgba(29,34,40,.3)}
+.me .lb{margin-top:0}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.vote button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font:700 15px Poppins,sans-serif;cursor:pointer;min-height:48px}
+.vote button.on.sim{background:var(--teal);border-color:var(--teal);color:#fff}
+.vote button.on.talvez{background:var(--gray);border-color:var(--gray);color:#fff}
+.vote button.on.nao{background:var(--mag);border-color:var(--mag);color:#fff}
+.sub2{display:flex;align-items:center;gap:8px;font:700 14px Poppins,sans-serif;margin:16px 4px 4px}
+.sub2 i{font-style:normal;color:var(--mute);margin-left:auto;font-family:Roboto}
+.ic{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:var(--gray)}
+.ic.sim{background:var(--teal)}.ic.nao{background:var(--mag)}.ic.none{background:#c9ced6}
+.nm{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 4px;font-size:15px;color:inherit}
+.nm.adm{cursor:pointer}.nm small{color:var(--mute);font-size:12px;margin-left:6px}
+.pick{display:flex;gap:6px;padding:6px 0 10px}.pick button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 0;font:600 13px Poppins,sans-serif;cursor:pointer}
+details.acc{background:#fff;border-radius:14px;margin:8px 0;box-shadow:0 4px 12px -8px rgba(29,34,40,.3)}
+details.acc summary{list-style:none;display:flex;align-items:center;gap:8px;padding:13px 14px;cursor:pointer}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary b{font:700 16px Poppins,sans-serif}
+details.acc summary span{margin-left:auto;color:var(--mute);font-size:13px}
+details.acc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px 6px;transition:transform .15s}
+details.acc[open] summary::after{transform:rotate(-135deg);margin-bottom:-2px}
+.accb{padding:0 14px 10px}.accb .nm2{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.accb .nm2 small{color:var(--mute);margin-left:6px;font-size:12px}
+.ro{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 4px 12px -8px rgba(29,34,40,.3)}
+.ro>span:first-child{color:var(--mute);font-size:14px}.ro b{font-size:16px}
+.age{display:flex;gap:10px;align-items:center}.age .field{flex:1}.age b{white-space:nowrap;color:var(--blue)}
+.up{display:block;border:2px dashed #b9cbe8;border-radius:16px;text-align:center;padding:16px;background:#fff;cursor:pointer;margin-bottom:12px}
+.up b{color:var(--blue);font:700 15px Poppins,sans-serif;display:block}.up small{color:var(--mute);font-size:13px}
+.up input{display:none}
+.krow{display:flex;align-items:center;gap:8px;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:8px;box-shadow:0 4px 12px -8px rgba(29,34,40,.3);color:inherit;text-decoration:none}
+.krow .g{flex:1}.krow b{font:700 15px Poppins,sans-serif}.krow small{display:block;color:var(--mute);font-size:12px}
+.ck{width:24px;height:24px;border-radius:7px;border:1.5px solid #c9ced6;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none}
+.ck.on{background:var(--blue);border-color:var(--blue);color:#fff}.ck.done{background:#E3F3F4;border-color:#E3F3F4;color:var(--teal)}
+.rm{background:none;border:0;color:var(--mag);font-weight:700;font-size:16px;padding:6px 8px;cursor:pointer;border-radius:8px}
+.rm.armed{background:var(--mag);color:#fff;font-size:12px}
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:14px}
+.msg.err{background:#F6E6F2;color:var(--mag)}.msg.ok{background:#E3F3F4;color:#1b6b72}
+.empty{text-align:center;color:var(--mute);padding:28px 10px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;z-index:9;font-size:14px;max-width:90vw}
+.sec{font:700 14px Poppins,sans-serif;margin:22px 4px 6px;color:var(--ink)}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+/* login */
+.login{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#E3F2FB 0%,#F5F5F5 55%)}
+.lgtop{text-align:center;padding:56px 20px 20px}.lgtop img{width:150px;display:block;margin:0 auto 12px}
+.lgt{font:italic 800 34px Montserrat,sans-serif;letter-spacing:.5px;background:linear-gradient(90deg,#1399D7,#2A66BF 55%,#3F3F9A);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 6px;margin:0}
+.lgcard{background:#fff;margin:0 18px;border-radius:20px;padding:18px 16px 10px;box-shadow:0 10px 26px -12px rgba(29,34,40,.35)}
+.lgf{display:flex;align-items:center;gap:10px;border:1.5px solid #d5dae1;border-radius:14px;padding:0 12px;margin-bottom:10px;background:#fff}
+.lgf svg{width:19px;height:19px;fill:none;stroke:var(--sky);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.lgf input{flex:1;border:0;outline:0;font-size:16px;padding:13px 0;background:none}
+.lgf button{background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;padding:8px 4px}
+.lgl{display:block;width:100%;text-align:center;background:none;border:0;color:var(--blue);font-weight:600;font-size:14px;margin:12px 0 4px;cursor:pointer;padding:6px}
+.lgft{margin-top:auto;text-align:center;color:var(--mute);font-size:12px;padding:24px 0 18px}
 </style>
 </head>
 <body>
-<div class="app">
-  <header class="bar">
-    <button class="icon hide" id="back" aria-label="Voltar">‹</button>
-    <div class="t"><small id="bsub">Interclubes</small><h1 id="btitle">Carregando…</h1></div>
-    <button class="tsw hide" id="edsw">Trocar</button>
-    <a class="icon" id="admbtn" href="#admin" aria-label="Administração" title="Administração" style="display:flex;align-items:center;justify-content:center;text-decoration:none"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
-  </header>
-  <main id="main" tabindex="-1"></main>
-</div>
-<nav class="tabs"><div class="in">
-  <a href="#cal" data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Calendário</span></a>
-  <a href="#buscar" data-tab="buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Jogadoras</span></a>
-  <a href="#cats" data-tab="cats"><svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg><span>Categorias</span></a>
-</div></nav>
-
+<div class="app" id="app"><div class="empty" style="padding-top:40vh">Carregando…</div></div>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<script src="draw.js"></script>
 <script>
-{
-const $ = s => document.querySelector(s);
-const main = $('#main');
-const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const CFG = window.INTERCLUBES_CONFIG || {};
+const LOGIN_DOMAIN = 'interclubes.local';
+const CLUB = 'Cooper';
+const CLUB_RE = /coopercotia|cooper\b/i;
 const DEFAULT_CATS = ['PF2D','PF2','PF3','1F2D','1F2','2F2D','2F3D','2F3','3F2D','4F2D','4F3D'];
-const DOW = ['DOMINGO','SEGUNDA','TERÇA','QUARTA','QUINTA','SEXTA','SÁBADO'];
-const DOWs = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
-const ANS = {sim:'Vou', nao:'Não vou', talvez:'Talvez'};
-const LS = {get(k,d){try{const v=localStorage.getItem('ic_'+k);return v==null?d:JSON.parse(v)}catch{return d}}, set(k,v){try{localStorage.setItem('ic_'+k,JSON.stringify(v))}catch{}}};
-
-const cfg = window.INTERCLUBES_CONFIG || {};
-let sb = null;
-const S = {editions:[], eid:null, games:[], roster:[], cats:[], players:[], votes:[], admin:false, email:null, loaded:false, err:null};
-
-const today = () => { const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
-const dt = iso => { const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d); };
+const sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {auth:{persistSession:true,autoRefreshToken:true}});
+const S = {};
+const app = document.getElementById('app');
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const pad = n => String(n).padStart(2,'0');
+const isoToday = () => { const d=new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
+const dobj = iso => { const [y,m,d]=iso.split('-').map(Number); return new Date(y,m-1,d); };
 const ddmm = iso => iso ? iso.slice(8,10)+'/'+iso.slice(5,7) : '';
-const hfmt = t => !t ? '' : (t.endsWith(':00') ? String(+t.slice(0,2))+'h' : t+'h');
-const ed = () => S.editions.find(e=>e.id===S.eid);
-const pById = id => S.players.find(p=>p.id===id);
-const catPlayers = cat => S.roster.filter(r=>r.cat===cat).map(r=>pById(r.player_id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name,'pt'));
-const playerCats = pid => S.roster.filter(r=>r.player_id===pid).map(r=>r.cat);
-const gVotes = gid => S.votes.filter(v=>v.game_id===gid);
-const siteUrl = () => location.href.split('#')[0];
+const wdd = iso => WD[dobj(iso).getDay()]+' '+ddmm(iso);
+function ageOf(b){ if(!b) return null; const d=dobj(b), t=new Date(); let a=t.getFullYear()-d.getFullYear(); if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate())) a--; return a; }
+function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
+function errMsg(e){ const m=(e&&(e.message||e.error_description||e.msg))||String(e); if(/Invalid login credentials/i.test(m)) return 'Usuário ou senha não conferem'; if(/JWT|session/i.test(m)) return 'Sua sessão expirou. Entre de novo.'; return m; }
+async function run(fn, ok){ try{ await fn(); if(ok) toast(ok); return true; }catch(e){ console.error(e); toast(errMsg(e)); return false; } }
+async function copy(text){ try{ await navigator.clipboard.writeText(text); toast('Copiado. É só colar no WhatsApp.'); }catch{ prompt('Copie o texto:', text); } }
+function arm(btn, label, fn){ let armed=false; btn.onclick=()=>{ if(!armed){ armed=true; btn.dataset.old=btn.textContent; btn.textContent=label; btn.classList.add('armed'); setTimeout(()=>{ if(armed){armed=false; btn.textContent=btn.dataset.old; btn.classList.remove('armed');} },4000); return; } armed=false; fn(); }; }
 
-function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
-async function copy(text){
-  try { await navigator.clipboard.writeText(text); }
-  catch { const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy')}catch{} ta.remove(); }
-  toast('Copiado');
-}
-function bar(sub, title, back){
-  $('#bsub').textContent = sub; $('#btitle').textContent = title;
-  $('#back').classList.toggle('hide', !back);
-  $('#back').onclick = () => history.length>1 ? history.back() : (location.hash = back||'#cal');
-  $('#edsw').classList.toggle('hide', !!back || S.editions.length<2 && !S.admin);
-}
-function setTab(t){ document.querySelectorAll('nav.tabs a').forEach(a=>a.classList.toggle('on', a.dataset.tab===t)); }
+/* ===== dados ===== */
+const P = id => S.pmap[id];
+const E = () => S.edition;
+const catsOf = pid => S.roster.filter(r=>r.player_id===pid);
+const mainOf = pid => (catsOf(pid).find(r=>r.main)||{}).cat || null;
+const alsoOf = pid => catsOf(pid).filter(r=>!r.main).map(r=>r.cat).sort();
+const inCat = (cat) => S.roster.filter(r=>r.cat===cat).map(r=>P(r.player_id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
+const feePaid = pid => !!(S.fees.find(f=>f.player_id===pid)||{}).paid;
+const myCats = () => S.me ? catsOf(S.me).map(r=>r.cat) : [];
+const voteOf = (gid,pid) => (S.votes.find(v=>v.game_id===gid&&v.player_id===pid)||{}).answer || null;
 
-// ---------- dados ----------
 async function loadAll(){
-  const [e, p] = await Promise.all([
+  const [ed, pl] = await Promise.all([
     sb.from('editions').select('*').order('year',{ascending:false}),
-    S.admin ? sb.from('players').select('*') : sb.from('players_public').select('*'),
+    S.admin ? sb.from('players').select('*').order('name') : sb.from('players_public').select('*').order('name')
   ]);
-  if (e.error) throw e.error; if (p.error) throw p.error;
-  S.editions = e.data; S.players = p.data;
-  const saved = LS.get('eid');
-  S.eid = (S.editions.find(x=>x.id===saved)||S.editions[0]||{}).id || null;
+  if (ed.error) throw ed.error; if (pl.error) throw pl.error;
+  S.editions = ed.data;
+  S.players = pl.data.map(p=>({...p, age: p.birth_date!==undefined ? ageOf(p.birth_date) : p.age}));
+  S.pmap = Object.fromEntries(S.players.map(p=>[p.id,p]));
+  const want = localStorage.getItem('ic_ed');
+  S.edition = S.editions.find(e=>e.id===want) || S.editions[0] || null;
+  if (S.admin){ const a = await sb.from('accounts').select('*'); if(a.error) throw a.error; S.accounts=a.data; } else S.accounts=[];
   await loadEdition();
 }
 async function loadEdition(){
-  if (!S.eid){ S.games=[];S.roster=[];S.cats=[];S.votes=[]; return; }
-  const [g, r, c] = await Promise.all([
-    sb.from('games').select('*').eq('edition_id',S.eid).order('date').order('time'),
-    sb.from('roster').select('*').eq('edition_id',S.eid),
-    sb.from('categories').select('*').eq('edition_id',S.eid),
-  ]);
-  for (const x of [g,r,c]) if (x.error) throw x.error;
-  S.games=g.data; S.roster=r.data; S.cats=c.data;
-  const ids = S.games.map(x=>x.id);
-  S.votes = [];
-  for (let i=0;i<ids.length;i+=100){
-    const v = await sb.from('votes').select('*').in('game_id', ids.slice(i,i+100));
-    if (v.error) throw v.error; S.votes.push(...v.data);
-  }
+  S.roster=[];S.cmeta=[];S.games=[];S.votes=[];S.fees=[];
+  if (!S.edition) return;
+  const id=S.edition.id;
+  const [ro,ca,ga,fe] = await Promise.all([
+    sb.from('roster').select('*').eq('edition_id',id),
+    sb.from('categories').select('*').eq('edition_id',id),
+    sb.from('games').select('*').eq('edition_id',id).order('date').order('time'),
+    sb.from('fees').select('*').eq('edition_id',id)]);
+  for (const r of [ro,ca,ga,fe]) if (r.error) throw r.error;
+  S.roster=ro.data; S.cmeta=ca.data; S.games=ga.data; S.fees=fe.data;
+  const ids=S.games.map(g=>g.id);
+  for (let i=0;i<ids.length;i+=100){ const v=await sb.from('votes').select('*').in('game_id',ids.slice(i,i+100)); if(v.error) throw v.error; S.votes.push(...v.data); }
 }
-async function reloadVotes(gid){
-  const v = await sb.from('votes').select('*').eq('game_id',gid);
-  if (!v.error){ S.votes = S.votes.filter(x=>x.game_id!==gid).concat(v.data); }
+async function reloadVotes(gid){ const v=await sb.from('votes').select('*').eq('game_id',gid); if(v.error) throw v.error; S.votes=S.votes.filter(x=>x.game_id!==gid).concat(v.data); }
+
+/* ===== moldura ===== */
+const ICONS = {
+  cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  jog:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  cats:'<svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg>',
+  cad:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+function frame(o){
+  const tab=o.tab;
+  app.innerHTML = `<header class="bar">${o.back?`<button class="ib" id="bk" aria-label="Voltar">‹</button>`:''}<div class="t"><small>${esc(o.sub||'')}</small><h1>${esc(o.title)}</h1></div>${o.right||''}</header>
+  <main id="v">${o.body}</main>
+  <nav class="tabs">${[['cal','Calendário','#cal'],['jog','Jogadoras','#jogadoras'],['cats','Categorias','#cats'],['cad','Cadastro','#cad']].map(([k,l,h])=>`<a href="${h}" class="${k===tab?'on':''}">${ICONS[k]}${l}</a>`).join('')}</nav>`;
+  const bk=$('#bk'); if(bk) bk.onclick=()=>{ if(history.length>1) history.back(); else location.hash=o.back; };
+  window.scrollTo(0,0);
 }
-async function run(fn, okMsg){
-  try { await fn(); if (okMsg) toast(okMsg); return true; }
-  catch(e){ toast('Erro: '+(e.message||e)); return false; }
+const edName = () => S.edition ? S.edition.name : 'Interclubes';
+
+/* ===== cartão de jogo ===== */
+function pillFor(g, pid){
+  if (g.result){ const w=/^v/i.test(g.result), l=/^d/i.test(g.result); return `<span class="st ${w?'win':l?'loss':'t'}">${esc(g.result)}</span>`; }
+  if (!pid || !catsOf(pid).some(r=>r.cat===g.cat)) return '';
+  const v=voteOf(g.id,pid), me=pid===S.me;
+  if (v==='sim') return `<span class="st ok">✓ ${me?'Você vai':'Vai'}</span>`;
+  if (v==='talvez') return `<span class="st t">? Talvez</span>`;
+  if (v==='nao') return `<span class="st x">✕ ${me?'Você não vai':'Não vai'}</span>`;
+  return g.poll_open ? (me?`<span class="st pend">Responder</span>`:`<span class="st none">Sem resposta</span>`) : '';
+}
+function gameCard(g, o={}){
+  const mine = myCats().includes(g.cat);
+  const where = [o.date?wdd(g.date):'', g.time, g.place].filter(Boolean).join(' · ');
+  const next = g.next ? `Próximo: ${esc(g.next)}` : (g.round?esc(g.round):'');
+  return `<a class="mc" href="#jogo/${g.id}"><div class="mh"><span class="mcat">${esc(g.cat)}</span>${mine&&!o.nostar?'<span class="mine">★ Sua</span>':''}<span class="mpl">${esc(where)}</span></div>
+  <div class="vs"><span class="tm">${CLUB}</span><span class="vx">vs</span><span class="tm">${esc(g.opp||'?')}</span></div>
+  <div class="mnx"><span class="sp">${next}</span>${pillFor(g, o.pid||S.me)}${o.noarrow?'':'<span class="go">›</span>'}</div></a>`;
 }
 
-// ---------- telas ----------
-function gameCard(g, pid){
-  const d = dt(g.date), vs = gVotes(g.id), yes = vs.filter(v=>v.answer==='sim').length, tot = catPlayers(g.cat).length;
-  let right = `<span class="cnt">${yes}<small>de ${tot}</small></span>`;
-  if (pid){ const mv = vs.find(v=>v.player_id===pid); right = mv ? `<span class="badge ${mv.answer}">${ANS[mv.answer]}</span>` : `<span class="badge">Responder</span>`; }
-  return `<a class="game" href="#jogo/${g.id}"><span class="box">${esc(ddmm(g.date))}<small>${DOWs[d.getDay()]} ${esc(g.time||'')}</small></span>
-    <span><span class="cat">${esc(g.cat)}${g.round?' · '+esc(g.round):''}</span><span class="n">x ${esc(g.opp||'a definir')}</span><span class="p">${esc(g.place||'Local a definir')}${g.result?' · '+esc(g.result):''}</span></span>${right}</a>`;
+/* ===== login ===== */
+function viewLogin(msg){
+  app.innerHTML = `<div class="login"><div class="lgtop"><img src="logo.png" alt="Cooper Tênis"><h1 class="lgt">Interclubes</h1></div>
+  <form class="lgcard" id="lf" autocomplete="on">
+    <label class="lgf">${ICONS.cad}<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Usuário" required></label>
+    <label class="lgf"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Senha" required><button type="button" id="eye" aria-label="Mostrar senha">ver</button></label>
+    <div id="lm">${msg?`<div class="msg err">${esc(msg)}</div>`:''}</div>
+    <button class="btn" id="go">Entrar</button>
+    <button type="button" class="lgl" id="forgot">Esqueci minha senha</button>
+  </form><p class="lgft">O app lembra de você neste celular</p></div>`;
+  $('#eye').onclick=()=>{ const p=$('#pw'); p.type=p.type==='password'?'text':'password'; $('#eye').textContent=p.type==='password'?'ver':'ocultar'; };
+  $('#forgot').onclick=()=>{ $('#lm').innerHTML='<div class="msg ok">Peça para a administração do time criar uma senha provisória para você. No próximo login você escolhe uma nova.</div>'; };
+  $('#lf').onsubmit=async ev=>{ ev.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent='Entrando…';
+    let u=$('#u').value.trim(); const email = u.includes('@') ? u : norm(u)+'@'+LOGIN_DOMAIN;
+    const r = await sb.auth.signInWithPassword({email, password:$('#pw').value});
+    if (r.error){ b.disabled=false; b.textContent='Entrar'; $('#lm').innerHTML=`<div class="msg err">${esc(errMsg(r.error))}</div>`; return; }
+    boot(); };
 }
+function viewChangePw(){
+  app.innerHTML = `<div class="login"><div class="lgtop" style="padding-top:40px"><img src="logo.png" alt="Cooper Tênis" style="width:110px"><h1 class="lgt" style="font-size:26px">Nova senha</h1><p class="hint">Olá${S.me&&P(S.me)?', '+esc(P(S.me).name.split(' ')[0]):''}! Troque a senha provisória por uma só sua.</p></div>
+  <form class="lgcard" id="cf"><label class="lb" for="p1">Nova senha (mínimo 6 caracteres)</label><input class="field" id="p1" type="password" autocomplete="new-password" minlength="6" required>
+  <label class="lb" for="p2">Repita a senha</label><input class="field" id="p2" type="password" autocomplete="new-password" minlength="6" required>
+  <div id="cm"></div><button class="btn">Salvar e entrar</button></form><p class="lgft"><button class="lgl" id="out" style="margin:0">Sair</button></p></div>`;
+  $('#out').onclick=logout;
+  $('#cf').onsubmit=async ev=>{ ev.preventDefault(); const a=$('#p1').value,b=$('#p2').value;
+    if(a!==b){ $('#cm').innerHTML='<div class="msg err">As senhas não são iguais</div>'; return; }
+    const r=await sb.auth.updateUser({password:a}); if(r.error){ $('#cm').innerHTML=`<div class="msg err">${esc(errMsg(r.error))}</div>`; return; }
+    const r2=await sb.rpc('password_changed'); if(r2.error){ $('#cm').innerHTML=`<div class="msg err">${esc(errMsg(r2.error))}</div>`; return; }
+    S.acct.must_change=false; toast('Senha trocada'); start(); };
+}
+async function logout(){ await sb.auth.signOut(); location.hash=''; location.reload(); }
 
+/* ===== 2 · calendário ===== */
 function viewCal(){
-  setTab('cal'); const e = ed();
-  bar(e ? 'Clube: '+e.club : 'Interclubes', e ? e.name : 'Interclubes');
-  if (!e){ main.innerHTML = `<p class="empty">Nenhuma edição cadastrada ainda.</p>${S.admin?'<a class="btn" href="#admin">Criar edição</a>':''}`; return; }
-  const when = LS.get('when','prox'), t = today();
-  const cat = LS.get('catf','');
-  let gs = S.games.filter(g => when==='prox' ? g.date>=t : g.date<t);
-  if (cat) gs = gs.filter(g=>g.cat===cat);
-  if (when!=='prox') gs = gs.slice().reverse();
-  const next = S.games.find(g=>g.date>=t);
-  let h = '';
-  if (next && when==='prox' && !cat){
-    const d=dt(next.date);
-    h += `<a href="#jogo/${next.id}" style="text-decoration:none;color:inherit"><div class="next"><small>Próximo jogo</small><div class="big">${esc(next.cat)} x ${esc(next.opp||'a definir')}</div><small>${DOWs[d.getDay()]} ${esc(ddmm(next.date))} às ${esc(next.time||'?')} · ${esc(next.place||'local a definir')}</small></div></a>`;
-  }
-  h += `<div class="seg"><button data-w="prox" class="${when==='prox'?'on':''}">Próximos</button><button data-w="ant" class="${when!=='prox'?'on':''}">Anteriores</button></div>`;
-  h += `<div class="chips x"><button class="chip ${!cat?'on':''}" data-c="">Todas</button>${e.cats.map(c=>`<button class="chip ${cat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
-  if (!gs.length) h += `<p class="empty">${when==='prox'?'Nenhum jogo marcado.':'Nenhum jogo anterior.'}</p>`;
-  let last='';
-  for (const g of gs){
-    if (g.date!==last){ const d=dt(g.date); h += `<div class="grp">${DOW[d.getDay()].charAt(0)+DOW[d.getDay()].slice(1).toLowerCase()} ${esc(ddmm(g.date))}</div>`; last=g.date; }
-    h += gameCard(g);
-  }
-  if (S.admin){
-    h += `<a class="btn" href="#novo">+ Novo jogo</a><button class="btn ghost" id="wa">Copiar calendário para o WhatsApp</button>`;
-  }
-  main.innerHTML = h;
-  main.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{LS.set('when',b.dataset.w);viewCal()});
-  main.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{LS.set('catf',b.dataset.c);viewCal()});
-  const wa=$('#wa'); if (wa) wa.onclick=()=>copy(waCalendar());
+  const only = localStorage.getItem('ic_only')==='1' && myCats().length;
+  const today=isoToday(), tm=new Date(); tm.setDate(tm.getDate()+1); const tomorrow=tm.getFullYear()+'-'+pad(tm.getMonth()+1)+'-'+pad(tm.getDate());
+  const past = location.hash==='#cal/anteriores';
+  let gs = S.games.filter(g=> past ? g.date<today : g.date>=today);
+  if (only) gs = gs.filter(g=>myCats().includes(g.cat));
+  if (past) gs = gs.slice().reverse();
+  const by={}; gs.forEach(g=>(by[g.date]=by[g.date]||[]).push(g));
+  const lab = d => d===today?'Hoje · '+wdd(d):d===tomorrow?'Amanhã · '+wdd(d):wdd(d);
+  const first = S.me&&P(S.me) ? P(S.me).name.split(' ')[0] : '';
+  frame({tab:'cal', sub: first?`Olá, ${first}`:'Cooper Tênis', title: edName(), right:`<button class="ib txt" id="out">Sair</button>`,
+    body: `${myCats().length?`<div class="chips"><button class="chip ${only?'':'on'}" data-f="0">Todos</button><button class="chip ${only?'on':''}" data-f="1">Só minhas categorias</button></div>`:''}
+    ${past?'<div class="grp">Jogos anteriores</div>':''}
+    ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">${past?'Nenhum jogo anterior.':'Nenhum jogo marcado por enquanto.'}${S.admin&&!past?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
+    <a class="btn g" href="${past?'#cal':'#cal/anteriores'}">${past?'Ver próximos jogos':'Ver jogos anteriores'}</a>`});
+  $$('[data-f]').forEach(b=>b.onclick=()=>{ localStorage.setItem('ic_only',b.dataset.f); viewCal(); });
+  $('#out').onclick=logout;
 }
 
-function waCalendar(){
-  const t = today(); const gs = S.games.filter(g=>g.date>=t);
-  let out=[], day='', time='';
-  for (const g of gs){
-    if (g.date!==day){ const d=dt(g.date); out.push((out.length?'\n':'')+`📅 ${DOW[d.getDay()]} ${ddmm(g.date)} - ${hfmt(g.time)}`); day=g.date; time=g.time; out.push(''); }
-    else if (g.time!==time){ out.push(hfmt(g.time)); out.push(''); time=g.time; }
-    out.push(`=> ${g.cat} - ${g.opp||'?'}`, `Local: ${g.place||'?'}`, `Próx: ${g.next||'???'}`, '');
-  }
-  return out.join('\n').trim() || 'Nenhum jogo marcado.';
+/* ===== 3 · jogo e enquete ===== */
+function waText(g){
+  const L = inCat(g.cat), grp = a => L.filter(p=>voteOf(g.id,p.id)===a).map(p=>p.name);
+  const none = L.filter(p=>!voteOf(g.id,p.id)).map(p=>p.name);
+  return `*${g.cat}* · ${wdd(g.date)}${g.time?' · '+g.time:''}${g.place?' · '+g.place:''}\n${CLUB} x ${g.opp||'?'}\n\n✅ Vão (${grp('sim').length}): ${grp('sim').join(', ')||'-'}\n❔ Talvez: ${grp('talvez').join(', ')||'-'}\n❌ Não vão: ${grp('nao').join(', ')||'-'}\n⏳ Sem resposta: ${none.join(', ')||'-'}`;
 }
-function waPoll(g){
-  const d=dt(g.date);
-  return `🎾 ${g.cat} x ${g.opp||'?'}\n📅 ${DOW[d.getDay()].charAt(0)+DOW[d.getDay()].slice(1).toLowerCase()} ${ddmm(g.date)} às ${g.time||'?'}\n📍 ${g.place||'?'}\n\nConfirme se você pode jogar:\n${siteUrl()}#jogo/${g.id}`;
-}
-function waList(g){
-  const ps = catPlayers(g.cat), vs = gVotes(g.id);
-  const by = a => ps.filter(p=>vs.find(v=>v.player_id===p.id&&v.answer===a)).map(p=>'• '+p.name).join('\n') || '—';
-  const none = ps.filter(p=>!vs.find(v=>v.player_id===p.id)).map(p=>'• '+p.name).join('\n') || '—';
-  return `${g.cat} x ${g.opp||'?'} (${ddmm(g.date)} ${g.time||''})\n\n✅ Vão:\n${by('sim')}\n\n🤔 Talvez:\n${by('talvez')}\n\n❌ Não vão:\n${by('nao')}\n\n⏳ Sem resposta:\n${none}`;
-}
-
 function viewGame(id){
-  setTab('cal'); const g = S.games.find(x=>x.id===id);
-  if (!g){ bar('Jogo','Não encontrado',true); main.innerHTML='<p class="empty">Jogo não encontrado. Ele pode ser de outra edição.</p>'; return; }
-  const d = dt(g.date), ps = catPlayers(g.cat), vs = gVotes(g.id);
-  bar(g.cat, 'x '+(g.opp||'a definir'), '#cal');
-  const c = a => vs.filter(v=>v.answer===a).length;
-  let h = `<div class="next"><small>${DOW[d.getDay()].charAt(0)+DOW[d.getDay()].slice(1).toLowerCase()}</small><div class="big">${esc(ddmm(g.date))} às ${esc(g.time||'?')}</div>
-    <div class="kv"><b>Local</b><span>${esc(g.place||'a definir')}</span><b>Próximo</b><span>${esc(g.next||'???')}</span>${g.round?`<b>Rodada</b><span>${esc(g.round)}</span>`:''}${g.result?`<b>Placar</b><span>${esc(g.result)}</span>`:''}${g.notes?`<b>Obs.</b><span>${esc(g.notes)}</span>`:''}</div></div>`;
-  h += `<div class="tally"><div><b>${c('sim')}</b>Vão</div><div><b>${c('talvez')}</b>Talvez</div><div><b>${c('nao')}</b>Não vão</div><div><b>${ps.length-vs.length}</b>Faltam</div></div>`;
-
-  // votação da jogadora
-  const me = LS.get('me', null);
-  const meIn = me && ps.find(p=>p.id===me.id);
-  if (!g.poll_open) h += `<div class="msg">A enquete deste jogo está fechada.</div>`;
-  else {
-    h += `<div class="sec">Você pode jogar?</div>`;
-    h += `<select class="field" id="who"><option value="">Escolha seu nome</option>${ps.map(p=>`<option value="${esc(p.id)}" ${meIn&&me.id===p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
-    h += `<div id="regw" class="${meIn&&me.reg?'hide':''}"><label class="lb" for="reg">Seu Registro FPT (só na primeira vez)</label><input class="field" id="reg" inputmode="numeric" autocomplete="off" value="${meIn&&me.reg?esc(me.reg):''}"></div>`;
-    const mv = meIn && vs.find(v=>v.player_id===me.id);
-    h += `<div class="vote">${['sim','talvez','nao'].map(a=>`<button class="${a} ${mv&&mv.answer===a?'on':''}" data-a="${a}">${ANS[a]}</button>`).join('')}</div><div id="vmsg"></div>`;
-  }
-
-  // lista
-  h += `<div class="grp">Jogadoras da ${esc(g.cat)}<span class="n">${ps.length}</span></div>`;
-  if (!ps.length) h += `<p class="hint">Nenhuma jogadora cadastrada nesta categoria.${S.admin?` <a href="#cat/${encodeURIComponent(g.cat)}">Cadastrar</a>`:''}</p>`;
-  const order = {sim:0,talvez:1,nao:2};
-  const sorted = ps.slice().sort((a,b)=>{const va=vs.find(v=>v.player_id===a.id),vb=vs.find(v=>v.player_id===b.id);return (va?order[va.answer]:3)-(vb?order[vb.answer]:3)||a.name.localeCompare(b.name,'pt')});
-  for (const p of sorted){
-    const v = vs.find(x=>x.player_id===p.id);
-    h += `<div class="row" style="cursor:default"><span class="grow">${esc(p.name)}<small>${esc(p.cls||'')}</small></span>`;
-    if (S.admin) h += `<span class="mini" data-p="${esc(p.id)}">${['sim','talvez','nao'].map(a=>`<button class="${a} ${v&&v.answer===a?'on':''}" data-a="${a}" title="${ANS[a]}">${a==='sim'?'Vou':a==='nao'?'Não':'?'}</button>`).join('')}</span>`;
-    else h += v ? `<span class="badge ${v.answer}">${ANS[v.answer]}</span>` : `<span class="badge">Sem resposta</span>`;
-    h += `</div>`;
-  }
+  const g = S.games.find(x=>x.id===id); if(!g){ frame({tab:'cal',title:'Jogo',back:'#cal',body:'<div class="empty">Jogo não encontrado.</div>'}); return; }
+  const L = inCat(g.cat); const amIn = S.me && L.some(p=>p.id===S.me); const my = S.me?voteOf(g.id,S.me):null;
+  const block = (a, title, ic, sym) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a);
+    return `<div class="sub2"><span class="ic ${ic}">${sym}</span>${title}<i>${ps.length}</i></div><div class="card">${ps.map(p=>`<button class="nm ${S.admin?'adm':''}" data-p="${p.id}">${esc(p.name)}${mainOf(p.id)===g.cat?'':'<small>também joga</small>'}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<div class="hint">Ninguém</div>'}</div>`; };
+  frame({tab:'cal', back:'#cal', sub:`${g.round?g.round+' · ':''}${wdd(g.date)}`, title:'Jogadoras disponíveis',
+    body: gameCard(g,{nostar:true,noarrow:true}).replace('<a class="mc" href="#jogo/'+g.id+'">','<div class="mc">').replace(/<\/a>$/,'</div>') +
+    (amIn ? (g.poll_open ? `<div class="me"><div class="lb">Você pode jogar?</div><div class="vote">${[['sim','Vou'],['talvez','Talvez'],['nao','Não vou']].map(([a,l])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${l}</button>`).join('')}</div></div>` : `<div class="msg ok">A enquete deste jogo está fechada.${my?' Sua resposta: '+({sim:'vou',talvez:'talvez',nao:'não vou'}[my])+'.':''}</div>`) : '') +
+    (S.admin?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
+    block('sim','Vão','sim','✓') + block('talvez','Talvez','t','?') + block('nao','Não vão','nao','✕') + block('none','Sem resposta','none','·') +
+    (S.admin?`<button class="btn" id="wa">Copiar lista para o WhatsApp</button>
+      <div class="row2"><button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button><a class="btn g" href="#editar/${g.id}">Editar jogo</a></div>`:'')});
+  $$('[data-v]').forEach(b=>b.onclick=()=>run(async()=>{ const a = my===b.dataset.v ? '' : b.dataset.v; const r=await sb.rpc('vote',{p_game:g.id,p_answer:a}); if(r.error) throw r.error; await reloadVotes(g.id); viewGame(id); }, 'Resposta salva'));
   if (S.admin){
-    h += `<div class="sec">Administração</div>
-      <button class="btn" id="cpoll">Copiar convite da enquete (WhatsApp)</button>
-      <button class="btn ghost" id="clist">Copiar lista de confirmadas</button>
-      <div class="btns"><a class="btn ghost" href="#editar/${g.id}">Editar jogo</a><button class="btn ghost" id="tpoll">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button></div>`;
-  } else {
-    h += `<button class="btn ghost" id="cpoll">Copiar link deste jogo</button>`;
+    $('#wa').onclick=()=>copy(waText(g));
+    $('#tp').onclick=()=>run(async()=>{ const r=await sb.from('games').update({poll_open:!g.poll_open}).eq('id',g.id); if(r.error) throw r.error; g.poll_open=!g.poll_open; viewGame(id); });
+    $$('.nm.adm').forEach(b=>b.onclick=()=>{ $$('.pickslot').forEach(x=>x.innerHTML=''); const pid=b.dataset.p, cur=voteOf(g.id,pid);
+      const slot=$('#pk-'+pid); slot.innerHTML=`<div class="pick">${[['sim','Vai'],['talvez','Talvez'],['nao','Não vai'],['','Limpar']].map(([a,l])=>`<button data-a="${a}" ${cur===a?'style="border-color:var(--blue);color:var(--blue)"':''}>${l}</button>`).join('')}</div>`;
+      slot.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>run(async()=>{ const a=x.dataset.a;
+        const r = a ? await sb.from('votes').upsert({game_id:g.id,player_id:pid,answer:a,updated_at:new Date().toISOString()}) : await sb.from('votes').delete().match({game_id:g.id,player_id:pid});
+        if(r.error) throw r.error; await reloadVotes(g.id); viewGame(id); },'Marcado')); });
   }
-  main.innerHTML = h;
-
-  const who=$('#who');
-  if (who) who.onchange=()=>{ const m=LS.get('me',null); const keep = m&&m.id===who.value&&m.reg; $('#regw').classList.toggle('hide',!!keep); if(!keep) $('#reg').value=''; };
-  main.querySelectorAll('.vote button').forEach(b=>b.onclick=async()=>{
-    const pid=who.value, reg=($('#reg').value||'').trim() || (LS.get('me',{})||{}).reg || '';
-    const vm=$('#vmsg');
-    if (!pid){ vm.innerHTML='<div class="msg err">Escolha seu nome na lista.</div>'; return; }
-    if (!reg){ $('#regw').classList.remove('hide'); vm.innerHTML='<div class="msg err">Informe seu Registro FPT.</div>'; return; }
-    b.disabled=true;
-    const r = await sb.rpc('cast_vote',{p_game:g.id,p_player:pid,p_reg:reg,p_answer:b.dataset.a});
-    b.disabled=false;
-    if (r.error){ vm.innerHTML=`<div class="msg err">${esc(r.error.message)}</div>`; if(/Registro/.test(r.error.message)){LS.set('me',{id:pid});$('#regw').classList.remove('hide');} return; }
-    LS.set('me',{id:pid,reg}); await reloadVotes(g.id); viewGame(id); toast('Resposta registrada');
-  });
-  main.querySelectorAll('.mini button').forEach(b=>b.onclick=async()=>{
-    const pid=b.parentElement.dataset.p, a=b.dataset.a, cur=gVotes(g.id).find(v=>v.player_id===pid);
-    await run(async()=>{
-      const r = cur&&cur.answer===a ? await sb.from('votes').delete().match({game_id:g.id,player_id:pid}) : await sb.from('votes').upsert({game_id:g.id,player_id:pid,answer:a,updated_at:new Date().toISOString()});
-      if (r.error) throw r.error; await reloadVotes(g.id); viewGame(id);
-    });
-  });
-  const cp=$('#cpoll'); if(cp) cp.onclick=()=>copy(S.admin?waPoll(g):siteUrl()+'#jogo/'+g.id);
-  const cl=$('#clist'); if(cl) cl.onclick=()=>copy(waList(g));
-  const tp=$('#tpoll'); if(tp) tp.onclick=()=>run(async()=>{const r=await sb.from('games').update({poll_open:!g.poll_open}).eq('id',g.id); if(r.error) throw r.error; g.poll_open=!g.poll_open; viewGame(id);});
 }
 
-function viewEdit(id){
-  setTab('cal'); if (!S.admin){ location.hash='#admin'; return; }
-  const g = id ? S.games.find(x=>x.id===id) : {cat:'',date:today(),time:'14:00',place:'',opp:'',next:'',round:'',result:'',notes:'',poll_open:true};
-  if (!g){ main.innerHTML='<p class="empty">Jogo não encontrado.</p>'; return; }
-  bar(ed().name, id?'Editar jogo':'Novo jogo', id?'#jogo/'+id:'#cal');
-  const f=(k,l,type='text',ph='')=>`<label class="lb" for="f_${k}">${l}</label><input class="field" id="f_${k}" type="${type}" value="${esc(g[k]||'')}" placeholder="${esc(ph)}">`;
-  main.innerHTML = `<form id="gf">
-    <label class="lb" for="f_cat">Categoria</label><select class="field" id="f_cat">${ed().cats.map(c=>`<option ${g.cat===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
-    <div class="btns"><div style="flex:1">${f('date','Data','date')}</div><div style="flex:1">${f('time','Hora','time')}</div></div>
-    ${f('opp','Adversário','text','ex. CAP-B')}${f('place','Local','text','ex. Cooper')}${f('next','Próximo jogo','text','ex. 21/11 - NCC-B x CCP, ou FINAL')}
-    ${f('round','Rodada (opcional)','text','ex. Quartas')}${f('result','Placar (opcional)','text','ex. 2x0')}${f('notes','Observações (opcional)')}
-    <button class="btn" type="submit">Salvar</button>
-    ${id?'<button class="btn danger" type="button" id="del">Excluir jogo</button>':''}
-  </form>`;
-  $('#gf').onsubmit = async ev => {
-    ev.preventDefault();
-    const v = k => $('#f_'+k).value.trim();
-    const row = {edition_id:S.eid, cat:v('cat'), date:v('date'), time:v('time'), opp:v('opp'), place:v('place'), next:v('next'), round:v('round'), result:v('result'), notes:v('notes')};
-    if (!row.date){ toast('Informe a data'); return; }
-    let newId=id;
-    const ok = await run(async()=>{
-      if (id){ const r=await sb.from('games').update(row).eq('id',id); if(r.error) throw r.error; }
-      else { const r=await sb.from('games').insert(row).select().single(); if(r.error) throw r.error; newId=r.data.id; }
-      await loadEdition();
-    },'Jogo salvo');
-    if (ok) location.hash='#jogo/'+newId;
-  };
-  const del=$('#del'); if(del){ let armed=false; del.onclick=async()=>{ if(!armed){armed=true;del.textContent='Toque de novo para excluir';return;} if(await run(async()=>{const r=await sb.from('games').delete().eq('id',id); if(r.error) throw r.error; await loadEdition();},'Jogo excluído')) location.hash='#cal'; }; }
+/* ===== editar jogo (admin) ===== */
+function viewEditGame(id, cat){
+  if(!S.admin) return route('#cal');
+  const g = id ? S.games.find(x=>x.id===id) : {cat:cat||(E()&&E().cats[0])||'', date:isoToday(), time:'', place:'', opp:'', next:'', round:'', result:'', poll_open:true};
+  if(!g) return route('#cal');
+  frame({tab:'cad', back:id?'#jogo/'+id:'#cad/chaves', sub:id?g.cat:'Jogo à mão', title:id?'Editar jogo':'Novo jogo', body:`
+    <label class="lb">Categoria</label><select class="field" id="c">${(E()?E().cats:[]).map(c=>`<option ${c===g.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    <div class="row2"><div><label class="lb">Data</label><input class="field" id="d" type="date" value="${esc(g.date)}"></div><div><label class="lb">Horário</label><input class="field" id="h" type="time" value="${esc(g.time)}"></div></div>
+    <label class="lb">Adversário</label><input class="field" id="o" value="${esc(g.opp)}" placeholder="Ex.: CAP-B">
+    <label class="lb">Local</label><input class="field" id="l" value="${esc(g.place)}" placeholder="Ex.: Cooper, CAP">
+    <label class="lb">Rodada</label><input class="field" id="r" value="${esc(g.round)}" placeholder="Ex.: Quartas">
+    <label class="lb">Próximo</label><input class="field" id="n" value="${esc(g.next)}" placeholder="Ex.: 21/11 · NCC-B ou CCP">
+    <label class="lb">Resultado</label><input class="field" id="res" value="${esc(g.result)}" placeholder="Ex.: Vitória 2x0, Derrota 0x2">
+    ${g.venue?`<p class="hint">Código de local na chave: ${esc(g.venue)}</p>`:''}
+    <button class="btn" id="sv">Salvar</button>${id?'<button class="btn del" id="dl">Excluir jogo</button>':''}`});
+  $('#sv').onclick=async()=>{ const row={edition_id:E().id,cat:$('#c').value,date:$('#d').value,time:$('#h').value,opp:$('#o').value.trim(),place:$('#l').value.trim(),round:$('#r').value.trim(),next:$('#n').value.trim(),result:$('#res').value.trim()};
+    if(!row.date) return toast('Informe a data'); let nid=id;
+    if(await run(async()=>{ if(id){ const r=await sb.from('games').update(row).eq('id',id); if(r.error) throw r.error; } else { const r=await sb.from('games').insert(row).select().single(); if(r.error) throw r.error; nid=r.data.id; } await loadEdition(); },'Salvo')) location.hash='#jogo/'+nid; };
+  const dl=$('#dl'); if(dl) arm(dl,'Toque de novo para excluir',()=>run(async()=>{ const r=await sb.from('games').delete().eq('id',id); if(r.error) throw r.error; await loadEdition(); location.hash='#cal'; },'Jogo excluído'));
 }
 
+/* ===== 4 · buscar jogadora ===== */
 function viewSearch(){
-  setTab('buscar'); const e=ed(); bar(e?e.name:'Interclubes','Jogadoras');
-  const q = LS.get('q','');
-  main.innerHTML = `<input class="field" id="q" type="search" placeholder="Digite um nome" value="${esc(q)}" autocomplete="off"><p class="hint">Mostra as categorias e os jogos de cada jogadora nesta edição.</p><div id="res"></div>${S.admin?'<a class="btn ghost" href="#nova-jogadora">+ Cadastrar jogadora</a>':''}`;
-  const draw=()=>{
-    const qq=norm($('#q').value); LS.set('q',$('#q').value);
-    const inEd = new Set(S.roster.map(r=>r.player_id));
-    let ps = S.players.filter(p=>!qq || norm(p.name).includes(qq));
-    if (!qq) ps = ps.filter(p=>inEd.has(p.id));
-    ps.sort((a,b)=>a.name.localeCompare(b.name,'pt'));
-    $('#res').innerHTML = ps.length ? ps.map(p=>`<a class="row" href="#jog/${p.id}"><span class="grow">${esc(p.name)}<small>${esc(p.cls||'')} · ${esc(playerCats(p.id).join(', ')||'sem categoria nesta edição')}</small></span>›</a>`).join('') : '<p class="empty">Ninguém encontrado.</p>';
-  };
+  const q = sessionStorage.getItem('ic_q')||'';
+  frame({tab:'jog', sub:edName(), title:'Jogadoras', body:`<input class="field" id="q" type="search" placeholder="Buscar pelo nome" value="${esc(q)}" autocomplete="off"><div id="res"></div>`});
+  const draw=()=>{ const t=norm($('#q').value); sessionStorage.setItem('ic_q',$('#q').value);
+    const list=S.players.filter(p=>!t||norm(p.name).includes(t)).filter(p=>t||catsOf(p.id).length);
+    $('#res').innerHTML = `<div class="card">${list.map(p=>{ const m=mainOf(p.id), a=alsoOf(p.id);
+      return `<a class="item" href="#jog/${p.id}"><span class="g">${esc(p.name)}<small>${[m,...a].filter(Boolean).join(' · ')||'Sem categoria nesta edição'}</small></span><span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrado.</div>'}</div>`; };
   $('#q').oninput=draw; draw();
 }
-
-function viewPlayer(pid){
-  setTab('buscar'); const p=pById(pid);
-  if (!p){ bar('Jogadora','Não encontrada',true); main.innerHTML='<p class="empty">Jogadora não encontrada.</p>'; return; }
-  bar(p.cls ? 'Classe '+p.cls : 'Jogadora', p.name, '#buscar');
-  const cats = playerCats(pid), t=today();
-  const gs = S.games.filter(g=>cats.includes(g.cat));
-  const up = gs.filter(g=>g.date>=t), past = gs.filter(g=>g.date<t).reverse();
-  let h = `<div class="sec">Categorias nesta edição</div><div class="chips">${cats.length?cats.map(c=>`<a class="chip" href="#cat/${encodeURIComponent(c)}">${esc(c)}</a>`).join(''):'<span class="hint">Nenhuma</span>'}</div>`;
-  h += `<div class="grp">Jogos que pode jogar<span class="n">${up.length}</span></div>${up.length?up.map(g=>gameCard(g,pid)).join(''):'<p class="hint">Nenhum jogo marcado nas categorias dela.</p>'}`;
-  if (past.length) h += `<div class="grp">Jogos anteriores<span class="n">${past.length}</span></div>${past.map(g=>gameCard(g,pid)).join('')}`;
-  if (S.admin){
-    h += `<div class="sec">Administração</div><div class="kv"><b>Registro</b><span>${esc(p.reg||'—')}</span><b>ID TI</b><span>${esc(p.tid||'—')}</span></div>
-      <div class="sec">Categorias (toque para incluir ou tirar)</div><div class="chips">${ed().cats.map(c=>`<button class="chip ${cats.includes(c)?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-      <a class="btn ghost" href="#editar-jogadora/${p.id}">Editar dados</a>`;
-  }
-  main.innerHTML = h;
-  main.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>run(async()=>{
-    const c=b.dataset.c, has=playerCats(pid).includes(c);
-    const r = has ? await sb.from('roster').delete().match({edition_id:S.eid,cat:c,player_id:pid}) : await sb.from('roster').insert({edition_id:S.eid,cat:c,player_id:pid});
-    if (r.error) throw r.error; await loadEdition(); viewPlayer(pid);
-  }));
+/* ===== 5 · jogos da jogadora ===== */
+function viewPlayerGames(pid){
+  const p=P(pid); if(!p) return route('#jogadoras');
+  const cats = catsOf(pid).map(r=>r.cat); const today=isoToday();
+  const gs = S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
+  frame({tab:'jog', back:'#jogadoras', sub:p.cls?'Classe '+p.cls:'Jogadora', title:p.name, body:`
+    <div class="lb">Categorias nesta edição</div><div class="chips">${cats.length?[mainOf(pid),...alsoOf(pid)].filter(Boolean).map(c=>`<span class="chip ${c===mainOf(pid)?'main':'sec'}">${esc(c)}</span>`).join(''):'<span class="hint">Nenhuma</span>'}</div>
+    <div class="grp">Jogos que pode jogar<i>${gs.length}</i></div>${gs.map(g=>gameCard(g,{date:true,pid,nostar:true})).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}`});
 }
-
-function viewPlayerEdit(pid){
-  setTab('buscar'); if (!S.admin){ location.hash='#admin'; return; }
-  const p = pid ? pById(pid) : {name:'',cls:'',reg:'',tid:''};
-  if (!p){ main.innerHTML='<p class="empty">Jogadora não encontrada.</p>'; return; }
-  bar('Jogadoras', pid?'Editar jogadora':'Nova jogadora', pid?'#jog/'+pid:'#buscar');
-  const f=(k,l,im='')=>`<label class="lb" for="f_${k}">${l}</label><input class="field" id="f_${k}" ${im?'inputmode="numeric"':''} value="${esc(p[k]||'')}">`;
-  main.innerHTML = `<form id="pf">${f('name','Nome completo')}${f('cls','Classe FPT (ex. PF2)')}${f('reg','Registro FPT','n')}${f('tid','ID Tênis Integrado','n')}
-    <p class="hint">O Registro FPT é a senha que a jogadora usa para responder as enquetes. Ele não aparece para o público.</p>
-    <button class="btn" type="submit">Salvar</button>${pid?'<button class="btn danger" type="button" id="del">Excluir jogadora</button>':''}</form>`;
-  $('#pf').onsubmit=async ev=>{ ev.preventDefault();
-    const row={name:$('#f_name').value.trim(),cls:$('#f_cls').value.trim().toUpperCase(),reg:$('#f_reg').value.trim(),tid:$('#f_tid').value.trim()};
-    if(!row.name){toast('Informe o nome');return;}
-    let nid=pid;
-    if (await run(async()=>{ if(pid){const r=await sb.from('players').update(row).eq('id',pid); if(r.error) throw r.error;} else {const r=await sb.from('players').insert(row).select().single(); if(r.error) throw r.error; nid=r.data.id;} await loadAll(); },'Salvo')) location.hash='#jog/'+nid;
-  };
-  const del=$('#del'); if(del){let armed=false; del.onclick=async()=>{ if(!armed){armed=true;del.textContent='Toque de novo: apaga de todas as edições';return;} if(await run(async()=>{const r=await sb.from('players').delete().eq('id',pid); if(r.error) throw r.error; await loadAll();},'Excluída')) location.hash='#buscar'; };}
-}
-
+/* ===== 6 · categorias ===== */
 function viewCats(){
-  setTab('cats'); const e=ed(); bar(e?e.name:'Interclubes','Categorias');
-  if (!e){ main.innerHTML='<p class="empty">Nenhuma edição cadastrada.</p>'; return; }
-  const t=today();
-  main.innerHTML = e.cats.map(c=>{
-    const n=catPlayers(c).length, nx=S.games.find(g=>g.cat===c&&g.date>=t);
-    return `<a class="row" href="#cat/${encodeURIComponent(c)}"><span class="grow"><b>${esc(c)}</b><small>${n} jogadora${n===1?'':'s'} · ${nx?'próximo '+esc(ddmm(nx.date))+' x '+esc(nx.opp||'?'):'sem jogo marcado'}</small></span>›</a>`;
-  }).join('') + (S.admin?'<p class="hint">Para incluir ou tirar categorias desta edição, use a tela de administração.</p>':'');
+  const cats = E()?E().cats:[];
+  frame({tab:'cats', sub:edName(), title:'Categorias', body: cats.map(c=>{ const L=inCat(c); const m=S.cmeta.find(x=>x.cat===c);
+    return `<details class="acc" ${sessionStorage.getItem('ic_acc')===c?'open':''} data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
+    ${L.map(p=>`<div class="nm2">${esc(p.name)}${mainOf(p.id)===c?'':'<small>também joga</small>'}</div>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
+    ${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}</div></details>`; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
+  $$('details.acc').forEach(d=>d.ontoggle=()=>{ if(d.open){ sessionStorage.setItem('ic_acc',d.dataset.c); $$('details.acc').forEach(o=>{ if(o!==d) o.open=false; }); } });
 }
 
+/* ===== 7 · cadastro ===== */
+function cadTabs(on){ return `<div class="tabs2"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a><a href="${S.admin?'#cad/cats':'#cats'}" class="${on==='c'?'on':''}">Categorias</a>${S.admin?`<a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a>`:''}</div>`; }
+function viewCad(){
+  const f = sessionStorage.getItem('ic_cf')||'all', q=sessionStorage.getItem('ic_cq')||'';
+  const pend = S.players.filter(p=>catsOf(p.id).length&&!feePaid(p.id)).length;
+  frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('j')}
+    <input class="field" id="q" type="search" placeholder="Buscar por nome ou código FPT" value="${esc(q)}" autocomplete="off">
+    <div class="chips" style="margin-top:8px"><button class="chip ${f==='all'?'on':''}" data-f="all">Todas (${S.players.length})</button><button class="chip ${f==='pend'?'on':''}" data-f="pend">Anuidade pendente (${pend})</button>${S.admin?`<button class="chip ${f==='sem'?'on':''}" data-f="sem">Sem categoria</button>`:''}</div>
+    <div id="res"></div>${S.admin?'<a class="btn" href="#ficha/novo">+ Nova jogadora</a>':''}`});
+  const out=$('#out'); if(out) out.onclick=logout;
+  const draw=()=>{ const t=norm($('#q').value); sessionStorage.setItem('ic_cq',$('#q').value);
+    let L=S.players.filter(p=>!t||norm(p.name).includes(t)||String(p.reg||'').includes(t));
+    if(f==='pend') L=L.filter(p=>catsOf(p.id).length&&!feePaid(p.id)); if(f==='sem') L=L.filter(p=>!catsOf(p.id).length);
+    $('#res').innerHTML=`<div class="card">${L.map(p=>{ const m=mainOf(p.id), a=alsoOf(p.id); const inEd=catsOf(p.id).length;
+      const info=[m||(a.length?'':'Sem categoria'), a.length?(m?'também ':'')+a.join(', '):'', p.age!=null?p.age+' anos':''].filter(Boolean).join(' · ');
+      return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${inEd?(feePaid(p.id)?'<span class="st ok">Paga</span>':'<span class="st x">Pendente</span>'):''}<span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
+  $('#q').oninput=draw; $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_cf',b.dataset.f); viewCad(); }); draw();
+}
+/* ===== 8 · ficha ===== */
+function viewFicha(pid){
+  if (!S.admin){ const p=P(pid); if(!p) return route('#cad'); const m=mainOf(pid), a=alsoOf(pid);
+    frame({tab:'cad', back:'#cad', sub:'Cadastro', title:p.name, body:`
+      <div class="ro"><span>Idade</span><b>${p.age!=null?p.age+' anos':'—'}</b></div>
+      <div class="ro"><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div>
+      <div class="ro"><span>Anuidade ${E()?E().year||'':''}</span>${feePaid(pid)?'<span class="st ok">Paga</span>':'<span class="st x">Pendente</span>'}</div>
+      <div class="lb">Categoria principal</div><div class="chips">${m?`<span class="chip main">${esc(m)}</span>`:'<span class="hint">—</span>'}</div>
+      <div class="lb">Também joga em</div><div class="chips">${a.map(c=>`<span class="chip sec">${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
+      <p class="hint" style="margin-top:16px">Algo errado? Fale com a administração do time.</p>`}); return; }
+  const novo = pid==='novo'; const p = novo ? {name:'',birth_date:'',reg:''} : P(pid); if(!p) return route('#cad');
+  const cats=E()?E().cats:[]; let main = novo?null:mainOf(pid); let also = new Set(novo?[]:alsoOf(pid)); let paid = novo?false:feePaid(pid);
+  const acc = novo?null:S.accounts.find(a=>a.player_id===pid);
+  const sug = norm(p.name).replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean); const sugU = sug.length?(sug[0]+(sug.length>1?'.'+sug[sug.length-1]:'')):'';
+  frame({tab:'cad', back:'#cad', sub:'Cadastro', title:novo?'Nova jogadora':p.name, body:`
+    <label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
+    <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
+    <label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric">
+    <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
+    <div class="lb">Categoria principal (só uma)</div><div class="chips" id="cm"></div>
+    <div class="lb">Também joga em (quantas quiser)</div><div class="chips" id="ca"></div>
+    <button class="btn" id="sv">Salvar</button>
+    ${novo?'':`<div class="sec">Acesso ao app</div><div class="me" id="acc">${acc?`
+      <div class="ro" style="box-shadow:none;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username)}</b></div>
+      <label class="item" style="border:0;min-height:44px;padding:4px 0"><span class="g">Administradora</span><input type="checkbox" id="adm" ${acc.is_admin?'checked':''} style="width:22px;height:22px"></label>
+      <label class="lb">Nova senha provisória</label><div class="row2"><input class="field" id="np" autocomplete="off" placeholder="mínimo 6"><button class="btn" id="spw" style="margin:0;flex:0 0 96px">Definir</button></div>
+      ${acc.must_change?'<p class="hint">Ainda não trocou a senha provisória.</p>':''}
+      <button class="btn del" id="rma">Remover acesso</button>`:`
+      <p class="hint" style="margin-top:0">Ela ainda não tem acesso. Crie o usuário e uma senha provisória e passe para ela; no primeiro login ela escolhe a própria senha.</p>
+      <label class="lb">Usuário</label><input class="field" id="nu" value="${esc(sugU)}" autocapitalize="none" autocomplete="off">
+      <label class="lb">Senha provisória</label><input class="field" id="np" autocomplete="off" placeholder="mínimo 6">
+      <label class="item" style="border:0;min-height:44px;padding:4px 0"><span class="g">Administradora</span><input type="checkbox" id="adm" style="width:22px;height:22px"></label>
+      <button class="btn" id="mk">Criar acesso</button>`}<div id="am"></div></div>
+    <button class="btn del" id="dl">Excluir jogadora</button>`}`});
+  const chips=()=>{ $('#cm').innerHTML=cats.map(c=>`<button class="chip ${c===main?'main':''}" data-m="${esc(c)}">${esc(c)}</button>`).join('');
+    $('#ca').innerHTML=cats.filter(c=>c!==main).map(c=>`<button class="chip ${also.has(c)?'sec':''}" data-a="${esc(c)}">${esc(c)}</button>`).join('');
+    $$('[data-m]').forEach(b=>b.onclick=()=>{ main = main===b.dataset.m?null:b.dataset.m; also.delete(main); chips(); });
+    $$('[data-a]').forEach(b=>b.onclick=()=>{ const c=b.dataset.a; also.has(c)?also.delete(c):also.add(c); chips(); }); };
+  chips();
+  $('#bd').oninput=()=>{ const v=$('#bd').value; $('#ag').textContent=v?ageOf(v)+' anos':''; };
+  $('#fp').onclick=()=>{ paid=true; $('#fp').className='on'; $('#fn').className=''; };
+  $('#fn').onclick=()=>{ paid=false; $('#fn').className='on x'; $('#fp').className=''; };
+  $('#sv').onclick=async()=>{ const row={name:$('#nm').value.trim(), birth_date:$('#bd').value||null, reg:$('#rg').value.trim()||null};
+    if(!row.name) return toast('Informe o nome'); let id=pid;
+    if(await run(async()=>{
+      if(novo){ const r=await sb.from('players').insert(row).select().single(); if(r.error) throw r.error; id=r.data.id; }
+      else { const r=await sb.from('players').update(row).eq('id',pid); if(r.error) throw r.error; }
+      if(E()){ const eid=E().id;
+        const d=await sb.from('roster').delete().eq('edition_id',eid).eq('player_id',id); if(d.error) throw d.error;
+        const rows=[...(main?[{edition_id:eid,cat:main,player_id:id,main:true}]:[]), ...[...also].map(c=>({edition_id:eid,cat:c,player_id:id,main:false}))];
+        if(rows.length){ const i=await sb.from('roster').insert(rows); if(i.error) throw i.error; }
+        const f=await sb.from('fees').upsert({edition_id:eid,player_id:id,paid}); if(f.error) throw f.error; }
+      await loadAll(); },'Salvo')) { if(novo) location.hash='#ficha/'+id; else viewFicha(pid); } };
+  if(novo) return;
+  const am=m=>$('#am').innerHTML=m;
+  const mk=$('#mk'); if(mk) mk.onclick=async()=>{ const u=norm($('#nu').value).replace(/\s+/g,'.'), pw=$('#np').value;
+    const r=await sb.rpc('admin_create_login',{p_player:pid,p_username:u,p_password:pw,p_admin:$('#adm').checked});
+    if(r.error) return am(`<div class="msg err">${esc(errMsg(r.error))}</div>`);
+    await loadAll(); viewFicha(pid); am(`<div class="msg ok">Acesso criado. Passe para ela:<br>Usuário: <b>${esc(u)}</b><br>Senha provisória: <b>${esc(pw)}</b><br>Site: ${esc(location.origin+location.pathname)}</div>`); };
+  const spw=$('#spw'); if(spw) spw.onclick=async()=>{ const pw=$('#np').value; const r=await sb.rpc('admin_set_password',{p_player:pid,p_password:pw});
+    if(r.error) return am(`<div class="msg err">${esc(errMsg(r.error))}</div>`); acc.must_change=true; am(`<div class="msg ok">Nova senha provisória: <b>${esc(pw)}</b>. Ela troca no próximo login.</div>`); };
+  const adm=$('#adm'); if(adm&&acc) adm.onchange=()=>run(async()=>{ const r=await sb.from('accounts').update({is_admin:adm.checked}).eq('user_id',acc.user_id); if(r.error) throw r.error; acc.is_admin=adm.checked; },'Salvo');
+  const rma=$('#rma'); if(rma) arm(rma,'Toque de novo: ela perde o acesso',()=>run(async()=>{ const r=await sb.from('accounts').delete().eq('user_id',acc.user_id); if(r.error) throw r.error; await loadAll(); viewFicha(pid); },'Acesso removido'));
+  arm($('#dl'),'Toque de novo: apaga de todas as edições',()=>run(async()=>{ const r=await sb.from('players').delete().eq('id',pid); if(r.error) throw r.error; await loadAll(); location.hash='#cad'; },'Jogadora excluída'));
+}
+
+/* ===== 9 · categorias (admin) ===== */
+function viewCadCats(){
+  if(!S.admin) return route('#cats');
+  const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
+  frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('c')}
+    <div class="card">${cats.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g"><b style="font:700 15px Poppins,sans-serif">${esc(c)}</b><small>${inCat(c).length} jogadoras</small></span><span class="go">›</span></a>`).join('')||'<div class="empty">Nenhuma categoria.</div>'}</div>
+    ${off.length?`<div class="sec">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
+    <div class="row2" style="margin-top:12px"><input class="field" id="nc" placeholder="Sigla, ex.: 3F3D" autocapitalize="characters"><button class="btn" id="add" style="margin:0;flex:0 0 120px">+ Categoria</button></div>
+    <div class="sec">Edição</div>
+    <select class="field" id="ed">${S.editions.map(e=>`<option value="${e.id}" ${E()&&e.id===E().id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>
+    <button class="btn g" id="ne">Criar Interclubes ${(S.editions[0]&&S.editions[0].year||new Date().getFullYear())+1}</button>
+    <p class="hint">A nova edição copia as categorias e as jogadoras de cada uma. Anuidades e jogos começam do zero.</p>`});
+  $('#add').onclick=()=>run(async()=>{ const c=$('#nc').value.trim().toUpperCase(); if(!c) return; if(cats.includes(c)) throw new Error('Essa categoria já existe');
+    const nc=[...cats,c]; const r=await sb.from('editions').update({cats:nc}).eq('id',E().id); if(r.error) throw r.error; E().cats=nc; viewCadCats(); },'Categoria criada');
+  $('#ed').onchange=()=>run(async()=>{ localStorage.setItem('ic_ed',$('#ed').value); S.edition=S.editions.find(e=>e.id===$('#ed').value); await loadEdition(); viewCadCats(); });
+  arm($('#ne'),'Toque de novo para criar',()=>run(async()=>{ const prev=S.editions[0]; const year=(prev&&prev.year||new Date().getFullYear())+1;
+    const r=await sb.from('editions').insert({name:'Interclubes '+year,year,club:CLUB,cats:prev?prev.cats:DEFAULT_CATS}).select().single(); if(r.error) throw r.error;
+    if(prev){ const rr=await sb.from('roster').select('*').eq('edition_id',prev.id); if(rr.error) throw rr.error;
+      if(rr.data.length){ const ins=await sb.from('roster').insert(rr.data.map(x=>({edition_id:r.data.id,cat:x.cat,player_id:x.player_id,main:x.main}))); if(ins.error) throw ins.error; } }
+    localStorage.setItem('ic_ed',r.data.id); await loadAll(); viewCadCats(); },'Edição criada'));
+}
+/* ===== 10 · editar categoria ===== */
 function viewCat(cat){
-  setTab('cats'); const e=ed();
-  if (!e || !e.cats.includes(cat)){ bar('Categoria',cat,true); main.innerHTML='<p class="empty">Categoria não existe nesta edição.</p>'; return; }
-  bar(e.name, cat, '#cats');
-  const ps=catPlayers(cat), info=S.cats.find(x=>x.cat===cat)||{}, gs=S.games.filter(g=>g.cat===cat);
-  let h = '';
-  if (info.draw_url && /^https:\/\//.test(info.draw_url)) h += `<a class="btn ghost" href="${esc(info.draw_url)}" target="_blank" rel="noopener">Ver chave (FPT)</a>`;
-  if (info.notes) h += `<div class="msg">${esc(info.notes)}</div>`;
-  h += `<div class="grp">Jogos<span class="n">${gs.length}</span></div>${gs.length?gs.map(g=>gameCard(g)).join(''):'<p class="hint">Nenhum jogo cadastrado.</p>'}`;
-  h += `<div class="grp">Jogadoras<span class="n">${ps.length}</span></div>`;
-  h += ps.length ? ps.map(p=>`<div class="row"><a class="grow" href="#jog/${p.id}" style="text-decoration:none;color:inherit">${esc(p.name)}<small>${esc(p.cls||'')}${S.admin&&p.reg?' · Reg. '+esc(p.reg):''}</small></a>${S.admin?`<button class="chip" data-rm="${esc(p.id)}">Tirar</button>`:''}</div>`).join('') : '<p class="hint">Nenhuma jogadora cadastrada.</p>';
-  if (S.admin){
-    h += `<div class="sec">Incluir jogadoras</div>
-      <textarea class="field" id="bulk" placeholder="Cole aqui as linhas da planilha:&#10;Registro FPT, ID Tênis Integrado, Nome completo, Classe FPT"></textarea>
-      <p class="hint">Pode copiar direto do Excel. Quem já está cadastrada (mesmo Registro FPT) é só incluída na categoria; quem é nova é cadastrada.</p>
-      <button class="btn" id="addb">Incluir na ${esc(cat)}</button>
-      <div class="sec">Chave e observações</div>
-      <input class="field" id="durl" placeholder="Link da chave no site da FPT (https://…)" value="${esc(info.draw_url||'')}">
-      <textarea class="field" id="dnotes" style="min-height:70px;margin-top:8px" placeholder="Observações da categoria">${esc(info.notes||'')}</textarea>
-      <button class="btn ghost" id="savei">Salvar chave e observações</button>`;
-  }
-  main.innerHTML=h;
-  main.querySelectorAll('[data-rm]').forEach(b=>{let armed=false; b.onclick=()=>{ if(!armed){armed=true;b.textContent='Confirmar';return;} run(async()=>{const r=await sb.from('roster').delete().match({edition_id:S.eid,cat,player_id:b.dataset.rm}); if(r.error) throw r.error; await loadEdition(); viewCat(cat);}); };});
-  const addb=$('#addb'); if(addb) addb.onclick=()=>run(async()=>{
-    const lines=$('#bulk').value.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
-    let added=0;
-    for (const l of lines){
-      const parts = l.includes('\t') ? l.split('\t') : l.split(/\s*[;,]\s*/);
-      const cells = parts.map(x=>x.trim()).filter(x=>x!=='');
-      if (/registro/i.test(l)) continue;
-      let reg='',tid='',name='',cls='';
-      const nums = cells.filter(x=>/^\d+$/.test(x)), txt = cells.filter(x=>!/^\d+$/.test(x));
-      reg=nums[0]||''; tid=nums[1]||'';
-      cls = txt.length>1 && /^[A-Z0-9]{2,4}$/i.test(txt[txt.length-1]) ? txt.pop().toUpperCase() : '';
-      name = txt.join(' ').trim();
-      if (!name) continue;
-      let p = reg ? S.players.find(x=>x.reg===reg) : S.players.find(x=>norm(x.name)===norm(name));
-      if (!p){ const r=await sb.from('players').insert({reg,tid,name,cls}).select().single(); if(r.error) throw r.error; p=r.data; S.players.push(p); }
-      const r2=await sb.from('roster').upsert({edition_id:S.eid,cat,player_id:p.id}); if(r2.error) throw r2.error; added++;
-    }
-    await loadEdition(); viewCat(cat); toast(added+' incluída(s)');
-  });
-  const si=$('#savei'); if(si) si.onclick=()=>run(async()=>{const r=await sb.from('categories').upsert({edition_id:S.eid,cat,draw_url:$('#durl').value.trim(),notes:$('#dnotes').value.trim()}); if(r.error) throw r.error; await loadEdition(); viewCat(cat);},'Salvo');
+  if(!S.admin) return route('#cats');
+  const cats=E().cats; const active=cats.includes(cat); const L=inCat(cat); const hasGames=S.games.some(g=>g.cat===cat);
+  let act=active;
+  frame({tab:'cad', back:'#cad/cats', sub:'Cadastro · Categorias', title:cat, body:`
+    <label class="lb">Sigla</label><input class="field" id="sg" value="${esc(cat)}" autocapitalize="characters">
+    <div class="lb">Nesta edição</div><div class="seg2"><button id="on" class="${act?'on':''}">Ativa</button><button id="off" class="${act?'':'on t'}">Fora</button></div>
+    <div class="lb">Jogadoras <span style="float:right">${L.length}</span></div>
+    <div class="card">${L.map(p=>`<div class="item" style="cursor:default"><button class="g" data-t="${p.id}" style="background:none;border:0;text-align:left;padding:0;cursor:pointer;font-size:15px">${esc(p.name)}<small>${mainOf(p.id)===cat?'principal':'também joga'} · tocar para trocar</small></button><button class="rm" data-r="${p.id}" aria-label="Tirar">✕</button></div>`).join('')||'<div class="hint">Nenhuma jogadora.</div>'}</div>
+    <a class="btn g" href="#cat/${encodeURIComponent(cat)}/add">+ Adicionar jogadora</a>
+    <button class="btn" id="sv">Salvar</button>
+    <button class="btn del" id="dl">${hasGames?'Excluir categoria (tem jogos: exclua os jogos antes)':'Excluir categoria'}</button>`});
+  $('#on').onclick=()=>{ act=true; $('#on').className='on'; $('#off').className=''; };
+  $('#off').onclick=()=>{ act=false; $('#off').className='on t'; $('#on').className=''; };
+  $$('[data-t]').forEach(b=>b.onclick=()=>run(async()=>{ const pid=b.dataset.t, eid=E().id; const isMain=mainOf(pid)===cat;
+    let r=await sb.from('roster').update({main:false}).eq('edition_id',eid).eq('player_id',pid); if(r.error) throw r.error;
+    if(!isMain){ r=await sb.from('roster').update({main:true}).match({edition_id:eid,player_id:pid,cat}); if(r.error) throw r.error; }
+    await loadEdition(); viewCat(cat); }));
+  $$('[data-r]').forEach(b=>arm(b,'Tirar?',()=>run(async()=>{ const r=await sb.from('roster').delete().match({edition_id:E().id,cat,player_id:b.dataset.r}); if(r.error) throw r.error; await loadEdition(); viewCat(cat); },'Retirada da categoria')));
+  $('#sv').onclick=()=>run(async()=>{ let c=cat; const n=$('#sg').value.trim().toUpperCase();
+    if(n&&n!==cat){ const r=await sb.rpc('rename_cat',{p_edition:E().id,p_old:cat,p_new:n}); if(r.error) throw r.error; c=n; }
+    let nc=E().cats.map(x=>x===cat?c:x); if(act&&!nc.includes(c)) nc=[...nc,c]; if(!act) nc=nc.filter(x=>x!==c);
+    const r=await sb.from('editions').update({cats:nc}).eq('id',E().id); if(r.error) throw r.error; E().cats=nc;
+    await loadEdition(); location.hash='#cat/'+encodeURIComponent(c); if(c===cat) viewCat(c); },'Salvo');
+  const dl=$('#dl'); if(hasGames) dl.disabled=true; else arm(dl,'Toque de novo para excluir',()=>run(async()=>{ const eid=E().id;
+    let r=await sb.from('roster').delete().eq('edition_id',eid).eq('cat',cat); if(r.error) throw r.error;
+    r=await sb.from('categories').delete().eq('edition_id',eid).eq('cat',cat); if(r.error) throw r.error;
+    const nc=E().cats.filter(x=>x!==cat); r=await sb.from('editions').update({cats:nc}).eq('id',eid); if(r.error) throw r.error; E().cats=nc;
+    await loadEdition(); location.hash='#cad/cats'; },'Categoria excluída'));
+}
+/* ===== 10b · adicionar jogadora à categoria ===== */
+function viewCatAdd(cat){
+  if(!S.admin) return route('#cats');
+  const sel=new Set(); let asMain=false;
+  frame({tab:'cad', back:'#cat/'+encodeURIComponent(cat), sub:'Categoria '+cat, title:'Adicionar jogadora', body:`
+    <input class="field" id="q" type="search" placeholder="Buscar no cadastro" autocomplete="off"><div id="res"></div>
+    <div class="lb">Entram na ${esc(cat)} como</div><div class="seg2"><button id="pm">Principal</button><button id="pa" class="on">Também joga</button></div>
+    <p class="hint">Quem já tem outra categoria principal entra como "também joga".</p>
+    <button class="btn" id="go" disabled>Adicionar</button><a class="btn g" href="#ficha/novo">+ Cadastrar jogadora nova</a>`});
+  const draw=()=>{ const t=norm($('#q').value); const L=S.players.filter(p=>!t||norm(p.name).includes(t));
+    $('#res').innerHTML=`<div class="card" style="max-height:46vh;overflow:auto">${L.map(p=>{ const done=catsOf(p.id).some(r=>r.cat===cat); const m=mainOf(p.id);
+      return `<button class="item" data-p="${p.id}" ${done?'disabled':''}><span class="g">${esc(p.name)}<small>${done?'já está na '+esc(cat):m?'principal: '+esc(m):'sem categoria'}</small></span><span class="ck ${done?'done':sel.has(p.id)?'on':''}">${done||sel.has(p.id)?'✓':''}</span></button>`; }).join('')}</div>`;
+    $$('[data-p]').forEach(b=>b.onclick=()=>{ const id=b.dataset.p; sel.has(id)?sel.delete(id):sel.add(id); draw(); });
+    $('#go').disabled=!sel.size; $('#go').textContent=sel.size?`Adicionar ${sel.size} jogadora${sel.size>1?'s':''}`:'Adicionar'; };
+  $('#q').oninput=draw; draw();
+  $('#pm').onclick=()=>{ asMain=true; $('#pm').className='on'; $('#pa').className=''; };
+  $('#pa').onclick=()=>{ asMain=false; $('#pa').className='on'; $('#pm').className=''; };
+  $('#go').onclick=()=>run(async()=>{ const eid=E().id; const rows=[...sel].map(id=>({edition_id:eid,cat,player_id:id,main:asMain&&!mainOf(id)}));
+    const r=await sb.from('roster').upsert(rows); if(r.error) throw r.error; await loadEdition(); location.hash='#cat/'+encodeURIComponent(cat); },'Adicionadas');
 }
 
-function viewEditions(){
-  setTab(''); bar('Interclubes','Edições','#cal');
-  let h = S.editions.map(e=>`<button class="row" data-e="${esc(e.id)}"><span class="grow"><b>${esc(e.name)}</b><small>${e.cats.length} categorias</small></span>${e.id===S.eid?'<span class="badge sim">Aberta</span>':''}</button>`).join('');
-  if (S.admin) h += `<a class="btn ghost" href="#admin">Criar nova edição</a>`;
-  main.innerHTML = h || '<p class="empty">Nenhuma edição.</p>';
-  main.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>run(async()=>{S.eid=b.dataset.e; LS.set('eid',S.eid); await loadEdition(); location.hash='#cal';}));
+/* ===== 11 · chaves (admin) ===== */
+function viewChaves(){
+  if(!S.admin) return route('#cal');
+  const cats=E()?E().cats:[];
+  frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('k')}
+    <label class="up"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>+ Enviar chave (PDF)</b><small>O PDF da FPT de uma categoria</small></label>
+    <div id="um"></div>
+    ${cats.map(c=>{ const m=S.cmeta.find(x=>x.cat===c); const n=S.games.filter(g=>g.cat===c).length;
+      const st = m&&m.draw_url ? '<span class="st ok">✓ Na chave</span>' : n ? '<span class="st t">Jogos à mão</span>' : '<span class="st none">Sem chave</span>';
+      const sub = m&&m.draw_at ? `Enviada ${ddmm(m.draw_at.slice(0,10))} · ${n} jogo${n===1?'':'s'} da ${CLUB}` : n ? `${n} jogo${n===1?'':'s'}` : `${inCat(c).length} jogadoras`;
+      return `<a class="krow" href="#chave/${encodeURIComponent(c)}"><div class="g"><b>${esc(c)}</b><small>${sub}</small></div>${st}<span class="go">›</span></a>`; }).join('')}`});
+  $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
+}
+function viewChave(cat){
+  if(!S.admin) return route('#cal');
+  const m=S.cmeta.find(x=>x.cat===cat); const gs=S.games.filter(g=>g.cat===cat);
+  frame({tab:'cad', back:'#cad/chaves', sub:'Chaves', title:cat, body:`
+    ${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver PDF${m.draw_name?' · '+esc(m.draw_name):''}</a>`:'<p class="hint">Ainda sem chave para esta categoria.</p>'}
+    <label class="up" style="margin-top:10px"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>${m&&m.draw_url?'Enviar chave atualizada (PDF)':'+ Enviar chave (PDF)'}</b><small>Os jogos da ${CLUB} são lidos do PDF</small></label><div id="um"></div>
+    <div class="grp">Jogos<i>${gs.length}</i></div>${gs.map(g=>gameCard(g,{date:true,nostar:true})).join('')||'<div class="hint">Nenhum jogo.</div>'}
+    <a class="btn g" href="#editar/novo/${encodeURIComponent(cat)}">+ Adicionar jogo à mão</a>`});
+  $('#pdf').onchange=()=>readPdf($('#pdf').files[0], cat);
+}
+let pdfjsLib=null;
+async function pdfItems(file){
+  if(!pdfjsLib){ pdfjsLib = await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.min.mjs'); pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/legacy/build/pdf.worker.min.mjs'; }
+  const doc = await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const pg = await doc.getPage(1); const vp=pg.getViewport({scale:1}); const tc=await pg.getTextContent();
+  return tc.items.map(it=>({x:it.transform[4], y:vp.height-it.transform[5], s:it.str}));
+}
+function guessCat(title){
+  const t=norm(title); const d=/duplas/.test(t)?'D':''; const cls=/principiante/.test(t)?'P':(t.match(/(\d)\s*(a|ª)?\s*classe/)||[])[1]||''; const sx=/feminino/.test(t)?'F':/masculino/.test(t)?'M':'';
+  const opts=(E()?E().cats:[]).filter(c=>c.startsWith(cls+sx)&&(d?c.endsWith('D'):!c.endsWith('D')));
+  return opts.length===1?opts[0]:null;
+}
+async function readPdf(file, cat){
+  if(!file) return; const um=$('#um'); um.innerHTML='<div class="msg ok">Lendo a chave…</div>';
+  try{ const items=await pdfItems(file); const res=parseDraw(items, CLUB_RE);
+    S.pending={file, res, cat: cat||guessCat(res.title)}; location.hash='#conferir'; if(location.hash==='#conferir') viewConferir();
+  }catch(e){ console.error(e); um.innerHTML=`<div class="msg err">Não consegui ler esse PDF: ${esc(errMsg(e))}</div>`; }
+}
+function oppPlace(g){ const opp=(g.opp||'').split(' ou ')[0]; return g.home===true?CLUB:g.home===false&&!/ ou /.test(g.opp)?opp.replace(/-[A-Z]$/,''):''; }
+function viewConferir(){
+  if(!S.admin||!S.pending) return route('#cad/chaves');
+  const {file,res}=S.pending; const y=(E()&&E().year)||new Date().getFullYear();
+  const gs=res.games.map(g=>({...g, date: g.slot&&g.slot.day?`${y}-${pad(g.slot.month)}-${pad(g.slot.day)}`:null, time:g.slot?g.slot.time:'', venue:g.slot?g.slot.venue:''}));
+  const cats=E()?E().cats:[];
+  frame({tab:'cad', back:'#cad/chaves', sub:file.name, title:'Conferir chave', body:`
+    <p class="hint" style="margin-top:0">${esc(res.title.split(' · ').slice(-1)[0]||'')}</p>
+    <label class="lb">Categoria desta chave</label><select class="field" id="cat"><option value="">Escolha…</option>${cats.map(c=>`<option ${c===S.pending.cat?'selected':''}>${esc(c)}</option>`).join('')}</select>
+    ${res.club?`<p class="hint">Encontramos estes jogos da ${CLUB} (${esc(res.club)}). Confira o local de cada um.</p>`:`<div class="msg err">Não achei a ${CLUB} nesta chave. Dá para publicar só o PDF.</div>`}
+    ${gs.map((g,i)=>{ const old=S.games.find(x=>x.cat===S.pending.cat&&x.round_no===g.round_no);
+      return `<div class="mc"><div class="mh"><span class="mcat">${esc(g.round)}</span><span class="mpl">${g.date?wdd(g.date):'Data a definir'}${g.time?' · '+g.time:''}</span></div>
+      <div class="vs"><span class="tm">${CLUB}</span><span class="vx">vs</span><span class="tm">${esc(g.opp)}</span></div>
+      <div class="mnx"><span class="sp">${g.next?'Próximo: '+esc(g.next):''}</span>${g.score?`<span class="st ${g.won?'win':'loss'}">${g.won?'Vitória':'Derrota'} ${esc(g.score)}</span>`:''}</div>
+      ${g.date?`<div style="padding:0 12px 12px"><label class="lb">Local${g.venue?' <span style="font-weight:400">(na chave: '+esc(g.venue)+')</span>':''}</label><input class="field" data-pl="${i}" value="${esc(old&&old.place||oppPlace(g))}" placeholder="Ex.: Cooper, CAP"></div>`:'<p class="hint" style="padding:0 12px 10px">Sem data na chave ainda: entra quando a FPT marcar.</p>'}</div>`; }).join('')}
+    <button class="btn" id="pub">Confirmar e publicar</button><label class="btn g"><input type="file" id="pdf" accept="application/pdf,.pdf" style="display:none">Trocar PDF</label><div id="um"></div>`});
+  $('#pdf').onchange=()=>readPdf($('#pdf').files[0], $('#cat').value||null);
+  $('#cat').onchange=()=>{ S.pending.cat=$('#cat').value; };
+  $('#pub').onclick=async()=>{ const cat=$('#cat').value; if(!cat) return toast('Escolha a categoria'); const b=$('#pub'); b.disabled=true; b.textContent='Publicando…';
+    const ok=await run(async()=>{ const eid=E().id; const path=`${eid}/${cat}.pdf`;
+      const up=await sb.storage.from('chaves').upload(path, file, {upsert:true, contentType:'application/pdf', cacheControl:'60'}); if(up.error) throw up.error;
+      const url=sb.storage.from('chaves').getPublicUrl(path).data.publicUrl+'?v='+Date.now();
+      const c=await sb.from('categories').upsert({edition_id:eid,cat,draw_url:url,draw_name:file.name,draw_at:new Date().toISOString()}); if(c.error) throw c.error;
+      const rows=gs.map((g,i)=>g.date?{edition_id:eid,cat,round_no:g.round_no,round:g.round,date:g.date,time:g.time,opp:g.opp,next:g.next||'',venue:g.venue,
+        place:(($(`[data-pl="${i}"]`)||{}).value||'').trim(), result:g.score?(g.won?'Vitória ':'Derrota ')+g.score:null}:null).filter(Boolean);
+      if(rows.length){ const r=await sb.from('games').upsert(rows,{onConflict:'edition_id,cat,round_no'}); if(r.error) throw r.error; }
+      await loadEdition(); }, 'Chave publicada');
+    if(ok){ S.pending=null; location.hash='#chave/'+encodeURIComponent(cat); } else { b.disabled=false; b.textContent='Confirmar e publicar'; } };
 }
 
-function viewAdmin(){
-  setTab(''); bar('Interclubes','Administração','#cal');
-  if (!S.email){
-    main.innerHTML = `<p>Entre com o seu e-mail de administradora. Você vai receber um link de acesso.</p>
-      <form id="lf"><input class="field" id="em" type="email" placeholder="seu@email.com" required autocomplete="email"><button class="btn" type="submit">Enviar link de acesso</button></form><div id="lm"></div>
-      <p class="hint">Jogadoras não precisam entrar: elas respondem as enquetes direto no link do jogo.</p>`;
-    $('#lf').onsubmit=async ev=>{ev.preventDefault(); const r=await sb.auth.signInWithOtp({email:$('#em').value.trim(),options:{emailRedirectTo:siteUrl()}}); $('#lm').innerHTML = r.error?`<div class="msg err">${esc(r.error.message)}</div>`:'<div class="msg ok">Link enviado. Abra o e-mail neste mesmo aparelho.</div>';};
-    return;
+/* ===== rotas ===== */
+function route(h){
+  if(h!==undefined && location.hash!==h){ location.hash=h; return; }
+  const parts=(location.hash||'#cal').slice(1).split('/').map(decodeURIComponent);
+  const [a,b,c]=parts;
+  if(!S.edition && a!=='cad'){ frame({tab:'cal',title:'Interclubes',body:'<div class="empty">Nenhuma edição cadastrada ainda.</div>'}); return; }
+  switch(a){
+    case 'jogo': return viewGame(b);
+    case 'editar': return b==='novo'?viewEditGame(null,c):viewEditGame(b);
+    case 'jogadoras': return viewSearch();
+    case 'jog': return viewPlayerGames(b);
+    case 'cats': return viewCats();
+    case 'cad': return b==='cats'?viewCadCats():b==='chaves'?viewChaves():viewCad();
+    case 'ficha': return viewFicha(b);
+    case 'cat': return c==='add'?viewCatAdd(b):viewCat(b);
+    case 'chave': return viewChave(b);
+    case 'conferir': return viewConferir();
+    default: return viewCal();
   }
-  if (!S.admin){
-    main.innerHTML = `<div class="msg err">O e-mail ${esc(S.email)} não está na lista de administradoras.</div><button class="btn ghost" id="out">Sair</button>`;
-    $('#out').onclick=async()=>{await sb.auth.signOut(); location.reload();}; return;
-  }
-  const e=ed(), prev=S.editions[0];
-  const y = (prev&&prev.year?prev.year+1:new Date().getFullYear()+1);
-  let h = `<p class="hint">Conectada como ${esc(S.email)}.</p>`;
-  if (e){
-    h += `<div class="grp">Categorias de ${esc(e.name)}</div><div class="chips">${e.cats.map(c=>`<button class="chip on" data-rc="${esc(c)}" title="Tirar">${esc(c)} ✕</button>`).join('')}</div>
-      <div class="btns" style="margin-top:8px"><input class="field" id="nc" placeholder="Nova categoria, ex. 3F3D" style="flex:2"><button class="btn" id="addc" style="flex:1;margin:0">Incluir</button></div>`;
-  }
-  h += `<div class="grp">Nova edição</div>
-    <label class="lb" for="ny">Ano</label><input class="field" id="ny" type="number" value="${y}">
-    <label class="lb"><input type="checkbox" id="cpr"> Copiar as listas de jogadoras de ${esc(prev?prev.name:'—')}</label>
-    <p class="hint">As categorias vêm iguais às da edição anterior (ou a lista padrão). Os jogos começam vazios.</p>
-    <button class="btn" id="mk">Criar edição</button>
-    <button class="btn ghost" id="out">Sair</button>`;
-  main.innerHTML=h;
-  main.querySelectorAll('[data-rc]').forEach(b=>{let armed=false; b.onclick=()=>{ if(!armed){armed=true;b.textContent='Tirar '+b.dataset.rc+'?';return;} run(async()=>{const cats=e.cats.filter(c=>c!==b.dataset.rc); const r=await sb.from('editions').update({cats}).eq('id',e.id); if(r.error) throw r.error; e.cats=cats; viewAdmin();}); };});
-  const addc=$('#addc'); if(addc) addc.onclick=()=>run(async()=>{const c=$('#nc').value.trim().toUpperCase(); if(!c||e.cats.includes(c)) return; const cats=[...e.cats,c]; const r=await sb.from('editions').update({cats}).eq('id',e.id); if(r.error) throw r.error; e.cats=cats; viewAdmin();},'Categoria incluída');
-  $('#mk').onclick=()=>run(async()=>{
-    const year=+$('#ny').value; if(!year) return;
-    const r=await sb.from('editions').insert({name:'Interclubes '+year,year,club:prev?prev.club:'Cooper',cats:prev?prev.cats:DEFAULT_CATS}).select().single(); if(r.error) throw r.error;
-    if ($('#cpr').checked && prev){ const rr=await sb.from('roster').select('*').eq('edition_id',prev.id); if(rr.error) throw rr.error; if(rr.data.length){ const ins=await sb.from('roster').insert(rr.data.map(x=>({edition_id:r.data.id,cat:x.cat,player_id:x.player_id}))); if(ins.error) throw ins.error; } }
-    S.eid=r.data.id; LS.set('eid',S.eid); await loadAll(); location.hash='#cal';
-  },'Edição criada');
-  $('#out').onclick=async()=>{await sb.auth.signOut(); location.reload();};
 }
-
-function route(){
-  const h = decodeURIComponent(location.hash.slice(1)||'cal');
-  const [v, a] = [h.split('/')[0], h.split('/').slice(1).join('/')];
-  window.scrollTo(0,0);
-  if (S.err){ bar('Interclubes','Ops'); main.innerHTML=`<div class="msg err">${esc(S.err)}</div>`; return; }
-  if (!S.loaded){ main.innerHTML='<p class="empty">Carregando…</p>'; return; }
-  ({cal:viewCal, jogo:()=>viewGame(a), novo:()=>viewEdit(null), editar:()=>viewEdit(a), buscar:viewSearch, jog:()=>viewPlayer(a),
-    'nova-jogadora':()=>viewPlayerEdit(null), 'editar-jogadora':()=>viewPlayerEdit(a), cats:viewCats, cat:()=>viewCat(a), edicoes:viewEditions, admin:viewAdmin}[v] || viewCal)();
-}
-
-$('#edsw').onclick = () => location.hash = '#edicoes';
-window.addEventListener('hashchange', route);
+window.addEventListener('hashchange',()=>{ if(S.ready) route(); });
 
 async function boot(){
-  route();
-  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.supabase){ S.err = 'O app ainda não está configurado (falta o endereço do banco de dados em config.js).'; route(); return; }
-  sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
-  try {
-    const { data } = await sb.auth.getSession();
-    S.email = data.session?.user?.email || null;
-    if (S.email){ const a = await sb.rpc('is_admin'); S.admin = !!a.data; }
-    $('#admbtn').style.opacity = S.admin ? '1' : '.6';
-    await loadAll(); S.loaded = true;
-  } catch(e){ S.err = 'Não foi possível carregar os dados: '+(e.message||e); }
-  route();
-  sb.auth.onAuthStateChange((ev)=>{ if (ev==='SIGNED_IN' && !S.email) location.reload(); });
+  if(!CFG.supabaseUrl){ app.innerHTML='<div class="empty">Configure o config.js</div>'; return; }
+  const { data } = await sb.auth.getSession();
+  if(!data.session){ S.ready=false; viewLogin(); return; }
+  try{
+    const a=await sb.from('accounts').select('*').eq('user_id',data.session.user.id).maybeSingle();
+    if(a.error) throw a.error;
+    S.acct=a.data; S.me=a.data?a.data.player_id:null;
+    const ad=await sb.rpc('is_admin'); S.admin=!!ad.data;
+    if(!S.acct && !S.admin){ await sb.auth.signOut(); viewLogin('Este usuário não tem acesso ao app.'); return; }
+    if(S.acct && S.acct.must_change){ await loadAll().catch(()=>{}); viewChangePw(); return; }
+    await start();
+  }catch(e){ console.error(e); if(/JWT|session|expired/i.test(errMsg(e))){ await sb.auth.signOut(); viewLogin('Entre de novo.'); } else app.innerHTML=`<div class="empty">Não foi possível carregar: ${esc(errMsg(e))}<br><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`; }
 }
+async function start(){ await loadAll(); S.ready=true; route(); }
 boot();
-}
 </script>
 </body>
 </html>
