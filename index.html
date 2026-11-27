@@ -354,11 +354,11 @@ function viewGame(id){
     if(!ma){ const x=ck(pc(a)), y=ck(pc(b)); for(let i=0;i<Math.max(x.length,y.length);i++){ if(x[i]===undefined) return -1; if(y[i]===undefined) return 1; if(x[i]<y[i]) return -1; if(x[i]>y[i]) return 1; } }
     return a.name.localeCompare(b.name); };
   const block = (a, title, ic, sym) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a).sort(cmpP);
-    return `<div class="sub2"><span class="ic ${ic}">${sym}</span>${title}<i>${ps.length}</i></div><div class="card">${ps.map(p=>`<button class="nm ${S.admin&&amIn?'adm':''}" data-p="${p.id}">${pc(p)?`<span class="pcat ${pcCls(pc(p))}">${esc(pc(p))}</span>`:''}${esc(p.name)}${isMain(p.id,g.cat)?' <span class="star">★</span>':''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<div class="hint">Ninguém</div>'}</div>`; };
+    return `<div class="sub2"><span class="ic ${ic}">${sym}</span>${title}<i>${ps.length}</i></div><div class="card">${ps.map(p=>`<button class="nm ${S.admin?'adm':''}" data-p="${p.id}">${pc(p)?`<span class="pcat ${pcCls(pc(p))}">${esc(pc(p))}</span>`:''}${esc(p.name)}${isMain(p.id,g.cat)?' <span class="star">★</span>':''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<div class="hint">Ninguém</div>'}</div>`; };
   frame({tab:'cal', back:'#cal', sub:`${g.round?g.round+' · ':''}${wdd(g.date)}`, title:'Jogadoras disponíveis',
     body: gameCard(g,{nostar:true,noarrow:true}).replace(/^<a class="mc[^"]*" href="[^"]*">/,'<div class="mc">').replace(/<\/a>$/,'</div>') +
     (amIn ? (g.poll_open ? `<div class="me"><div class="lb">Você pode jogar?</div><div class="vote">${[['sim','Vou'],['talvez','Talvez'],['nao','Não vou']].map(([a,l])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${l}</button>`).join('')}</div></div>` : `<div class="msg ok">A enquete deste jogo está fechada.${my?' Sua resposta: '+({sim:'vou',talvez:'talvez',nao:'não vou'}[my])+'.':''}</div>`) : '') +
-    (S.admin&&amIn?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
+    (S.admin?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
     block('sim','Vão','sim','✓') + block('talvez','Talvez','t','?') + block('nao','Não vão','nao','✕') + block('none','Sem resposta','none','·') +
     (S.admin?`<button class="btn" id="wa">Copiar lista para o WhatsApp</button>
       <div class="row2"><button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button><a class="btn g" href="#editar/${g.id}">Editar jogo</a></div>`:'')});
