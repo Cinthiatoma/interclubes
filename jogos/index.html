@@ -706,7 +706,7 @@ function vTorneio() {
   const card = x => { const [k, lab] = stat(x); const n = x.cats ? x.cats.split(', ').length : 0;
     return `<div class="hc ${k}" role="button" tabindex="0" data-t="${esc(x.id)}">${dbox(x)}<div class="hc-b"><span class="hc-s">${lab}</span><b>${esc(x.name)}</b><small>${esc([x.city, n ? n + (n > 1 ? ' categorias' : ' categoria') : null].filter(Boolean).join(' · '))}</small></div>`
       + (DB.admin ? `<button class="chip" data-c="${esc(x.id)}">${isClosed(x) ? 'Reabrir' : 'Encerrar'}</button>` : '<span class="hc-go" aria-hidden="true">›</span>') + '</div>'; };
-  const top = `<div class="hm-top"><img src="${ICON}" alt="" width="64" height="64"><h1>Bem-vindos ao Meus Jogos</h1><p>Horários e chaves dos seus jogos nos torneios ITF Masters</p></div>`;
+  const top = `<div class="hm-top"><img src="${ICON}" alt="" width="64" height="64"><h1>Bem-vindos ao Meus Jogos</h1><p>Horários e chaves dos seus jogos</p></div>`;
   let body;
   if (!DB.loaded && !L.length) body = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`;
   else body = `<div class="hm-card"><div class="hm-h">Torneios disponíveis</div>${open.map(card).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}</div>`
