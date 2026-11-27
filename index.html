@@ -695,6 +695,24 @@ async function boot(){
   }catch(e){ console.error(e); if(/JWT|session|expired/i.test(errMsg(e))){ await sb.auth.signOut(); viewLogin('Entre de novo.'); } else app.innerHTML=`<div class="empty">Não foi possível carregar: ${esc(errMsg(e))}<br><button class="btn" onclick="location.reload()">Tentar de novo</button></div>`; }
 }
 async function start(){ await loadAll(); S.ready=true; route(); }
+/* ===== atualização automática ===== */
+const busy=()=>{ const h=(location.hash||'').slice(1).split('/')[0]; const el=document.activeElement;
+  return ['ficha','editar','conferir','cat'].includes(h) || (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) || document.querySelector('.pickslot:not(:empty)') || document.querySelector('details[open]'); };
+let APPV=null;
+async function checkVersion(){
+  try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const t=await r.text();
+    let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0;
+    if(APPV===null){ APPV=h; return; }
+    if(h!==APPV){ if(!busy()) location.reload(); else if(!S.newv){ S.newv=1; toast('Nova versão do app: ela entra quando você sair desta tela'); } }
+  }catch(e){}
+}
+async function refreshData(){
+  if(!S.ready || busy()) return;
+  try{ const y=scrollY; await loadAll(); if(busy()) return; route(); scrollTo(0,y); }catch(e){}
+}
+checkVersion(); setInterval(checkVersion,60000); setInterval(refreshData,60000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'){ checkVersion(); refreshData(); } });
+window.addEventListener('hashchange',()=>{ if(S.newv && !busy()) location.reload(); });
 boot();
 </script>
 </body>
