@@ -173,9 +173,9 @@ const catsOf = pid => S.roster.filter(r=>r.player_id===pid);
 const kindOf = c => /^(\d{2}F|DF\d)/i.test(c) ? 'idade' : 'classe';
 const CLASS_ORDER = ['EF','1F','2F','3F','4F','PF'];
 function catKey(c){ c=String(c).toUpperCase();
-  if (kindOf(c)==='idade'){ const m=c.match(/^(DF)?(\d+)F?([A-Z]*)$/)||[]; return [1, m[1]?1:0, +(m[2]||0), m[3]||'', c]; }
+  if (kindOf(c)==='idade'){ const m=c.match(/^(DF)?(\d+)F?([A-Z]*)$/)||[]; return [1, +(m[2]||0), m[1]?1:0, m[3]||'', c]; }
   const pre=c.slice(0,2), i=CLASS_ORDER.indexOf(pre), d=c.endsWith('D')?1:0, n=+(c.slice(2).replace(/D$/,'')||0);
-  return [0, d, i<0?99:i, n, c]; }
+  return [0, i<0?99:i, n, d, c]; }
 const sortCats = list => [...list].sort((a,b)=>{ const x=catKey(a), y=catKey(b); for(let i=0;i<x.length;i++){ if(x[i]<y[i]) return -1; if(x[i]>y[i]) return 1; } return 0; });
 const KINDS = [['classe','Por classe'],['idade','Por idade']];
 const mainsOf = pid => sortCats(catsOf(pid).filter(r=>r.main).map(r=>r.cat));
