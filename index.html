@@ -103,7 +103,7 @@ details.acc summary b{font:700 16px Poppins,sans-serif}
 details.acc summary span{margin-left:auto;color:var(--mute);font-size:13px}
 details.acc summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:0 4px 4px 6px;transition:transform .15s}
 details.acc[open]>summary::after{transform:rotate(-135deg);margin-bottom:-2px}
-.accb{padding:0 14px 10px}.accb .nm2{padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.accb{padding:0 14px 10px}.accb .nm2{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:15px;color:inherit;text-decoration:none}
 .accb .nm2 small{color:var(--mute);margin-left:6px;font-size:12px}
 .ro{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:12px;padding:11px 14px;margin-bottom:8px;box-shadow:0 4px 12px -8px rgba(29,34,40,.3)}
 .ro>span:first-child{color:var(--mute);font-size:14px}.ro b{font-size:16px}
@@ -240,7 +240,7 @@ function frame(o){
   const tab=o.tab;
   app.innerHTML = `<header class="bar">${o.back?`<button class="ib" id="bk" aria-label="Voltar">‹</button>`:''}<div class="t"><small>${esc(o.sub||'')}</small><h1>${esc(o.title)}</h1></div>${o.right||''}</header>
   <main id="v">${o.body}</main>
-  <nav class="tabs">${[['cal','Calendário','#cal'],['jog','Jogadoras','#jogadoras'],['cats','Categorias','#cats'],['cad','Cadastro','#cad']].map(([k,l,h])=>`<a href="${h}" class="${k===tab?'on':''}">${ICONS[k]}${l}</a>`).join('')}</nav>`;
+  <nav class="tabs">${[['cal','Calendário','#cal'],['cats','Categorias','#cats'],['cad','Cadastro','#cad']].map(([k,l,h])=>`<a href="${h}" class="${k===tab?'on':''}">${ICONS[k]}${l}</a>`).join('')}</nav>`;
   const bk=$('#bk'); if(bk) bk.onclick=()=>{ if(history.length>1) history.back(); else location.hash=o.back; };
   window.scrollTo(0,0);
 }
@@ -385,10 +385,10 @@ function viewSearch(){
 }
 /* ===== 5 · jogos da jogadora ===== */
 function viewPlayerGames(pid){
-  const p=P(pid); if(!p) return route('#jogadoras');
+  const p=P(pid); if(!p) return route('#cats');
   const cats = catsOf(pid).map(r=>r.cat); const today=isoToday();
   const gs = S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
-  frame({tab:'jog', back:'#jogadoras', sub:p.cls?'Classe '+p.cls:'Jogadora', title:p.name, body:`
+  frame({tab:'cats', back:'#cats', sub:p.cls?'Classe '+p.cls:'Jogadora', title:p.name, body:`
     ${catChipsRO(pid)}
     <div class="grp">Jogos que pode jogar<i>${gs.length}</i></div>${gs.map(g=>gameCard(g,{date:true,pid,nostar:true})).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}`});
 }
@@ -398,11 +398,13 @@ function catChipsRO(pid){ const all=[...mainsOf(pid),...alsoOf(pid)]; if(!all.le
   return KINDS.map(([k,l])=>{ const cs=sortCats(all.filter(c=>kindOf(c)===k)); return cs.length?`<div class="kh sm">${l}<i>${cs.length}</i></div><div class="chips cg">${cs.map(c=>`<span class="chip ro ${isMain(pid,c)?'pri':'inc'}">${esc(c)}<span class="sb">★</span></span>`).join('')}</div>`:''; }).join(''); }
 function viewCats(){
   const cats = E()?E().cats:[];
+  const ret=sessionStorage.getItem('ic_ret'); sessionStorage.setItem('ic_ret','');
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
-    return `<details class="acc" data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
-    ${L.map(p=>`<div class="nm2">${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</div>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
-    ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}</div></details>`; };
+    return `<details class="acc" ${ret===c?'open':''} data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
+    ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" style="margin-bottom:10px" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}
+    ${L.map(p=>`<a class="nm2" href="#jog/${p.id}"><span>${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</span><span class="go">›</span></a>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}</div></details>`; };
   frame({tab:'cats', sub:edName(), title:'Categorias', body: KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div>${cs.map(one).join('')}`:''; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
+  $$('details.acc[data-c] a.nm2').forEach(x=>x.addEventListener('click',()=>sessionStorage.setItem('ic_ret',x.closest('details').dataset.c)));
   $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
 }
 
