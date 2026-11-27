@@ -385,7 +385,7 @@ function viewPlayerGames(pid){
   const cats = catsOf(pid).map(r=>r.cat); const today=isoToday();
   const gs = S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
   frame({tab:'jog', back:'#jogadoras', sub:p.cls?'Classe '+p.cls:'Jogadora', title:p.name, body:`
-    <div class="lb">Categorias nesta edição</div><div class="chips">${cats.length?[...mainsOf(pid),...alsoOf(pid)].map(c=>`<span class="chip ${isMain(pid,c)?'main':'sec'}">${isMain(pid,c)?'<span class="star">★</span> ':''}${esc(c)}</span>`).join(''):'<span class="hint">Nenhuma</span>'}</div>
+    ${cats.length?KINDS.map(([k,l])=>{ const cs=[...mainsOf(pid),...alsoOf(pid)].filter(c=>kindOf(c)===k); return cs.length?`<div class="kh" style="margin:14px 0 8px">${l}<i>${cs.length}</i></div><div class="chips">${cs.map(c=>`<span class="chip ${isMain(pid,c)?'main':'sec'}">${isMain(pid,c)?'<span class="star">★</span> ':''}${esc(c)}</span>`).join('')}</div>`:''; }).join(''):'<div class="lb">Categorias nesta edição</div><span class="hint">Nenhuma</span>'}
     <div class="grp">Jogos que pode jogar<i>${gs.length}</i></div>${gs.map(g=>gameCard(g,{date:true,pid,nostar:true})).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}`});
 }
 /* ===== 6 · categorias ===== */
