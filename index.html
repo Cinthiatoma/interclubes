@@ -238,8 +238,8 @@ function gameCard(g, o={}){
 function viewLogin(msg){
   app.innerHTML = `<div class="login"><div class="lgtop"><img src="logo.png" alt="Cooper Tênis"><h1 class="lgt">Interclubes</h1></div>
   <form class="lgcard" id="lf" autocomplete="on">
-    <label class="lgf">${ICONS.cad}<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Usuário" required></label>
-    <label class="lgf"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Senha" required><button type="button" id="eye" aria-label="Mostrar senha">ver</button></label>
+    <label class="lgf">${ICONS.cad}<input id="u" aria-label="Usuário" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Usuário" required></label>
+    <label class="lgf"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" aria-label="Senha" type="password" name="password" autocomplete="current-password" placeholder="Senha" required><button type="button" id="eye" aria-label="Mostrar senha">ver</button></label>
     <div id="lm">${msg?`<div class="msg err">${esc(msg)}</div>`:''}</div>
     <button class="btn" id="go">Entrar</button>
     <button type="button" class="lgl" id="forgot">Esqueci minha senha</button>
