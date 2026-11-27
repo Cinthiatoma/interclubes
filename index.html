@@ -399,21 +399,21 @@ function catChipsRO(pid){ const all=[...mainsOf(pid),...alsoOf(pid)]; if(!all.le
 function viewCats(){
   const cats = E()?E().cats:[];
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
-    return `<details class="acc" ${sessionStorage.getItem('ic_acc')===c?'open':''} data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
+    return `<details class="acc" data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
     ${L.map(p=>`<div class="nm2">${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</div>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
     ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}</div></details>`; };
   frame({tab:'cats', sub:edName(), title:'Categorias', body: KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div>${cs.map(one).join('')}`:''; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
-  $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ sessionStorage.setItem('ic_acc',d.dataset.c); $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
+  $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
 }
 
 /* ===== 7 · cadastro ===== */
-function cadTabs(on){ return `<div class="tabs2"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a><a href="${S.admin?'#cad/cats':'#cats'}" class="${on==='c'?'on':''}">Categorias</a>${S.admin?`<a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a>`:''}</div>`; }
+function cadTabs(on){ return `<div class="tabs2"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a>${S.admin?`<a href="#cad/cats" class="${on==='c'?'on':''}">Categorias</a>`:''}<a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a></div>`; }
 function viewCad(){
-  let f = sessionStorage.getItem('ic_cf')||'all'; if(f==='pend') f='all'; const q=sessionStorage.getItem('ic_cq')||'';
+  let f = sessionStorage.getItem('ic_cf')||'all'; if(f==='pend'||!S.admin) f='all'; const q=sessionStorage.getItem('ic_cq')||'';
   const pend = S.players.filter(p=>catsOf(p.id).length&&!feePaid(p.id)).length;
   frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('j')}
     <input class="field" id="q" type="search" placeholder="Buscar por nome ou código FPT" value="${esc(q)}" autocomplete="off">
-    <div class="chips" style="margin-top:8px"><button class="chip ${f==='all'?'on':''}" data-f="all">Todas (${S.players.length})</button>${S.admin?`<button class="chip ${f==='sem'?'on':''}" data-f="sem">Sem categoria</button>`:''}</div>
+    ${S.admin?`<div class="chips" style="margin-top:8px"><button class="chip ${f==='all'?'on':''}" data-f="all">Todas (${S.players.length})</button><button class="chip ${f==='sem'?'on':''}" data-f="sem">Sem categoria</button></div>`:''}
     <div id="res"></div>${S.admin?'<a class="btn" href="#ficha/novo">+ Nova jogadora</a>':''}`});
   const out=$('#out'); if(out) out.onclick=logout;
   const draw=()=>{ const t=norm($('#q').value); sessionStorage.setItem('ic_cq',$('#q').value);
@@ -562,17 +562,17 @@ function viewCatAdd(cat){
 
 /* ===== 11 · chaves (admin) ===== */
 function viewChaves(){
-  if(!S.admin) return route('#cal');
   const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c));
-  frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('k')}
-    <div class="sect" style="margin-top:4px">Enviar chave</div>
+  frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('k')}
+    ${S.admin?`<div class="sect" style="margin-top:4px">Enviar chave</div>
     <label class="up"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>+ Enviar chave (PDF)</b><small>O PDF da FPT de uma categoria</small></label>
-    <div id="um"></div>
+    <div id="um"></div>`:''}
     <div class="sect">Chaves<i style="font-style:normal;float:right;color:var(--mute);font:500 13px Roboto">${withB.length}</i></div>
     ${withB.map(c=>{ const b=bracketOf(c); const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
-      return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
+      return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:S.admin?`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`:((S.cmeta.find(x=>x.cat===c)||{}).draw_url?`<a class="btn g" href="${esc((S.cmeta.find(x=>x.cat===c)||{}).draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:'')}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
 `});
-  $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
+  if($('#pdf')) $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
+  const out=$('#out'); if(out) out.onclick=logout;
 }
 let pdfjsLib=null;
 async function pdfItems(file){
