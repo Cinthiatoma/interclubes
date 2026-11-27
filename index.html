@@ -433,7 +433,7 @@ function viewCats(){
 }
 
 /* ===== 7 · cadastro ===== */
-function cadTabs(on){ return `<div class="tabs2"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a>${S.admin?`<a href="#cad/cats" class="${on==='c'?'on':''}">Categorias</a>`:''}<a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a></div>`; }
+function cadTabs(on){ if(!S.admin) return ''; return `<div class="tabs2"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a><a href="#cad/cats" class="${on==='c'?'on':''}">Categorias</a><a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a></div>`; }
 function viewCad(){
   let f = sessionStorage.getItem('ic_cf')||'all'; if(f==='pend'||!S.admin) f='all'; const q=sessionStorage.getItem('ic_cq')||'';
   const pend = S.players.filter(p=>catsOf(p.id).length&&!feePaid(p.id)).length;
@@ -594,6 +594,7 @@ function viewCatAdd(cat){
 
 /* ===== 11 · chaves (admin) ===== */
 function viewChaves(){
+  if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c));
   frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('k')}
     ${S.admin?`<div class="sect" style="margin-top:4px">Importar do site da FPT</div>
