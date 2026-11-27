@@ -45,10 +45,12 @@ select.field{appearance:auto}
 .chip.main{background:var(--blue);border-color:var(--blue);color:#fff}
 .chip.sec{background:var(--blue);border-color:var(--blue);color:#fff}
 #cg .chip{border-color:#d5dae1;color:var(--mute);background:#fff}
-#cg .chip.inc,#cg .chip.pri{padding-right:5px}
+#cg .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+#cg .chip{width:100%;justify-content:space-between;padding:0 5px 0 12px}
 #cg .chip.inc{border-color:var(--blue);color:var(--blue)}
 #cg .chip.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 #cg .chip .sb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:50%;margin-left:6px;font-size:13px;line-height:1}
+#cg .chip .sb{background:#eef1f5;color:#c3cad4}
 #cg .chip.inc .sb{background:#5082CA;color:#fff}
 #cg .chip.pri .sb{background:#fff;color:var(--org)}
 .tabs2{display:flex;gap:6px;margin:0 0 12px}
@@ -407,7 +409,7 @@ function viewCad(){
     let L=S.players.filter(p=>!t||norm(p.name).includes(t)||String(p.reg||'').includes(t)||String(p.tid||'').includes(t));
     if(f==='pend') L=L.filter(p=>catsOf(p.id).length&&!feePaid(p.id)); if(f==='sem') L=L.filter(p=>!catsOf(p.id).length);
     $('#res').innerHTML=`<div class="card">${L.map(p=>{ const inEd=catsOf(p.id).length;
-      const info=[catSummary(p.id)||'Sem categoria', p.age!=null?p.age+' anos':''].filter(Boolean).join(' · ');
+      const info=p.age!=null?p.age+' anos':'';
       return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${inEd?(feePaid(p.id)?'<span class="st ok">Paga</span>':'<span class="st x">Pendente</span>'):''}<span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
   $('#q').oninput=draw; $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_cf',b.dataset.f); viewCad(); }); draw();
 }
@@ -446,7 +448,7 @@ function viewFicha(pid){
       <button class="btn" id="mk">Criar acesso</button>`}<div id="am"></div></div>
     <button class="btn del" id="dl">Excluir jogadora</button>`}`});
   const chips=()=>{ $('#cg').innerHTML=KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); if(!cs.length) return '';
-      return `<div class="lb" style="margin-top:6px">${l}</div><div class="chips">${cs.map(c=>`<span class="chip ${st[c]==='main'?'pri':st[c]==='also'?'inc':''}" role="button" tabindex="0" data-c="${esc(c)}">${esc(c)}${st[c]?`<span class="sb" role="button" aria-label="Prioritária" data-s="${esc(c)}">★</span>`:''}</span>`).join('')}</div>`; }).join('');
+      return `<div class="lb" style="margin-top:6px">${l}</div><div class="chips">${cs.map(c=>`<span class="chip ${st[c]==='main'?'pri':st[c]==='also'?'inc':''}" role="button" tabindex="0" data-c="${esc(c)}">${esc(c)}<span class="sb" role="button" aria-label="Prioritária" data-s="${esc(c)}">★</span></span>`).join('')}</div>`; }).join('');
     $$('#cg [data-c]').forEach(b=>b.onclick=ev=>{ const c=b.dataset.c;
       if(ev.target.dataset.s){ st[c] = st[c]==='main'?'also':'main'; }
       else if(st[c]) Reflect.deleteProperty(st,c); else st[c]='also';
