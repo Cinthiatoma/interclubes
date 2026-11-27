@@ -171,12 +171,18 @@ const P = id => S.pmap[id];
 const E = () => S.edition;
 const catsOf = pid => S.roster.filter(r=>r.player_id===pid);
 const kindOf = c => /^(\d{2}F|DF\d)/i.test(c) ? 'idade' : 'classe';
+const CLASS_ORDER = ['EF','1F','2F','3F','4F','PF'];
+function catKey(c){ c=String(c).toUpperCase();
+  if (kindOf(c)==='idade'){ const m=c.match(/^(DF)?(\d+)F?([A-Z]*)$/)||[]; return [1, m[1]?1:0, +(m[2]||0), m[3]||'', c]; }
+  const pre=c.slice(0,2), i=CLASS_ORDER.indexOf(pre), d=c.endsWith('D')?1:0, n=+(c.slice(2).replace(/D$/,'')||0);
+  return [0, d, i<0?99:i, n, c]; }
+const sortCats = list => [...list].sort((a,b)=>{ const x=catKey(a), y=catKey(b); for(let i=0;i<x.length;i++){ if(x[i]<y[i]) return -1; if(x[i]>y[i]) return 1; } return 0; });
 const KINDS = [['classe','Por classe'],['idade','Por idade']];
-const mainsOf = pid => catsOf(pid).filter(r=>r.main).map(r=>r.cat).sort();
+const mainsOf = pid => sortCats(catsOf(pid).filter(r=>r.main).map(r=>r.cat));
 const isMain = (pid,cat) => catsOf(pid).some(r=>r.cat===cat&&r.main);
 const mainOf = pid => mainsOf(pid)[0] || null;
 const catSummary = pid => { const m=mainsOf(pid), a=alsoOf(pid); return [m.join(' · '), a.length?(m.length?'também ':'')+a.join(', '):''].filter(Boolean).join(' · '); };
-const alsoOf = pid => catsOf(pid).filter(r=>!r.main).map(r=>r.cat).sort();
+const alsoOf = pid => sortCats(catsOf(pid).filter(r=>!r.main).map(r=>r.cat));
 const inCat = (cat) => S.roster.filter(r=>r.cat===cat).map(r=>P(r.player_id)).filter(Boolean).sort((a,b)=>a.name.localeCompare(b.name));
 const feePaid = pid => !!(S.fees.find(f=>f.player_id===pid)||{}).paid;
 const myCats = () => S.me ? catsOf(S.me).map(r=>r.cat) : [];
@@ -206,6 +212,7 @@ async function loadEdition(){
     sb.from('games').select('*').eq('edition_id',id).order('date').order('time'),
     sb.from('fees').select('*').eq('edition_id',id)]);
   for (const r of [ro,ca,ga,fe]) if (r.error) throw r.error;
+  S.edition.cats = sortCats(S.edition.cats||[]);
   S.roster=ro.data; S.cmeta=ca.data; S.games=ga.data; S.fees=fe.data;
   const ids=S.games.map(g=>g.id);
   for (let i=0;i<ids.length;i+=100){ const v=await sb.from('votes').select('*').in('game_id',ids.slice(i,i+100)); if(v.error) throw v.error; S.votes.push(...v.data); }
