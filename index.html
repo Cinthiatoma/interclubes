@@ -56,6 +56,8 @@ select.field{appearance:auto}
 .mc{display:block;border-radius:16px;margin:10px 0;overflow:hidden;background:#fff;color:inherit;text-decoration:none;box-shadow:0 8px 22px -10px rgba(29,34,40,.38),0 2px 6px rgba(29,34,40,.07)}
 .mh{display:flex;align-items:center;gap:6px;padding:10px 12px 0}
 .mcat{background:var(--skybg);color:var(--skyink);font:700 13px Poppins,sans-serif;border-radius:8px;padding:2px 10px}
+.star{color:var(--org);font-weight:700}
+.chip.main .star{color:var(--org);background:#fff;border-radius:50%;width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;margin-right:2px}
 .mine{font:700 14px Poppins,sans-serif;color:var(--org);white-space:nowrap}
 .mpl{margin-left:auto;font-size:13px;color:var(--mute);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:10px 12px 12px;text-align:center}
@@ -363,7 +365,7 @@ function viewPlayerGames(pid){
   const cats = catsOf(pid).map(r=>r.cat); const today=isoToday();
   const gs = S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
   frame({tab:'jog', back:'#jogadoras', sub:p.cls?'Classe '+p.cls:'Jogadora', title:p.name, body:`
-    <div class="lb">Categorias nesta edição</div><div class="chips">${cats.length?[...mainsOf(pid),...alsoOf(pid)].map(c=>`<span class="chip ${isMain(pid,c)?'main':'sec'}">${esc(c)}</span>`).join(''):'<span class="hint">Nenhuma</span>'}</div>
+    <div class="lb">Categorias nesta edição</div><div class="chips">${cats.length?[...mainsOf(pid),...alsoOf(pid)].map(c=>`<span class="chip ${isMain(pid,c)?'main':'sec'}">${isMain(pid,c)?'<span class="star">★</span> ':''}${esc(c)}</span>`).join(''):'<span class="hint">Nenhuma</span>'}</div>
     <div class="grp">Jogos que pode jogar<i>${gs.length}</i></div>${gs.map(g=>gameCard(g,{date:true,pid,nostar:true})).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}`});
 }
 /* ===== 6 · categorias ===== */
@@ -371,7 +373,7 @@ function viewCats(){
   const cats = E()?E().cats:[];
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
     return `<details class="acc" ${sessionStorage.getItem('ic_acc')===c?'open':''} data-c="${esc(c)}"><summary><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
-    ${L.map(p=>`<div class="nm2">${esc(p.name)}${isMain(p.id,c)?'<small style="color:var(--org)">★ prioritária</small>':''}</div>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
+    ${L.map(p=>`<div class="nm2">${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</div>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
     ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">Ver chave (PDF)</a>`:''}</div></details>`; };
   frame({tab:'cats', sub:edName(), title:'Categorias', body: KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="sect">${l}</div>${cs.map(one).join('')}`:''; }).join('') || '<div class="empty">Nenhuma categoria.</div>'});
   $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ sessionStorage.setItem('ic_acc',d.dataset.c); $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
@@ -403,7 +405,7 @@ function viewFicha(pid){
       <div class="ro"><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div>
       <div class="ro"><span>ID Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div>
       <div class="ro"><span>Anuidade ${E()?E().year||'':''}</span>${feePaid(pid)?'<span class="st ok">Paga</span>':'<span class="st x">Pendente</span>'}</div>
-      <div class="lb">Categorias prioritárias</div><div class="chips">${m.map(c=>`<span class="chip main">${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
+      <div class="lb">Categorias prioritárias</div><div class="chips">${m.map(c=>`<span class="chip main"><span class="star">★</span> ${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
       <div class="lb">Também joga em</div><div class="chips">${a.map(c=>`<span class="chip sec">${esc(c)}</span>`).join('')||'<span class="hint">—</span>'}</div>
       <p class="hint" style="margin-top:16px">Algo errado? Fale com a administração do time.</p>`}); return; }
   const novo = pid==='novo'; const p = novo ? {name:'',birth_date:'',reg:''} : P(pid); if(!p) return route('#cad');
@@ -415,7 +417,7 @@ function viewFicha(pid){
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
     <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
     <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
-    <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Toque uma vez para incluir (azul claro, ✓) e de novo para marcar como prioritária (azul forte, ★). Um terceiro toque tira.</p><div id="cg"></div>
+    <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Toque uma vez para incluir (azul claro, ✓) e de novo para marcar como prioritária (azul forte, <span class="star">★</span>). Um terceiro toque tira.</p><div id="cg"></div>
     <button class="btn" id="sv">Salvar</button>
     ${novo?'':`<div class="sect">Acesso ao app</div><div class="me" id="acc">${acc?`
       <div class="ro" style="box-shadow:none;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username)}</b></div>
@@ -430,7 +432,7 @@ function viewFicha(pid){
       <button class="btn" id="mk">Criar acesso</button>`}<div id="am"></div></div>
     <button class="btn del" id="dl">Excluir jogadora</button>`}`});
   const chips=()=>{ $('#cg').innerHTML=KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); if(!cs.length) return '';
-      return `<div class="lb" style="margin-top:6px">${l}</div><div class="chips">${cs.map(c=>`<button class="chip ${st[c]==='main'?'main':st[c]==='also'?'sec':''}" data-c="${esc(c)}">${st[c]==='main'?'★ ':st[c]==='also'?'✓ ':''}${esc(c)}</button>`).join('')}</div>`; }).join('');
+      return `<div class="lb" style="margin-top:6px">${l}</div><div class="chips">${cs.map(c=>`<button class="chip ${st[c]==='main'?'main':st[c]==='also'?'sec':''}" data-c="${esc(c)}">${st[c]==='main'?'<span class="star">★</span> ':st[c]==='also'?'✓ ':''}${esc(c)}</button>`).join('')}</div>`; }).join('');
     $$('#cg [data-c]').forEach(b=>b.onclick=()=>{ const c=b.dataset.c; const nx = !st[c]?'also':st[c]==='also'?'main':null; if(nx) st[c]=nx; else Reflect.deleteProperty(st,c); chips(); }); };
   chips();
   $('#bd').oninput=()=>{ const v=$('#bd').value; $('#ag').textContent=v?ageOf(v)+' anos':''; };
@@ -489,8 +491,8 @@ function viewCat(cat){
   frame({tab:'cad', back:'#cad/cats', sub:'Cadastro · Categorias', title:cat, body:`
     <label class="lb">Sigla</label><input class="field" id="sg" value="${esc(cat)}" autocapitalize="characters">
     <div class="lb">Nesta edição</div><div class="seg2"><button id="on" class="${act?'on':''}">Ativa</button><button id="off" class="${act?'':'on t'}">Fora</button></div>
-    <div class="lb">Jogadoras <span style="float:right">${L.length}</span></div>
-    <div class="card">${L.map(p=>`<div class="item" style="cursor:default"><button class="g" data-t="${p.id}" style="background:none;border:0;text-align:left;padding:0;cursor:pointer;font-size:15px">${esc(p.name)}<small>${isMain(p.id,cat)?'★ prioritária':'também joga'} · tocar para trocar</small></button><button class="rm" data-r="${p.id}" aria-label="Tirar">✕</button></div>`).join('')||'<div class="hint">Nenhuma jogadora.</div>'}</div>
+    <div class="lb">Jogadoras <span style="float:right">${L.length}</span></div><p class="hint" style="margin-top:0">Toque no nome para marcar ou tirar a <span class="star">★</span> de prioritária.</p>
+    <div class="card">${L.map(p=>`<div class="item" style="cursor:default"><button class="g" data-t="${p.id}" style="background:none;border:0;text-align:left;padding:0;cursor:pointer;font-size:15px">${esc(p.name)}${isMain(p.id,cat)?' <span class="star">★</span>':''}</button><button class="rm" data-r="${p.id}" aria-label="Tirar">✕</button></div>`).join('')||'<div class="hint">Nenhuma jogadora.</div>'}</div>
     <a class="btn g" href="#cat/${encodeURIComponent(cat)}/add">+ Adicionar jogadora</a>
     <button class="btn" id="sv">Salvar</button>
     <button class="btn del" id="dl">${hasGames?'Excluir categoria (tem jogos: exclua os jogos antes)':'Excluir categoria'}</button>`});
