@@ -43,6 +43,21 @@ select.field{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg x
 input[type=date].field{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23707585' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") no-repeat right 14px center/20px}
 input[type=time].field{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23707585' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 8v4l3 2'/%3E%3C/svg%3E") no-repeat right 14px center/20px}
 input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
+.btn+.btn{margin-top:10px}
+.acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 2px 8px rgba(13,67,84,.05)}.acard:first-child{margin-top:4px}
+.ah{display:flex;align-items:center;font:700 15px "Open Sans",sans-serif;color:var(--teal);margin:0 2px 12px}.ah .n{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
+.msg.ok{background:#eaf6e6;color:#1f5f14;font-weight:600;margin:0 0 4px}
+.mj{display:flex;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}.ah+.mj{border-top:0}
+.mj.new{background:#eaf6e6;border-radius:12px;padding:10px 8px}
+.mj-b{flex:1;display:flex;flex-direction:column;font-size:14px}.mj-b b{color:var(--ink)}.mj-b span{color:var(--ink)}.mj-b small{color:var(--mute);font-size:12.5px}
+.mj-a{display:flex;flex-direction:column;gap:6px}.chip.del{color:var(--red)}.chip.armed{background:var(--red);color:#fff;border-color:var(--red)}
+.anote{text-align:center;color:var(--mute);font-size:13px;margin:16px 10px 0}
+.mform .fs{font:700 12px "Open Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:8px 2px -4px}
+.mform .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mform .fh{font-weight:400;color:var(--mute);font-size:12.5px}
+.field.bad{border-color:var(--red);background-color:#fdf3f1}
+.ferr{color:var(--red);font-size:14px;font-weight:600;min-height:0}.ferr:empty{display:none}
+.mform .btn+.btn{margin-top:-4px}
 .mform{display:grid;gap:14px}.mform label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--teal)}.mform .btn{background:var(--teal);margin-top:6px}
 .wel{background:var(--teal);color:#fff;border-radius:16px;padding:18px 18px 16px;margin:4px 0 6px}
 .wel h2{margin:0 0 4px;font:700 20px "Open Sans",sans-serif}.wel p{margin:0;font-size:14px;opacity:.85}
@@ -64,7 +79,7 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .row small,.sub{display:block;color:var(--mute);font-size:13px}
 .star{background:none;border:0;font-size:20px;color:var(--gray);min-width:44px;min-height:44px;cursor:pointer}
 .star.on{color:var(--yellow)}
-.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--gray);color:#fff;font:700 15px "Open Sans",sans-serif;padding:13px;cursor:pointer;min-height:48px}
+.btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--teal);color:#fff;font:700 15px "Open Sans",sans-serif;padding:13px;cursor:pointer;min-height:48px}
 .btn.ghost{background:none;color:var(--teal);border:1.5px solid var(--line)}
 .next{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:6px}
 .next small{color:var(--mute);font-size:13px;display:block}
@@ -104,7 +119,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .hide,.tabs button.hide{display:none}
 @media (prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 
-.is-home .bar,.is-home .tabs{display:none!important}
+.is-home .bar,.is-home .tabs{display:none!important}.is-form .tabs{display:none!important}
 .hm{min-height:100vh;margin:-18px -20px -120px;background:var(--bg);padding:0 0 48px}
 .hm-in{padding:0 16px;margin-top:-46px;position:relative}
 .hm-top{text-align:center;color:#fff;background:linear-gradient(180deg,#0d4354,#0a3a4a);padding:calc(40px + env(safe-area-inset-top)) 20px 70px}.hm-top img{display:block;margin:0 auto;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
@@ -701,6 +716,7 @@ function render() {
   setTabs();
   const v = S.view;
   document.body.classList.toggle('is-home', v === 'torneio');
+  document.body.classList.toggle('is-form', v === 'manual' || v === 'mtorneio');
   { const top = (v === 'torneio' || v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v))) ? '#0d4354' : '#0d4354'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
   document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)));
   if (v === 'login') return vLogin();
@@ -878,31 +894,32 @@ function vHoje() {
 
 function vOps() {
   setBar(T.name, 'Adicionar', false);
-  const U = inUse(); const days = [];
-  for (let d = new Date(T.start + 'T12:00'); d <= new Date(T.end + 'T12:00'); d.setDate(d.getDate() + 1)) days.push(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
-  Object.keys(U).forEach(d => { if (!days.includes(d) && U[d].parts.some(p => !p.manual)) days.push(d); }); days.sort().reverse();
-  const manual = S.ops.filter(o => o.tid === S.tid && o.manual);
-  main.innerHTML = `<div class="grp" style="margin-top:4px">Torneio</div>
-    <button class="btn" id="itfup">Atualizar chaves pelo site da ITF</button>
-    ${/[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || '') ? '' : `<input class="field" id="itflink" style="margin-top:10px" placeholder="Cole o link do torneio no site da ITF" autocomplete="off">`}
-    <button class="btn ghost" id="dpdf" style="margin-top:10px">Enviar PDF da chave</button>
-    <button class="btn ghost" id="mt" style="margin-top:10px">Novo torneio</button>
-    ${S.tnotice ? `<div class="msg" role="status">${esc(S.tnotice)}</div>` : ''}
-    <div class="grp">Dia e horário dos jogos</div>
-    <button class="btn" id="up">Enviar PDF de horários</button>
-    <button class="btn ghost" id="man" style="margin-top:10px">Novo jogo</button>
-    ${S.notice ? `<div class="msg" role="status">${esc(S.notice)}</div>` : ''}
-    <p class="empty" style="margin-top:18px">Tudo o que você envia aqui fica salvo no servidor e aparece para todo mundo que abre o app. · <button class="chip" id="lgout2">Sair</button></p>
-    ${manual.length ? '<div class="sec">Jogos que você incluiu</div>' + manual.sort((a, b) => (a.date + a.matches[0].time).localeCompare(b.date + b.matches[0].time)).map(o => { const m = o.matches[0]; return `<div class="day"><span>${esc(dayLabel(o.date))} · ${esc(m.time)}<small class="sub">${esc(m.a.join(' / '))} × ${esc(m.b.join(' / ') || 'a definir')}${m.court ? ' · ' + esc(m.court) : ''}</small></span><button class="chip" data-del="${esc(o.id)}">Apagar</button></div>`; }).join('') : ''}`;
+  const manual = S.ops.filter(o => o.tid === S.tid && o.manual).sort((a, b) => (a.date + a.matches[0].time).localeCompare(b.date + b.matches[0].time));
+  const note = S.notice || S.tnotice; S.notice = ''; S.tnotice = '';
+  const hasITF = /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || '');
+  main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
+    + `<div class="acard"><div class="ah">Chaves do torneio</div>
+      ${hasITF ? '' : `<input class="field" id="itflink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">`}
+      <button class="btn" id="itfup">Atualizar chaves pelo site da ITF</button>
+      <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
+    + `<div class="acard"><div class="ah">Horários dos jogos</div>
+      <button class="btn" id="up">Enviar PDF de horários</button>
+      <button class="btn ghost" id="man">+ Cadastrar jogo manualmente</button></div>`
+    + (manual.length ? `<div class="acard"><div class="ah">Jogos cadastrados manualmente<span class="n">${manual.length}</span></div>` + manual.map(o => { const m = o.matches[0];
+        return `<div class="mj${o.id === S.lastSaved ? ' new' : ''}"><div class="mj-b"><b>${esc(dayLabel(o.date))} · ${esc(m.time)}${m.event ? ' · ' + esc(m.event) : ''}${m.round ? ' ' + esc(m.round) : ''}</b><span>${esc(m.a.join(' / '))} × ${esc(m.b.join(' / ') || 'a definir')}</span>${m.court ? `<small>${esc(m.court)}</small>` : ''}</div><div class="mj-a"><button class="chip" data-ed="${esc(o.id)}">Editar</button><button class="chip del" data-del="${esc(o.id)}">Apagar</button></div></div>`; }).join('') + '</div>' : '')
+    + `<div class="acard"><div class="ah">Outro torneio</div><button class="btn ghost" id="mt">+ Cadastrar torneio manualmente</button></div>`
+    + `<p class="anote">Tudo o que você cadastra aqui fica salvo no servidor e aparece para todo mundo que abre o app.</p><p class="anote"><button class="chip" id="lgout2">Sair da conta</button></p>`;
+  S.lastSaved = null;
   $('#up').onclick = () => $('#file').click();
   $('#itfup').onclick = () => updateITF();
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; render(); };
-  $('#man').onclick = () => go('manual', {});
+  $('#man').onclick = () => go('manual', { edit: null });
   $('#dpdf').onclick = () => $('#dfile').click();
   $('#mt').onclick = () => go('mtorneio', {});
+  main.querySelectorAll('[data-ed]').forEach(b => b.addEventListener('click', () => go('manual', { edit: b.dataset.ed })));
   main.querySelectorAll('[data-del]').forEach(b => b.addEventListener('click', async () => {
-    if (b.dataset.armed) { S.ops = S.ops.filter(o => o.id !== b.dataset.del); await store.set('ops', S.ops); S.notice = 'Jogo apagado.'; vOps(); }
-    else { b.dataset.armed = '1'; b.textContent = 'Confirmar'; }
+    if (b.dataset.armed) { S.ops = S.ops.filter(o => o.id !== b.dataset.del); await store.set('ops', S.ops); loadTournament(T); S.notice = 'Jogo apagado.'; vOps(); }
+    else { b.dataset.armed = '1'; b.textContent = 'Confirmar apagar'; b.classList.add('armed'); setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Apagar'; b.classList.remove('armed'); } }, 4000); }
   }));
 }
 
@@ -961,87 +978,48 @@ async function updateITF() {
 }
 
 function vManual() {
-  setBar(T.name, 'Novo jogo', true);
-  const cats = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])];
+  const ed = S.edit ? S.ops.find(o => o.id === S.edit) : null; const em = ed ? ed.matches[0] : null;
+  setBar(T.name, ed ? 'Editar jogo' : 'Novo jogo', true);
+  const cats = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])].sort();
   const me = S.sel || S.me || '';
-  main.innerHTML = `<form id="mf" class="mform">
-    <label>Torneio<select class="field" name="tid" id="mtid" required>${tOpts(S.tid)}</select></label>
-    <label>Data<input class="field" type="date" name="date" required value="${esc(todayISO())}"></label>
-    <label>Horário<input class="field" type="time" name="time" required></label>
-    <label>Local ou quadra<input class="field" name="court" placeholder="Ex.: Quadra 3"></label>
-    <label>Categoria<input class="field" name="event" list="cats" placeholder="Ex.: WS45"><datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist></label>
-    <label>Atleta (e parceiro, se for dupla)<input class="field" name="a" required value="${esc(clean(me))}" placeholder="Ex.: Cinthia Toma / Marcelo Corsini"></label>
-    <label>Adversário(s)<input class="field" name="b" placeholder="Ex.: Thania Melhem"></label>
-    <label>Fase<input class="field" name="round" placeholder="Ex.: Semi"></label>
-    <button class="btn" type="submit">Salvar jogo</button>
+  const td = todayISO(); const lo = T.start || '', hi = T.end || '';
+  const defDate = em ? ed.date : (lo && hi && td >= lo && td <= hi ? td : (lo || td));
+  const v = (x, d = '') => esc(x == null ? d : x);
+  main.innerHTML = `<form id="mf" class="mform" novalidate>
+    ${allT().length > 1 ? `<label>Torneio<select class="field" name="tid" id="mtid">${tOpts(S.tid)}</select></label>` : `<input type="hidden" name="tid" value="${esc(S.tid)}">`}
+    <div class="fs">Quem joga</div>
+    <div class="two"><label>Categoria<input class="field" name="event" list="cats" autocapitalize="characters" autocomplete="off" placeholder="Ex.: WS45" value="${v(em && em.event)}"></label>
+    <label>Fase<input class="field" name="round" list="rounds" autocomplete="off" placeholder="Ex.: Semi" value="${v(em && em.round)}"></label></div>
+    <datalist id="cats">${cats.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <datalist id="rounds">${['1ª rodada', 'Oitavas', 'Quartas', 'Semi', 'Final', 'Grupo'].map(c => `<option value="${c}">`).join('')}</datalist>
+    <label>Atleta<input class="field" name="a" autocapitalize="words" autocomplete="off" value="${v(em ? em.a.join(' / ') : clean(me))}" placeholder="Ex.: Cinthia Toma"><span class="fh">Em duplas, separe os nomes com /</span></label>
+    <label>Adversário(s)<input class="field" name="b" autocapitalize="words" autocomplete="off" placeholder="Ex.: Thania Melhem" value="${v(em && em.b.join(' / '))}"><span class="fh">Pode deixar vazio se ainda não souber</span></label>
+    <div class="fs">Quando e onde</div>
+    <div class="two"><label>Data<input class="field" type="date" name="date" value="${v(defDate)}"${lo ? ` min="${esc(lo)}"` : ''}${hi ? ` max="${esc(hi)}"` : ''}></label>
+    <label>Horário<input class="field" type="time" name="time" value="${v(em && em.time)}"></label></div>
+    <label>Local ou quadra<input class="field" name="court" autocomplete="off" placeholder="Ex.: Quadra 3" value="${v(em && em.court)}"></label>
+    <div class="ferr" id="merr" role="alert"></div>
+    <button class="btn" type="submit">${ed ? 'Salvar alterações' : 'Salvar jogo'}</button>
+    <button class="btn ghost" type="button" id="mcancel">Cancelar</button>
   </form>`;
-  $('#mtid').onchange = e => { switchT(e.target.value); setBar(T.name, 'Novo jogo', true); $('#cats').innerHTML = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])].map(c => `<option value="${esc(c)}">`).join(''); };
+  $('#mcancel').onclick = back;
+  if ($('#mtid')) $('#mtid').onchange = e => { switchT(e.target.value); setBar(T.name, ed ? 'Editar jogo' : 'Novo jogo', true); const d = main.querySelector('[name=date]'); if (T.start) { d.min = T.start; d.value = T.start; } if (T.end) d.max = T.end; $('#cats').innerHTML = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])].map(c => `<option value="${esc(c)}">`).join(''); };
+  main.querySelectorAll('.field').forEach(x => x.addEventListener('input', () => { x.classList.remove('bad'); $('#merr').textContent = ''; }));
   $('#mf').addEventListener('submit', async e => {
     e.preventDefault(); const f = new FormData(e.target); const g = k => String(f.get(k) || '').trim();
-    const split = v => v.split('/').map(x => x.trim()).filter(Boolean);
-    const id = 'm' + Date.now(); if (!g('tid')) return; switchT(g('tid'));
+    const bad = []; const need = (k, label) => { if (!g(k)) { bad.push(label); main.querySelector(`[name=${k}]`).classList.add('bad'); } };
+    need('a', 'o nome da atleta'); need('date', 'a data'); need('time', 'o horário');
+    if (bad.length) { $('#merr').textContent = 'Falta preencher ' + bad.join(', ').replace(/, ([^,]*)$/, ' e $1') + '.'; main.querySelector('.bad').focus(); return; }
+    const split = x => x.split('/').map(y => y.trim()).filter(Boolean);
+    if (!g('tid')) return; switchT(g('tid'));
+    if (ed) S.ops = S.ops.filter(o => o.id !== ed.id);
+    const id = 'm' + Date.now();
     S.ops.push({ id, tid: S.tid, manual: true, scope: id, file: 'cadastro manual', date: g('date'), released: '', uploadedAt: new Date().toISOString(),
-      matches: [{ event: g('event'), num: null, round: g('round'), court: g('court'), kind: 'starting at', time: g('time'), order: 0, a: split(g('a')), b: split(g('b')), note: '', manual: true }] });
+      matches: [{ event: g('event').toUpperCase(), num: null, round: g('round'), court: g('court'), kind: 'starting at', time: g('time'), order: 0, a: split(g('a')), b: split(g('b')), note: '', manual: true }] });
     await store.set('ops', S.ops); loadTournament(T);
-    S.notice = `Jogo de ${dayLabel(g('date'))} às ${g('time')} salvo.`; S.stack = []; S.view = 'ops'; S.tab = 'add'; render();
+    S.lastSaved = id; S.notice = `${ed ? 'Jogo atualizado' : 'Jogo salvo'}: ${dayLabel(g('date'))} às ${g('time')}. Já aparece no calendário.`; S.edit = null; S.stack = []; S.view = 'ops'; S.tab = 'add'; render(); window.scrollTo(0, 0);
   });
 }
-
-$('#file').addEventListener('change', async e => {
-  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
-  S.notice = 'Lendo ' + files.length + ' arquivo(s)...'; vOps();
-  const msgs = []; let lastDraw = null;
-  for (const f of files) {
-    try {
-      const pages = await readPDF(f); const type = detectFile(pages);
-      if (type === 'lz-chave') { const id = importDraw(pages, f, msgs); if (id) { lastDraw = id; } continue; }
-      if (type === 'fpt-chave') { const id = importFPT(pages, f, msgs); if (id) { lastDraw = id; } continue; }
-      if (type === 'lz-horarios') {
-        const r = parseLetzSchedule(pages);
-        if (!r.matches.length) { msgs.push(`${f.name}: não achei jogos nesse arquivo.`); continue; }
-        const ft = allT().find(x => x.id === 'lz-' + slug(r.tournament)) || findT(r.tournament);
-        if (!ft) { msgs.push(askT(f.name, r.tournament)); continue; }
-        const tid = ft.id;
-        const byDate = {};
-        r.matches.forEach((m, i) => { (byDate[m.date] = byDate[m.date] || []).push({ event: r.category, num: m.num, round: m.round, court: m.place, kind: 'starting at', time: m.time, order: i, a: m.a, b: m.b, note: '' }); });
-        for (const [d, list] of Object.entries(byDate)) S.ops.push({ tid, scope: r.category, file: f.name, date: d, released: r.printed, uploadedAt: new Date().toISOString(), matches: list });
-        msgs.push(`${f.name}: ${r.category}, ${r.matches.length} jogos em ${Object.keys(byDate).length} dia(s), no torneio ${ft.name}.`);
-        continue;
-      }
-      const r = parseOP(pages);
-      if (!r.date || !r.matches.length) { msgs.push(`${f.name}: não reconheci o arquivo. Aceito o OP da ITF e os horários da Letzplay.`); continue; }
-      const ft = findT(r.tournament);
-      if (!ft) { msgs.push(askT(f.name, r.tournament)); continue; }
-      if (ft.id !== S.tid) switchT(ft.id);
-      const prev = inUse()[r.date];
-      S.ops.push({ tid: ft.id, file: f.name, date: r.date, released: r.released, uploadedAt: new Date().toISOString(), matches: r.matches });
-      const now = inUse()[r.date];
-      msgs.push(`${f.name}: ${dayLabel(r.date)}, ${r.matches.length} jogos${prev && now.parts.some(p => p.file === f.name) && !now.old.some(o => o.file === f.name) ? (prev ? ', substitui a versão anterior' : '') : prev ? ', mas a versão que já existe é mais nova' : ''}.`);
-    } catch (err) { msgs.push(`${f.name}: não consegui ler o PDF.`); }
-  }
-  await store.set('ops', S.ops);
-  if (lastDraw) { await store.set('uts', S.uts); if (S.tid === lastDraw) loadTournament(allT().find(x => x.id === lastDraw)); else msgs.push('Para ver essa chave, toque em Trocar torneio.'); }
-  S.notice = msgs.join(' '); vOps();
-});
-
-$('#dfile').addEventListener('change', async e => {
-  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
-  S.tnotice = 'Lendo ' + files.length + ' arquivo(s)...'; if (S.view === 'torneio') vTorneio(); else if (S.view === 'ops') vOps();
-  const msgs = []; let lastId = null;
-  for (const f of files) {
-    try {
-      const pages = await readPDF(f); const type = detectFile(pages);
-      if (type === 'fpt-chave') { const id = importFPT(pages, f, msgs); if (id) lastId = id; continue; }
-      if (type !== 'lz-chave') { msgs.push(`${f.name}: não reconheci como chave${type ? ' (parece um arquivo de horários, envie em Enviar PDF de horários)' : ''}.`); continue; }
-      const id = importDraw(pages, f, msgs); if (id) lastId = id;
-    } catch (err) { msgs.push(`${f.name}: não consegui ler o PDF.`); }
-  }
-  await store.set('uts', S.uts);
-  S.tnotice = msgs.join(' ');
-  await store.set('ops', S.ops);
-  if (lastId) { if (S.tid === lastId) loadTournament(allT().find(x => x.id === lastId)); }
-  if (S.view === 'torneio') vTorneio(); else render();
-});
 function findT(name) {
   const n = norm(name || ''); if (!n) return null;
   const L = allT();
@@ -1052,16 +1030,24 @@ function tOpts(sel) { return allT().map(t => `<option value="${esc(t.id)}"${t.id
 function switchT(id) { const t = allT().find(x => x.id === id); if (!t || id === S.tid) return; S.tid = id; loadTournament(t); store.set('tid', id); }
 function vMTorneio() {
   setBar(T ? T.name : 'Meus jogos', 'Novo torneio', true);
-  main.innerHTML = `<form id="tf" class="mform">
-    <label>Nome do torneio<input class="field" name="name" required placeholder="Ex.: Open do Clube"></label>
-    <label>Local<input class="field" name="city" placeholder="Ex.: Clube Pinheiros, São Paulo"></label>
-    <label>Primeiro dia<input class="field" type="date" name="start" required value="${esc(todayISO())}"></label>
-    <label>Último dia<input class="field" type="date" name="end" required value="${esc(todayISO())}"></label>
-    <label>Categorias<input class="field" name="cats" placeholder="Ex.: WS45, WD40"></label>
+  main.innerHTML = `<form id="tf" class="mform" novalidate>
+    <label>Nome do torneio<input class="field" name="name" autocapitalize="words" autocomplete="off" placeholder="Ex.: Open do Clube"></label>
+    <label>Local<input class="field" name="city" autocapitalize="words" autocomplete="off" placeholder="Ex.: Clube Pinheiros, São Paulo"></label>
+    <div class="two"><label>Primeiro dia<input class="field" type="date" name="start" value="${esc(todayISO())}"></label>
+    <label>Último dia<input class="field" type="date" name="end" min="${esc(todayISO())}" value="${esc(todayISO())}"></label></div>
+    <label>Categorias<input class="field" name="cats" autocapitalize="characters" autocomplete="off" placeholder="Ex.: WS45, WD40"><span class="fh">Separe com vírgula. Dá para completar depois.</span></label>
+    <div class="ferr" id="terr" role="alert"></div>
     <button class="btn" type="submit">Salvar torneio</button>
+    <button class="btn ghost" type="button" id="tcancel">Cancelar</button>
   </form>`;
+  $('#tcancel').onclick = back;
+  const st = main.querySelector('[name=start]'), en = main.querySelector('[name=end]');
+  st.addEventListener('change', () => { en.min = st.value; if (!en.value || en.value < st.value) en.value = st.value; });
+  main.querySelectorAll('.field').forEach(x => x.addEventListener('input', () => { x.classList.remove('bad'); $('#terr').textContent = ''; }));
   $('#tf').addEventListener('submit', async e => {
     e.preventDefault(); const f = new FormData(e.target); const g = k => String(f.get(k) || '').trim();
+    if (!g('name')) { main.querySelector('[name=name]').classList.add('bad'); $('#terr').textContent = 'Falta preencher o nome do torneio.'; main.querySelector('[name=name]').focus(); return; }
+    if (!g('start') || !g('end')) { $('#terr').textContent = 'Falta preencher as datas.'; return; }
     let start = g('start'), end = g('end'); if (end < start) [start, end] = [end, start];
     const now = new Date(); const id = 'mt-' + slug(g('name')) + '-' + now.getTime();
     const t = { id, itfId: '', manual: true, name: g('name'), city: g('city'), start, end, dates: `${dayLabel(start).slice(4)} a ${dayLabel(end).slice(4)}`,
@@ -1069,7 +1055,7 @@ function vMTorneio() {
     t.cats = t.catList.join(', ');
     S.uts.push(t); await store.set('uts', S.uts);
     S.tid = id; loadTournament(t); store.set('tid', id);
-    S.tnotice = ''; S.notice = `Torneio ${t.name} criado. Agora cadastre os jogos.`; S.stack = []; S.tab = 'add'; S.view = 'ops'; render(); window.scrollTo(0, 0);
+    S.tnotice = ''; S.notice = `Torneio ${t.name} criado. Agora é só cadastrar os jogos.`; S.stack = []; S.tab = 'add'; S.view = 'ops'; render(); window.scrollTo(0, 0);
   });
 }
 
@@ -1130,7 +1116,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795877426';
+const APPV = '1795877739';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
