@@ -1081,11 +1081,12 @@ function vOps() {
     + `<div class="acard"><div class="ah">Chaves do torneio</div>
       <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
     + `<div class="acard"><div class="ah">Horários dos jogos</div>
-      <button class="btn" id="up">Enviar PDF de horários</button>
-      <button class="btn ghost" id="man">+ Cadastrar jogo manualmente</button></div>`
+      <button class="btn" id="up">Enviar PDF de horários</button></div>`
+    + `<div class="acard"><div class="ah">Cadastro manual</div>
+      <button class="btn ghost" id="mt">+ Torneio</button>
+      <button class="btn ghost" id="man">+ Horário de jogo</button></div>`
     + (manual.length ? `<div class="acard"><div class="ah">Jogos cadastrados manualmente<span class="n">${manual.length}</span></div>` + manual.map(o => { const m = o.matches[0];
         return `<div class="mj${o.id === S.lastSaved ? ' new' : ''}"><div class="mj-b"><b>${esc(dayLabel(o.date))} · ${esc(m.time)}${m.event ? ' · ' + esc(m.event) : ''}${m.round ? ' ' + esc(m.round) : ''}</b><span>${esc(m.a.join(' / '))} × ${esc(m.b.join(' / ') || 'a definir')}</span>${m.court ? `<small>${esc(m.court)}</small>` : ''}</div><div class="mj-a"><button class="chip" data-ed="${esc(o.id)}">Editar</button><button class="chip del" data-del="${esc(o.id)}">Apagar</button></div></div>`; }).join('') + '</div>' : '')
-    + `<div class="acard"><div class="ah">Outro torneio</div><button class="btn ghost" id="mt">+ Cadastrar torneio manualmente</button></div>`
     + `<p class="anote"><button class="chip" id="lgout2">Sair da conta</button></p>`;
   S.lastSaved = null;
   $('#up').onclick = () => $('#file').click();
@@ -1603,7 +1604,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795904954';
+const APPV = '1795906272';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
