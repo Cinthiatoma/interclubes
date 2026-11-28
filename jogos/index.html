@@ -69,6 +69,7 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--txt);margin:20px 2px 6px}.sec .n{margin-left:auto;color:var(--mute);font-weight:600}
 .gcard{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:14px;padding:9px 10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
+.gcard .p.conf{color:#b4231a;font-weight:600}
 .gcard.cond{border-style:dashed;border-left-style:solid;background:#fbfcfd}
 .gcard.past{opacity:.55}
 .gd{background:var(--bg);border-radius:10px;text-align:center;padding:7px 2px;line-height:1.1}
@@ -684,7 +685,8 @@ function schedule(m) {
   const hits = opFind(m); const dates = opDates(); const newest = dates[dates.length - 1];
   if (!hits.length) return { kind: 'aguardando' };
   const h = hits[0];
-  if (newest && h.date < newest && !(T && T.drawDates)) return { kind: 'adiado', h };
+  // adiado: o dia marcado já passou, o jogo não tem resultado e já saiu programação de um dia mais novo
+  if (newest && h.date < newest && h.date < todayISO() && !(T && T.drawDates)) return { kind: 'adiado', h };
   return { kind: 'marcado', h };
 }
 // W.O. that the site shows without date and that never appeared in any OP is not trusted (Cinthia's rule)
@@ -855,7 +857,7 @@ function gameCard(g, i) {
   const top = g.date ? ddmm(g.date) : '—';
   const sub = past ? (g.won ? 'Venceu' : 'Perdeu') : (g.time ? (g.time === 'Em seguida' ? 'em seguida' : g.time) : (g.date ? 'sem hora' : 'sem data'));
   const foot = past ? g.score : (g.cond || g.note || '');
-  return `<button class="gcard ${past ? 'past' : ''} ${g.cond ? 'cond' : ''}" style="--c:${corT(g.t)}" data-g="${i}"><span class="gd"><b>${esc(top)}</b><span class="${past || g.time ? '' : 'mu'}">${esc(sub)}</span></span><span class="gb"><span class="meta">${dotT(g.t)}${esc(curtoT(g.t))} · ${esc([g.code, roundTxt(g)].filter(Boolean).join(' · '))}</span><span class="n"><span class="vs">vs</span>${esc(g.opp)}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></button>`;
+  return `<button class="gcard ${past ? 'past' : ''} ${g.cond ? 'cond' : ''}" style="--c:${corT(g.t)}" data-g="${i}"><span class="gd"><b>${esc(top)}</b><span class="${past || g.time ? '' : 'mu'}">${esc(sub)}</span></span><span class="gb"><span class="meta">${dotT(g.t)}${esc(curtoT(g.t))} · ${esc([g.code, roundTxt(g)].filter(Boolean).join(' · '))}</span><span class="n"><span class="vs">vs</span>${esc(g.opp)}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}${g.conf ? `<span class="p conf">⚠ ${esc(g.conf)}</span>` : ''}</span></button>`;
 }
 function tFilterBar(ts) {
   const hid = new Set(S.hideT || []);
@@ -875,6 +877,16 @@ function bindTFilter(redraw) {
   if ($('#tfopen')) $('#tfopen').onclick = () => $('#tfsheet').classList.remove('hide');
   if ($('#tfok')) $('#tfok').onclick = () => { S.hideT = [...main.querySelectorAll('[data-tc]')].filter(c => !c.checked).map(c => c.dataset.tc); store.set('hideT', S.hideT); redraw(); };
 }
+// dois jogos no mesmo dia com menos de 2h entre os horários (de torneios ou chaves diferentes) = conflito
+function marcaConflitos(list) {
+  const min = t => { const m = /^(\d{1,2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : null; };
+  for (const g of list) g.conf = '';
+  const ok = list.filter(g => g.date && min(g.time) != null);
+  for (const g of ok) for (const h of ok) {
+    if (g === h || g.date !== h.date || (g.t.id === h.t.id && g.code === h.code)) continue;
+    if (Math.abs(min(g.time) - min(h.time)) < 120 && !g.conf) g.conf = `Choca com ${curtoT(h.t)} ${h.code} às ${h.time}${h.cond ? ' (se avançar)' : ''}`;
+  }
+}
 function vHoje() {
   const who = curWho();
   if (!who) { S.view = 'quem'; return vQuem(); }
@@ -886,6 +898,7 @@ function vHoje() {
   const today = G.filter(g => g.kind === 'next' && g.date === td).sort((a, b) => tkey(a).localeCompare(tkey(b)));
   const next = G.filter(g => g.kind === 'next' && g.date !== td && (!g.date || g.date > td)).sort((a, b) => tkey(a).localeCompare(tkey(b)) || roundIdx(a.round) - roundIdx(b.round));
   const late = G.filter(g => g.kind === 'next' && g.date && g.date < td); // still open from earlier days (rain etc.)
+  marcaConflitos(G.filter(g => g.kind === 'next'));
   const past = G.filter(g => g.kind === 'past').sort((a, b) => (b.date || '').localeCompare(a.date || '') || roundIdx(b.round) - roundIdx(a.round));
   S.G = [...today, ...late, ...next, ...past]; let i = 0; const cards = l => l.map(g => gameCard(g, i++)).join('');
   const firstNext = next.find(g => g.date);
@@ -912,6 +925,7 @@ function vJogo() {
     g.partner ? ['Parceria', clean(g.partner)] : null,
     g.cond ? ['Depende', g.cond] : null,
     g.note ? ['Situação', g.note] : null,
+    g.conf ? ['Atenção', g.conf] : null,
     g.t.city ? ['Local', g.t.city] : null,
     op ? ['Horário veio de', op] : (g.manual ? ['Horário veio de', 'cadastro manual'] : null)
   ].filter(Boolean);
@@ -1614,7 +1628,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795908725';
+const APPV = '1795908785';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
