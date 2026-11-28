@@ -1080,6 +1080,9 @@ function vOps() {
       <div class="srcs"><button class="src" data-src="itf"><b>ITF</b></button><button class="src" data-src="fpt"><b>FPT</b></button><button class="src" data-src="letz"><b>Superliga</b></button></div></div>`
     + `<div class="acard"><div class="ah">Chaves do torneio</div>
       <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
+    + `<div class="acard"><div class="ah">Atualização automática</div>
+      <p class="hint" style="margin-top:0">Roda sozinha todo dia ao meio-dia e à meia-noite, nos torneios que estão acontecendo.${T.updatedLabel ? ' Última: ' + esc(T.updatedLabel) + '.' : ''}</p>
+      <button class="btn" id="auto">Atualizar agora</button></div>`
     + `<div class="acard"><div class="ah">Cadastro manual</div>
       <button class="btn ghost" id="mt">+ Torneio</button>
       <button class="btn ghost" id="man">+ Horário de jogo</button></div>`
@@ -1090,6 +1093,16 @@ function vOps() {
   main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => go('import', { fonte: b.dataset.src }));
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; startView(); render(); };
   $('#man').onclick = () => go('manual', { edit: null });
+  $('#auto').onclick = async () => {
+    const b = $('#auto'); b.disabled = true; b.textContent = 'Atualizando…';
+    try {
+      const r = await callFn('jg-auto', {});
+      const reais = Object.values(r.torneios || {}).filter(x => !x.erro).length, sim = r.simulacao;
+      S.tnotice = [reais ? `${reais} torneio(s) atualizado(s)` : '', sim && sim.dia ? `simulação: jogos de ${sim.dia.split('-').reverse().slice(0, 2).join('/')} finalizados (${sim.jogos})` : sim ? 'simulação: todos os jogos já terminaram' : ''].filter(Boolean).join(' · ') || 'Nenhum torneio acontecendo agora.';
+      await DB.load(); if (S.tid) { const t = allT().find(x => x.id === S.tid); if (t) loadTournament(t); }
+    } catch (e) { S.tnotice = 'Não consegui atualizar: ' + (e.message || e); }
+    vOps();
+  };
   $('#dpdf').onclick = () => $('#dfile').click();
   $('#mt').onclick = () => go('mtorneio', {});
   main.querySelectorAll('[data-ed]').forEach(b => b.addEventListener('click', () => go('manual', { edit: b.dataset.ed })));
@@ -1601,7 +1614,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795906287';
+const APPV = '1795908725';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
