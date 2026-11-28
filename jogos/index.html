@@ -1080,8 +1080,6 @@ function vOps() {
       <div class="srcs"><button class="src" data-src="itf"><b>ITF</b></button><button class="src" data-src="fpt"><b>FPT</b></button><button class="src" data-src="letz"><b>Superliga</b></button></div></div>`
     + `<div class="acard"><div class="ah">Chaves do torneio</div>
       <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
-    + `<div class="acard"><div class="ah">Horários dos jogos</div>
-      <button class="btn" id="up">Enviar PDF de horários</button></div>`
     + `<div class="acard"><div class="ah">Cadastro manual</div>
       <button class="btn ghost" id="mt">+ Torneio</button>
       <button class="btn ghost" id="man">+ Horário de jogo</button></div>`
@@ -1089,7 +1087,6 @@ function vOps() {
         return `<div class="mj${o.id === S.lastSaved ? ' new' : ''}"><div class="mj-b"><b>${esc(dayLabel(o.date))} · ${esc(m.time)}${m.event ? ' · ' + esc(m.event) : ''}${m.round ? ' ' + esc(m.round) : ''}</b><span>${esc(m.a.join(' / '))} × ${esc(m.b.join(' / ') || 'a definir')}</span>${m.court ? `<small>${esc(m.court)}</small>` : ''}</div><div class="mj-a"><button class="chip" data-ed="${esc(o.id)}">Editar</button><button class="chip del" data-del="${esc(o.id)}">Apagar</button></div></div>`; }).join('') + '</div>' : '')
     + `<p class="anote"><button class="chip" id="lgout2">Sair da conta</button></p>`;
   S.lastSaved = null;
-  $('#up').onclick = () => $('#file').click();
   main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => go('import', { fonte: b.dataset.src }));
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; startView(); render(); };
   $('#man').onclick = () => go('manual', { edit: null });
@@ -1604,7 +1601,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795906272';
+const APPV = '1795906287';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
