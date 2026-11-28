@@ -1170,10 +1170,11 @@ function vImport() {
   if (!st.conectado || S.letzTroca) {
     main.innerHTML = `${msg}<form class="mform" id="lzf" novalidate autocomplete="off"><div class="fs">Seu acesso ao Letzplay</div>
       <label>Usuário<input class="field" name="u" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(st.usuario || '')}" placeholder="E-mail ou usuário do Letzplay"></label>
-      <label>Senha<input class="field" name="p" type="password" autocomplete="new-password" placeholder="Senha do Letzplay"></label>
+      <label>Senha<span style="position:relative;display:block"><input class="field" name="p" id="lzp" type="password" autocomplete="new-password" placeholder="Senha do Letzplay" style="padding-right:76px"><button type="button" id="lzeye" aria-label="Mostrar senha" style="position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--teal);font:600 13px 'Open Sans',sans-serif;cursor:pointer;padding:8px">mostrar</button></span></label>
       <div class="ferr" id="lzerr" role="alert"></div>
       <button class="btn" type="submit" id="lzs">Salvar e conferir acesso</button>
       <button class="btn ghost" type="button" id="lzc">Cancelar</button></form>`;
+    $('#lzeye').onclick = () => { const i = $('#lzp'), v = i.type === 'password'; i.type = v ? 'text' : 'password'; $('#lzeye').textContent = v ? 'ocultar' : 'mostrar'; $('#lzeye').setAttribute('aria-label', v ? 'Ocultar senha' : 'Mostrar senha'); };
     $('#lzc').onclick = () => { S.letzTroca = false; S.letzOk = false; if (st.conectado) vImport(); else back(); };
     $('#lzf').addEventListener('submit', async e => {
       e.preventDefault(); const fd = new FormData(e.target); const u = String(fd.get('u') || '').trim(), p = String(fd.get('p') || '');
@@ -1368,7 +1369,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795898923';
+const APPV = '1795901196';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
