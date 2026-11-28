@@ -1286,25 +1286,32 @@ function vImport() {
   const note = S.inotice; S.inotice = '';
   const msg = note ? `<div class="msg${note.ok ? ' ok' : ''}" role="status">${esc(note.t || note)}</div>` : '';
   if (f === 'itf') {
+    const cur = T && fonteDe(T) === 'itf' ? (T.itfNome || T.name || '').replace(/^ITF Masters - | - Draws$/g, '') : '';
     main.innerHTML = `${msg}<div class="acard"><div class="ah">Torneio da ITF Masters</div>
-      <input class="field" id="ilink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px" value="${T && /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || '') ? esc(T.itfId) : ''}">
-      <button class="btn" id="igo">Buscar chaves na ITF</button>
-      <p class="hint">O app traz todas as chaves. Os horários continuam vindo pelo PDF do OP.</p></div>`;
+      <input class="field" id="ilink" placeholder="Nome do torneio, ex.: MT400 São Paulo" autocomplete="off" autocapitalize="words" style="margin-bottom:10px" value="${esc(cur)}">
+      <button class="btn" id="igo">Buscar chaves e horários</button>
+      <p class="hint">O app procura o torneio no site da ITF e traz as chaves (aba Draws) e os horários dos jogos (aba Matches). Não precisa mais enviar o PDF do OP.</p></div>`;
     $('#igo').onclick = async () => {
-      const id = ($('#ilink').value.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i) || [])[0];
-      if (!id) { S.inotice = 'Cole o link do torneio no site da ITF (o endereço tem um código como 6B36933E-E046-...).'; return vImport(); }
+      const q = $('#ilink').value.trim();
+      if (q.length < 4) { S.inotice = 'Escreva o nome do torneio, por exemplo MT400 São Paulo.'; return vImport(); }
       const b = $('#igo'); b.disabled = true; b.textContent = 'Buscando na ITF…';
       try {
-        const r = await callFn('jg-itf', { id });
-        if (!r || !r.draws || !Object.keys(r.draws).length) throw new Error('o site não devolveu nenhuma chave');
-        const ID = id.toUpperCase(); let t = S.uts.find(x => (x.itfId || '').toUpperCase() === ID);
-        if (!t) { t = { id: 'itf-' + ID.slice(0, 8).toLowerCase(), itfId: ID, fonte: 'itf', name: r.name || 'Torneio ITF', city: '', dates: '', start: null, end: null, updatedLabel: '', url: 'https://itfmasters.tournamentsoftware.com/sport/draws.aspx?id=' + ID, draws: {} }; S.uts.push(t); }
-        t.fonte = 'itf'; t.draws = r.draws; t.updatedLabel = nowLabel();
-        const ds = Object.values(r.draws).flatMap(rows => rows.map(x => siteDate(x[6]))).filter(Boolean).sort();
+        const r = await callFn('jg-itf', { q });
+        if (!r || (!Object.keys(r.draws || {}).length && !(r.ops || []).length)) throw new Error('o site não devolveu chaves nem jogos');
+        const ID = String(r.id).toUpperCase(); const nome = (r.torneio && r.torneio.name) || String(r.name || '').replace(/^ITF Masters - | - Draws$/g, '') || 'Torneio ITF';
+        let t = S.uts.find(x => (x.itfId || '').toUpperCase() === ID);
+        if (!t) { t = { id: 'itf-' + ID.slice(0, 8).toLowerCase(), itfId: ID, fonte: 'itf', name: nome, city: '', dates: '', start: null, end: null, updatedLabel: '', url: 'https://itfmasters.tournamentsoftware.com/sport/draws.aspx?id=' + ID, draws: {} }; S.uts.push(t); }
+        t.fonte = 'itf'; t.itfNome = nome; if (Object.keys(r.draws || {}).length) t.draws = r.draws; t.updatedLabel = nowLabel();
+        if (r.torneio && r.torneio.start) { t.start = r.torneio.start; t.end = r.torneio.end || t.end; }
+        const ds = Object.values(t.draws).flatMap(rows => rows.map(x => siteDate(x[6]))).filter(Boolean).sort();
         if (ds.length) { t.start = t.start && t.start < ds[0] ? t.start : ds[0]; t.end = t.end && t.end > ds[ds.length - 1] ? t.end : ds[ds.length - 1]; }
-        fixDates(t); await store.set('uts', S.uts);
+        // horários (aba Matches): uma programação por dia, mais nova que os PDFs, então passa a valer no lugar deles
+        S.ops = S.ops.filter(o => !(o.tid === t.id && o.file === 'site da ITF'));
+        const now = new Date().toISOString(); let n = 0;
+        for (const d of r.ops || []) { S.ops.push({ tid: t.id, file: 'site da ITF', date: d.date, released: now, uploadedAt: now, matches: d.matches }); n += d.matches.length; }
+        fixDates(t); await store.set('uts', S.uts); await store.set('ops', S.ops);
         S.tid = t.id; loadTournament(t); store.set('tid', t.id);
-        S.notice = `${t.name}: ${Object.keys(r.draws).length} chaves importadas da ITF.`; S.stack = []; S.view = 'ops'; render();
+        S.notice = `${t.name}: ${Object.keys(t.draws).length} chaves e ${n} jogos com horário (${(r.ops || []).length} dias) vindos da ITF.`; S.stack = []; S.view = 'ops'; render();
       } catch (e) { S.inotice = 'Não consegui buscar na ITF: ' + (e.message || e); vImport(); }
     };
     return;
@@ -1596,7 +1603,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795904196';
+const APPV = '1795904954';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
