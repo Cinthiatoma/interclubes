@@ -1074,14 +1074,15 @@ function vOps() {
   const manual = S.ops.filter(o => o.tid === S.tid && o.manual).sort((a, b) => (a.date + a.matches[0].time).localeCompare(b.date + b.matches[0].time));
   const note = S.notice || S.tnotice; S.notice = ''; S.tnotice = '';
   const hasITF = /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || ''); const fonte = fonteDe(T);
-  const upd = fonte === 'fpt' && T.fptTid ? 'Atualizar chaves e horários pela FPT' : fonte === 'letz' && T.url ? 'Atualizar chaves e horários pela Superliga' : 'Atualizar chaves pelo site da ITF';
-  const showUpd = fonte === 'itf' || fonte === 'manual' || (fonte === 'fpt' && T.fptTid) || (fonte === 'letz' && T.url);
+  const isITF = fonte === 'itf' || fonte === 'manual';
   main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
     + `<div class="acard"><div class="ah">Importar torneio</div>
-      <div class="srcs"><button class="src" data-src="itf"><b>ITF</b><span>Link do torneio</span></button><button class="src" data-src="fpt"><b>FPT</b><span>Buscar meus jogos</span></button><button class="src" data-src="letz"><b>Superliga</b><span>Letzplay</span></button></div></div>`
-    + `<div class="acard"><div class="ah">Chaves do torneio<span class="n">${esc(FONTES[fonte])}</span></div>
-      ${showUpd && !hasITF && (fonte === 'itf' || fonte === 'manual') ? `<input class="field" id="itflink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">` : ''}
-      ${showUpd ? `<button class="btn" id="itfup">${upd}</button>` : ''}
+      <div class="srcs"><button class="src" data-src="itf"><b>ITF</b></button><button class="src" data-src="fpt"><b>FPT</b></button><button class="src" data-src="letz"><b>Superliga</b></button></div></div>`
+    + `<div class="acard"><div class="ah">Chaves do torneio</div>
+      ${isITF && !hasITF ? `<input class="field" id="itflink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">` : ''}
+      <button class="btn" id="itfup" data-up="itf">Atualizar chaves ITF</button>
+      <button class="btn" id="fptup" data-up="fpt">Atualizar chaves FPT</button>
+      <button class="btn" id="lzup" data-up="letz">Atualizar chaves Superliga</button>
       <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
     + `<div class="acard"><div class="ah">Horários dos jogos</div>
       <button class="btn" id="up">Enviar PDF de horários</button>
@@ -1089,10 +1090,14 @@ function vOps() {
     + (manual.length ? `<div class="acard"><div class="ah">Jogos cadastrados manualmente<span class="n">${manual.length}</span></div>` + manual.map(o => { const m = o.matches[0];
         return `<div class="mj${o.id === S.lastSaved ? ' new' : ''}"><div class="mj-b"><b>${esc(dayLabel(o.date))} · ${esc(m.time)}${m.event ? ' · ' + esc(m.event) : ''}${m.round ? ' ' + esc(m.round) : ''}</b><span>${esc(m.a.join(' / '))} × ${esc(m.b.join(' / ') || 'a definir')}</span>${m.court ? `<small>${esc(m.court)}</small>` : ''}</div><div class="mj-a"><button class="chip" data-ed="${esc(o.id)}">Editar</button><button class="chip del" data-del="${esc(o.id)}">Apagar</button></div></div>`; }).join('') + '</div>' : '')
     + `<div class="acard"><div class="ah">Outro torneio</div><button class="btn ghost" id="mt">+ Cadastrar torneio manualmente</button></div>`
-    + `<p class="anote">Tudo o que você cadastra aqui fica salvo no servidor e aparece para todo mundo que abre o app.</p><p class="anote"><button class="chip" id="lgout2">Sair da conta</button></p>`;
+    + `<p class="anote"><button class="chip" id="lgout2">Sair da conta</button></p>`;
   S.lastSaved = null;
   $('#up').onclick = () => $('#file').click();
-  if ($('#itfup')) $('#itfup').onclick = () => updateFonte();
+  // cada botão atualiza o torneio aberto se ele veio daquela fonte; se não, abre a importação dessa fonte
+  main.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
+    const x = b.dataset.up, mine = x === 'itf' ? isITF : x === 'fpt' ? fonte === 'fpt' && T.fptTid : fonte === 'letz' && T.url;
+    return mine ? updateFonte(b) : go('import', { fonte: x });
+  });
   main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => go('import', { fonte: b.dataset.src }));
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; startView(); render(); };
   $('#man').onclick = () => go('manual', { edit: null });
@@ -1136,8 +1141,7 @@ function vLogin() {
   });
 }
 
-async function updateITF() {
-  const b = $('#itfup'); const link = $('#itflink') ? $('#itflink').value : '';
+async function updateITF(b = $('#itfup')) { const link = $('#itflink') ? $('#itflink').value : '';
   const id = (String(T.itfId || link).match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i) || [])[0];
   if (!id) { S.tnotice = 'Cole o link do torneio no site da ITF (o endereço tem um código como 6B36933E-E046-...).'; return vOps(); }
   b.disabled = true; b.textContent = 'Buscando no site da ITF…';
@@ -1409,8 +1413,8 @@ async function letzImport(link, b, fail) {
   S.notice = `${t.name}: ${Object.keys(r.draws).length} chave(s) e ${n} jogo(s) com horário vindos da Superliga.`; S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
 }
 // atualiza o torneio aberto pela mesma fonte de onde ele veio
-async function updateFonte() {
-  const f = fonteDe(T), b = $('#itfup');
+async function updateFonte(b = $('#itfup')) {
+  const f = fonteDe(T);
   if (f === 'letz') return letzImport(T.url, b, m => { S.tnotice = m; vOps(); });
   if (f === 'fpt' && T.fptTid) {
     b.disabled = true; b.textContent = 'Buscando na FPT…';
@@ -1423,7 +1427,7 @@ async function updateFonte() {
     } catch (e) { S.tnotice = 'Não consegui buscar na FPT: ' + (e.message || e); }
     return vOps();
   }
-  return updateITF();
+  return updateITF(b);
 }
 
 function vManual() {
@@ -1565,7 +1569,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795903358';
+const APPV = '1795903778';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
