@@ -8,9 +8,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d4354">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Meus Jogos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -22,21 +22,21 @@ PICTURE: o próprio app, coluna de celular centralizada.
 COLOUR and TYPE: petróleo #0d4354, cinza #707585, fundo #f2f7fa, verde e amarelo só em status; Open Sans 20/15/13.
 LAYOUT: barra petróleo no topo, conteúdo, abas fixas embaixo.
 */
-:root{color-scheme:light;--bg:#f2f7fa;--paper:#fff;--ink:#2a2c32;--mute:#707585;--line:#e6e9ee;--teal:#0d4354;--gray:#707585;--soft:#f1f0ed;--green:#4abf33;--win:#2f8a1f;--red:#bd3b2a;--yellow:#f2b705}
+:root{color-scheme:light;--bg:#f3f5f8;--paper:#fff;--ink:#2b3440;--txt:#2b3440;--mute:#707585;--line:#e6e9ee;--teal:#5b6b7e;--gray:#707585;--soft:#f1f0ed;--green:#4abf33;--win:#2f8a1f;--red:#bd3b2a;--yellow:#f2b705}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",system-ui,sans-serif}
 .app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--paper);display:flex;flex-direction:column;box-shadow:0 0 40px -20px rgba(30,61,70,.4)}
-.bar{background:var(--teal);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 16px;position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center}
+.bar{background:#fff;color:var(--txt);border-bottom:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top)) 20px 16px;position:sticky;top:0;z-index:2;display:flex;gap:12px;align-items:center}
 .bar .t{flex:1}
-.tsw{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.18);color:#fff;border-radius:99px;padding:0 12px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
+.tsw{background:#fff;border:1px solid #d3d9e0;box-shadow:none;color:var(--txt);border-radius:99px;padding:0 12px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer;white-space:nowrap}
 .bar small{display:block;font-size:13px;opacity:.78}
 .bar h1{margin:2px 0 0;font-size:20px;line-height:1.25;font-weight:700}
 .bar h1,.bar small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon{background:none;border:0;color:#fff;font:inherit;font-size:20px;min-width:44px;min-height:44px;border-radius:12px;cursor:pointer}
+.icon{background:none;border:0;color:var(--txt);font:inherit;font-size:20px;min-width:44px;min-height:44px;border-radius:12px;cursor:pointer}
 .icon:focus-visible,button:focus-visible,input:focus-visible,.row:focus-visible,.gcard:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 main{flex:1;padding:18px 20px 120px}
 .field{display:block;width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;text-align:left;line-height:normal}
-.field:focus{border-color:var(--teal);outline:0}.field::placeholder{color:#a3a8b3}
+.field:focus{border-color:var(--txt);outline:0}.field::placeholder{color:#a3a8b3}
 select.field{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23707585' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;text-overflow:ellipsis}
 .field::-webkit-date-and-time-value{text-align:left;margin:0}
 .field::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
@@ -45,9 +45,9 @@ input[type=time].field{padding-right:44px;background:#fff url("data:image/svg+xm
 input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .btn+.btn{margin-top:10px}
 .acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 2px 8px rgba(13,67,84,.05)}.acard:first-child{margin-top:4px}
-.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.src{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink)}.src b{display:block;font:700 15px "Open Sans",sans-serif;color:var(--teal)}.src span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.src:active{background:var(--soft)}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.src{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink)}.src b{display:block;font:700 15px "Open Sans",sans-serif;color:var(--txt)}.src span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.src:active{background:var(--soft)}
 .hc-f{font-weight:600;opacity:.8}
-.ah{display:flex;align-items:center;font:700 15px "Open Sans",sans-serif;color:var(--teal);margin:0 2px 12px}.ah .n{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
+.ah{display:flex;align-items:center;font:700 15px "Open Sans",sans-serif;color:var(--txt);margin:0 2px 12px}.ah .n{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
 .msg.ok{background:#eaf6e6;color:#1f5f14;font-weight:600;margin:0 0 4px}
 .mj{display:flex;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}.ah+.mj{border-top:0}
 .mj.new{background:#eaf6e6;border-radius:12px;padding:10px 8px}
@@ -60,20 +60,44 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .field.bad{border-color:var(--red);background-color:#fdf3f1}
 .ferr{color:var(--red);font-size:14px;font-weight:600;min-height:0}.ferr:empty{display:none}
 .mform .btn+.btn{margin-top:-4px}
-.mform{display:grid;gap:14px}.mform label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--teal)}.mform .btn{background:var(--teal);margin-top:6px}
+.mform{display:grid;gap:14px}.mform label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--txt)}.mform .btn{background:var(--teal);margin-top:6px}
 .wel{background:var(--teal);color:#fff;border-radius:16px;padding:18px 18px 16px;margin:4px 0 6px}
 .wel h2{margin:0 0 4px;font:700 20px "Open Sans",sans-serif}.wel p{margin:0;font-size:14px;opacity:.85}
 .row .go{color:var(--mute);font-size:20px;padding:0 4px}
 .cad{display:flex;flex-direction:column;gap:6px;margin:30px 0 10px;padding:16px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);font-size:14px}
-.cad b{color:var(--teal);font-size:15px}.cad .btn{margin-top:6px;background:var(--teal)}
+.cad b{color:var(--txt);font-size:15px}.cad .btn{margin-top:6px;background:var(--teal)}
 .hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
-.sec{font-size:13px;font-weight:600;color:var(--mute);margin:22px 2px 4px}
-.gcard{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
-.gcard .meta{display:block;font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;font-weight:600}
-.gcard .n{display:block;font-weight:700;font-size:16px;line-height:1.3}
+.sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--txt);margin:20px 2px 6px}.sec .n{margin-left:auto;color:var(--mute);font-weight:600}
+.gcard{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:14px;padding:9px 10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
+.gcard.cond{border-style:dashed;border-left-style:solid;background:#fbfcfd}
+.gcard.past{opacity:.55}
+.gd{background:var(--bg);border-radius:10px;text-align:center;padding:7px 2px;line-height:1.1}
+.gd b{display:block;font-size:23px;font-weight:700;color:var(--txt);letter-spacing:-.01em}
+.gd span{display:block;font-size:15px;font-weight:700;color:var(--txt);margin-top:3px}.gd span.mu{font-size:12.5px;font-weight:600;color:var(--mute)}
+.gb{display:flex;flex-direction:column;min-width:0}
+.gcard .meta,.gcard .n,.gcard .p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard .meta{display:flex;align-items:center;gap:6px;font-size:13px;color:#4a5563;font-weight:600}
+.gcard .n{display:block;font-weight:700;font-size:16px;line-height:1.35}
 .gcard .vs{font-weight:400;color:var(--mute);font-size:14px;margin-right:6px}
 .gcard .p{display:block;font-size:13px;color:var(--mute)}
-.grp{display:flex;align-items:center;gap:10px;font:700 17px "Open Sans",sans-serif;color:var(--teal);margin:26px 2px 10px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+.tdot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.tchips{display:flex;gap:8px;overflow-x:auto;margin:0 0 6px;padding-bottom:4px;scrollbar-width:none}.tchips .chip{flex:none;display:inline-flex;align-items:center;gap:6px}
+.none{background:#eceff3;border-radius:14px;padding:12px 14px;margin:14px 0 4px}.none b{display:block;color:var(--txt)}.none small{color:var(--mute);font-size:13px}
+.whob{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:#fff8df;border:1px solid #f2d36b;border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:14px}.whob .lg-link{padding:4px 0}
+.sheet{position:fixed;inset:0;z-index:5;background:rgba(20,26,34,.4);display:flex;align-items:flex-end;justify-content:center}.sheet.hide{display:none}
+.sh-in{background:#fff;border-radius:22px 22px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));width:100%;max-width:460px;max-height:80vh;overflow:auto}
+.sh-h{display:flex;align-items:center;margin-bottom:6px}.sh-h b{flex:1;font-size:17px}
+.sh-r{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line);font-size:15px;cursor:pointer}.sh-r span:not(.tdot){flex:1}.sh-r input{width:22px;height:22px;accent-color:var(--teal)}
+.sh-in .btn{margin-top:14px}
+.row.lrow{border-left:5px solid var(--c);border-bottom:1px solid var(--line);padding-left:12px;background:#fff;border-top:1px solid var(--line);border-right:1px solid var(--line);border-radius:12px;margin:6px 0}
+.lrow .tn{color:var(--mute);font-size:13px;font-weight:600}.lrow.hot small{color:var(--txt);font-weight:700}
+.mine{display:inline-block;align-self:flex-start;background:#eceff3;color:var(--txt);font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;margin-top:3px}
+.found{background:#eceff3;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--txt);margin-bottom:8px}
+.jd{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:16px;margin-bottom:14px}
+.jd-d{font-size:36px;font-weight:700;color:var(--txt);line-height:1.05}.jd-h{font-size:20px;font-weight:700;color:var(--txt);margin-bottom:6px}
+.jd-k{font-size:12.5px;color:var(--mute);margin-top:10px}.jd-v{font-size:15px;font-weight:600;color:var(--ink)}
+.tsw.fav{background:#f2b705;border-color:#f2b705;color:#2b3440}
+.grp{display:flex;align-items:center;gap:10px;font:700 17px "Open Sans",sans-serif;color:var(--txt);margin:26px 2px 10px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
 .grp:first-child{margin-top:4px}
 .grp .n{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:52px}
@@ -82,7 +106,7 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .star{background:none;border:0;font-size:20px;color:var(--gray);min-width:44px;min-height:44px;cursor:pointer}
 .star.on{color:var(--yellow)}
 .btn{display:block;width:100%;text-align:center;border:0;border-radius:14px;background:var(--teal);color:#fff;font:700 15px "Open Sans",sans-serif;padding:13px;cursor:pointer;min-height:48px}
-.btn.ghost{background:none;color:var(--teal);border:1.5px solid var(--line)}
+.btn.ghost{background:none;color:var(--txt);border:1.5px solid var(--line)}
 .next{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:6px}
 .next small{color:var(--mute);font-size:13px;display:block}
 .next .big{font-size:20px;font-weight:700;line-height:1.25;margin:4px 0}
@@ -93,8 +117,8 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .w{color:var(--win);font-weight:700;white-space:nowrap}.l{color:var(--red);font-weight:700;white-space:nowrap}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
 .chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:600 13px "Open Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:36px}
-.chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
-.chip.act{display:inline-flex;align-items:center;gap:6px;background:#eef1f3;border-color:#c5ced3;color:var(--teal);box-shadow:0 1px 2px rgba(30,61,70,.12)}.chip.act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chip.act:hover{background:#e3e8eb}
+.chip.on{background:var(--teal);color:#fff;border-color:var(--txt)}
+.chip.act{display:inline-flex;align-items:center;gap:6px;background:#eef1f3;border-color:#c5ced3;color:var(--txt);box-shadow:0 1px 2px rgba(30,61,70,.12)}.chip.act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chip.act:hover{background:#e3e8eb}
 .seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:14px;overflow-x:auto}
 .seg button{flex:1 0 auto;border:0;background:none;padding:8px 10px;border-radius:10px;font:13px "Open Sans",sans-serif;color:var(--mute);cursor:pointer;min-height:40px;white-space:nowrap}
 .seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -124,7 +148,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .is-home .bar,.is-home .tabs{display:none!important}.is-form .tabs{display:none!important}
 .hm{min-height:100vh;margin:-18px -20px -120px;background:var(--bg);padding:0 0 48px}
 .hm-in{padding:0 16px;margin-top:-46px;position:relative}
-.hm-top{text-align:center;color:#fff;background:linear-gradient(180deg,#0d4354,#0a3a4a);padding:calc(40px + env(safe-area-inset-top)) 20px 70px}.hm-top img{display:block;margin:0 auto;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.hm-top{text-align:center;color:#fff;background:linear-gradient(180deg,#2b3440,#232a34);padding:calc(40px + env(safe-area-inset-top)) 20px 70px}.hm-top img{display:block;margin:0 auto;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .hm-top h1{font:700 clamp(20px,6.2vw,24px)/1.25 "Open Sans",sans-serif;margin:12px 0 4px}.hm-top p{margin:0 auto;max-width:300px;opacity:.85;font-size:14px}
 .hm-acc{position:absolute;top:-6px;right:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:0 14px;min-height:36px;font:600 13px "Open Sans",sans-serif;cursor:pointer}
 .hm-card{background:#fff;border-radius:20px;padding:16px 14px 8px;box-shadow:0 10px 30px rgba(30,61,70,.12);margin-bottom:16px}
@@ -135,32 +159,32 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 .hc-d b{font-size:16px}.hc-d span{font-size:12px;text-transform:uppercase;opacity:.8}
 .hc.done .hc-d{background:#c5ccd3}.hc.done{opacity:.75}
 .hc-b{flex:1;display:flex;flex-direction:column}.hc-b b{font-size:16px;color:var(--ink)}.hc-b small{color:var(--mute);font-size:13px}
-.hc-s{align-self:flex-start;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-bottom:3px;background:#e3ecef;color:var(--teal)}
+.hc-s{align-self:flex-start;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-bottom:3px;background:#e3ecef;color:var(--txt)}
 .hc.live .hc-s{background:var(--green);color:#fff}.hc.done .hc-s{background:var(--line);color:var(--mute)}
 .hc-go{color:var(--mute);font-size:22px;padding:0 4px}
-.hc-s{white-space:nowrap}.hc-x{align-self:flex-start;border:0;background:none;padding:6px 0 0;color:var(--teal);font:600 12.5px "Open Sans",sans-serif;text-decoration:underline;cursor:pointer}
+.hc-s{white-space:nowrap}.hc-x{align-self:flex-start;border:0;background:none;padding:6px 0 0;color:var(--txt);font:600 12.5px "Open Sans",sans-serif;text-decoration:underline;cursor:pointer}
 .hm-adm .chip{margin-left:4px}
 .hm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
 .hm-steps div{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;font-size:12.5px;line-height:1.3;color:var(--ink);box-shadow:0 2px 8px rgba(30,61,70,.06)}
-.hm-steps i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#e3ecef;color:var(--teal);font:700 13px "Open Sans",sans-serif}
+.hm-steps i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#e3ecef;color:var(--txt);font:700 13px "Open Sans",sans-serif}
 .hm .cad{background:#fff;border:0;box-shadow:0 2px 8px rgba(30,61,70,.06);margin-top:16px}
 .hm-adm{text-align:center;color:var(--mute);font-size:14px;margin-top:20px}
 .is-login .bar,.is-login .tabs{display:none!important}
-.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,#0d4354 0 300px,var(--bg) 300px);padding:calc(56px + env(safe-area-inset-top)) 20px 60px}
+.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,#2b3440 0 300px,var(--bg) 300px);padding:calc(56px + env(safe-area-inset-top)) 20px 60px}
 .lg-top{text-align:center;color:#fff;margin-bottom:22px}.lg-top img{border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .lg-top h1{font:700 26px "Open Sans",sans-serif;margin:14px 0 4px}.lg-top p{margin:0;opacity:.85;font-size:15px}
 .lg-card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(30,61,70,.14);display:grid;gap:12px;max-width:420px;margin:0 auto}
-.lg-f{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px;background:#fff}.lg-f:focus-within{border-color:var(--teal)}
+.lg-f{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px;background:#fff}.lg-f:focus-within{border-color:var(--txt)}
 .lg-f svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .lg-f input{flex:1;border:0;outline:0;font:16px "Open Sans",sans-serif;color:var(--ink);background:none;min-height:48px}
 .lg-eye{border:0;background:none;color:var(--mute);font:600 13px "Open Sans",sans-serif;cursor:pointer;padding:8px 4px}
 .lg-go{background:var(--teal)}.lg-hint{margin:0;text-align:center;font-size:13px;color:var(--mute)}
-.lg-link{border:0;background:none;color:var(--teal);font:600 14px "Open Sans",sans-serif;cursor:pointer;padding:10px;text-decoration:underline}
+.lg-link{border:0;background:none;color:var(--txt);font:600 14px "Open Sans",sans-serif;cursor:pointer;padding:10px;text-decoration:underline}
 .lg-who{margin:0 0 4px;text-align:center;font-size:15px}
 
-.dg.today .sec,.dg.next .sec{color:var(--teal)}
+.dg.today .sec,.dg.next .sec{color:var(--txt)}
 .tag-hoje,.tag-prox{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;vertical-align:1px}
-.tag-hoje{background:var(--green);color:#fff}.tag-prox{background:#e3ecef;color:var(--teal)}
+.tag-hoje{background:var(--green);color:#fff}.tag-prox{background:#e3ecef;color:var(--txt)}
 .dg.today .gcard{border:2px solid var(--teal);box-shadow:0 4px 14px rgba(30,61,70,.14)}
 .dg.next .gcard{border-color:#b9c7cc;box-shadow:0 2px 8px rgba(30,61,70,.08)}
 .dg.past .gcard{opacity:.5;filter:grayscale(.7);box-shadow:none}.dg.past .gcard:hover,.dg.past .gcard:focus-visible{opacity:.85;filter:none}
@@ -175,7 +199,7 @@ nav.tabs button.on svg{transform:translateY(-1px)}
   <main id="main" tabindex="-1"></main>
 </div>
 <nav class="tabs hide" id="tabs"><div class="in">
-  <button data-tab="hoje"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg><span>Calendário</span></button><button data-tab="buscar"><svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg><span>Chaves</span></button><button data-tab="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Adicionar</span></button>
+  <button data-tab="hoje"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg><span>Meus jogos</span></button><button data-tab="buscar"><svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg><span>Chaves</span></button><button data-tab="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Adicionar</span></button>
 </div></nav>
 <input type="file" id="file" accept="application/pdf,.pdf" multiple class="hide">
 <input type="file" id="dfile" accept="application/pdf,.pdf" multiple class="hide">
@@ -480,7 +504,7 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const norm = s => String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\[[^\]]*\]/g,'').replace(/\([^)]*\)/g,'').replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const clean = s => String(s||'').replace(/\[[^\]]*\]/g,'').replace(/\s+/g,' ').trim();
 const seedOf = s => { const m = String(s||'').match(/\[(\d+)/); return m ? +m[1] : null; };
-const short = n => { if (T && T.teams) return clean(n); const p = clean(n).split(' '); if (p.length < 2) return clean(n); const up = p.slice(1).filter(x => x === x.toUpperCase() && /[A-Z]/.test(x)); const sur = (up.length ? up : p.slice(1)).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' '); return p[0].charAt(0).toUpperCase() + '. ' + sur; };
+const short = n => { if (T && (T.teams || ['fpt', 'letz'].includes(fonteDe(T)))) return clean(n); const p = clean(n).split(' '); if (p.length < 2) return clean(n); const up = p.slice(1).filter(x => x === x.toUpperCase() && /[A-Z]/.test(x)); const sur = (up.length ? up : p.slice(1)).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' '); return p[0].charAt(0).toUpperCase() + '. ' + sur; };
 const pad = n => String(n).padStart(2,'0');
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
 const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -593,7 +617,7 @@ const DB = {
 };
 
 // ---------- state ----------
-const S = { tid: null, tab: 'buscar', view: 'torneio', stack: [], player: null, draw: null, round: null, q: '', day: null, onlyFav: true, favs: [], me: null, ops: [], uts: [], openDay: null, notice: '', tnotice: '', closed: {} };
+const S = { tid: null, tab: 'hoje', view: 'hoje', fdraws: [], hideT: [], pick: false, stack: [], player: null, draw: null, round: null, q: '', day: null, onlyFav: true, favs: [], me: null, ops: [], uts: [], openDay: null, notice: '', tnotice: '', closed: {} };
 
 // ---------- tournament model ----------
 let T = null, PLAYERS = [], DRAWS = [];
@@ -700,15 +724,18 @@ function resultText(x) {
 
 // ---------- rendering ----------
 const main = $('#main');
-function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', S.view === 'login'); $('#lgh').textContent = DB.admin ? 'Conta' : 'Entrar'; $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back); $('#tsw').classList.toggle('hide', !T || back || S.view === 'torneio' || S.view === 'hoje' || S.tab === 'add'); }
-function setTabs() { $('#tabs').classList.toggle('hide', !T); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab && S.view !== 'torneio')); }
+function setBar(sub, title, back) { $('#lgh').classList.toggle('hide', S.view === 'login' || (back && !DB.admin)); $('#lgh').textContent = DB.admin ? 'Conta' : 'Entrar'; $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#back').classList.toggle('hide', !back);
+  const b = $('#tsw'); b.classList.remove('fav'); b.onclick = null; b.classList.add('hide');
+  if (S.view === 'hoje' && curWho()) { b.classList.remove('hide'); b.textContent = clean(curWho()).split(' ')[0] + ' ▾'; b.onclick = () => { S.aq = ''; go('atleta', {}); }; }
+  if (S.view === 'ops' && allT().length > 1) { b.classList.remove('hide'); b.textContent = 'Trocar torneio'; b.onclick = () => go('torneio', { pick: true }); } }
+function setTabs() { $('#tabs').classList.toggle('hide', S.view === 'login' || (S.view === 'quem' && !S.me)); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab)); }
 function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
 function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); render(); }
 $('#back').addEventListener('click', back);
-$('#tsw').addEventListener('click', () => go('torneio', {}));
 $('#lgh').addEventListener('click', () => go('login', {}));
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
-  S.stack = []; S.tab = b.dataset.tab;
+  S.stack = []; S.tab = b.dataset.tab; S.pick = false;
+  if (S.tab === 'add' && !T) { const t = openTs()[0] || allT()[0]; if (t) useT(t.id); }
   S.view = S.tab === 'add' ? 'ops' : S.tab;
   render(); window.scrollTo(0, 0);
 }));
@@ -717,13 +744,17 @@ document.addEventListener('click', e => { const i = e.target.closest && e.target
 function render() {
   setTabs();
   const v = S.view;
-  document.body.classList.toggle('is-home', v === 'torneio');
+  document.body.classList.toggle('is-home', false);
   document.body.classList.toggle('is-form', v === 'manual' || v === 'mtorneio' || v === 'import');
-  { const top = (v === 'torneio' || v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v))) ? '#0d4354' : '#0d4354'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
+  { const top = (v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v))) ? '#2b3440' : '#ffffff'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
   document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)));
   if (v === 'login') return vLogin();
   if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)) return vLogin();
+  if (['chave', 'tchaves', 'ops', 'add', 'manual'].includes(v) && !T) { startView(); return render(); }
   if (v === 'torneio') return vTorneio();
+  if (v === 'tchaves') return vTChaves();
+  if (v === 'jogo') return vJogo();
+  if (v === 'quem') return vQuem();
   if (v === 'buscar') return vBuscar();
   if (v === 'chave') return vChave();
   if (v === 'hoje') return vHoje();
@@ -737,162 +768,305 @@ function render() {
 
 const isClosed = t => { const c = (S.closed || {})[t.id]; if (c === true || c === false) return c; return !!t.end && t.end < todayISO(); };
 const ICON = "logo-mj.png";
-function vTorneio() {
-  setBar('Meus jogos', 'Qual torneio?', false);
-  const L = allT().slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
-  const td = todayISO();
-  const stat = x => isClosed(x) ? ['done', 'Encerrado'] : (x.start && x.start > td ? ['soon', 'Em breve'] : ['live', 'Em andamento']);
-  const open = L.filter(t => !isClosed(t)), done = L.filter(isClosed);
-  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-  const dbox = x => { if (!x.start) return '<div class="hc-d"><b>?</b></div>'; const [, m, d] = x.start.split('-'); const e = (x.end || x.start).split('-')[2]; return `<div class="hc-d"><b>${+d}${e !== d ? '–' + +e : ''}</b><span>${MES[+m - 1]}</span></div>`; };
-  const card = x => { const [k, lab] = stat(x); const n = x.cats ? x.cats.split(', ').length : 0;
-    return `<div class="hc ${k}" role="button" tabindex="0" data-t="${esc(x.id)}">${dbox(x)}<div class="hc-b"><span class="hc-s">${lab} · <span class="hc-f">${esc(FONTES[fonteDe(x)])}</span></span><b>${esc(x.name)}</b><small>${esc([x.city, n ? n + (n > 1 ? ' categorias' : ' categoria') : null].filter(Boolean).join(' · '))}</small>${DB.admin ? `<button class="hc-x" data-c="${esc(x.id)}">${isClosed(x) ? 'Reabrir torneio' : 'Encerrar torneio'}</button>` : ''}</div><span class="hc-go" aria-hidden="true">›</span></div>`; };
-  const top = `<div class="hm-top"><img src="${ICON}" alt="Meus Jogos" width="112" height="112"><h1>Bem-vindos ao Meus Jogos</h1><p>Horários e chaves dos seus jogos</p></div>`;
-  let body;
-  if (!DB.loaded && !L.length) body = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`;
-  else body = `<div class="hm-card"><div class="hm-h">Torneios disponíveis</div>${open.map(card).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}</div>`
-    + (done.length ? `<div class="hm-card"><div class="hm-h">Encerrados</div>${done.map(card).join('')}</div>` : '')
-    + (DB.error ? `<div class="msg" role="status">${esc(DB.error)}</div>` : '')
-    + (DB.admin ? `<p class="hm-adm">Editando como <b>${esc(DB.email.split('@')[0])}</b> · <button class="chip" id="lgout">Sair</button></p>`
-      : `<div class="hm-steps"><div><i>1</i>Escolha o torneio</div><div><i>2</i>Busque o atleta</div><div><i>3</i>Veja horários e chaves</div></div>`
-      + `<div class="cad"><b>Quer cadastrar um torneio?</b><span>Para cadastrar torneios e jogos é necessário entrar com sua conta.</span><button class="btn" id="lgin">Entrar</button></div>`);
-  main.innerHTML = `<div class="hm">${top}<div class="hm-in">${body}</div></div>`;
-  if ($('#lgin')) $('#lgin').onclick = () => go('login', {});
-  if ($('#lgout')) $('#lgout').onclick = async () => { await DB.logout(); render(); };
-  main.querySelectorAll('[data-t]').forEach(r => { const go2 = e => { if (e.target.closest('[data-c]')) return; openTournament(r.dataset.t); }; r.addEventListener('click', go2); r.addEventListener('keydown', e => { if (e.key === 'Enter') go2(e); }); });
-  main.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', e => {
-    e.stopPropagation(); const t = allT().find(x => x.id === b.dataset.c); const now = isClosed(t);
-    S.closed = Object.assign({}, S.closed, { [t.id]: !now }); store.set('closed', S.closed); vTorneio();
-  }));
-}
-function openTournament(id) { const t = allT().find(x => x.id === id); if (!t) return; S.tid = id; loadTournament(t); store.set('tid', id); S.stack = []; S.q = ''; S.aq = ''; S.tab = 'hoje'; S.view = 'atleta'; render(); }
-function startView() { const has = S.sel && findPlayer(S.sel) || S.me && findPlayer(S.me) || S.favs.some(f => findPlayer(f)); S.tab = 'hoje'; S.view = has ? 'hoje' : 'atleta'; }
 
-function vBuscar() {
-  setBar(T.name, 'Chaves', false);
-  main.innerHTML = DRAWS.length ? `<div id="pl"></div>` : `<p class="empty">Este torneio ainda não tem chaves. Para incluir, use Adicionar › Enviar PDF da chave.</p>`; if (!DRAWS.length) return; const q = { value: '', addEventListener() {} };
-  const draw = () => {
-    const t = ''; let list = [];
-    $('#pl').innerHTML = '' +
-      (list.length ? list.map(p => `<div class="row" role="button" tabindex="0" data-p="${esc(p.name)}"><span class="grow">${esc(p.name)}<small>${esc([...p.events.keys()].join(' · '))}</small></span><button class="star ${S.favs.some(f => norm(f) === p.key) ? 'on' : ''}" data-f="${esc(p.name)}" aria-label="Favorito">★</button></div>`).join('')
-        : (t ? '<p class="empty">Ninguém com esse nome neste torneio.</p>' : ''))
-      + (() => { const k = S.sel ? norm(S.sel) : ''; const isMine = d => k && d.matches.some(m => [...m.a, ...m.b].some(n => norm(n) === k));
-        const mine = DRAWS.filter(isMine), rest = DRAWS.filter(d => !isMine(d)); const li = l => l.map(d => `<button class="row" data-dk="${esc(d.key)}"><span class="grow">${esc(d.code)}${/Group|Playoff/.test(d.label) ? ' · ' + esc(d.label.replace('Group', 'Grupo').replace('Singles Playoff', 'Final dos grupos')) : ''}${evtName(d.code) !== d.code ? `<small>${esc(evtName(d.code))}</small>` : ''}</span><span aria-hidden="true">›</span></button>`).join('');
-        return (mine.length ? `<div class="grp">Chaves de ${esc(clean(S.sel))}<span class="n">${mine.length}</span></div>` + li(mine) : '') + (rest.length ? `<div class="grp">${mine.length ? 'Outras chaves' : 'Chaves'}<span class="n">${rest.length}</span></div>` + li(rest) : ''); })();
-    $('#pl').querySelectorAll('[data-dk]').forEach(b => b.addEventListener('click', () => go('chave', { draw: b.dataset.dk, round: null, player: S.sel })));
-    $('#pl').querySelectorAll('[data-p]').forEach(r => { const open = e => { if (e.target.closest('[data-f]')) return; S.sel = r.dataset.p; store.set('sel', S.sel); S.day = null; S.stack = []; S.tab = 'hoje'; S.view = 'hoje'; render(); window.scrollTo(0, 0); }; r.addEventListener('click', open); r.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
-    $('#pl').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.f); draw(); }));
-  };
-  q.addEventListener('input', () => { S.q = q.value; draw(); }); draw();
+// ---------- tournaments: colour and short name by source ----------
+const TCOR = { itf: '#1f9483', fpt: '#3466d6', letz: '#ee7a1c', manual: '#8a94a3' };
+const corT = t => TCOR[fonteDe(t)] || TCOR.manual;
+const curtoT = t => { const f = fonteDe(t); if (f === 'fpt') return 'FPT'; if (f === 'letz') return 'Superliga'; return t.name || 'Torneio'; };
+const dotT = t => `<span class="tdot" style="background:${corT(t)}"></span>`;
+const ddmm = iso => { if (!iso) return ''; const [, m, d] = iso.split('-'); return `${d}/${m}`; };
+const openTs = () => allT().filter(t => !isClosed(t)).sort((a, b) => (a.start || '').localeCompare(b.start || '') || a.name.localeCompare(b.name));
+// run fn with tournament t loaded (T, DRAWS, PLAYERS, S.tid), then restore
+function withT(t, fn) {
+  const keep = { T, DRAWS, PLAYERS, tid: S.tid };
+  S.tid = t.id; loadTournament(t);
+  try { return fn(); } finally { T = keep.T; DRAWS = keep.DRAWS; PLAYERS = keep.PLAYERS; S.tid = keep.tid; }
 }
+function useT(id) { const t = allT().find(x => x.id === id); if (!t) return null; if (S.tid !== id || !T) { S.tid = id; loadTournament(t); store.set('tid', id); } return t; }
+// people: "me" matches the name as written in each tournament (first + last name); other athletes match exactly
+const meKey = () => S.me ? norm(S.me) : '';
+const isMe = name => !!S.me && norm(name) === meKey();
+const hitPerson = (who, n) => isMe(who) ? nameHit(who, n) : norm(n) === norm(who);
+const whoPlayers = who => who ? PLAYERS.filter(p => hitPerson(who, p.name)) : [];
+const curWho = () => S.sel || S.me || '';
+
+// ---------- the person's games in the current tournament (T loaded) ----------
+const shortLast = n => short(n).replace(/^\S+\.\s*/, '');
+const sideLabel = side => side.length ? side.map(n => short(n)).join(' / ') : '';
+const ifWin = r => 'Se vencer ' + ({ Semi: 'a semi', Final: 'a final', Quartas: 'as quartas', Oitavas: 'as oitavas' }[roundPT(r)] || 'a ' + roundPT(r).toLowerCase());
+function gamesOf(t, who) {
+  const out = [];
+  for (const p of whoPlayers(who)) {
+    const ms = playerMatches(p);
+    for (const x of ms) {
+      const m = x.m; const base = { t, d: x.d, m, code: x.d.code, round: m.round, partner: x.partner, pkey: p.key, name: p.name };
+      if (W(m)) {
+        const r = resultText(x);
+        out.push(Object.assign(base, { kind: 'past', date: m.date || '', time: '', opp: sideLabel(x.opp) || 'Bye', won: r.won, score: r.txt.replace(/^[VD]( · )?/, '') }));
+        continue;
+      }
+      const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' };
+      let date = '', time = '', note = '';
+      if (s.kind === 'marcado') { date = s.h.date; time = timeText(s.h.om); }
+      else if (m.date) { date = m.date; time = m.time || ''; }
+      if (s.kind === 'adiado') note = 'Adiado, aguardando novo OP';
+      out.push(Object.assign(base, { kind: 'next', date, time, opp: oppLabel(x), note, om: s.h ? s.h.om : null, op: s.h ? s.h.op : null }));
+    }
+    // the rest of the bracket up to the final, while she is still alive in it
+    for (const d of new Set(ms.map(x => x.d))) {
+      const mine = ms.filter(x => x.d === d).sort((a, b) => roundIdx(a.m.round) - roundIdx(b.m.round));
+      const last = mine[mine.length - 1]; if (!last || /Group/.test(d.label)) continue;
+      if (W(last.m) && W(last.m) !== last.myIdx) continue; // lost: nothing more
+      let r = last.m.round, list = d.matches.filter(mm => mm.round === r), i = list.indexOf(last.m);
+      const nameOf = mm => W(mm) ? sideLabel(W(mm) === 1 ? mm.a : mm.b) : (mm.a.length && mm.b.length ? mm.a.map(shortLast).join('/') + ' ou ' + mm.b.map(shortLast).join('/') : '');
+      for (let guard = 0; guard < 8; guard++) {
+        const ri = d.rounds.indexOf(r); let r2 = ri >= 0 ? d.rounds[ri + 1] : undefined;
+        if (!r2 && RORDER.includes(r) && r !== 'Final') r2 = RORDER[RORDER.indexOf(r) + 1];
+        if (!r2) break;
+        const list2 = d.matches.filter(mm => mm.round === r2);
+        if (list2.some(mm => sideHas(mm.a, p.key) || sideHas(mm.b, p.key))) { r = r2; list = list2; i = list2.findIndex(mm => sideHas(mm.a, p.key) || sideHas(mm.b, p.key)); continue; }
+        let j = -1, nm = null, opp = '';
+        if (list2.length && list2.length * 2 === list.length && i >= 0) { j = Math.floor(i / 2); nm = list2[j]; const other = (i % 2 === 0) ? nm.b : nm.a; if (other.length) opp = sideLabel(other); else opp = nameOf(list[i ^ 1]); }
+        else if (list2.length === 1) nm = list2[0];
+        if (!opp && list.length === 2 && i >= 0) opp = nameOf(list[1 - i]);
+        out.push({ t, d, m: nm, code: d.code, round: r2, partner: last.partner, pkey: p.key, name: p.name, kind: 'next', cond: ifWin(r), date: nm && nm.date || '', time: nm && nm.time || '', opp: opp || 'A definir' });
+        r = r2; list = list2.length ? list2 : [null]; i = j >= 0 ? j : 0;
+      }
+    }
+  }
+  // games typed by hand or only in an OP (no bracket)
+  const U = inUse(); const known = new Set(out.filter(g => g.kind === 'next').map(g => g.code + '|' + norm(OPROUND[g.round] || roundPT(g.round))));
+  for (const [day, v] of Object.entries(U)) for (const om of v.use.matches) {
+    if (!om.manual && DRAWS.some(dd => dd.code === om.event)) continue;
+    const meSide = om.a.some(n => hitPerson(who, n)) ? om.a : om.b.some(n => hitPerson(who, n)) ? om.b : null; if (!meSide) continue;
+    const rr = OPROUND[om.round] || om.round || '';
+    if (known.has((om.event || '') + '|' + norm(rr))) continue;
+    const opp = meSide === om.a ? om.b : om.a;
+    out.push({ t, d: null, m: null, code: om.event || 'Jogo', round: om.round || '', roundTxt: rr, partner: meSide.find(n => !hitPerson(who, n)) || null, kind: day < todayISO() ? 'past' : 'next', date: day, time: om.time || '', opp: sideLabel(opp) || 'a definir', om, op: v.use, manual: !!om.manual });
+  }
+  return out;
+}
+const roundTxt = g => g.roundTxt || (g.round ? roundPT(g.round) : '');
+function allGames(who) { const res = []; for (const t of openTs()) withT(t, () => res.push(...gamesOf(t, who))); return res; }
+
+// ---------- "Meus jogos": every open tournament together ----------
+function gameCard(g, i) {
+  const past = g.kind === 'past';
+  const top = g.date ? ddmm(g.date) : '—';
+  const sub = past ? (g.won ? 'Venceu' : 'Perdeu') : (g.time ? (g.time === 'Em seguida' ? 'em seguida' : g.time) : (g.date ? 'sem hora' : 'sem data'));
+  const foot = past ? g.score : (g.cond || g.note || '');
+  return `<button class="gcard ${past ? 'past' : ''} ${g.cond ? 'cond' : ''}" style="--c:${corT(g.t)}" data-g="${i}"><span class="gd"><b>${esc(top)}</b><span class="${past || g.time ? '' : 'mu'}">${esc(sub)}</span></span><span class="gb"><span class="meta">${dotT(g.t)}${esc(curtoT(g.t))} · ${esc([g.code, roundTxt(g)].filter(Boolean).join(' · '))}</span><span class="n"><span class="vs">vs</span>${esc(g.opp)}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></button>`;
+}
+function tFilterBar(ts) {
+  const hid = new Set(S.hideT || []);
+  if (ts.length < 2) return '';
+  if (ts.length <= 5) return `<div class="tchips">${[`<button class="chip ${hid.size ? '' : 'on'}" data-tf="*">Todos</button>`, ...ts.map(t => `<button class="chip ${hid.size && !hid.has(t.id) ? 'on' : ''}" data-tf="${esc(t.id)}">${dotT(t)}${esc(curtoT(t))}</button>`)].join('')}</div>`;
+  const n = ts.filter(t => !hid.has(t.id)).length;
+  return `<div class="tchips"><button class="chip on" id="tfopen">☰ Filtrar · ${n === ts.length ? 'todos' : n + ' de ' + ts.length}</button></div>`
+    + `<div class="sheet hide" id="tfsheet"><div class="sh-in"><div class="sh-h"><b>Mostrar jogos de</b><button class="lg-link" data-tf="*">Todos</button></div>${ts.map(t => `<label class="sh-r">${dotT(t)}<span>${esc(t.name)}</span><input type="checkbox" data-tc="${esc(t.id)}" ${hid.has(t.id) ? '' : 'checked'}></label>`).join('')}<button class="btn" id="tfok">Pronto</button></div></div>`;
+}
+function bindTFilter(redraw) {
+  main.querySelectorAll('[data-tf]').forEach(b => b.addEventListener('click', () => {
+    const id = b.dataset.tf; const ts = openTs().map(t => t.id);
+    if (id === '*') S.hideT = [];
+    else { const hid = new Set(S.hideT || []); const onlyThis = hid.size && !hid.has(id) && ts.filter(x => !hid.has(x)).length === 1; S.hideT = onlyThis ? [] : ts.filter(x => x !== id); }
+    store.set('hideT', S.hideT); redraw();
+  }));
+  if ($('#tfopen')) $('#tfopen').onclick = () => $('#tfsheet').classList.remove('hide');
+  if ($('#tfok')) $('#tfok').onclick = () => { S.hideT = [...main.querySelectorAll('[data-tc]')].filter(c => !c.checked).map(c => c.dataset.tc); store.set('hideT', S.hideT); redraw(); };
+}
+function vHoje() {
+  const who = curWho();
+  if (!who) { S.view = 'quem'; return vQuem(); }
+  setBar('Hoje, ' + ddmm(todayISO()), 'Meus jogos', false);
+  const ts = openTs(); const hid = new Set(S.hideT || []);
+  const G = allGames(who).filter(g => !hid.has(g.t.id));
+  const td = todayISO();
+  const tkey = g => (g.date || '9999') + ' ' + (/^\d/.test(g.time) ? g.time : '99:99');
+  const today = G.filter(g => g.kind === 'next' && g.date === td).sort((a, b) => tkey(a).localeCompare(tkey(b)));
+  const next = G.filter(g => g.kind === 'next' && g.date !== td && (!g.date || g.date > td)).sort((a, b) => tkey(a).localeCompare(tkey(b)) || roundIdx(a.round) - roundIdx(b.round));
+  const late = G.filter(g => g.kind === 'next' && g.date && g.date < td); // still open from earlier days (rain etc.)
+  const past = G.filter(g => g.kind === 'past').sort((a, b) => (b.date || '').localeCompare(a.date || '') || roundIdx(b.round) - roundIdx(a.round));
+  S.G = [...today, ...late, ...next, ...past]; let i = 0; const cards = l => l.map(g => gameCard(g, i++)).join('');
+  const firstNext = next.find(g => g.date);
+  const who2 = isMe(who) ? '' : `<div class="whob">Vendo os jogos de <b>${esc(clean(who))}</b><button class="lg-link" id="backme">Voltar para os meus</button></div>`;
+  main.innerHTML = who2 + tFilterBar(ts)
+    + (!G.length ? `<p class="empty">${ts.length ? `Nenhum jogo de ${esc(clean(who))} nos torneios em andamento.` : 'Nenhum torneio em andamento.'}</p>` : '')
+    + (G.length ? (today.length ? `<div class="sec">Hoje · ${ddmm(td)}</div>` + cards(today) : `<div class="none"><b>Nenhum jogo hoje</b>${firstNext ? `<small>Seu próximo jogo é dia ${ddmm(firstNext.date)}.</small>` : ''}</div>`) : '')
+    + (late.length ? `<div class="sec">Ainda sem resultado</div>` + cards(late) : '')
+    + (next.length ? `<div class="sec">Próximos</div>` + cards(next) : '')
+    + (past.length ? `<div class="sec">Já jogados</div>` + cards(past) : '');
+  bindTFilter(vHoje);
+  if ($('#backme')) $('#backme').onclick = () => { S.sel = S.me; store.set('sel', S.sel); vHoje(); };
+  main.querySelectorAll('[data-g]').forEach(b => b.addEventListener('click', () => { S.game = S.G[+b.dataset.g]; go('jogo', {}); }));
+}
+// one game, everything we know
+function vJogo() {
+  const g = S.game; if (!g) return back();
+  setBar(g.t.name, [g.code, roundTxt(g)].filter(Boolean).join(' · '), true);
+  const past = g.kind === 'past';
+  const op = g.op && (g.op.released ? 'OP de ' + g.op.released : g.op.file ? g.op.file : '');
+  const rows = [
+    ['Torneio', g.t.name],
+    [past ? 'Resultado' : 'Adversário', past ? `${g.won ? 'Venceu' : 'Perdeu'} ${g.score ? '· ' + g.score : ''} contra ${g.opp}` : g.opp],
+    g.partner ? ['Parceria', clean(g.partner)] : null,
+    g.cond ? ['Depende', g.cond] : null,
+    g.note ? ['Situação', g.note] : null,
+    g.t.city ? ['Local', g.t.city] : null,
+    op ? ['Horário veio de', op] : (g.manual ? ['Horário veio de', 'cadastro manual'] : null)
+  ].filter(Boolean);
+  main.innerHTML = `<div class="jd" style="--c:${corT(g.t)}"><div class="jd-d">${esc(g.date ? ddmm(g.date) : 'Sem data')}</div><div class="jd-h">${esc(past ? '' : (g.time || (g.date ? 'Sem hora' : '')))}</div>
+    ${rows.map(([k, v]) => `<div class="jd-k">${esc(k)}</div><div class="jd-v">${esc(v)}</div>`).join('')}</div>
+    ${g.d ? `<button class="btn" id="vch">Ver a chave ${esc(g.code)} ›</button>` : ''}`;
+  if ($('#vch')) $('#vch').onclick = () => { useT(g.t.id); go('chave', { draw: g.d.key, round: g.round, player: g.name }); };
+}
+
+// ---------- first time: who are you ----------
+function vQuem() {
+  S.view = 'quem'; setTabs();
+  setBar('Meus Jogos', 'Quem é você?', S.stack.length > 0);
+  main.innerHTML = `<p class="hint" style="margin-top:0">Digite seu nome como aparece nas chaves.</p><input class="field" id="qq" placeholder="Seu nome" value="${esc(S.qq || '')}" autocomplete="off" aria-label="Seu nome"><div id="ql"></div>`;
+  const q = $('#qq'); const draw = () => {
+    const tx = norm(q.value); S.qq = q.value;
+    if (tx.split(' ').filter(w => w.length > 1).length < 1) { $('#ql').innerHTML = ''; return; }
+    const found = new Map();
+    for (const t of openTs()) withT(t, () => { for (const p of PLAYERS) if (tx.split(' ').every(w => p.key.includes(w))) { const k = p.key; const e = found.get(k) || { name: p.name, ts: [] }; e.ts.push(t); found.set(k, e); } });
+    const list = [...found.values()].slice(0, 20);
+    $('#ql').innerHTML = list.length ? list.map(e => `<button class="row" data-me="${esc(e.name)}"><span class="grow">${esc(e.name)}<small>${esc(e.ts.map(curtoT).join(' · '))}</small></span><span class="go">›</span></button>`).join('') : '<p class="empty">Ninguém com esse nome nos torneios em andamento.</p>';
+    $('#ql').querySelectorAll('[data-me]').forEach(b => b.addEventListener('click', () => vQuemOk(b.dataset.me)));
+  };
+  q.addEventListener('input', draw); draw();
+}
+function vQuemOk(name) {
+  const hits = []; for (const t of openTs()) withT(t, () => { for (const p of PLAYERS) if (nameHit(name, p.name)) hits.push({ t, n: p.name }); });
+  main.innerHTML = `<div class="found">Achamos você em <b>${new Set(hits.map(h => h.t.id)).size} ${hits.length === 1 ? 'torneio' : 'torneios'}</b>. Cada um mostra o nome do jeito que está registrado lá:</div>
+    ${hits.map(h => `<div class="row lrow" style="--c:${corT(h.t)}"><span class="grow">${esc(h.n)}<small>${esc(h.t.name)}</small></span><b>✓</b></div>`).join('')}
+    <button class="btn" id="qok" style="margin-top:16px">Sou eu</button><button class="lg-link" id="qno" style="display:block;margin:8px auto">Não sou eu, buscar de novo</button>`;
+  $('#qok').onclick = () => { S.me = name; S.sel = name; store.set('me', name); store.set('sel', name); S.stack = []; S.tab = 'hoje'; S.view = 'hoje'; render(); };
+  $('#qno').onclick = vQuem;
+}
+// whose agenda: me, favourite athletes or a search
 function vAtleta() {
-  setBar(T.name, 'Qual atleta?', S.stack.length > 0);
+  setBar('Ver os jogos de', 'Quem?', S.stack.length > 0);
   main.innerHTML = `<input class="field" id="aq" placeholder="Buscar atleta" value="${esc(S.aq || '')}" autocomplete="off" aria-label="Nome do atleta"><div id="al"></div>`;
   const q = $('#aq'); const draw = () => {
-    const t = norm(q.value);
-    let list = t ? PLAYERS.filter(p => t.split(' ').every(w => p.key.includes(w))).slice(0, 30) : S.favs.map(findPlayer).filter(Boolean);
-    $('#al').innerHTML = (!t ? (list.length ? '<div class="sec">Favoritos</div>' : (PLAYERS.length ? '<p class="hint">Digite o nome do atleta para ver o calendário dele.</p>' : '<p class="empty">Ainda não há atletas neste torneio. Cadastre os jogos em Adicionar.</p>')) : '') +
-      (list.length ? list.map(p => `<div class="row" role="button" tabindex="0" data-p="${esc(p.name)}"><span class="grow">${esc(p.name)}<small>${esc([...p.events.keys()].join(' · '))}</small></span><button class="star ${S.favs.some(f => norm(f) === p.key) ? 'on' : ''}" data-f="${esc(p.name)}" aria-label="Favorito">★</button></div>`).join('')
-        : (t ? '<p class="empty">Ninguém com esse nome neste torneio.</p>' : ''))
-      + (!t && list.length ? '<p class="hint">Toque na estrela para guardar um atleta nos favoritos.</p>' : '');
+    const tx = norm(q.value); let list = [];
+    if (tx) { const m = new Map(); for (const t of openTs()) withT(t, () => { for (const p of PLAYERS) if (tx.split(' ').every(w => p.key.includes(w))) { const e = m.get(p.key) || { name: p.name, ts: [] }; e.ts.push(curtoT(t)); m.set(p.key, e); } }); list = [...m.values()].slice(0, 30); }
+    const row = (n, sub, star) => `<div class="row" role="button" tabindex="0" data-p="${esc(n)}"><span class="grow">${esc(n)}<small>${esc(sub)}</small></span>${star ? `<button class="star ${S.favs.some(f => norm(f) === norm(n)) ? 'on' : ''}" data-f="${esc(n)}" aria-label="Favorito">★</button>` : ''}</div>`;
+    $('#al').innerHTML = tx ? (list.length ? list.map(e => row(e.name, [...new Set(e.ts)].join(' · '), true)).join('') : '<p class="empty">Ninguém com esse nome.</p>')
+      : (S.me ? '<div class="sec">Você</div>' + row(S.me, 'Seus jogos', false) : '') + (S.favs.length ? '<div class="sec">Atletas favoritos</div>' + S.favs.map(f => row(f, '', true)).join('') : '') + `<button class="lg-link" id="newme" style="display:block;margin:16px auto">${S.me ? 'Trocar quem sou eu' : 'Dizer quem sou eu'}</button>`;
     $('#al').querySelectorAll('[data-p]').forEach(r => { const open = e => { if (e.target.closest('[data-f]')) return; S.sel = r.dataset.p; store.set('sel', S.sel); S.stack = []; S.tab = 'hoje'; S.view = 'hoje'; render(); window.scrollTo(0, 0); }; r.addEventListener('click', open); r.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
     $('#al').querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFav(b.dataset.f); draw(); }));
+    if ($('#newme')) $('#newme').onclick = () => { S.qq = ''; go('quem', {}); };
   };
   q.addEventListener('input', () => { S.aq = q.value; draw(); }); draw();
 }
 function toggleFav(name) { const k = norm(name); S.favs = S.favs.some(f => norm(f) === k) ? S.favs.filter(f => norm(f) !== k) : [...S.favs, name]; store.set('favs', S.favs); }
 
-function vPlayer() {
-  const p = findPlayer(S.player);
-  if (!p) { setBar(T.name, 'Meus jogos', S.stack.length > 0); main.innerHTML = `<p class="empty">${esc(S.player || 'Você')} não está nas chaves deste torneio.</p><button class="btn" id="gob">Buscar outro nome</button>`; $('#gob').onclick = () => { S.tab = 'buscar'; S.view = 'buscar'; render(); }; return; }
-  const isMe = norm(S.me) === p.key; const fav = S.favs.some(f => norm(f) === p.key);
-  setBar([...p.events.keys()].join(' · '), p.name, S.stack.length > 0);
-  const ms = playerMatches(p);
-  const pending = ms.filter(x => !W(x.m)).map(x => ({ x, s: schedule(x.m) }));
-  pending.sort((a, b) => (a.s.h ? a.s.h.date : '9') .localeCompare(b.s.h ? b.s.h.date : '9') || ((a.s.h && a.s.h.om.order) || 9) - ((b.s.h && b.s.h.om.order) || 9));
-  const played = ms.filter(x => W(x.m)).sort((a, b) => (b.m.date || '').localeCompare(a.m.date || '') || roundIdx(b.m.round) - roundIdx(a.m.round));
-  const nextCard = ({ x, s }, first) => {
-    const prevMine = x.d.matches.find(mm => roundIdx(mm.round) < roundIdx(x.m.round) && !W(mm) && mm.a.length && mm.b.length && (sideHas(mm.a, p.key) || sideHas(mm.b, p.key)));
-    const who = (prevMine ? `Se vencer a ${roundPT(prevMine.round).toLowerCase()} · ` : '') + (x.partner ? `com ${short(x.partner)} · ` : '') + 'vs ' + oppLabel(x);
-    const woNote = woUnconfirmed(x.m) ? ' O site marca W.O., mas o jogo não apareceu em nenhum OP.' : '';
-    let big, foot, badge = '';
-    if (s.kind === 'marcado') { const om = s.h.om; big = `${dayLabel(s.h.date)} · ${timeText(om) === 'Em seguida' ? 'em seguida' : (om.kind === 'not before' ? 'não antes de ' : '') + om.time}`; foot = `${om.court}${om.kind === 'followed by' ? ' · depois do jogo anterior na quadra' : ''}`; badge = '<span class="badge ok">No OP</span>'; }
-    else if (s.kind === 'adiado') { big = 'Adiado'; foot = `Estava no OP de ${dayLabel(s.h.date)} e saiu do OP seguinte. Aguardando novo OP.`; badge = '<span class="badge post">Adiado</span>'; }
-    else { big = T.itfId ? 'Aguardando OP' : 'Aguardando horário'; foot = (T.itfId ? 'Data e horário saem no próximo OP.' : 'Ainda sem data e horário.') + woNote; badge = '<span class="badge pend">Pendente</span>'; }
-    return `<button class="row" data-d="${esc(x.d.key)}" data-r="${esc(x.m.round)}" style="display:block;border:0;padding:0;margin-bottom:10px"><div class="next" style="${first ? '' : 'background:#fff;border:1px solid var(--line)'}"><small>${first ? 'Próximo jogo · ' : ''}${esc(x.d.code)} ${esc(roundPT(x.m.round))}</small><div class="big">${esc(big)}</div><small>${esc(who)}</small><small style="margin-top:6px">${esc(foot)}</small><div style="margin-top:8px">${badge}</div></div></button>`;
-  };
-  main.innerHTML = `
-    <div class="chips" style="margin-bottom:14px">${[...p.events.entries()].map(([c, par]) => `<button class="chip" data-code="${esc(c)}">${esc(c)}${par ? ' · com ' + esc(short(par)) : ''}</button>`).join('')}</div>
-    ${pending.length ? pending.map((e, i) => nextCard(e, i === 0)).join('') : `<div class="next"><small>Próximo jogo</small><div class="big">Nenhum jogo pendente</div></div>`}
-    ${played.length ? '<div class="sec">Resultados</div>' + played.map(x => { const r = resultText(x); return `<button class="row res" data-d="${esc(x.d.key)}" data-r="${esc(x.m.round)}"><span class="grow">${esc(x.d.code)} ${esc(roundPT(x.m.round))}<small>${x.partner ? 'com ' + esc(short(x.partner)) + ' · ' : ''}contra ${esc(x.opp.map(short).join(' / '))}${x.m.date ? ' · ' + esc(dayLabel(x.m.date)) : ''}</small></span><span class="${r.won ? 'w' : 'l'}">${esc(r.txt)}</span></button>`; }).join('') : ''}
-    <div style="display:flex;gap:10px;margin-top:22px">
-      <button class="btn ghost" id="fav">${fav ? '★ Nos favoritos' : '☆ Favoritar'}</button>
-    </div>`;
-  main.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => go('chave', { draw: b.dataset.d, round: b.dataset.r })));
-  main.querySelectorAll('[data-code]').forEach(b => b.addEventListener('click', () => { const d = DRAWS.find(x => x.code === b.dataset.code && x.matches.some(m => sideHas(m.a, p.key) || sideHas(m.b, p.key))) || DRAWS.find(x => x.code === b.dataset.code); go('chave', { draw: d.key, round: null }); }));
-  $('#fav').onclick = () => { toggleFav(p.name); vPlayer(); };
-  if ($('#me')) $('#me').onclick = () => { S.me = p.name; store.set('me', S.me); if (!S.favs.some(f => norm(f) === p.key)) toggleFav(p.name); vPlayer(); };
+// ---------- brackets ----------
+const fdKey = (tid, key) => tid + '\u0001' + key;
+const isFavD = (tid, key) => (S.fdraws || []).includes(fdKey(tid, key));
+function toggleFavD(tid, key) { const k = fdKey(tid, key); S.fdraws = isFavD(tid, key) ? S.fdraws.filter(x => x !== k) : [...(S.fdraws || []), k]; store.set('fdraws', S.fdraws); }
+const drawSub = d => (d.label && !/Main Draw/.test(d.label) ? d.label.replace('Group', 'Grupo').replace('Singles Playoff', 'Final dos grupos') : (evtName(d.code) !== d.code ? evtName(d.code) : ''));
+// where am I in this bracket (T loaded)
+function drawStatus(d, who) {
+  const ps = whoPlayers(who); let xs = [];
+  for (const p of ps) xs.push(...playerMatches(p).filter(x => x.d === d));
+  if (!xs.length) return { mine: false };
+  xs.sort((a, b) => roundIdx(a.m.round) - roundIdx(b.m.round));
+  const pend = xs.find(x => !W(x.m));
+  if (pend) { const s = (pend.m.a.length && pend.m.b.length) ? schedule(pend.m) : { kind: 'aguardando' }; const dt = s.kind === 'marcado' ? s.h.date : pend.m.date; const tm = s.kind === 'marcado' ? timeText(s.h.om) : pend.m.time; return { mine: true, live: true, txt: [roundPT(pend.m.round), dt ? ddmm(dt) : 'sem data', dt && tm ? tm : ''].filter(Boolean).join(' · '), today: dt === todayISO() }; }
+  const last = xs[xs.length - 1]; const won = W(last.m) === last.myIdx;
+  if (won && last.m.round === d.rounds[d.rounds.length - 1] && !/Group/.test(d.label)) return { mine: true, txt: 'Campeã! 🏆'.replace(' 🏆', '') };
+  return { mine: true, txt: won ? 'Aguardando a próxima rodada' : 'Fora ' + ({ Final: 'na final', Semi: 'na semi', Quartas: 'nas quartas', Oitavas: 'nas oitavas' }[roundPT(last.m.round)] || 'na ' + roundPT(last.m.round).toLowerCase()) };
 }
+function vBuscar() {
+  setBar('', 'Chaves', false);
+  const who = S.me || ''; const mine = [], favs = [];
+  for (const t of openTs()) withT(t, () => { for (const d of DRAWS) { const st = who ? drawStatus(d, who) : { mine: false }; if (st.mine) mine.push({ t, d, st }); else if (isFavD(t.id, d.key)) favs.push({ t, d }); } });
+  for (const t of allT().filter(isClosed)) withT(t, () => { for (const d of DRAWS) if (isFavD(t.id, d.key)) favs.push({ t, d }); });
+  const row = (e, sub, star, cls = '') => `<div class="row lrow ${cls}" role="button" tabindex="0" style="--c:${corT(e.t)}" data-t="${esc(e.t.id)}" data-dk="${esc(e.d.key)}"><span class="grow"><b>${esc(e.d.code)}</b> <span class="tn">· ${esc(curtoT(e.t))}</span><small>${esc(sub)}</small></span>${star ? `<button class="star on" data-fd="1" aria-label="Tirar das favoritas">★</button>` : '<span class="go">›</span>'}</div>`;
+  main.innerHTML = (who ? `<div class="sec">Minhas chaves <span class="n">${mine.length}</span></div>` + (mine.map(e => row(e, e.st.txt, false, e.st.today ? 'hot' : '')).join('') || '<p class="hint">Você não está em nenhuma chave dos torneios em andamento.</p>')
+      : `<button class="btn ghost" id="setme">Dizer quem sou eu, para ver as minhas chaves</button>`)
+    + `<div class="sec">Favoritas <span class="n">${favs.length}</span></div>` + (favs.map(e => row(e, drawSub(e.d) || e.t.name, true)).join('') || '<p class="hint">Toque na estrela de uma chave para ela aparecer aqui.</p>')
+    + `<button class="btn ghost" id="allt" style="margin-top:22px">Ver todas as chaves de um torneio ›</button>`;
+  main.querySelectorAll('[data-dk]').forEach(r => { const open = e => { if (e.target.closest('[data-fd]')) return; useT(r.dataset.t); go('chave', { draw: r.dataset.dk, round: null, player: S.me }); }; r.addEventListener('click', open); r.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
+  main.querySelectorAll('[data-fd]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const r = b.closest('[data-dk]'); toggleFavD(r.dataset.t, r.dataset.dk); vBuscar(); }));
+  $('#allt').onclick = () => go('torneio', {});
+  if ($('#setme')) $('#setme').onclick = () => go('quem', {});
+}
+// list of tournaments (pick one to see its brackets)
+function vTorneio() {
+  setBar(S.pick ? 'Adicionar' : 'Chaves', 'Qual torneio?', S.stack.length > 0);
+  const L = allT().slice().sort((a, b) => (b.start || '').localeCompare(a.start || ''));
+  const td = todayISO();
+  const open = L.filter(t => !isClosed(t)), done = L.filter(isClosed);
+  const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const dbox = x => { if (!x.start) return `<div class="hc-d" style="background:${corT(x)}"><b>?</b></div>`; const [, m, d] = x.start.split('-'); const e = (x.end || x.start).split('-')[2]; const em = (x.end || x.start).split('-')[1]; return `<div class="hc-d" style="background:${isClosed(x) ? '#c5ccd3' : corT(x)}"><b>${+d}${e !== d && em === m ? '–' + +e : ''}</b><span>${MES[+m - 1]}${em !== m ? ' →' : ''}</span></div>`; };
+  const card = x => { const n = Object.keys(x.draws || {}).length; const st = isClosed(x) ? 'Encerrado' : (x.start && x.start > td ? 'Em breve' : 'Em andamento');
+    const mineN = S.me ? withT(x, () => DRAWS.filter(d => drawStatus(d, S.me).mine).length) : 0;
+    return `<div class="hc ${isClosed(x) ? 'done' : ''}" role="button" tabindex="0" data-t="${esc(x.id)}">${dbox(x)}<div class="hc-b"><b>${esc(x.name)}</b><small>${esc(st)} · <span class="hc-f">${esc(FONTES[fonteDe(x)])}</span> · ${n} ${n === 1 ? 'chave' : 'chaves'}</small>${mineN ? `<span class="mine">Você joga em ${mineN}</span>` : ''}${DB.admin ? `<button class="hc-x" data-c="${esc(x.id)}">${isClosed(x) ? 'Reabrir torneio' : 'Encerrar torneio'}</button>` : ''}</div><span class="hc-go">›</span></div>`; };
+  main.innerHTML = (!DB.loaded && !L.length) ? `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`
+    : `<div class="sec" style="margin-top:0">Em andamento</div>${open.map(card).join('') || '<p class="empty">Nenhum torneio em andamento.</p>'}`
+      + (done.length ? `<div class="sec">Encerrados</div>${done.map(card).join('')}` : '')
+      + (DB.error ? `<div class="msg" role="status">${esc(DB.error)}</div>` : '');
+  main.querySelectorAll('[data-t]').forEach(r => { const go2 = e => { if (e.target.closest('[data-c]')) return; useT(r.dataset.t); if (S.pick) { S.pick = false; return back(); } S.cf = { k: '', a: '' }; go('tchaves', {}); }; r.addEventListener('click', go2); r.addEventListener('keydown', e => { if (e.key === 'Enter') go2(e); }); });
+  main.querySelectorAll('[data-c]').forEach(b => b.addEventListener('click', e => {
+    e.stopPropagation(); const t = allT().find(x => x.id === b.dataset.c); const now = isClosed(t);
+    S.closed = Object.assign({}, S.closed, { [t.id]: !now }); store.set('closed', S.closed); vTorneio();
+  }));
+}
+function openTournament(id) { useT(id); S.stack = []; S.tab = 'buscar'; S.view = 'tchaves'; render(); }
+function startView() { S.tab = 'hoje'; S.view = curWho() ? 'hoje' : 'quem'; }
+// brackets of one tournament, with filters
+function vTChaves() {
+  if (!T) return go('torneio', {}, false);
+  setBar(FONTES[fonteDe(T)] + ' · ' + DRAWS.length + (DRAWS.length === 1 ? ' chave' : ' chaves'), T.name, true);
+  const cf = S.cf || (S.cf = { k: '', a: '' });
+  const kind = d => /^[MWX]S/.test(d.code) ? 's' : /^XD/.test(d.code) ? 'x' : /^[MW]D/.test(d.code) ? 'd' : '';
+  const age = d => (d.code.match(/^[MWX][SD](\d+)/) || [])[1] || '';
+  const kinds = [['s', 'Simples'], ['d', 'Duplas'], ['x', 'Mistas']].filter(([k]) => DRAWS.some(d => kind(d) === k));
+  const ages = [...new Set(DRAWS.map(age).filter(Boolean))].sort((a, b) => a - b);
+  const L = DRAWS.filter(d => (!cf.k || kind(d) === cf.k) && (!cf.a || age(d) === cf.a));
+  const mineOf = d => S.me && drawStatus(d, S.me).mine;
+  const mine = L.filter(mineOf), rest = L.filter(d => !mineOf(d));
+  const row = d => `<div class="row lrow" role="button" tabindex="0" style="--c:${corT(T)}" data-dk="${esc(d.key)}"><span class="grow"><b>${esc(d.code)}</b>${drawSub(d) ? `<small>${esc(drawSub(d))}</small>` : ''}</span><button class="star ${isFavD(T.id, d.key) ? 'on' : ''}" data-fd="1" aria-label="Favoritar chave">★</button></div>`;
+  main.innerHTML = (!DRAWS.length ? `<p class="empty">Este torneio ainda não tem chaves.</p>` : '')
+    + (kinds.length > 1 ? `<div class="tchips">${[['', 'Todas'], ...kinds].map(([k, l]) => `<button class="chip ${cf.k === k ? 'on' : ''}" data-k="${k}">${l}</button>`).join('')}</div>` : '')
+    + (ages.length > 1 ? `<div class="tchips">${ages.map(a => `<button class="chip ${cf.a === a ? 'on' : ''}" data-a="${a}">${a}+</button>`).join('')}</div>` : '')
+    + (mine.length ? `<div class="sec">Suas chaves</div>` + mine.map(row).join('') : '')
+    + (rest.length ? `<div class="sec">${mine.length ? 'Outras chaves' : 'Chaves'} <span class="n">${rest.length}</span></div>` + rest.map(row).join('') : (DRAWS.length && !mine.length ? '<p class="empty">Nenhuma chave com esse filtro.</p>' : ''));
+  main.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => { cf.k = cf.k === b.dataset.k ? '' : b.dataset.k; vTChaves(); }));
+  main.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => { cf.a = cf.a === b.dataset.a ? '' : b.dataset.a; vTChaves(); }));
+  main.querySelectorAll('[data-dk]').forEach(r => { const open = e => { if (e.target.closest('[data-fd]')) return; go('chave', { draw: r.dataset.dk, round: null, player: S.me }); }; r.addEventListener('click', open); r.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
+  main.querySelectorAll('[data-fd]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFavD(T.id, b.closest('[data-dk]').dataset.dk); vTChaves(); }));
+}
+function vPlayer() { S.view = 'hoje'; return vHoje(); }
 
 function vChave() {
   const d = DRAWS.find(x => x.key === S.draw); if (!d) return back();
-  const pk = S.player ? norm(S.player) : null;
+  const pks = S.player ? PLAYERS.filter(p => hitPerson(S.player, p.name)).map(p => p.key) : [];
+  const has = side => pks.some(k => sideHas(side, k));
   if (!S.round || !d.rounds.includes(S.round)) {
-    const mine = pk && d.matches.filter(m => (sideHas(m.a, pk) || sideHas(m.b, pk)) && m.a.length && m.b.length);
+    const mine = pks.length && d.matches.filter(m => (has(m.a) || has(m.b)) && m.a.length && m.b.length);
     const pend = d.rounds.find(r => d.matches.some(m => m.round === r && !W(m) && (m.a.length || m.b.length)));
     S.round = (mine && mine.length ? mine.sort((a, b) => roundIdx(b.round) - roundIdx(a.round))[0].round : null) || pend || d.rounds[d.rounds.length - 1];
   }
-  setBar(evtName(d.code) + (d.label && !/Main Draw/.test(d.label) ? ' · ' + d.label.replace('Group', 'Grupo').replace('Singles Playoff', 'Final dos grupos') : ''), d.code, true);
+  setBar(T.name, d.code + (drawSub(d) && /Grupo|Final dos/.test(drawSub(d)) ? ' · ' + drawSub(d) : ''), true);
+  const fb = $('#tsw'); fb.classList.remove('hide'); fb.classList.toggle('fav', isFavD(T.id, d.key)); fb.textContent = isFavD(T.id, d.key) ? '★ Favorita' : '☆ Favoritar';
+  fb.onclick = () => { toggleFavD(T.id, d.key); vChave(); };
   const ms = d.matches.filter(m => m.round === S.round && (m.a.length || m.b.length));
-  const sideHtml = (side, won, other, done) => `<div class="side ${won ? 'win' : ''}"><span>${side.length ? side.map(n => (pk && norm(n) === pk ? '<b>' + esc(short(n)) + '</b>' : esc(short(n))) + (seedOf(n) ? ' [' + seedOf(n) + ']' : '')).join(' / ') : (other && done ? 'Bye' : 'A definir')}</span></div>`;
+  const sideHtml = (side, won, other, done) => `<div class="side ${won ? 'win' : ''}"><span>${side.length ? side.map(n => (pks.includes(norm(n)) ? '<b>' + esc(short(n)) + '</b>' : esc(short(n))) + (seedOf(n) ? ' [' + seedOf(n) + ']' : '')).join(' / ') : (other && done ? 'Bye' : 'A definir')}</span></div>`;
   main.innerHTML = `<div class="seg" role="tablist">${d.rounds.map(r => `<button role="tab" class="${r === S.round ? 'on' : ''}" data-r="${esc(r)}">${esc(roundPT(r))}</button>`).join('')}</div>
     ${ms.map(m => {
-      const me = pk && (sideHas(m.a, pk) || sideHas(m.b, pk));
+      const me = pks.length && (has(m.a) || has(m.b));
       let foot = '';
-      if (W(m)) { foot = (/walkover/i.test(m.msg) ? 'W.O.' : (m.score || '')) + (/retired/i.test(m.msg) ? ' · desistência' : '') + (m.date ? ' · ' + dayLabel(m.date) + (m.time ? ' ' + m.time : '') : ''); if (!m.a.length || !m.b.length) foot = 'Bye'; }
-      else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' }; foot = s.kind === 'marcado' ? `${dayLabel(s.h.date)} · ${timeText(s.h.om)} · ${s.h.om.court}` : s.kind === 'adiado' ? 'Adiado, aguardando novo OP' : (T.itfId ? 'Aguardando OP' : 'Aguardando horário'); if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
+      if (W(m)) { foot = (/walkover/i.test(m.msg) ? 'W.O.' : (m.score || '')) + (/retired/i.test(m.msg) ? ' · desistência' : '') + (m.date ? ' · ' + ddmm(m.date) : ''); if (!m.a.length || !m.b.length) foot = 'Bye'; }
+      else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' }; foot = s.kind === 'marcado' ? `${ddmm(s.h.date)} · ${timeText(s.h.om) || 'sem hora'}` : s.kind === 'adiado' ? 'Adiado, aguardando novo OP' : (m.date ? ddmm(m.date) + (m.time ? ' · ' + m.time : ' · sem hora') : 'Sem data'); if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
       return `<div class="match ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<small>${esc(foot)}</small></div>`;
     }).join('') || '<p class="empty">Sem jogos nesta rodada.</p>'}
-    <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}, ${esc(T.updatedLabel)}.</p>`;
+    <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}${T.updatedLabel ? ', ' + esc(T.updatedLabel) : ''}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
-}
-
-function vHoje() {
-  if (!S.sel || !findPlayer(S.sel)) S.sel = S.me && findPlayer(S.me) ? S.me : (S.favs.find(f => findPlayer(f)) || null);
-  if (!S.sel) { S.view = 'atleta'; return vAtleta(); }
-  const k = norm(S.sel);
-  setBar(T.name, clean(S.sel), false);
-  const U = inUse(); const t = todayISO();
-  const days = Object.keys(U).sort().map(d => {
-    const ms = U[d].use.matches.filter(m => [...m.a, ...m.b].some(n => norm(n) === k));
-    const eff = new Map(); { const last = {}; U[d].use.matches.forEach((m, i) => { if (m.time) last[m.court] = m.time; eff.set(m, (m.time || last[m.court] || '99:99')); }); }
-    ms.sort((a, b) => eff.get(a).localeCompare(eff.get(b)));
-    return { d, ms };
-  });
-  // a match that moved to another day (rain, postponement) shows only on its latest day
-  const keyOf = m => m.event + '|' + norm(OPROUND[m.round] || m.round) + '|' + [...m.a, ...m.b].map(norm).sort().join(',');
-  const lastDay = {}; days.forEach(x => x.ms.forEach(m => { lastDay[keyOf(m)] = x.d; }));
-  days.forEach(x => { x.ms = x.ms.filter(m => lastDay[keyOf(m)] === x.d); });
-  // most recent first: newest day on top, and the latest match of each day first
-  const shown = days.filter(x => x.ms.length).reverse(); shown.forEach(x => x.ms.reverse());
-  const row = (m, i, d) => {
-    const mine = m.a.some(n => norm(n) === k) ? m.a : m.b, opp = mine === m.a ? m.b : m.a;
-    const partner = mine.filter(n => norm(n) !== k);
-    const foot = [partner.length ? 'com ' + partner.map(short).join(' / ') : '', m.note ? m.note.replace('To finish', 'termina') : '', m.manual ? 'incluído por você' : ''].filter(Boolean).join(' · ');
-    return `<button class="gcard" data-d="${d}" data-i="${i}">${timeBox(m)}<span><span class="meta">${esc([m.event, OPROUND[m.round] || m.round].filter(Boolean).join(' · '))}</span><span class="n"><span class="vs">vs</span>${esc(opp.map(short).join(' / ') || 'a definir')}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></button>`;
-  };
-  main.innerHTML = `<div class="chips" style="margin-bottom:6px"><button class="chip act" id="swt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Trocar torneio</button><button class="chip act" id="swa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>Trocar atleta</button></div>` + (shown.length ? '' : '<p class="empty">Nenhum jogo com horário confirmado.</p>') + shown.map(({ d, ms }, j) => { const st = d === t ? 'today' : d > t ? 'next' : 'past'; const prev = j ? shown[j - 1].d : null;
-      const div = st === 'past' && (j === 0 || prev >= t) && shown.some(x => x.d >= t) ? '<div class="pastdiv">Já jogados</div>' : '';
-      return `${div}<div class="dg ${st}"><div class="sec">${esc(dayLong(d))}${st === 'today' ? ' <span class="tag-hoje">Hoje</span>' : st === 'next' ? ' <span class="tag-prox">Próximo</span>' : ''}</div>${ms.map((m, i) => row(m, i, d)).join('')}</div>`; }).join('');
-  $('#swa').onclick = () => { S.aq = ''; go('atleta', {}); };
-  $('#swt').onclick = () => go('torneio', {});
-  main.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => {
-    const day = shown.find(x => x.d === b.dataset.d); const om = day.ms[+b.dataset.i]; const ks = [...om.a, ...om.b].map(norm);
-    const d = DRAWS.find(x => x.code === om.event && x.matches.some(m => [...m.a, ...m.b].some(n => ks.includes(norm(n)))));
-    if (!d) return;
-    const m = d.matches.find(mm => !W(mm) && [...mm.a, ...mm.b].some(n => ks.includes(norm(n))));
-    go('chave', { draw: d.key, round: m ? m.round : null, player: S.sel });
-  }));
 }
 
 function vOps() {
@@ -920,7 +1094,7 @@ function vOps() {
   $('#up').onclick = () => $('#file').click();
   if ($('#itfup')) $('#itfup').onclick = () => updateFonte();
   main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => go('import', { fonte: b.dataset.src }));
-  $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; render(); };
+  $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; startView(); render(); };
   $('#man').onclick = () => go('manual', { edit: null });
   $('#dpdf').onclick = () => $('#dfile').click();
   $('#mt').onclick = () => go('mtorneio', {});
@@ -932,7 +1106,7 @@ function vOps() {
 }
 
 function vLogin() {
-  const back = () => { S.stack = []; if (T) { S.tab = 'hoje'; S.view = 'hoje'; } else S.view = 'torneio'; render(); window.scrollTo(0, 0); };
+  const back = () => { S.stack = []; startView(); render(); window.scrollTo(0, 0); };
   const head = `<div class="lg-top"><img src="${ICON}" alt="" width="76" height="76"><h1>Meus Jogos</h1><p>${DB.admin ? 'Você está conectada' : 'Entre para editar torneios e horários'}</p></div>`;
   if (DB.admin) {
     main.innerHTML = `<div class="lg">${head}<div class="lg-card">
@@ -958,7 +1132,7 @@ function vLogin() {
     e.preventDefault(); const b = $('#lgo'); b.disabled = true; b.textContent = 'Entrando…';
     const err = await DB.login($('#lu').value, $('#lp').value);
     if (err) { b.disabled = false; b.textContent = 'Entrar'; $('#lm').innerHTML = `<div class="msg" role="alert">${esc(err)}</div>`; return; }
-    S.stack = []; if (T) { S.tab = 'add'; S.view = 'ops'; } else S.view = 'torneio'; render(); window.scrollTo(0, 0);
+    S.stack = []; if (!T) { const t = openTs()[0] || allT()[0]; if (t) useT(t.id); } if (T) { S.tab = 'add'; S.view = 'ops'; } else startView(); render(); window.scrollTo(0, 0);
   });
 }
 
@@ -1369,7 +1543,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795901196';
+const APPV = '1795901338';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
@@ -1383,18 +1557,17 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 async function refresh() {
   const ok = await DB.load();
   if (S.tid && allT().some(t => t.id === S.tid)) loadTournament(allT().find(t => t.id === S.tid));
-  else if (S.tid && ok) { S.tid = null; T = null; S.view = 'torneio'; }
+  else if (S.tid && ok) { S.tid = null; T = null; }
   else if (!S.tid) { const lt = store.local('tid'); if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); } }
   render();
 }
 (async () => {
-  const lt = store.local('tid'); const lf = store.local('favs'); const lm = store.local('me'); const lo = store.local('ops'); const lu = store.local('uts'); const ls = store.local('sel'); const lc = store.local('closed'); if (lc) S.closed = lc;
+  const lt = store.local('tid'); const lf = store.local('favs'); const lm = store.local('me'); const lo = store.local('ops'); const lu = store.local('uts'); const ls = store.local('sel'); const lc = store.local('closed'); if (lc) S.closed = lc; S.fdraws = store.local('fdraws') || []; S.hideT = store.local('hideT') || [];
   if (lu) S.uts = lu; if (ls) S.sel = ls; if (lf) S.favs = lf; if (lm) S.me = lm; if (lo) S.ops = lo;
   if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); }
-  S.view = 'torneio'; render();
+  startView(); render();
   await DB.session();
   await refresh();
-  if (DB.admin && T && S.view === 'torneio' && !S.stack.length) { startView(); render(); }
   if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { DB.admin = false; DB.email = ''; render(); } });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - DB.lastLoad > 60000) DB.chain.then(refresh); });
 })();
