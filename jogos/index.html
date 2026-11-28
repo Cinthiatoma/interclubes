@@ -1076,13 +1076,9 @@ function vOps() {
   const hasITF = /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || ''); const fonte = fonteDe(T);
   const isITF = fonte === 'itf' || fonte === 'manual';
   main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
-    + `<div class="acard"><div class="ah">Importar torneio</div>
+    + `<div class="acard"><div class="ah">Importar / atualizar torneio</div>
       <div class="srcs"><button class="src" data-src="itf"><b>ITF</b></button><button class="src" data-src="fpt"><b>FPT</b></button><button class="src" data-src="letz"><b>Superliga</b></button></div></div>`
     + `<div class="acard"><div class="ah">Chaves do torneio</div>
-      ${isITF && !hasITF ? `<input class="field" id="itflink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">` : ''}
-      <button class="btn" id="itfup" data-up="itf">Atualizar chaves ITF</button>
-      <button class="btn" id="fptup" data-up="fpt">Atualizar chaves FPT</button>
-      <button class="btn" id="lzup" data-up="letz">Atualizar chaves Superliga</button>
       <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
     + `<div class="acard"><div class="ah">Horários dos jogos</div>
       <button class="btn" id="up">Enviar PDF de horários</button>
@@ -1093,11 +1089,6 @@ function vOps() {
     + `<p class="anote"><button class="chip" id="lgout2">Sair da conta</button></p>`;
   S.lastSaved = null;
   $('#up').onclick = () => $('#file').click();
-  // cada botão atualiza o torneio aberto se ele veio daquela fonte; se não, abre a importação dessa fonte
-  main.querySelectorAll('[data-up]').forEach(b => b.onclick = () => {
-    const x = b.dataset.up, mine = x === 'itf' ? isITF : x === 'fpt' ? fonte === 'fpt' && T.fptTid : fonte === 'letz' && T.url;
-    return mine ? updateFonte(b) : go('import', { fonte: x });
-  });
   main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => go('import', { fonte: b.dataset.src }));
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; startView(); render(); };
   $('#man').onclick = () => go('manual', { edit: null });
@@ -1193,9 +1184,11 @@ async function fptBase(tid) {
 }
 const fptTid = link => { const m = String(link || '').match(/tournament\/(\d+)/) || String(link || '').match(/^\s*(\d+)\s*$/); return m ? m[1] : null; };
 const fptISO = s => { const m = String(s || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+// minúsculas sem acento, mantendo os números (norm() apaga os dígitos)
+const normD = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ');
 function fptCode(desc) {
-  const d = norm(desc); const dup = /dupla/.test(d) ? 'D' : '';
-  const m = d.match(/(\d) ?a? classe/); let cls = m ? m[1] + 'F' : /principiante/.test(d) ? 'PF' : /especial/.test(d) ? 'EF' : null;
+  const d = normD(desc); const dup = /dupla/.test(d) ? 'D' : '';
+  const m = d.match(/(\d)\s*[aª°º]?\s*classe/); let cls = m ? m[1] + 'F' : /principiante/.test(d) ? 'PF' : /especial/.test(d) ? 'EF' : null;
   if (cls && !/femin/.test(d)) cls = cls.replace('F', 'M');
   if (!cls) return String(desc || '').replace(/\s+/g, ' ').trim();
   const age = /\b60\b/.test(d) ? '4' : /\b50\b/.test(d) ? '3' : /\b35\b/.test(d) ? '2' : /\b13\b/.test(d) ? '1' : '';
@@ -1225,7 +1218,7 @@ async function fptDraw(tid, cat) {
       const sd = m.seeds || {}; const tag = (s, k) => s.length && sd[k] ? [s[0] + ` [${sd[k]}]`, ...s.slice(1)] : s;
       const w = m.lado_vencedor == 1 ? 1 : m.lado_vencedor == 2 ? 2 : 0;
       const det = m.resultado_detalhado || {}; const sets = Object.keys(det['1'] || {}).filter(k => /^\d+$/.test(k)).sort((x, y) => x - y);
-      const score = w ? sets.map(k => `${((det['1'][k] || [])[0] || {}).resultado ?? ''}-${(((det['2'] || {})[k] || [])[0] || {}).resultado ?? ''}`).join(' ') : '';
+      const score = w ? sets.map(k => `${((det['1'][k] || [])[0] || {}).resultado ?? ''}-${(((det['2'] || {})[k] || [])[0] || {}).resultado ?? ''}`).join(' ') || (m.resultado ? `${m.resultado['1']}-${m.resultado['2']}` : '') : '';
       const iso = m.date_iso || (/^\d{2}\/\d{2}/.test(m.dt_jogo || '') ? `${(m.dt_limite || '').slice(6, 10) || new Date().getFullYear()}-${m.dt_jogo.slice(3, 5)}-${m.dt_jogo.slice(0, 2)}` : '');
       const time = String(m.time_iso || m.hr_jogo || '').slice(0, 5);
       const court = [m.local && (m.local.nome_local_abreviado || m.local.nome_local), m.court].filter(Boolean).join(' · ');
@@ -1260,11 +1253,30 @@ function fptSave(t, found) {
   T2.fptCats = [...new Set([...(T2.fptCats || []), ...found.map(f => f.cat.id)])];
   if (!T2.start || t.start && t.start < T2.start) T2.start = t.start; if (!T2.end || t.end && t.end > T2.end) T2.end = t.end;
   let n = 0;
-  for (const f of found) { T2.draws[f.d.code + ' - ' + (f.d.code === f.cat.desc || f.cat.desc.length > 40 ? 'Chave' : f.cat.desc)] = f.d.rows; n += putOps(id, 'fpt:' + f.cat.id, 'site da FPT', f.d.games); }
+  for (const f of found) { delete T2.draws[f.cat.desc + ' - Chave']; T2.draws[f.d.code + ' - ' + (f.d.code === f.cat.desc || f.cat.desc.length > 40 ? 'Chave' : f.cat.desc)] = f.d.rows; n += putOps(id, 'fpt:' + f.cat.id, 'site da FPT', f.d.games); }
   const all = Object.values(T2.draws).flatMap(rows => rows.map(r => fptISO(r[6]))).filter(Boolean).sort();
   if (all.length) { if (!T2.start || all[0] < T2.start) T2.start = all[0]; if (!T2.end || all[all.length - 1] > T2.end) T2.end = all[all.length - 1]; }
   fixDates(T2); T2.updatedLabel = nowLabel();
   return { t: T2, n };
+}
+
+// Interclubes de Classes: torneios "acontecendo agora" na FPT, só as chaves femininas de 35 anos ou mais
+const fptFem35 = desc => { const d = normD(desc); return /femin/.test(d) && /\b(35|50|60)\b/.test(d); };
+async function fptInterclubes(onStep) {
+  const { tournamentId, ...base } = await fptBase(0);
+  const j = await fptPost('tournaments/tournament/getTournamentBrowse', { ...base, departmentType: '1', status: 'live' });
+  const ts = ((j.registers || {}).items || []).filter(x => /interclubes? de classes/.test(norm(x.name)));
+  const out = [];
+  for (const x of ts) {
+    const t = await fptTournament(x.id); const cats = t.cats.filter(c => fptFem35(c.desc)); const found = []; let done = 0;
+    for (let i = 0; i < cats.length; i += 6) await Promise.all(cats.slice(i, i + 6).map(async c => {
+      try { const d = await fptDraw(x.id, c); if (d) found.push({ cat: c, d }); } catch (e) { /* categoria sem chave */ }
+      onStep && onStep(`${t.name}: ${++done} de ${cats.length}`);
+    }));
+    found.sort((a, b) => a.d.code.localeCompare(b.d.code));
+    out.push({ t, found });
+  }
+  return out;
 }
 
 // ----- tela de importar torneio (S.fonte = itf | fpt | letz) -----
@@ -1275,7 +1287,7 @@ function vImport() {
   const msg = note ? `<div class="msg${note.ok ? ' ok' : ''}" role="status">${esc(note.t || note)}</div>` : '';
   if (f === 'itf') {
     main.innerHTML = `${msg}<div class="acard"><div class="ah">Torneio da ITF Masters</div>
-      <input class="field" id="ilink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">
+      <input class="field" id="ilink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px" value="${T && /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || '') ? esc(T.itfId) : ''}">
       <button class="btn" id="igo">Buscar chaves na ITF</button>
       <p class="hint">O app traz todas as chaves. Os horários continuam vindo pelo PDF do OP.</p></div>`;
     $('#igo').onclick = async () => {
@@ -1299,13 +1311,28 @@ function vImport() {
   }
   if (f === 'fpt') {
     const links = store.local('fptLinks') || []; const me = clean(store.local('fptMe') || S.me || '');
-    main.innerHTML = `${msg}<div class="acard"><div class="ah">Buscar meus jogos na FPT</div>
+    main.innerHTML = `${msg}<div class="acard"><div class="ah">Interclubes de Classes</div>
+      <button class="btn" id="fic">Buscar Interclubes em andamento</button>
+      <p class="hint">Traz os torneios do Campeonato Paulista Interclubes de Classes que estão acontecendo agora, com as chaves femininas de 35 anos ou mais.</p></div>
+      <div class="acard"><div class="ah">Buscar meus jogos na FPT</div>
       <form class="mform" id="ff" novalidate style="padding:0">
       <label>Link do torneio<textarea class="field" name="links" rows="2" autocomplete="off" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" style="height:auto;min-height:64px">${esc(links.join('\n'))}</textarea><span class="fh">Pode colar mais de um link, um por linha (simples e duplas).</span></label>
       <label>Seu nome na FPT<input class="field" name="me" autocapitalize="words" autocomplete="off" value="${esc(me)}" placeholder="Ex.: Cinthia Toma"></label>
       <div class="ferr" id="ferr" role="alert"></div>
       <button class="btn" type="submit" id="fgo">Buscar meus jogos</button></form>
       <p class="hint">O app procura seu nome em todas as categorias do torneio e traz só as chaves em que você joga, com data, horário e local.</p></div><div id="fres"></div>`;
+    $('#fic').onclick = async () => {
+      const b = $('#fic'); b.disabled = true; b.textContent = 'Buscando na FPT…';
+      let res; try { res = await fptInterclubes(s => { b.textContent = 'Buscando… ' + s; }); }
+      catch (err) { S.inotice = 'Não consegui ler o site da FPT agora: ' + (err.message || err); return vImport(); }
+      res = res.filter(x => x.found.length);
+      if (!res.length) { S.inotice = { t: 'Nenhum Interclubes de Classes acontecendo agora na FPT.', ok: true }; return vImport(); }
+      const ok = res.map(x => fptSave(x.t, x.found));
+      await store.set('uts', S.uts); await store.set('ops', S.ops);
+      const t = ok[0].t; S.tid = t.id; loadTournament(t); store.set('tid', t.id);
+      S.notice = res.map(x => `${x.t.name}: ${x.found.length} chave(s)`).join(' · ') + '.';
+      S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
+    };
     $('#ff').addEventListener('submit', async e => {
       e.preventDefault(); const fd = new FormData(e.target);
       const L = String(fd.get('links') || '').split(/\s+/).filter(Boolean), name = String(fd.get('me') || '').trim();
@@ -1569,7 +1596,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795903778';
+const APPV = '1795904196';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
