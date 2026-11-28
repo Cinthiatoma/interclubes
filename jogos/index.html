@@ -1359,7 +1359,10 @@ function vImport() {
     });
     return;
   }
-  main.innerHTML = `${msg}<div class="acard"><div class="ah">Torneio da Superliga</div>
+  main.innerHTML = `${msg}<div class="acard"><div class="ah">Meus torneios da Superliga</div>
+    <button class="btn" id="lzm">Buscar meus torneios em andamento</button>
+    <p class="hint">Entro em "Meus torneios" no Letzplay e trago as chaves e horários de todos que ainda não terminaram.</p></div>
+    <div class="acard"><div class="ah">Ou um torneio pelo link</div>
     <input class="field" id="lzl" placeholder="Cole o link do torneio no Letzplay" autocomplete="off" value="${esc(store.local('letzLink') || '')}" style="margin-bottom:10px">
     <button class="btn" id="lzg">Buscar chaves e horários</button>
     <p class="hint">Ex.: letzplay.me/girassoltenis/tournaments/385981/draw</p></div>
@@ -1367,6 +1370,32 @@ function vImport() {
   $('#lzt').onclick = () => { S.letzTroca = true; vImport(); };
   $('#lzd').onclick = async e => { const b = e.target; if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = 'Confirmar apagar'; return; } await callFn('jg-letz', { acao: 'apagar' }).catch(() => {}); S.letz = { conectado: false }; S.letzOk = false; S.inotice = { t: 'Acesso ao Letzplay apagado do servidor.', ok: true }; vImport(); };
   $('#lzg').onclick = () => letzImport($('#lzl').value, $('#lzg'), m => { S.inotice = m; vImport(); });
+  $('#lzm').onclick = () => letzMeus($('#lzm'), m => { S.inotice = m; vImport(); });
+}
+// grava um torneio vindo do Letzplay (resposta do servidor) e devolve { t, n }
+function letzSave(r) {
+  const id = 'lz-' + r.id; let t = S.uts.find(x => x.id === id);
+  if (!t) { t = { id, itfId: '', fonte: 'letz', name: r.name || 'Torneio Superliga', city: r.city || '', dates: '', start: r.start, end: r.end, updatedLabel: '', draws: {} }; S.uts.push(t); }
+  t.fonte = 'letz'; t.url = `https://letzplay.me/${r.clube}/tournaments/${r.id}/draw`; if (r.name) t.name = r.name; t.draws = r.draws || {};
+  if (r.start) t.start = r.start; if (r.end) t.end = r.end;
+  const n = putOps(id, 'letz', 'Letzplay', r.jogos || []);
+  const ds = (r.jogos || []).map(j => j.date).filter(Boolean).sort();
+  if (ds.length) { if (!t.start || ds[0] < t.start) t.start = ds[0]; if (!t.end || ds[ds.length - 1] > t.end) t.end = ds[ds.length - 1]; }
+  fixDates(t); t.updatedLabel = nowLabel();
+  return { t, n };
+}
+// entra em "Meus torneios" e importa todos os que não terminaram
+async function letzMeus(b, fail) {
+  const txt = b.textContent; b.disabled = true; b.textContent = 'Lendo seus torneios no Letzplay…';
+  let r; try { r = await callFn('jg-letz', { acao: 'meus' }); }
+  catch (e) { b.disabled = false; b.textContent = txt; if (/Informe antes/.test(e.message)) { S.letz = { conectado: false }; } return fail('Não consegui ler seus torneios no Letzplay: ' + (e.message || e)); }
+  const lista = (r && r.torneios || []).filter(x => x.draws && Object.keys(x.draws).length || (x.jogos || []).length);
+  if (!lista.length) { b.disabled = false; b.textContent = txt; return fail({ t: `Nenhum torneio em andamento na sua conta do Letzplay (${r && r.concluidos || 0} concluído(s)). Quando você se inscrever num novo, é só tocar aqui de novo.`, ok: true }); }
+  const ok = lista.map(letzSave);
+  await store.set('uts', S.uts); await store.set('ops', S.ops);
+  const t = ok[0].t; S.tid = t.id; loadTournament(t); store.set('tid', t.id);
+  S.notice = ok.length === 1 ? `${t.name}: ${Object.keys(t.draws).length} chave(s) e ${ok[0].n} jogo(s) com horário vindos da Superliga.` : `${ok.length} torneios da Superliga importados: ${ok.map(x => x.t.name).join(', ')}.`;
+  S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
 }
 async function letzImport(link, b, fail) {
   if (!/letzplay\.me\/[^/]+\/tournaments\/\d+/.test(link || '')) return fail('Cole o link do torneio no Letzplay (letzplay.me/…/tournaments/número).');
@@ -1374,14 +1403,7 @@ async function letzImport(link, b, fail) {
   let r; try { r = await callFn('jg-letz', { acao: 'buscar', url: link }); }
   catch (e) { b.disabled = false; b.textContent = txt; if (/Informe antes/.test(e.message)) { S.letz = { conectado: false }; } return fail('Não consegui buscar no Letzplay: ' + (e.message || e)); }
   if (!r || !r.draws || !Object.keys(r.draws).length) { b.disabled = false; b.textContent = txt; return fail(r && r.aviso ? r.aviso : 'O Letzplay não devolveu nenhuma chave. Nada foi alterado.'); }
-  const id = 'lz-' + r.id; let t = S.uts.find(x => x.id === id);
-  if (!t) { t = { id, itfId: '', fonte: 'letz', name: r.name || 'Torneio Superliga', city: r.city || '', dates: '', start: r.start, end: r.end, updatedLabel: '', draws: {} }; S.uts.push(t); }
-  t.fonte = 'letz'; t.url = `https://letzplay.me/${r.clube}/tournaments/${r.id}/draw`; t.draws = r.draws;
-  if (r.start) t.start = r.start; if (r.end) t.end = r.end;
-  const n = putOps(id, 'letz', 'Letzplay', r.jogos || []);
-  const ds = (r.jogos || []).map(j => j.date).filter(Boolean).sort();
-  if (ds.length) { if (!t.start || ds[0] < t.start) t.start = ds[0]; if (!t.end || ds[ds.length - 1] > t.end) t.end = ds[ds.length - 1]; }
-  fixDates(t); t.updatedLabel = nowLabel();
+  const { t, n } = letzSave(r);
   await store.set('uts', S.uts); await store.set('ops', S.ops);
   S.tid = t.id; loadTournament(t); store.set('tid', t.id);
   S.notice = `${t.name}: ${Object.keys(r.draws).length} chave(s) e ${n} jogo(s) com horário vindos da Superliga.`; S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
@@ -1543,7 +1565,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795903285';
+const APPV = '1795903358';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
