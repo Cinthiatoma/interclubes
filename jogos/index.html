@@ -45,6 +45,8 @@ input[type=time].field{padding-right:44px;background:#fff url("data:image/svg+xm
 input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .btn+.btn{margin-top:10px}
 .acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 2px 8px rgba(13,67,84,.05)}.acard:first-child{margin-top:4px}
+.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.src{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink)}.src b{display:block;font:700 15px "Open Sans",sans-serif;color:var(--teal)}.src span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.src:active{background:var(--soft)}
+.hc-f{font-weight:600;opacity:.8}
 .ah{display:flex;align-items:center;font:700 15px "Open Sans",sans-serif;color:var(--teal);margin:0 2px 12px}.ah .n{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
 .msg.ok{background:#eaf6e6;color:#1f5f14;font-weight:600;margin:0 0 4px}
 .mj{display:flex;gap:10px;align-items:center;padding:10px 4px;border-top:1px solid var(--line)}.ah+.mj{border-top:0}
@@ -716,11 +718,11 @@ function render() {
   setTabs();
   const v = S.view;
   document.body.classList.toggle('is-home', v === 'torneio');
-  document.body.classList.toggle('is-form', v === 'manual' || v === 'mtorneio');
-  { const top = (v === 'torneio' || v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v))) ? '#0d4354' : '#0d4354'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
-  document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)));
+  document.body.classList.toggle('is-form', v === 'manual' || v === 'mtorneio' || v === 'import');
+  { const top = (v === 'torneio' || v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v))) ? '#0d4354' : '#0d4354'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
+  document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)));
   if (v === 'login') return vLogin();
-  if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio'].includes(v)) return vLogin();
+  if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)) return vLogin();
   if (v === 'torneio') return vTorneio();
   if (v === 'buscar') return vBuscar();
   if (v === 'chave') return vChave();
@@ -730,6 +732,7 @@ function render() {
   if (v === 'add') return vOps();
   if (v === 'manual') return vManual();
   if (v === 'mtorneio') return vMTorneio();
+  if (v === 'import') return vImport();
 }
 
 const isClosed = t => { const c = (S.closed || {})[t.id]; if (c === true || c === false) return c; return !!t.end && t.end < todayISO(); };
@@ -743,7 +746,7 @@ function vTorneio() {
   const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
   const dbox = x => { if (!x.start) return '<div class="hc-d"><b>?</b></div>'; const [, m, d] = x.start.split('-'); const e = (x.end || x.start).split('-')[2]; return `<div class="hc-d"><b>${+d}${e !== d ? '–' + +e : ''}</b><span>${MES[+m - 1]}</span></div>`; };
   const card = x => { const [k, lab] = stat(x); const n = x.cats ? x.cats.split(', ').length : 0;
-    return `<div class="hc ${k}" role="button" tabindex="0" data-t="${esc(x.id)}">${dbox(x)}<div class="hc-b"><span class="hc-s">${lab}</span><b>${esc(x.name)}</b><small>${esc([x.city, n ? n + (n > 1 ? ' categorias' : ' categoria') : null].filter(Boolean).join(' · '))}</small>${DB.admin ? `<button class="hc-x" data-c="${esc(x.id)}">${isClosed(x) ? 'Reabrir torneio' : 'Encerrar torneio'}</button>` : ''}</div><span class="hc-go" aria-hidden="true">›</span></div>`; };
+    return `<div class="hc ${k}" role="button" tabindex="0" data-t="${esc(x.id)}">${dbox(x)}<div class="hc-b"><span class="hc-s">${lab} · <span class="hc-f">${esc(FONTES[fonteDe(x)])}</span></span><b>${esc(x.name)}</b><small>${esc([x.city, n ? n + (n > 1 ? ' categorias' : ' categoria') : null].filter(Boolean).join(' · '))}</small>${DB.admin ? `<button class="hc-x" data-c="${esc(x.id)}">${isClosed(x) ? 'Reabrir torneio' : 'Encerrar torneio'}</button>` : ''}</div><span class="hc-go" aria-hidden="true">›</span></div>`; };
   const top = `<div class="hm-top"><img src="${ICON}" alt="Meus Jogos" width="112" height="112"><h1>Bem-vindos ao Meus Jogos</h1><p>Horários e chaves dos seus jogos</p></div>`;
   let body;
   if (!DB.loaded && !L.length) body = `<p class="empty">${esc(DB.error || 'Carregando torneios…')}</p>`;
@@ -850,7 +853,7 @@ function vChave() {
       else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' }; foot = s.kind === 'marcado' ? `${dayLabel(s.h.date)} · ${timeText(s.h.om)} · ${s.h.om.court}` : s.kind === 'adiado' ? 'Adiado, aguardando novo OP' : (T.itfId ? 'Aguardando OP' : 'Aguardando horário'); if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
       return `<div class="match ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<small>${esc(foot)}</small></div>`;
     }).join('') || '<p class="empty">Sem jogos nesta rodada.</p>'}
-    <p class="hint">Fonte: ${T.itfId ? 'site da ITF Masters' : 'arquivo enviado'}, ${esc(T.updatedLabel)}.</p>`;
+    <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da Federação', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}, ${esc(T.updatedLabel)}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
 }
 
@@ -896,11 +899,15 @@ function vOps() {
   setBar(T.name, 'Adicionar', false);
   const manual = S.ops.filter(o => o.tid === S.tid && o.manual).sort((a, b) => (a.date + a.matches[0].time).localeCompare(b.date + b.matches[0].time));
   const note = S.notice || S.tnotice; S.notice = ''; S.tnotice = '';
-  const hasITF = /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || '');
+  const hasITF = /[0-9a-f]{8}-[0-9a-f]{4}-/i.test(T.itfId || ''); const fonte = fonteDe(T);
+  const upd = fonte === 'fpt' && T.fptTid ? 'Atualizar chaves e horários pela Federação' : fonte === 'letz' && T.url ? 'Atualizar chaves e horários pela Superliga' : 'Atualizar chaves pelo site da ITF';
+  const showUpd = fonte === 'itf' || fonte === 'manual' || (fonte === 'fpt' && T.fptTid) || (fonte === 'letz' && T.url);
   main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
-    + `<div class="acard"><div class="ah">Chaves do torneio</div>
-      ${hasITF ? '' : `<input class="field" id="itflink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">`}
-      <button class="btn" id="itfup">Atualizar chaves pelo site da ITF</button>
+    + `<div class="acard"><div class="ah">Importar torneio</div>
+      <div class="srcs"><button class="src" data-src="itf"><b>ITF</b><span>Link do torneio</span></button><button class="src" data-src="fpt"><b>Federação</b><span>Buscar meus jogos</span></button><button class="src" data-src="letz"><b>Superliga</b><span>Letzplay</span></button></div></div>`
+    + `<div class="acard"><div class="ah">Chaves do torneio<span class="n">${esc(FONTES[fonte])}</span></div>
+      ${showUpd && !hasITF && (fonte === 'itf' || fonte === 'manual') ? `<input class="field" id="itflink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">` : ''}
+      ${showUpd ? `<button class="btn" id="itfup">${upd}</button>` : ''}
       <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
     + `<div class="acard"><div class="ah">Horários dos jogos</div>
       <button class="btn" id="up">Enviar PDF de horários</button>
@@ -911,7 +918,8 @@ function vOps() {
     + `<p class="anote">Tudo o que você cadastra aqui fica salvo no servidor e aparece para todo mundo que abre o app.</p><p class="anote"><button class="chip" id="lgout2">Sair da conta</button></p>`;
   S.lastSaved = null;
   $('#up').onclick = () => $('#file').click();
-  $('#itfup').onclick = () => updateITF();
+  if ($('#itfup')) $('#itfup').onclick = () => updateFonte();
+  main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => go('import', { fonte: b.dataset.src }));
   $('#lgout2').onclick = async () => { await DB.logout(); S.stack = []; S.tab = 'hoje'; S.view = T ? 'hoje' : 'torneio'; render(); };
   $('#man').onclick = () => go('manual', { edit: null });
   $('#dpdf').onclick = () => $('#dfile').click();
@@ -975,6 +983,250 @@ async function updateITF() {
   await store.set('uts', S.uts);
   S.tnotice = changed.length ? `Chaves atualizadas: ${changed.length} de ${keys.length} mudaram${added ? `, ${added} nova(s)` : ''}${gone ? `, ${gone} saiu(íram)` : ''}.` : `Tudo igual ao site da ITF (${keys.length} chaves).`;
   vOps();
+}
+
+// ---------- fontes de torneio: ITF, Federação (FPT) e Superliga (Letzplay) ----------
+const FONTES = { itf: 'ITF', fpt: 'Federação', letz: 'Superliga', manual: 'Manual' };
+const fonteDe = t => (t && t.fonte) || (t && t.itfId ? 'itf' : /^fpt-/.test(t && t.id || '') ? 'fpt' : /^lz-/.test(t && t.id || '') ? 'letz' : 'manual');
+const nowLabel = () => { const n = new Date(); return `${pad(n.getDate())}/${pad(n.getMonth() + 1)} às ${pad(n.getHours())}:${pad(n.getMinutes())}`; };
+const fixDates = t => { t.dates = t.start ? `${dayLabel(t.start).slice(4)} a ${dayLabel(t.end || t.start).slice(4)}` : ''; t.cats = [...new Set(Object.keys(t.draws || {}).map(k => k.split(' - ')[0]))].join(', '); };
+async function callFn(name, body) {
+  const res = await sb.functions.invoke(name, { body });
+  if (res.error) { let m = ''; try { m = (await res.error.context.json()).error; } catch (e) {} throw new Error(m || res.error.message); }
+  return res.data;
+}
+// troca os horários vindos de uma fonte (scope) pelos novos, agrupados por dia
+function putOps(tid, scope, file, list) {
+  S.ops = S.ops.filter(o => !(o.tid === tid && o.scope === scope));
+  const now = new Date().toISOString(), byDate = {};
+  list.forEach((m, i) => { if (m.date && m.time) (byDate[m.date] = byDate[m.date] || []).push({ event: m.event, num: null, round: ROUNDS[m.round] || m.round, court: m.court || '', kind: 'starting at', time: m.time, order: i, a: m.a, b: m.b, note: '' }); });
+  for (const [d, ms] of Object.entries(byDate)) S.ops.push({ tid, scope, fromDraw: true, file, date: d, released: now, uploadedAt: now, matches: ms });
+  return Object.values(byDate).reduce((n, x) => n + x.length, 0);
+}
+
+// ----- Federação (mesma API pública que o site da FPT e o app Interclubes usam) -----
+const FPT_API = 'https://api.tennistool.tenisintegrado.com/', FPT_HOST = 'fpt.tenisintegrado.com.br';
+let fptTok = null;
+async function fptPost(path, body) { const r = await fetch(FPT_API + path, { method: 'POST', body: new URLSearchParams(body) }); if (!r.ok) throw new Error('a Federação respondeu ' + r.status); return r.json(); }
+async function fptBase(tid) {
+  if (!fptTok) fptTok = (await fptPost('token/index', { language: 'pt-BR', host: FPT_HOST, system: '2' })).token;
+  if (!fptTok) throw new Error('não consegui acessar o site da Federação');
+  return { language: 'pt-BR', host: FPT_HOST, token: fptTok, system: '2', tournamentId: String(tid) };
+}
+const fptTid = link => { const m = String(link || '').match(/tournament\/(\d+)/) || String(link || '').match(/^\s*(\d+)\s*$/); return m ? m[1] : null; };
+const fptISO = s => { const m = String(s || '').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
+function fptCode(desc) {
+  const d = norm(desc); const dup = /dupla/.test(d) ? 'D' : '';
+  const m = d.match(/(\d) ?a? classe/); let cls = m ? m[1] + 'F' : /principiante/.test(d) ? 'PF' : /especial/.test(d) ? 'EF' : null;
+  if (cls && !/femin/.test(d)) cls = cls.replace('F', 'M');
+  if (!cls) return String(desc || '').replace(/\s+/g, ' ').trim();
+  const age = /\b60\b/.test(d) ? '4' : /\b50\b/.test(d) ? '3' : /\b35\b/.test(d) ? '2' : /\b13\b/.test(d) ? '1' : '';
+  return cls + (cls.startsWith('E') ? '' : age) + dup;
+}
+async function fptTournament(tid) {
+  const base = await fptBase(tid); let reg = {};
+  for (const dt of ['1', '2', '3', '4', '5']) { const t = await fptPost('tournaments/tournament/getTournament', { ...base, departmentType: dt }); reg = t.registers || {}; if ((reg.category || []).length) break; }
+  const d = reg.detail || {};
+  return { tid: String(tid), name: String(d.nome_torneio || '').replace(/^\d+\s+/, '').trim(), city: [d.cidade, d.uf].filter(Boolean).join(' - '), start: fptISO(d.dt_inicio), end: fptISO(d.dt_final), route: d.route || 'classes',
+    cats: (reg.category || []).map(c => ({ id: c.id_categoria, desc: String(c.descricao || '').replace(/\s+/g, ' ').trim() })) };
+}
+// lê a chave de uma categoria no formato do app: linhas [fase, ladoA, ladoB, vencedor, placar, aviso, data, hora] e jogos com horário
+async function fptDraw(tid, cat) {
+  const g = await fptPost('tournaments/tournament_game/getGame', { ...(await fptBase(tid)), categoryId: String(cat.id) });
+  const rg = (g.registers || [])[0]; if (!rg || !rg.caixas || !rg.caixas.length) return null;
+  const rows = [], games = [], code = fptCode(cat.desc);
+  const names = side => (side || []).map(p => String(p.nome || '').replace(/\s+/g, ' ').trim()).filter(n => n && !/^bye$/i.test(n));
+  for (const cx of rg.caixas) {
+    const cols = cx.dados_caixa || []; const R = cols.length;
+    cols.forEach((col, ci) => (col.dados_sub_caixa || []).forEach(m => {
+      const rr = /round.?robin|grupo/i.test(m.descricao_rodada || '') || rg.caixas.length > 1 && R === 1;
+      const left = R - 1 - ci;
+      const round = rr ? (cx.titulo_caixa ? 'Grupo ' + cx.titulo_caixa : 'Grupo') : ['Final', 'Semi final', 'Quarter final', 'Round of 16', 'Round of 32', 'Round of 64'][left] || 'Round of 128';
+      const P = m.participantes || {}; const a = names(P['1']), b = names(P['2']);
+      if (m.jogo_com_bye && !(a.length && b.length)) { rows.push([round, a, b, a.length ? 1 : b.length ? 2 : 0, '', '', '', '']); return; }
+      const sd = m.seeds || {}; const tag = (s, k) => s.length && sd[k] ? [s[0] + ` [${sd[k]}]`, ...s.slice(1)] : s;
+      const w = m.lado_vencedor == 1 ? 1 : m.lado_vencedor == 2 ? 2 : 0;
+      const det = m.resultado_detalhado || {}; const sets = Object.keys(det['1'] || {}).filter(k => /^\d+$/.test(k)).sort((x, y) => x - y);
+      const score = w ? sets.map(k => `${((det['1'][k] || [])[0] || {}).resultado ?? ''}-${(((det['2'] || {})[k] || [])[0] || {}).resultado ?? ''}`).join(' ') : '';
+      const iso = m.date_iso || (/^\d{2}\/\d{2}/.test(m.dt_jogo || '') ? `${(m.dt_limite || '').slice(6, 10) || new Date().getFullYear()}-${m.dt_jogo.slice(3, 5)}-${m.dt_jogo.slice(0, 2)}` : '');
+      const time = String(m.time_iso || m.hr_jogo || '').slice(0, 5);
+      const court = [m.local && (m.local.nome_local_abreviado || m.local.nome_local), m.court].filter(Boolean).join(' · ');
+      rows.push([round, tag(a, '1'), tag(b, '2'), w, score, /w\.?o/i.test(m.status || '') ? 'Walkover' : '', iso ? iso.split('-').reverse().join('/') : '', time]);
+      if (iso && time && a.length && b.length) games.push({ event: code, date: iso, time, court, round, a, b });
+    }));
+  }
+  return { code, rows, games };
+}
+// "Cinthia Toma" casa com "CINTHIA Y. TOMA" e "Toma, Cinthia"
+function nameHit(me, n) {
+  const k = norm(me).split(' ').filter(x => x.length > 1); if (!k.length) return false;
+  const t = norm(n).split(' '); return t.includes(k[0]) && t.includes(k[k.length - 1]);
+}
+async function fptSearch(links, me, onStep) {
+  const ids = [...new Set(links.map(fptTid).filter(Boolean))]; const out = [];
+  for (const tid of ids) {
+    const t = await fptTournament(tid); if (!t.cats.length) { out.push({ t, found: [] }); continue; }
+    const found = []; let done = 0;
+    for (let i = 0; i < t.cats.length; i += 6) await Promise.all(t.cats.slice(i, i + 6).map(async c => {
+      try { const d = await fptDraw(tid, c); if (d && d.rows.some(r => [...r[1], ...r[2]].some(n => nameHit(me, n)))) found.push({ cat: c, d }); } catch (e) { /* categoria sem chave */ }
+      onStep && onStep(`${t.name || 'Torneio ' + tid}: ${++done} de ${t.cats.length} categorias`);
+    }));
+    out.push({ t, found });
+  }
+  return out;
+}
+function fptSave(t, found) {
+  const id = 'fpt-' + t.tid; let T2 = S.uts.find(x => x.id === id);
+  if (!T2) { T2 = { id, itfId: '', fonte: 'fpt', name: t.name, city: t.city || 'Federação Paulista de Tênis', dates: '', start: t.start, end: t.end, updatedLabel: '', draws: {} }; S.uts.push(T2); }
+  T2.fonte = 'fpt'; T2.fptTid = t.tid; T2.url = `https://${FPT_HOST}/${t.route}/tournament/${t.tid}/draws/${found[0] ? found[0].cat.id : ''}`;
+  T2.fptCats = [...new Set([...(T2.fptCats || []), ...found.map(f => f.cat.id)])];
+  if (!T2.start || t.start && t.start < T2.start) T2.start = t.start; if (!T2.end || t.end && t.end > T2.end) T2.end = t.end;
+  let n = 0;
+  for (const f of found) { T2.draws[f.d.code + ' - ' + (f.d.code === f.cat.desc || f.cat.desc.length > 40 ? 'Chave' : f.cat.desc)] = f.d.rows; n += putOps(id, 'fpt:' + f.cat.id, 'site da Federação', f.d.games); }
+  const all = Object.values(T2.draws).flatMap(rows => rows.map(r => fptISO(r[6]))).filter(Boolean).sort();
+  if (all.length) { if (!T2.start || all[0] < T2.start) T2.start = all[0]; if (!T2.end || all[all.length - 1] > T2.end) T2.end = all[all.length - 1]; }
+  fixDates(T2); T2.updatedLabel = nowLabel();
+  return { t: T2, n };
+}
+
+// ----- tela de importar torneio (S.fonte = itf | fpt | letz) -----
+function vImport() {
+  const f = S.fonte || 'itf';
+  setBar('Importar torneio', FONTES[f], true);
+  const note = S.inotice; S.inotice = '';
+  const msg = note ? `<div class="msg${note.ok ? ' ok' : ''}" role="status">${esc(note.t || note)}</div>` : '';
+  if (f === 'itf') {
+    main.innerHTML = `${msg}<div class="acard"><div class="ah">Torneio da ITF Masters</div>
+      <input class="field" id="ilink" placeholder="Cole o link do torneio no site da ITF" autocomplete="off" style="margin-bottom:10px">
+      <button class="btn" id="igo">Buscar chaves na ITF</button>
+      <p class="hint">O app traz todas as chaves. Os horários continuam vindo pelo PDF do OP.</p></div>`;
+    $('#igo').onclick = async () => {
+      const id = ($('#ilink').value.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i) || [])[0];
+      if (!id) { S.inotice = 'Cole o link do torneio no site da ITF (o endereço tem um código como 6B36933E-E046-...).'; return vImport(); }
+      const b = $('#igo'); b.disabled = true; b.textContent = 'Buscando na ITF…';
+      try {
+        const r = await callFn('jg-itf', { id });
+        if (!r || !r.draws || !Object.keys(r.draws).length) throw new Error('o site não devolveu nenhuma chave');
+        const ID = id.toUpperCase(); let t = S.uts.find(x => (x.itfId || '').toUpperCase() === ID);
+        if (!t) { t = { id: 'itf-' + ID.slice(0, 8).toLowerCase(), itfId: ID, fonte: 'itf', name: r.name || 'Torneio ITF', city: '', dates: '', start: null, end: null, updatedLabel: '', url: 'https://itfmasters.tournamentsoftware.com/sport/draws.aspx?id=' + ID, draws: {} }; S.uts.push(t); }
+        t.fonte = 'itf'; t.draws = r.draws; t.updatedLabel = nowLabel();
+        const ds = Object.values(r.draws).flatMap(rows => rows.map(x => siteDate(x[6]))).filter(Boolean).sort();
+        if (ds.length) { t.start = t.start && t.start < ds[0] ? t.start : ds[0]; t.end = t.end && t.end > ds[ds.length - 1] ? t.end : ds[ds.length - 1]; }
+        fixDates(t); await store.set('uts', S.uts);
+        S.tid = t.id; loadTournament(t); store.set('tid', t.id);
+        S.notice = `${t.name}: ${Object.keys(r.draws).length} chaves importadas da ITF.`; S.stack = []; S.view = 'ops'; render();
+      } catch (e) { S.inotice = 'Não consegui buscar na ITF: ' + (e.message || e); vImport(); }
+    };
+    return;
+  }
+  if (f === 'fpt') {
+    const links = store.local('fptLinks') || []; const me = clean(store.local('fptMe') || S.me || '');
+    main.innerHTML = `${msg}<div class="acard"><div class="ah">Buscar meus jogos na Federação</div>
+      <form class="mform" id="ff" novalidate style="padding:0">
+      <label>Link do torneio<textarea class="field" name="links" rows="2" autocomplete="off" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" style="height:auto;min-height:64px">${esc(links.join('\n'))}</textarea><span class="fh">Pode colar mais de um link, um por linha (simples e duplas).</span></label>
+      <label>Seu nome na Federação<input class="field" name="me" autocapitalize="words" autocomplete="off" value="${esc(me)}" placeholder="Ex.: Cinthia Toma"></label>
+      <div class="ferr" id="ferr" role="alert"></div>
+      <button class="btn" type="submit" id="fgo">Buscar meus jogos</button></form>
+      <p class="hint">O app procura seu nome em todas as categorias do torneio e traz só as chaves em que você joga, com data, horário e local.</p></div><div id="fres"></div>`;
+    $('#ff').addEventListener('submit', async e => {
+      e.preventDefault(); const fd = new FormData(e.target);
+      const L = String(fd.get('links') || '').split(/\s+/).filter(Boolean), name = String(fd.get('me') || '').trim();
+      if (!L.some(fptTid)) { $('#ferr').textContent = 'Cole o link de um torneio da Federação.'; return; }
+      if (norm(name).split(' ').length < 2) { $('#ferr').textContent = 'Escreva seu nome e sobrenome.'; return; }
+      store.local('fptLinks', L); store.local('fptMe', name);
+      const b = $('#fgo'); b.disabled = true; b.textContent = 'Buscando…';
+      let res; try { res = await fptSearch(L, name, s => { b.textContent = 'Buscando… ' + s; }); }
+      catch (err) { b.disabled = false; b.textContent = 'Buscar meus jogos'; $('#ferr').textContent = 'Não consegui ler o site da Federação agora (' + (err.message || err) + '). Tente de novo mais tarde.'; return; }
+      b.disabled = false; b.textContent = 'Buscar de novo'; S.fptRes = res;
+      $('#fres').innerHTML = res.map((x, i) => `<div class="acard"><div class="ah">${esc(x.t.name || 'Torneio ' + x.t.tid)}<span class="n">${x.found.length}</span></div>`
+        + (x.found.length ? x.found.map((f, j) => { const mine = f.d.rows.filter(r => [...r[1], ...r[2]].some(n => nameHit(name, n)));
+            const nx = mine.find(r => !r[3] && r[1].length && r[2].length) || mine[mine.length - 1];
+            return `<label class="mj" style="cursor:pointer"><div class="mj-b"><b>${esc(f.d.code)}</b><span>${esc(f.cat.desc)}</span><small>${mine.length} jogo(s) seu(s)${nx && nx[6] ? ' · próximo ' + esc(nx[6].slice(0, 5)) + (nx[7] ? ' às ' + esc(nx[7]) : '') : ''}</small></div><input type="checkbox" data-fi="${i}:${j}" checked style="width:22px;height:22px;accent-color:var(--teal)"></label>`; }).join('')
+          + `<button class="btn" data-imp="${i}" style="margin-top:10px">Importar chaves marcadas</button>`
+          : `<p class="hint">Não achei "${esc(name)}" em nenhuma das ${x.t.cats.length} categorias.</p>`) + '</div>').join('');
+      main.querySelectorAll('[data-imp]').forEach(btn => btn.onclick = async () => {
+        const i = +btn.dataset.imp; const sel = [...main.querySelectorAll(`[data-fi^="${i}:"]:checked`)].map(c => S.fptRes[i].found[+c.dataset.fi.split(':')[1]]);
+        if (!sel.length) return;
+        btn.disabled = true; btn.textContent = 'Importando…';
+        const { t, n } = fptSave(S.fptRes[i].t, sel); await store.set('uts', S.uts); await store.set('ops', S.ops);
+        S.tid = t.id; loadTournament(t); store.set('tid', t.id);
+        S.notice = `${t.name}: ${sel.length} chave(s) da Federação importada(s), ${n} jogo(s) com horário.`; S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
+      });
+    });
+    return;
+  }
+  // Superliga (Letzplay)
+  const st = S.letz;
+  if (!st) { main.innerHTML = `${msg}<p class="empty">Verificando seu acesso ao Letzplay…</p>`; callFn('jg-letz', { acao: 'status' }).then(r => { S.letz = r; }).catch(e => { S.letz = { erro: e.message || String(e) }; }).then(() => { if (S.view === 'import') vImport(); }); return; }
+  if (st.erro) { main.innerHTML = `<div class="msg" role="alert">Não consegui falar com o servidor: ${esc(st.erro)}</div><button class="btn" id="lzr" style="margin-top:12px">Tentar de novo</button>`; $('#lzr').onclick = () => { S.letz = null; vImport(); }; return; }
+  if (!st.conectado && !S.letzOk) {
+    main.innerHTML = `${msg}<div class="acard"><div class="ah">Jogos da Superliga (Letzplay)</div>
+      <p style="margin:0 2px 12px;font-size:14px;line-height:1.45">Para cadastrar os jogos do Letzplay é necessário informar seu <b>usuário e senha do Letzplay</b>. O app usa esse acesso só para ler as chaves e os horários dos torneios que você pedir.</p>
+      <p class="hint" style="margin:0 2px 12px">A senha vai criptografada para o servidor e não fica guardada neste aparelho. Você pode apagar o acesso quando quiser.</p>
+      <button class="btn" id="lzy">Concordo, informar usuário e senha</button>
+      <button class="btn ghost" id="lzn">Agora não</button></div>`;
+    $('#lzy').onclick = () => { S.letzOk = true; vImport(); }; $('#lzn').onclick = back; return;
+  }
+  if (!st.conectado || S.letzTroca) {
+    main.innerHTML = `${msg}<form class="mform" id="lzf" novalidate autocomplete="off"><div class="fs">Seu acesso ao Letzplay</div>
+      <label>Usuário<input class="field" name="u" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" value="${esc(st.usuario || '')}" placeholder="E-mail ou usuário do Letzplay"></label>
+      <label>Senha<input class="field" name="p" type="password" autocomplete="new-password" placeholder="Senha do Letzplay"></label>
+      <div class="ferr" id="lzerr" role="alert"></div>
+      <button class="btn" type="submit" id="lzs">Salvar e conferir acesso</button>
+      <button class="btn ghost" type="button" id="lzc">Cancelar</button></form>`;
+    $('#lzc').onclick = () => { S.letzTroca = false; S.letzOk = false; if (st.conectado) vImport(); else back(); };
+    $('#lzf').addEventListener('submit', async e => {
+      e.preventDefault(); const fd = new FormData(e.target); const u = String(fd.get('u') || '').trim(), p = String(fd.get('p') || '');
+      if (!u || !p) { $('#lzerr').textContent = 'Preencha usuário e senha.'; return; }
+      const b = $('#lzs'); b.disabled = true; b.textContent = 'Conferindo no Letzplay…';
+      try { await callFn('jg-letz', { acao: 'salvar', usuario: u, senha: p }); S.letz = { conectado: true, usuario: u }; S.letzTroca = false; S.inotice = { t: 'Acesso ao Letzplay salvo.', ok: true }; vImport(); }
+      catch (err) { b.disabled = false; b.textContent = 'Salvar e conferir acesso'; $('#lzerr').textContent = err.message || String(err); }
+    });
+    return;
+  }
+  main.innerHTML = `${msg}<div class="acard"><div class="ah">Torneio da Superliga</div>
+    <input class="field" id="lzl" placeholder="Cole o link do torneio no Letzplay" autocomplete="off" value="${esc(store.local('letzLink') || '')}" style="margin-bottom:10px">
+    <button class="btn" id="lzg">Buscar chaves e horários</button>
+    <p class="hint">Ex.: letzplay.me/girassoltenis/tournaments/385981/draw</p></div>
+    <p class="anote">Conectada ao Letzplay como <b>${esc(st.usuario)}</b> · <button class="chip" id="lzt">Trocar</button> <button class="chip del" id="lzd">Apagar acesso</button></p>`;
+  $('#lzt').onclick = () => { S.letzTroca = true; vImport(); };
+  $('#lzd').onclick = async e => { const b = e.target; if (!b.dataset.armed) { b.dataset.armed = 1; b.textContent = 'Confirmar apagar'; return; } await callFn('jg-letz', { acao: 'apagar' }).catch(() => {}); S.letz = { conectado: false }; S.letzOk = false; S.inotice = { t: 'Acesso ao Letzplay apagado do servidor.', ok: true }; vImport(); };
+  $('#lzg').onclick = () => letzImport($('#lzl').value, $('#lzg'), m => { S.inotice = m; vImport(); });
+}
+async function letzImport(link, b, fail) {
+  if (!/letzplay\.me\/[^/]+\/tournaments\/\d+/.test(link || '')) return fail('Cole o link do torneio no Letzplay (letzplay.me/…/tournaments/número).');
+  store.local('letzLink', link); const txt = b.textContent; b.disabled = true; b.textContent = 'Entrando no Letzplay…';
+  let r; try { r = await callFn('jg-letz', { acao: 'buscar', url: link }); }
+  catch (e) { b.disabled = false; b.textContent = txt; if (/Informe antes/.test(e.message)) { S.letz = { conectado: false }; } return fail('Não consegui buscar no Letzplay: ' + (e.message || e)); }
+  if (!r || !r.draws || !Object.keys(r.draws).length) { b.disabled = false; b.textContent = txt; return fail(r && r.aviso ? r.aviso : 'O Letzplay não devolveu nenhuma chave. Nada foi alterado.'); }
+  const id = 'lz-' + r.id; let t = S.uts.find(x => x.id === id);
+  if (!t) { t = { id, itfId: '', fonte: 'letz', name: r.name || 'Torneio Superliga', city: r.city || '', dates: '', start: r.start, end: r.end, updatedLabel: '', draws: {} }; S.uts.push(t); }
+  t.fonte = 'letz'; t.url = `https://letzplay.me/${r.clube}/tournaments/${r.id}/draw`; t.draws = r.draws;
+  if (r.start) t.start = r.start; if (r.end) t.end = r.end;
+  const n = putOps(id, 'letz', 'Letzplay', r.jogos || []);
+  const ds = (r.jogos || []).map(j => j.date).filter(Boolean).sort();
+  if (ds.length) { if (!t.start || ds[0] < t.start) t.start = ds[0]; if (!t.end || ds[ds.length - 1] > t.end) t.end = ds[ds.length - 1]; }
+  fixDates(t); t.updatedLabel = nowLabel();
+  await store.set('uts', S.uts); await store.set('ops', S.ops);
+  S.tid = t.id; loadTournament(t); store.set('tid', t.id);
+  S.notice = `${t.name}: ${Object.keys(r.draws).length} chave(s) e ${n} jogo(s) com horário vindos da Superliga.`; S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
+}
+// atualiza o torneio aberto pela mesma fonte de onde ele veio
+async function updateFonte() {
+  const f = fonteDe(T), b = $('#itfup');
+  if (f === 'letz') return letzImport(T.url, b, m => { S.tnotice = m; vOps(); });
+  if (f === 'fpt' && T.fptTid) {
+    b.disabled = true; b.textContent = 'Buscando na Federação…';
+    try {
+      const t = await fptTournament(T.fptTid); const cats = t.cats.filter(c => (T.fptCats || []).includes(c.id)); const found = [];
+      for (const c of cats) { const d = await fptDraw(T.fptTid, c); if (d) found.push({ cat: c, d }); }
+      if (!found.length) throw new Error('nenhuma chave voltou');
+      const { n } = fptSave(t, found); await store.set('uts', S.uts); await store.set('ops', S.ops); loadTournament(T);
+      S.tnotice = `Chaves da Federação atualizadas: ${found.length} chave(s), ${n} jogo(s) com horário.`;
+    } catch (e) { S.tnotice = 'Não consegui buscar na Federação: ' + (e.message || e); }
+    return vOps();
+  }
+  return updateITF();
 }
 
 function vManual() {
@@ -1116,7 +1368,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795877739';
+const APPV = '1795878945';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
