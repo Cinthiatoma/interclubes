@@ -35,7 +35,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Open Sans",sy
 .icon{background:none;border:0;color:#fff;font:inherit;font-size:20px;min-width:44px;min-height:44px;border-radius:12px;cursor:pointer}
 .icon:focus-visible,button:focus-visible,input:focus-visible,.row:focus-visible,.gcard:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 main{flex:1;padding:18px 20px 120px}
-.field{width:100%;border:1.5px solid var(--gray);border-radius:14px;padding:12px 14px;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff}
+.field{display:block;width:100%;height:52px;border:1.5px solid var(--line);border-radius:14px;padding:0 14px;font:16px "Open Sans",sans-serif;color:var(--ink);background:#fff;-webkit-appearance:none;appearance:none;text-align:left;line-height:normal}
+.field:focus{border-color:var(--teal);outline:0}.field::placeholder{color:#a3a8b3}
+select.field{padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23707585' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px;text-overflow:ellipsis}
+.field::-webkit-date-and-time-value{text-align:left;margin:0}
+.field::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
+input[type=date].field{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23707585' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4'/%3E%3C/svg%3E") no-repeat right 14px center/20px}
+input[type=time].field{padding-right:44px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23707585' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 8v4l3 2'/%3E%3C/svg%3E") no-repeat right 14px center/20px}
+input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
+.mform{display:grid;gap:14px}.mform label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--teal)}.mform .btn{background:var(--teal);margin-top:6px}
 .wel{background:var(--teal);color:#fff;border-radius:16px;padding:18px 18px 16px;margin:4px 0 6px}
 .wel h2{margin:0 0 4px;font:700 20px "Open Sans",sans-serif}.wel p{margin:0;font-size:14px;opacity:.85}
 .row .go{color:var(--mute);font-size:20px;padding:0 4px}
@@ -688,6 +696,7 @@ document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click',
   render(); window.scrollTo(0, 0);
 }));
 
+document.addEventListener('click', e => { const i = e.target.closest && e.target.closest('input[type=date].field,input[type=time].field'); if (i && i.showPicker) try { i.showPicker(); } catch (_) {} });
 function render() {
   setTabs();
   const v = S.view;
@@ -955,7 +964,7 @@ function vManual() {
   setBar(T.name, 'Novo jogo', true);
   const cats = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])];
   const me = S.sel || S.me || '';
-  main.innerHTML = `<form id="mf" style="display:grid;gap:12px">
+  main.innerHTML = `<form id="mf" class="mform">
     <label>Torneio<select class="field" name="tid" id="mtid" required>${tOpts(S.tid)}</select></label>
     <label>Data<input class="field" type="date" name="date" required value="${esc(todayISO())}"></label>
     <label>Horário<input class="field" type="time" name="time" required></label>
@@ -966,7 +975,6 @@ function vManual() {
     <label>Fase<input class="field" name="round" placeholder="Ex.: Semi"></label>
     <button class="btn" type="submit">Salvar jogo</button>
   </form>`;
-  main.querySelectorAll('label').forEach(l => l.style.cssText = 'font-size:13px;color:var(--mute);display:grid;gap:4px');
   $('#mtid').onchange = e => { switchT(e.target.value); setBar(T.name, 'Novo jogo', true); $('#cats').innerHTML = [...new Set([...DRAWS.map(d => d.code), ...(T.catList || [])])].map(c => `<option value="${esc(c)}">`).join(''); };
   $('#mf').addEventListener('submit', async e => {
     e.preventDefault(); const f = new FormData(e.target); const g = k => String(f.get(k) || '').trim();
@@ -1044,7 +1052,7 @@ function tOpts(sel) { return allT().map(t => `<option value="${esc(t.id)}"${t.id
 function switchT(id) { const t = allT().find(x => x.id === id); if (!t || id === S.tid) return; S.tid = id; loadTournament(t); store.set('tid', id); }
 function vMTorneio() {
   setBar(T ? T.name : 'Meus jogos', 'Novo torneio', true);
-  main.innerHTML = `<form id="tf" style="display:grid;gap:12px">
+  main.innerHTML = `<form id="tf" class="mform">
     <label>Nome do torneio<input class="field" name="name" required placeholder="Ex.: Open do Clube"></label>
     <label>Local<input class="field" name="city" placeholder="Ex.: Clube Pinheiros, São Paulo"></label>
     <label>Primeiro dia<input class="field" type="date" name="start" required value="${esc(todayISO())}"></label>
@@ -1052,7 +1060,6 @@ function vMTorneio() {
     <label>Categorias<input class="field" name="cats" placeholder="Ex.: WS45, WD40"></label>
     <button class="btn" type="submit">Salvar torneio</button>
   </form>`;
-  main.querySelectorAll('label').forEach(l => l.style.cssText = 'font-size:13px;color:var(--mute);display:grid;gap:4px');
   $('#tf').addEventListener('submit', async e => {
     e.preventDefault(); const f = new FormData(e.target); const g = k => String(f.get(k) || '').trim();
     let start = g('start'), end = g('end'); if (end < start) [start, end] = [end, start];
@@ -1123,7 +1130,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795877236';
+const APPV = '1795877426';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
