@@ -8,7 +8,8 @@
 <link rel="icon" href="icone.png">
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&family=Montserrat:ital,wght@1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&family=Montserrat:ital,wght@0,700;1,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=block" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#F5F5F5;--ink:#1D2228;--mute:#6B7079;--line:#e6e9ee;--blue:#2A66BF;--sky:#1399D7;--skybg:#E3F2FB;--skyink:#0B5E8E;--mag:#901D78;--org:#F47009;--teal:#248C95;--gray:#8A9099;--graphite:#3B4048}
 *{box-sizing:border-box;min-width:0}
@@ -157,6 +158,156 @@ input.field::-webkit-date-and-time-value{text-align:left}
 .lgf button{background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;padding:8px 4px}
 .lgl{display:block;width:100%;text-align:center;background:none;border:0;color:var(--blue);font-weight:600;font-size:14px;margin:12px 0 4px;cursor:pointer;padding:6px}
 .lgft{margin-top:auto;text-align:center;color:var(--mute);font-size:12px;padding:24px 0 18px}
+
+/* ===== v3 · visual novo (Stitch) ===== */
+.pastacc{margin:18px 0 10px;background:#fff}.pastacc summary{gap:10px}.pastacc summary b{font:500 14px Roboto,sans-serif}.pastacc summary .ms{color:var(--pri)}
+.mine .ms{color:var(--org)}
+:root{--bg:#F5F7FA;--ink:#191C21;--mute:#424752;--line:#C2C6D4;--line2:#E1E2EA;--surf:#F3F3FB;--surf2:#EDEDF5;--pri:#004DA2;
+  --k-ef:#006970;--k-1f:#006590;--k-2f:#2A66BF;--k-3f:#901D78;--k-4f:#853900;--k-pf:#006E2A;--k-id-bg:#FFEDE5;--k-id:#542100;
+  --ok-bg:#E6F7EB;--ok:#006E2A;--warn-bg:#FFEDE5;--warn:#542100;--err-bg:#FFDAD6;--err:#93000A;--neu-bg:#E7E8F0}
+body{font:14px/1.45 Roboto,system-ui,sans-serif}
+.app{background:linear-gradient(rgba(245,247,250,.93),rgba(245,247,250,.93)),url(espiral.png) center 58%/70% auto no-repeat fixed,var(--bg)}
+.ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;vertical-align:middle;font-variation-settings:'FILL' 0}
+.ms.f{font-variation-settings:'FILL' 1}
+/* cabeçalho */
+.bar{border-radius:0;padding:12px 16px;box-shadow:0 1px 3px rgba(0,0,0,.12);min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand .lg{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden}
+.brand .lg img{width:30px;height:30px;object-fit:contain}
+.brand b{display:block;font:700 18px/1 Montserrat,sans-serif;letter-spacing:.4px}
+.brand small{display:block;font:500 12px/1.3 Roboto,sans-serif;opacity:.9;margin-top:3px}
+.who{position:relative}
+.who>button{background:var(--pri);color:#fff;border:0;border-radius:99px;padding:5px 12px;font:700 12px Roboto,sans-serif;letter-spacing:.4px;cursor:pointer;white-space:nowrap}
+.who .menu{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 20px -8px rgba(0,0,0,.3);padding:4px;min-width:140px;display:none;z-index:9}
+.who.open .menu{display:block}
+.who .menu button{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:10px 12px;border-radius:8px;font:500 14px Roboto,sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+.who .menu button:hover{background:var(--surf)}
+.bar h1{font:600 18px/1.2 Poppins,sans-serif}.bar .t small{font-size:12px}
+.bar .bdg{font:700 12px Roboto,sans-serif;border-radius:99px;padding:4px 12px;white-space:nowrap;background:var(--pri);color:#fff}
+.bar .bdg.ok{background:var(--ok-bg);color:var(--ok)}.bar .bdg.x{background:var(--err-bg);color:var(--err)}
+.ib{font-size:24px}
+/* título da página */
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 14px}
+.ph h2{margin:0;font:600 20px/26px Poppins,sans-serif;color:var(--ink)}
+.ph p{margin:0;font-size:13px;color:var(--mute)}
+.ph .btn{width:auto;margin:0;min-height:40px;padding:8px 16px;border-radius:99px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.pend{display:inline-flex;align-items:center;gap:6px;background:var(--warn-bg);color:var(--warn);border-radius:99px;padding:5px 12px;font:700 12px Roboto,sans-serif;white-space:nowrap}
+.pend:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--org)}
+/* menu de baixo */
+nav.tabs{padding:0 0 env(safe-area-inset-bottom);border-top:1px solid var(--line)}
+nav.tabs a{flex:1;border-radius:0;padding:8px 0;min-height:56px;justify-content:center;gap:3px;font:500 12px Roboto,sans-serif;color:var(--mute);border-top:2px solid transparent}
+nav.tabs a.on{background:none;color:var(--pri);border-top-color:var(--pri);font-weight:500}
+nav.tabs a .ms{font-size:22px}
+/* abas segmentadas */
+.seg{display:grid;gap:4px;border-radius:99px;background:var(--surf2);padding:4px;border:1px solid var(--line);margin:0 0 14px}
+.seg a,.seg button{border:0;background:none;border-radius:99px;min-height:40px;font:500 14px Roboto,sans-serif;color:var(--mute);text-decoration:none;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 8px}
+.seg .on{background:var(--blue);color:#fff}
+/* seções */
+.kh{font:600 14px/20px Poppins,sans-serif;margin:18px 2px 8px}.kh:before{width:4px;height:16px;border-radius:99px}
+.kh i{background:none;padding:0;font:400 12px Roboto,sans-serif;color:var(--mute)}
+.grp{font:600 14px Poppins,sans-serif;margin:18px 2px 10px;gap:8px}.grp:before{content:"";width:4px;height:16px;border-radius:99px;background:var(--org);flex:none}
+.grp i{font:400 12px Roboto,sans-serif}
+/* siglas por classe */
+.cb{display:inline-flex;align-items:center;justify-content:center;font:700 12px/16px Roboto,sans-serif;letter-spacing:.4px;border-radius:6px;padding:2px 8px;color:#fff;background:var(--k-2f);white-space:nowrap;flex:none}
+.cb.k-EF{background:var(--k-ef)}.cb.k-1F{background:var(--k-1f)}.cb.k-2F{background:var(--k-2f)}.cb.k-3F{background:var(--k-3f)}.cb.k-4F{background:var(--k-4f)}.cb.k-PF{background:var(--k-pf)}.cb.k-id{background:var(--k-id-bg);color:var(--k-id)}
+.past .cb{background:var(--line2);color:var(--mute)}
+/* status */
+.st{font:700 12px Roboto,sans-serif;letter-spacing:.3px;padding:4px 10px}
+.st.ok,.st.win{background:var(--ok-bg);color:var(--ok)}.st.x,.st.loss{background:var(--err-bg);color:var(--err)}.st.t,.st.none{background:var(--neu-bg);color:var(--mute)}
+.st.pend{background:var(--warn-bg);color:var(--warn)}
+/* cartões */
+.card,.me,details.acc,.krow,.ro{box-shadow:none;border:1px solid var(--line);border-radius:12px}
+.mc{border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.mc.past{opacity:1;box-shadow:none;background:var(--surf)}.mc.past .dA{background:var(--line2);color:var(--mute)}.mc.past .dA .h{background:none;color:var(--mute)}.mc.past .tms{color:var(--mute)}
+.mnx{background:var(--surf);border-top:1px solid var(--line);padding:6px 12px;font-size:13px}
+.dA{width:68px}.dA b{font:700 28px/1 Poppins,sans-serif}.dA small,.dA i{font:700 12px Roboto,sans-serif;letter-spacing:.8px}
+.dA .h{background:var(--pri);border-radius:6px;padding:1px 6px;font:500 12px Roboto,sans-serif;margin-top:4px}
+.g3 .gm{justify-content:center;gap:4px;padding:12px 8px}
+.g3 .gm .top{gap:6px;flex-wrap:wrap}.g3 .gm .rd{margin-left:0;font-size:12px;color:var(--mute)}
+.g3 .gm .tms{flex:0 0 auto;font:600 14px/20px Poppins,sans-serif;margin:0}
+.g3 .gm .tms .pin{color:var(--org);font-size:15px;margin:0 2px 0 0}.g3 .gm .tms .pin .ms{font-size:15px}
+.g3 .gs{border-left:0;width:auto;flex-direction:row;gap:2px;padding:0 4px 0 0;margin:0}
+.g3 .gs .st{font-size:12px;white-space:nowrap}
+.g3 .gs .go .ms{font-size:18px;color:#737783}
+.mine .ms,.star .ms{font-size:18px}
+.btn{border-radius:99px;font:500 14px Roboto,sans-serif;min-height:48px}
+.btn.g{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.field{border:1px solid var(--line);border-radius:12px}
+details.acc summary b{font:600 14px/20px Poppins,sans-serif}
+/* login v3 */
+.login{background:none}
+.lgtop{padding:44px 20px 18px}.lgtop img{width:132px}
+.lgsub{margin:6px 0 0;color:var(--mute);font-size:13px}
+.lgcard{border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px 22px 14px;margin:0 16px}
+.lgcard .ll{display:block;font:500 15px Roboto,sans-serif;color:var(--ink);margin:0 0 6px}
+.lgf{border:1px solid var(--line);border-radius:12px;margin-bottom:4px;padding:0 12px}
+.lgf .ms{color:var(--mute)}.lgf button .ms{font-size:22px}
+.lgh{font-size:13px;color:var(--mute);margin:2px 0 16px}
+.lgk{display:flex;align-items:center;gap:10px;font-size:14px;margin:12px 0 16px;color:var(--ink);cursor:pointer}.lgk input{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.lgcard .btn{background:var(--blue);margin:0}
+.lgft{font-size:13px;padding:22px 32px 18px;line-height:1.5}
+/* tela do jogo */
+.gcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 14px}
+.gcard .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.gcard .top .st{margin-left:auto}
+.gcard h3{margin:8px 0 6px;font:600 20px/1.25 Poppins,sans-serif;display:flex;align-items:center;gap:4px}.gcard h3 .ms{color:var(--org);font-size:22px}
+.gcard .cur{margin:6px 0 12px;font-size:14px}.gcard .nx{margin:0 0 6px;font-size:13px;color:var(--mute)}
+.gcard .vote button{border-radius:99px;border:1px solid var(--line);font:500 15px Roboto,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 4px}
+.gcard .vote button.on.sim{background:var(--ok);border-color:var(--ok)}.gcard .vote button.on.talvez{background:var(--org);border-color:var(--org)}.gcard .vote button.on.nao{background:#BA1A1A;border-color:#BA1A1A}
+.vg{display:flex;align-items:center;gap:8px;font:600 15px Poppins,sans-serif;margin:16px 2px 8px}.vg:before{content:"";width:4px;height:18px;border-radius:99px;background:var(--c,#737783)}
+.vg i{margin-left:auto;font:700 12px Roboto,sans-serif;font-style:normal;border-radius:99px;padding:2px 8px;background:var(--neu-bg);color:var(--mute)}
+.vg.sim{--c:var(--ok)}.vg.sim i{background:var(--ok-bg);color:var(--ok)}.vg.talvez{--c:var(--org)}.vg.nao{--c:#BA1A1A}.vg.nao i{background:var(--err-bg);color:var(--err)}
+.nl{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.nr{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 12px;min-height:46px;font:400 15px Roboto,sans-serif;color:var(--ink);text-decoration:none}
+.nl>.nr:first-child{border-top:0}.nr .n{flex:1;min-width:0}.nr .cb{min-width:44px}.nr>.ms{color:#737783;font-size:20px}.nr.adm{cursor:pointer}
+.nr .star .ms,.nr .mine .ms{color:var(--org);font-size:20px}
+.nl .hint{padding:12px;margin:0}
+.nl .pickslot:empty{display:none}.nl .pickslot .pick{padding:0 10px 10px}
+/* categorias */
+details.cc summary{gap:10px;min-height:56px}details.cc summary b{flex:1;min-width:0}
+details.cc .fav{width:36px;height:36px;margin:-6px 0;color:#737783}details.cc .fav.on{color:var(--k-3f)}details.cc .fav .ms{font-size:24px}
+details.cc .mine .ms{font-size:18px;color:var(--org)}
+.lbx{font:500 13px Roboto,sans-serif;color:var(--mute);margin:12px 2px 6px}
+/* ficha consulta */
+.pf{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 6px}
+.pfh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.av{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:600 18px Poppins,sans-serif;flex:none}
+.pfh h3{margin:0;font:600 20px/1.25 Poppins,sans-serif}.pfh small{color:var(--mute);font-size:14px}
+.pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}.pfg span{display:block;font-size:13px;color:var(--mute)}.pfg b{font:700 15px Roboto,sans-serif}.pfg b.ok{color:var(--ok)}.pfg b.x{color:var(--err)}
+.cardp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cardp .kh.sm{margin:2px 0 8px;font:500 13px Roboto,sans-serif;color:var(--mute)}.cardp .kh.sm:before,.cardp .kh.sm i{display:none}
+.cardp .chips.cg+.kh.sm{margin-top:14px}
+.gr{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px;color:var(--ink);text-decoration:none}
+.gr>div{flex:1;min-width:0}.gr .t{display:flex;align-items:center;gap:6px}.gr .t b{font:600 15px Poppins,sans-serif}.gr small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.gr.past{background:var(--surf)}
+/* cadastro */
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.cad-f{display:flex;align-items:center;gap:10px;margin:10px 0 12px;font-size:13px;color:var(--mute)}
+.cad-f .chip{height:30px;font:500 13px Roboto,sans-serif;border:1px solid var(--line);color:var(--ink);padding:0 12px}.cad-f .chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:0 14px}.srch .ms{color:var(--mute)}.srch input{flex:1;border:0;outline:0;background:none;font-size:15px;padding:13px 0;min-width:0}
+.lst{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.lst .item{padding:10px 12px;min-height:58px;border-bottom:1px solid var(--line)}.lst .item:last-child{border-bottom:0}
+.lst .item .g{font:600 15px Poppins,sans-serif}.lst .item small{font:400 13px Roboto,sans-serif;margin-top:1px}.lst .item>.ms{color:#737783}
+.edc{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 6px}
+.edc small{display:block;font-size:13px;color:var(--mute)}.edc b{font:600 18px Poppins,sans-serif}
+.btn.sm{width:auto;min-height:40px;margin:0;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-size:14px;flex:none}
+.btn .ms{font-size:18px}
+.abtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}.abtn .btn{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;font-size:14px}
+details.cka summary{gap:10px}details.cka summary b{flex:1}
+.lb2{display:block;font-size:13px;color:var(--ink);margin:10px 0 4px}
+.field.sm{font-size:14px;padding:9px 12px;border-radius:99px;background:var(--surf)}
+.frow{display:flex;align-items:center;gap:8px;margin-top:12px}.frow .chips{flex:1;margin:0}.frow .btn{width:auto;margin:0;min-height:42px;padding:0 16px;display:inline-flex;align-items:center;gap:6px;flex:none}
+.chips.sm .chip{height:26px;font:700 12px Roboto,sans-serif;border:0;background:var(--neu-bg);color:var(--ink);padding:0 10px}.chips.sm .chip.on{background:var(--blue);color:#fff}
+.upr{display:flex;align-items:center;gap:12px;border:1.5px dashed #8C909C;border-radius:12px;padding:14px;margin:14px 0 4px;background:#fff;cursor:pointer}.upr input{display:none}
+.upr>.ms{color:var(--pri);font-size:28px}.upr>.tx{flex:1;text-align:left}.upr b{display:block;font:600 15px Poppins,sans-serif}.upr small{color:var(--mute);font-size:13px}
+.kc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px}
+.kc .t{display:flex;align-items:center;gap:8px}.kc .t b{flex:1;font:600 15px Poppins,sans-serif;min-width:0}.kc .t .dt{font:700 13px Roboto,sans-serif;color:var(--pri)}
+
+.ms{font-family:'Material Symbols Outlined'!important}
+.st.warn{background:var(--warn-bg);color:var(--warn)}.st.pend:before{display:none}
+details.acc summary span.cb{margin:0;color:#fff;font-size:12px}details.acc summary span.cb.k-id{color:var(--k-id)}
+details.acc summary span.mine{margin:0}
+.kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 </style>
 </head>
 <body>
@@ -244,17 +395,20 @@ async function loadEdition(){
 async function reloadVotes(gid){ const v=await sb.from('votes').select('*').eq('game_id',gid); if(v.error) throw v.error; S.votes=S.votes.filter(x=>x.game_id!==gid).concat(v.data); }
 
 /* ===== moldura ===== */
-const ICONS = {
-  cal:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
-  jog:'<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
-  cats:'<svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg>',
-  cad:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+const ms=(n,f)=>`<span class="ms${f?' f':''}" aria-hidden="true">${n}</span>`;
+const ICONS = {cal:'calendar_month', cats:'emoji_events', cad:'group'};
+function whoLabel(){ const p=S.me&&P(S.me); if(p){ const w=p.name.trim().split(/\s+/); return w[0]+(w.length>1?' '+w[w.length-1][0]+'.':''); } return S.admin?'Admin':'Conta'; }
 function frame(o){
-  const tab=o.tab;
-  app.innerHTML = `<header class="bar">${o.back?`<button class="ib" id="bk" aria-label="Voltar">‹</button>`:''}<div class="t"><small>${esc(o.sub||'')}</small><h1>${esc(o.title)}</h1></div>${o.right||''}</header>
-  <main id="v">${o.body}</main>
-  <nav class="tabs">${[['cal','Calendário','#cal'],['cats','Categorias','#cats'],['cad','Cadastro','#cad']].map(([k,l,h])=>`<a href="${h}" class="${k===tab?'on':''}">${ICONS[k]}${l}</a>`).join('')}</nav>`;
+  const tab=o.tab; const yr=(E()&&E().year)||new Date().getFullYear();
+  const head = o.back
+    ? `<header class="bar"><button class="ib" id="bk" aria-label="Voltar">${ms('arrow_back')}</button><div class="t"><h1>${esc(o.title)}</h1>${o.sub?`<small>${esc(o.sub)}</small>`:''}</div>${o.badge||''}</header>`
+    : `<header class="bar"><div class="brand"><span class="lg"><img src="icone.png" alt=""></span><span><b>COOPER TÊNIS</b><small>Interclubes Feminino · ${yr}</small></span></div>
+       <div class="who" id="who"><button type="button" aria-haspopup="true">${esc(o.who||whoLabel())}</button><div class="menu"><button type="button" id="out">${ms('logout')}Sair</button></div></div></header>`;
+  const ph = !o.back && o.title ? `<section class="ph"><div><h2>${esc(o.title)}</h2>${o.lead?`<p>${o.lead}</p>`:''}</div>${o.badge||''}</section>` : '';
+  app.innerHTML = `${head}<main id="v">${o.top||''}${ph}${o.body}</main>
+  <nav class="tabs">${[['cal','Calendário','#cal'],['cats','Categorias','#cats'],['cad','Cadastro','#cad']].map(([k,l,h])=>`<a href="${h}" class="${k===tab?'on':''}">${ms(ICONS[k],k===tab)}${l}</a>`).join('')}</nav>`;
   const bk=$('#bk'); if(bk) bk.onclick=()=>{ if(history.length>1) history.back(); else location.hash=o.back; };
+  const who=$('#who'); if(who){ who.firstElementChild.onclick=e=>{ e.stopPropagation(); who.classList.toggle('open'); }; document.addEventListener('click',()=>who.classList.remove('open'),{once:true}); $('#out').onclick=logout; }
   window.scrollTo(0,0);
 }
 const edName = () => S.edition ? S.edition.name : 'Interclubes';
@@ -265,10 +419,23 @@ function pillFor(g, pid){
   if (!pid || !catsOf(pid).some(r=>r.cat===g.cat)) return '';
   const v=voteOf(g.id,pid), me=pid===S.me;
   if (v==='sim') return `<span class="st ok">✓ ${me?'Você vai':'Vai'}</span>`;
-  if (v==='talvez') return `<span class="st t">? Talvez</span>`;
-  if (v==='nao') return `<span class="st x">✕ ${me?'Você não vai':'Não vai'}</span>`;
+  if (v==='talvez') return `<span class="st t">Talvez</span>`;
+  if (v==='nao') return `<span class="st x">${me?'Não vou':'Não vai'}</span>`;
   return g.poll_open ? (me?`<span class="st pend">Responder</span>`:`<span class="st none">Sem resposta</span>`) : '';
 }
+const kCls = c => kindOf(c)==='idade'?'k-id':'k-'+String(c).slice(0,2).toUpperCase();
+const cb = c => `<span class="cb ${kCls(c)}">${esc(c)}</span>`;
+const WDL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'], MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+const wdm = iso => { if(!iso) return ''; const d=dobj(iso); return WD[d.getDay()]+', '+d.getDate()+' '+MES[d.getMonth()].toLowerCase(); };
+const AGEN={1:'13 a 34 anos',2:'35 a 49 anos',3:'50 a 59 anos',4:'60 anos ou mais'};
+function catName(c){ c=String(c).toUpperCase(); const d=/D$/.test(c);
+  if(kindOf(c)==='idade'){ const m=c.match(/^(DF)?(\d+)F?([A-Z]?)$/); if(!m) return c; return m[1]?`Duplas ${m[2]}+ ${m[3]}`.trim():`${m[2]}+ Feminina ${m[3]}`.trim(); }
+  const pre=c.slice(0,2), n=c.slice(2).replace(/D$/,'');
+  const b=pre==='EF'?'Especial':pre==='PF'?'Principiante':/^\dF$/.test(pre)?pre[0]+'ª Classe':c;
+  return b+(d?' Duplas':pre==='EF'?' Feminina':'')+(AGEN[n]?' · '+AGEN[n]:''); }
+function gameRow(g,pid){ const past=g.date&&g.date<isoToday();
+  return `<a class="gr${past?' past':''}" href="#jogo/${g.id}"><div><div class="t">${cb(g.cat)}<b>${CLUB} vs ${esc(g.opp||'?')}</b></div><small>${[wdm(g.date),g.time,g.place].filter(Boolean).map(esc).join(' · ')}</small></div>${pillFor(g,pid)||ms('chevron_right')}</a>`; }
+const dLong = iso => { const d=dobj(iso); return `${WDL[d.getDay()]}, ${d.getDate()} de ${MESL[d.getMonth()]}`; };
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 function dateCol(g){ if(!g.date) return `<div class="dA"><b>—</b></div>`;
   const d=dobj(g.date), wd=WD[d.getDay()].toUpperCase(), dd=pad(d.getDate()), mo=MES[d.getMonth()], h=g.time||'';
@@ -277,31 +444,36 @@ function gameCard(g, o={}){
   const mine = myCats().includes(g.cat);
   const pl=(g.place||'').trim(), op=g.opp||'?', base=x=>x.replace(/-[A-Z]$/,'').toUpperCase();
   const atHome=pl&&base(pl)===base(CLUB), atOpp=pl&&!atHome&&base(pl)===base(op.split(' ou ')[0]);
-  const pin='<span class="pin">📍</span>';
+  const pin=`<span class="pin">${ms('location_on')}</span>`;
   const past=g.date&&g.date<isoToday();
   return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
-  <div class="top"><span class="mcat">${esc(g.cat)}</span>${mine&&!o.nostar?'<span class="mine">★</span>':''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
-  <div class="tms">${atHome?pin:''}${CLUB}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">📍 ${esc(pl)}</div>`:''}</div>
-  <div class="gs">${pillFor(g, o.pid||S.me)||''}${o.noarrow?'':'<span class="go">›</span>'}</div></div>
+  <div class="top">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
+  <div class="tms">${atHome?pin:''}${CLUB}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">${ms('location_on')} ${esc(pl)}</div>`:''}</div>
+  <div class="gs">${pillFor(g, o.pid||S.me)||''}${o.noarrow?'':`<span class="go">${ms('chevron_right')}</span>`}</div></div>
   ${g.next?`<div class="mnx"><span class="sp">Próximo: ${esc(g.next)}</span></div>`:''}</a>`;
 }
 
 /* ===== login ===== */
 function viewLogin(msg){
-  app.innerHTML = `<div class="login"><div class="lgtop"><img src="logo.png" alt="Cooper Tênis"><h1 class="lgt">Interclubes</h1></div>
+  app.innerHTML = `<div class="login"><div class="lgtop"><img src="logo.png" alt="Cooper Tênis"><h1 class="lgt">Interclubes</h1><p class="lgsub">Campeonato Paulista da FPT · Temporada ${new Date().getFullYear()}</p></div>
   <form class="lgcard" id="lf" autocomplete="on">
-    <label class="lgf">${ICONS.cad}<input id="u" aria-label="Usuário" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Usuário" required></label>
-    <label class="lgf"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" aria-label="Senha" type="password" name="password" autocomplete="current-password" placeholder="Senha" required><button type="button" id="eye" aria-label="Mostrar senha">ver</button></label>
+    <label class="ll" for="u">Usuário</label>
+    <div class="lgf">${ms('person')}<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nome.sobrenome" required></div>
+    <p class="lgh">Use o padrão nome.sobrenome</p>
+    <label class="ll" for="pw">Senha</label>
+    <div class="lgf">${ms('lock')}<input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Sua senha" required><button type="button" id="eye" aria-label="Mostrar senha">${ms('visibility')}</button></div>
+    <label class="lgk"><input type="checkbox" id="keep" ${localStorage.getItem('ic_nokeep')==='1'?'':'checked'}>Lembrar meu acesso neste celular</label>
     <div id="lm">${msg?`<div class="msg err">${esc(msg)}</div>`:''}</div>
-    <button class="btn" id="go">Entrar</button>
+    <button class="btn" id="go">Entrar no app</button>
     <button type="button" class="lgl" id="forgot">Esqueci minha senha</button>
-  </form><p class="lgft">O app lembra de você neste celular</p></div>`;
-  $('#eye').onclick=()=>{ const p=$('#pw'); p.type=p.type==='password'?'text':'password'; $('#eye').textContent=p.type==='password'?'ver':'ocultar'; };
+  </form><p class="lgft">Primeiro acesso? Use a senha provisória enviada pela capitania do ${CLUB} para criar a sua.</p></div>`;
+  $('#eye').onclick=()=>{ const p=$('#pw'); p.type=p.type==='password'?'text':'password'; $('#eye').innerHTML=ms(p.type==='password'?'visibility':'visibility_off'); };
   $('#forgot').onclick=()=>{ $('#lm').innerHTML='<div class="msg ok">Peça para a administração do time criar uma senha provisória para você. No próximo login você escolhe uma nova.</div>'; };
   $('#lf').onsubmit=async ev=>{ ev.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent='Entrando…';
     let u=$('#u').value.trim(); const email = u.includes('@') ? u : norm(u)+'@'+LOGIN_DOMAIN;
     const r = await sb.auth.signInWithPassword({email, password:$('#pw').value});
-    if (r.error){ b.disabled=false; b.textContent='Entrar'; $('#lm').innerHTML=`<div class="msg err">${esc(errMsg(r.error))}</div>`; return; }
+    if (r.error){ b.disabled=false; b.textContent='Entrar no app'; $('#lm').innerHTML=`<div class="msg err">${esc(errMsg(r.error))}</div>`; return; }
+    if($('#keep').checked) localStorage.setItem('ic_nokeep',''); else { localStorage.setItem('ic_nokeep','1'); sessionStorage.setItem('ic_alive','1'); }
     boot(); };
 }
 function viewChangePw(){
@@ -322,20 +494,20 @@ async function logout(){ await sb.auth.signOut(); location.hash=''; location.rel
 function viewCal(){
   const only = localStorage.getItem('ic_only')==='1' && myCats().length;
   const today=isoToday(), tm=new Date(); tm.setDate(tm.getDate()+1); const tomorrow=tm.getFullYear()+'-'+pad(tm.getMonth()+1)+'-'+pad(tm.getDate());
-  const past = location.hash==='#cal/anteriores';
-  let gs = S.games.filter(g=> past ? g.date<today : g.date>=today);
-  if (only) gs = gs.filter(g=>myCats().includes(g.cat));
-  if (past) gs = gs.slice().reverse();
-  const by={}; gs.forEach(g=>(by[g.date]=by[g.date]||[]).push(g));
-  const lab = d => d===today?'Hoje · '+wdd(d):d===tomorrow?'Amanhã · '+wdd(d):wdd(d);
-  const first = S.me&&P(S.me) ? P(S.me).name.split(' ')[0] : '';
-  frame({tab:'cal', sub: first?`Olá, ${first}`:'Cooper Tênis', title: edName(), right:`<button class="ib txt" id="out">Sair</button>`,
-    body: `${myCats().length?`<div class="chips"><button class="chip ${only?'':'on'}" data-f="0">Todos</button><button class="chip ${only?'on':''}" data-f="1">Só minhas categorias</button></div>`:''}
-    ${past?'<div class="grp">Jogos anteriores</div>':''}
-    ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">${past?'Nenhum jogo anterior.':'Nenhum jogo marcado por enquanto.'}${S.admin&&!past?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
-    <a class="btn g" href="${past?'#cal':'#cal/anteriores'}">${past?'Ver próximos jogos':'Ver jogos anteriores'}</a>`});
+  const showPast = sessionStorage.getItem('ic_past')==='1';
+  const mine = g => myCats().includes(g.cat);
+  let up = S.games.filter(g=>g.date>=today), old = S.games.filter(g=>g.date<today).slice().reverse();
+  if (only) { up = up.filter(mine); old = old.filter(mine); }
+  const by={}; up.forEach(g=>(by[g.date]=by[g.date]||[]).push(g));
+  const lab = d => (d===today?'Hoje · ':d===tomorrow?'Amanhã · ':'')+dLong(d);
+  const pend = S.me ? S.games.filter(g=>g.date>=today && g.poll_open && mine(g) && !voteOf(g.id,S.me)).length : 0;
+  frame({tab:'cal', title:'Calendário', lead:'Campeonato Paulista FPT', badge: pend?`<span class="pend">${pend} para responder</span>`:'',
+    body: `${myCats().length?`<div class="seg" style="grid-template-columns:1fr 1.45fr"><button class="${only?'':'on'}" data-f="0">Todos</button><button class="${only?'on':''}" data-f="1">Só minhas categorias</button></div>`:''}
+    ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
+    <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
+    <div id="pastl">${showPast?(old.map(g=>gameCard(g)).join('')||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
   $$('[data-f]').forEach(b=>b.onclick=()=>{ localStorage.setItem('ic_only',b.dataset.f); viewCal(); });
-  $('#out').onclick=logout;
+  const pa=$('.pastacc'); pa.ontoggle=()=>{ sessionStorage.setItem('ic_past',pa.open?'1':''); $('#pastl').innerHTML=pa.open?(old.map(g=>gameCard(g)).join('')||'<div class="empty">Nenhum jogo anterior.</div>'):''; };
 }
 
 /* ===== 3 · jogo e enquete ===== */
@@ -347,33 +519,36 @@ function waText(g){
 function viewGame(id){
   const g = S.games.find(x=>x.id===id); if(!g){ frame({tab:'cal',title:'Jogo',back:'#cal',body:'<div class="empty">Jogo não encontrado.</div>'}); return; }
   const L = inCat(g.cat); const amIn = S.me && L.some(p=>p.id===S.me); const my = S.me?voteOf(g.id,S.me):null;
-  const pcCls = c => kindOf(c)==='idade'?'k-id':'k-'+String(c).slice(0,2).toUpperCase();
   const pc = p => isMain(p.id,g.cat)?g.cat:(sortCats(mainsOf(p.id))[0]||'');
   const ck = c => c?catKey(c):[9];
   const cmpP = (a,b)=>{ const ma=isMain(a.id,g.cat), mb=isMain(b.id,g.cat); if(ma!==mb) return mb-ma;
     if(!ma){ const x=ck(pc(a)), y=ck(pc(b)); for(let i=0;i<Math.max(x.length,y.length);i++){ if(x[i]===undefined) return -1; if(y[i]===undefined) return 1; if(x[i]<y[i]) return -1; if(x[i]>y[i]) return 1; } }
     return a.name.localeCompare(b.name); };
-  const block = (a, title, ic, sym) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a).sort(cmpP);
-    return `<div class="sub2"><span class="ic ${ic}">${sym}</span>${title}<i>${ps.length}</i></div><div class="card">${ps.map(p=>`<button class="nm ${S.admin?'adm':''}" data-p="${p.id}">${pc(p)?`<span class="pcat ${pcCls(pc(p))}">${esc(pc(p))}</span>`:''}${esc(p.name)}${isMain(p.id,g.cat)?' <span class="star">★</span>':''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<div class="hint">Ninguém</div>'}</div>`; };
-  frame({tab:'cal', back:'#cal', sub:`${g.round?g.round+' · ':''}${wdd(g.date)}`, title:'Jogadoras disponíveis',
-    body: gameCard(g,{nostar:true,noarrow:true}).replace(/^<a class="mc[^"]*" href="[^"]*">/,'<div class="mc">').replace(/<\/a>$/,'</div>') +
-    (amIn ? (g.poll_open ? `<div class="me"><div class="lb">Você pode jogar?</div><div class="vote">${[['sim','Vou'],['talvez','Talvez'],['nao','Não vou']].map(([a,l])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${l}</button>`).join('')}</div></div>` : `<div class="msg ok">A enquete deste jogo está fechada.${my?' Sua resposta: '+({sim:'vou',talvez:'talvez',nao:'não vou'}[my])+'.':''}</div>`) : '') +
+  const ANS={sim:'Vou',talvez:'Talvez',nao:'Não vou'};
+  const block = (a, title) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a).sort(cmpP);
+    return `<div class="vg ${a}">${title}<i>${ps.length}</i></div><div class="nl">${ps.map(p=>`<button class="nr ${S.admin?'adm':''}" data-p="${p.id}">${pc(p)?cb(pc(p)):'<span class="cb" style="visibility:hidden">—</span>'}<span class="n">${esc(p.name)}${p.id===S.me?' (você)':''}</span>${isMain(p.id,g.cat)?`<span class="star">${ms('star',1)}</span>`:''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<p class="hint">Ninguém</p>'}</div>`; };
+  const mine = myCats().includes(g.cat), pl0=(g.place||'').trim();
+  const res = g.result ? pillFor(g) : '';
+  frame({tab:'cal', back:'#cal', title:`${g.cat}${g.round?' · '+g.round:''}`, sub:[wdm(g.date),g.time].filter(Boolean).join(' · '),
+    badge:`<span class="bdg ${g.poll_open?'':'x'}">Enquete ${g.poll_open?'aberta':'fechada'}</span>`,
+    body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${pl0?`<span>Sede: ${esc(pl0)}</span>`:''}${res}</div>
+      <h3>${pl0?ms('location_on'):''}${CLUB} vs ${esc(g.opp||'?')}</h3>${g.next?`<p class="nx">Próximo: ${esc(g.next)}</p>`:''}
+      ${amIn ? (g.poll_open ? `<p class="cur">Sua resposta atual: <b>${my?ANS[my]:'Sem resposta'}</b></p><div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">A enquete deste jogo está fechada.${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
     (S.admin?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
-    block('sim','Vão','sim','✓') + block('talvez','Talvez','t','?') + block('nao','Não vão','nao','✕') + block('none','Sem resposta','none','·') +
-    (S.admin?`<button class="btn" id="wa">Copiar lista para o WhatsApp</button>
+    block('sim','Vão') + block('talvez','Talvez') + block('nao','Não vão') + block('none','Sem resposta') +
+    (S.admin?`<button class="btn" id="wa" style="margin-top:18px">Copiar lista para o WhatsApp</button>
       <div class="row2"><button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button><a class="btn g" href="#editar/${g.id}">Editar jogo</a></div>`:'')});
   $$('[data-v]').forEach(b=>b.onclick=()=>run(async()=>{ const a = my===b.dataset.v ? '' : b.dataset.v; const r=await sb.rpc('vote',{p_game:g.id,p_answer:a}); if(r.error) throw r.error; await reloadVotes(g.id); viewGame(id); }, 'Resposta salva'));
   if (S.admin){
     $('#wa').onclick=()=>copy(waText(g));
     $('#tp').onclick=()=>run(async()=>{ const r=await sb.from('games').update({poll_open:!g.poll_open}).eq('id',g.id); if(r.error) throw r.error; g.poll_open=!g.poll_open; viewGame(id); });
-    $$('.nm.adm').forEach(b=>b.onclick=()=>{ $$('.pickslot').forEach(x=>x.innerHTML=''); const pid=b.dataset.p, cur=voteOf(g.id,pid);
+    $$('.nr.adm').forEach(b=>b.onclick=()=>{ $$('.pickslot').forEach(x=>x.innerHTML=''); const pid=b.dataset.p, cur=voteOf(g.id,pid);
       const slot=$('#pk-'+pid); slot.innerHTML=`<div class="pick">${[['sim','Vai'],['talvez','Talvez'],['nao','Não vai'],['','Limpar']].map(([a,l])=>`<button data-a="${a}" ${cur===a?'style="border-color:var(--blue);color:var(--blue)"':''}>${l}</button>`).join('')}</div>`;
       slot.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>run(async()=>{ const a=x.dataset.a;
         const r = a ? await sb.from('votes').upsert({game_id:g.id,player_id:pid,answer:a,updated_at:new Date().toISOString()}) : await sb.from('votes').delete().match({game_id:g.id,player_id:pid});
         if(r.error) throw r.error; await reloadVotes(g.id); viewGame(id); },'Marcado')); });
   }
 }
-
 /* ===== editar jogo (admin) ===== */
 function viewEditGame(id, cat){
   if(!S.admin) return route('#cal');
@@ -405,61 +580,62 @@ function viewSearch(){
   $('#q').oninput=draw; draw();
 }
 /* ===== 5 · jogos da jogadora ===== */
-function viewPlayerGames(pid){
-  const p=P(pid); if(!p) return route('#cats');
-  const cats = catsOf(pid).map(r=>r.cat); const today=isoToday();
-  const gs = S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
-  frame({tab:'cats', back:'#cats', sub:p.cls?'Classe '+p.cls:'Jogadora', title:p.name, body:`
-    ${catChipsRO(pid)}
-    <div class="grp">Jogos que pode jogar<i>${gs.length}</i></div>${gs.map(g=>gameCard(g,{date:true,pid,nostar:true})).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}`});
+function viewPlayerGames(pid){ return fichaRO(pid,'#cats','cats'); }
+function fichaRO(pid, back, tab){
+  const p=P(pid); if(!p) return route(back);
+  const cats=catsOf(pid).map(r=>r.cat), today=isoToday(), inEd=cats.length, paid=feePaid(pid);
+  const w=p.name.trim().split(/\s+/); const ini=(w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();
+  const bd=p.birth_date?p.birth_date.split('-').reverse().join('/'):'';
+  const gs=S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
+  frame({tab, back, title:'Ficha da Jogadora', sub:'Modo consulta', badge: inEd?`<span class="bdg ${paid?'ok':'x'}">${paid?'Ativo':'Inativo'}</span>`:'', body:`
+    <div class="pf"><div class="pfh"><span class="av">${esc(ini)}</span><div><h3>${esc(p.name)}</h3><small>${[p.age!=null?p.age+' anos':'', bd?'Nasc. '+bd:''].filter(Boolean).join(' · ')}</small></div></div>
+    <div class="pfg"><div><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div><div><span>Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div><div><span>Anuidade</span><b class="${paid?'ok':'x'}">${inEd?(paid?'Paga':'Pendente'):'—'}</b></div></div></div>
+    <div class="kh">Categorias inscritas</div><div class="cardp">${catChipsRO(pid)}</div>
+    <div class="kh">Próximos jogos elegíveis<i>${gs.length||''}</i></div>${gs.map(g=>gameRow(g,pid)).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}
+    ${S.admin&&tab!=='cad'?`<a class="btn g" href="#ficha/${pid}" style="margin-top:14px">Editar cadastro</a>`:''}`});
 }
 /* ===== 6 · categorias ===== */
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
-function catChipsRO(pid){ const all=[...mainsOf(pid),...alsoOf(pid)]; if(!all.length) return '<div class="lb">Categorias nesta edição</div><span class="hint">Nenhuma</span>';
+function catChipsRO(pid){ const all=[...mainsOf(pid),...alsoOf(pid)]; if(!all.length) return '<span class="hint">Nenhuma categoria nesta edição</span>';
   return KINDS.map(([k,l])=>{ const cs=sortCats(all.filter(c=>kindOf(c)===k)); return cs.length?`<div class="kh sm">${l}<i>${cs.length}</i></div><div class="chips cg">${cs.map(c=>`<span class="chip ro ${isMain(pid,c)?'pri':'inc'}">${esc(c)}<span class="sb">★</span></span>`).join('')}</div>`:''; }).join(''); }
 function viewCats(){
   const cats = E()?E().cats:[];
   const ret=sessionStorage.getItem('ic_ret'); sessionStorage.setItem('ic_ret','');
   const fk='ic_fav_'+((S.acct&&S.acct.user_id)||'adm'); let favs=[]; try{ favs=JSON.parse(localStorage.getItem(fk)||'[]'); }catch(e){}
   const isFav=c=>favs.includes(c);
+  const mc=myCats();
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
-    return `<details class="acc" ${ret===c?'open':''} data-c="${esc(c)}"><summary><button class="fav ${isFav(c)?'on':''}" data-fav="${esc(c)}" aria-label="Favoritar">${isFav(c)?'♥':'♡'}</button><b>${esc(c)}</b><span>${L.length} jogadora${L.length===1?'':'s'}</span></summary><div class="accb">
+    return `<details class="acc cc" ${ret===c?'open':''} data-c="${esc(c)}"><summary>${cb(c)}<b>${esc(catName(c))}</b>${mc.includes(c)?`<span class="mine">${ms('star',1)}</span>`:''}<button class="fav ${isFav(c)?'on':''}" data-fav="${esc(c)}" aria-label="Favoritar">${ms('favorite',isFav(c))}</button></summary><div class="accb">
     ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" style="margin-bottom:10px" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}
-    ${L.map(p=>`<a class="nm2" href="#jog/${p.id}"><span>${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</span><span class="go">›</span></a>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}</div></details>`; };
-  frame({tab:'cats', sub:edName(), title:'Categorias', body: (()=>{ const fv=sortCats(cats.filter(isFav)); return (fv.length?`<div class="kh">Favoritas<i>${fv.length}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k&&!isFav(c)); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div>${cs.map(one).join('')}`:''; }).join(''); })() || '<div class="empty">Nenhuma categoria.</div>'});
+    <div class="lbx">${pl(L.length,'jogadora')}</div><div class="nl">${L.map(p=>`<a class="nr" href="#jog/${p.id}"><span class="n">${esc(p.name)}</span>${isMain(p.id,c)?`<span class="star">${ms('star',1)}</span>`:''}${ms('chevron_right')}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div></div></details>`; };
+  frame({tab:'cats', title:'Categorias', lead:'Chaves da FPT e elenco por categoria', body: (()=>{ const fv=sortCats(cats.filter(isFav)); return (fv.length?`<div class="kh">Favoritas<i>${pl(fv.length,'categoria')}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k&&!isFav(c)); return cs.length?`<div class="kh">${l}<i>${pl(cs.length,'categoria')}</i></div>${cs.map(one).join('')}`:''; }).join(''); })() || '<div class="empty">Nenhuma categoria.</div>'});
   $$('[data-fav]').forEach(b=>b.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); const c=b.dataset.fav; favs=isFav(c)?favs.filter(x=>x!==c):[...favs,c]; localStorage.setItem(fk,JSON.stringify(favs)); viewCats(); });
-  $$('details.acc[data-c] a.nm2').forEach(x=>x.addEventListener('click',()=>sessionStorage.setItem('ic_ret',x.closest('details').dataset.c)));
+  $$('details.acc[data-c] a.nr').forEach(x=>x.addEventListener('click',()=>sessionStorage.setItem('ic_ret',x.closest('details').dataset.c)));
   $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
 }
 
 /* ===== 7 · cadastro ===== */
-function cadTabs(on){ if(!S.admin) return ''; return `<div class="tabs2"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a><a href="#cad/cats" class="${on==='c'?'on':''}">Categorias</a><a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a></div>`; }
+function cadTabs(on){ if(!S.admin) return ''; return `<div class="seg s3"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a><a href="#cad/cats" class="${on==='c'?'on':''}">Categorias</a><a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a></div>`; }
 function viewCad(){
-  let f = sessionStorage.getItem('ic_cf')||'all'; if(f==='pend'||!S.admin) f='all'; const q=sessionStorage.getItem('ic_cq')||'';
-  const pend = S.players.filter(p=>catsOf(p.id).length&&!feePaid(p.id)).length;
-  frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('j')}
-    <input class="field" id="q" type="search" placeholder="Buscar por nome ou código FPT" value="${esc(q)}" autocomplete="off">
-    ${S.admin?`<div class="chips" style="margin-top:8px"><button class="chip ${f==='all'?'on':''}" data-f="all">Todas (${S.players.length})</button><button class="chip ${f==='sem'?'on':''}" data-f="sem">Sem categoria</button></div>`:''}
-    <div id="res"></div>${S.admin?'<a class="btn" href="#ficha/novo">+ Nova jogadora</a>':''}`});
-  const out=$('#out'); if(out) out.onclick=logout;
+  let f = sessionStorage.getItem('ic_cf')||'all'; if(f!=='sem'||!S.admin) f='all'; const q=sessionStorage.getItem('ic_cq')||'';
+  const inEd = S.players.filter(p=>catsOf(p.id).length);
+  const pend = inEd.filter(p=>!feePaid(p.id)).length, ativ = inEd.length-pend;
+  frame({tab:'cad', top:cadTabs('j'), title:'Jogadoras', lead:`${pl(S.players.length,'cadastrada')} · ${pl(ativ,'ativa')}`,
+    badge: S.admin?`<a class="btn" href="#ficha/novo">${ms('add')}Nova jogadora</a>`:'', body:`
+    <label class="srch">${ms('search')}<input id="q" type="search" placeholder="Buscar por nome, código FPT ou ID…" value="${esc(q)}" autocomplete="off"></label>
+    ${S.admin?`<div class="cad-f"><button class="chip ${f==='sem'?'on':''}" id="fsem">Sem categoria</button>${pend?`<span>${pl(pend,'pendente')} de anuidade</span>`:''}</div>`:'<div style="height:12px"></div>'}
+    <div id="res"></div>`});
   const draw=()=>{ const t=norm($('#q').value); sessionStorage.setItem('ic_cq',$('#q').value);
     let L=S.players.filter(p=>!t||norm(p.name).includes(t)||String(p.reg||'').includes(t)||String(p.tid||'').includes(t));
-    if(f==='pend') L=L.filter(p=>catsOf(p.id).length&&!feePaid(p.id)); if(f==='sem') L=L.filter(p=>!catsOf(p.id).length);
-    $('#res').innerHTML=`<div class="card">${L.map(p=>{ const inEd=catsOf(p.id).length;
-      const info=p.age!=null?p.age+' anos':'';
-      return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${inEd?(feePaid(p.id)?'<span class="st ok">Ativo</span>':'<span class="st x">Inativo</span>'):''}<span class="go">›</span></a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
-  $('#q').oninput=draw; $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_cf',b.dataset.f); viewCad(); }); draw();
+    if(f==='sem') L=L.filter(p=>!catsOf(p.id).length);
+    $('#res').innerHTML=`<div class="lst">${L.map(p=>{ const ed=catsOf(p.id).length, mc=mainOf(p.id);
+      const info=[p.age!=null?p.age+' anos':'', p.reg?'FPT '+p.reg:'', ed?(mc?mc+' ★':sortCats(catsOf(p.id).map(r=>r.cat))[0]):'Sem categoria'].filter(Boolean).join(' · ');
+      return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${ed?(feePaid(p.id)?'<span class="st ok">Ativo</span>':'<span class="st warn">Inativo</span>'):''}${ms('chevron_right')}</a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
+  $('#q').oninput=draw; const fs=$('#fsem'); if(fs) fs.onclick=()=>{ sessionStorage.setItem('ic_cf',f==='sem'?'all':'sem'); viewCad(); }; draw();
 }
 /* ===== 8 · ficha ===== */
 function viewFicha(pid){
-  if (!S.admin){ const p=P(pid); if(!p) return route('#cad'); const m=mainsOf(pid), a=alsoOf(pid);
-    frame({tab:'cad', back:'#cad', sub:'Cadastro', title:p.name, body:`
-      <div class="ro"><span>Idade</span><b>${p.age!=null?p.age+' anos':'—'}</b></div>
-      <div class="ro"><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div>
-      <div class="ro"><span>ID Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div>
-      <div class="ro"><span>Anuidade ${E()?E().year||'':''}</span>${feePaid(pid)?'<span class="st ok">Ativo</span>':'<span class="st x">Inativo</span>'}</div>
-      ${catChipsRO(pid)}
-      <p class="hint" style="margin-top:16px">Algo errado? Fale com a administração do time.</p>`}); return; }
+  if (!S.admin) return fichaRO(pid,'#cad','cad');
   const novo = pid==='novo'; const p = novo ? {name:'',birth_date:'',reg:''} : P(pid); if(!p) return route('#cad');
   const cats=E()?E().cats:[]; const st = {}; if(!novo) catsOf(pid).forEach(r=>st[r.cat]=r.main?'main':'also'); let paid = novo?false:feePaid(pid);
   const acc = novo?null:S.accounts.find(a=>a.player_id===pid);
@@ -521,23 +697,23 @@ function viewFicha(pid){
 function viewCadCats(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
-  frame({tab:'cad', sub:edName()+' · admin', title:'Cadastro', body:`${cadTabs('c')}
-    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${cs.length}</i></div>${cs.map(c=>{ const L=inCat(c).sort((x,y)=>(isMain(y.id,c)-isMain(x.id,c))||x.name.localeCompare(y.name)); const nm=S.roster.filter(r=>r.cat===c&&r.main).length;
-      return `<details class="acc" data-k="${esc(c)}" ${sessionStorage.getItem('ic_cadret')===c?'open':''}><summary><b>${esc(c)}</b><span>${pl(L.length,'jogadora')} · ${nm} <span class="star">★</span></span></summary><div class="accb">
-      ${L.map(p=>`<a class="nm2" href="#ficha/${p.id}"><span>${esc(p.name)}${isMain(p.id,c)?' <span class="star">★</span>':''}</span><span class="go">›</span></a>`).join('')||'<div class="nm2 hint">Nenhuma jogadora ainda</div>'}
-      <div class="row2" style="margin-top:8px"><a class="btn g" style="margin:0" href="#cat/${encodeURIComponent(c)}/add">+ Jogadora</a><a class="btn g" style="margin:0" href="#cat/${encodeURIComponent(c)}">Editar categoria</a></div></div></details>`; }).join('')}`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
+  const ny=(S.editions[0]&&S.editions[0].year||new Date().getFullYear())+1;
+  frame({tab:'cad', top:cadTabs('c'), body:`
+    <div class="edc"><div><small>Edição ativa</small><b>${esc(edName())}</b></div><button class="btn g sm" id="ne">${ms('content_copy')}Criar ${ny}</button></div>
+    ${S.editions.length>1?`<select class="field" id="ed" style="margin-top:6px">${S.editions.map(e=>`<option value="${e.id}" ${E()&&e.id===E().id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>`:''}
+    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${pl(cs.length,'categoria')}</i></div>${cs.map(c=>{ const L=inCat(c).sort((x,y)=>(isMain(y.id,c)-isMain(x.id,c))||x.name.localeCompare(y.name)); const nm=S.roster.filter(r=>r.cat===c&&r.main).length;
+      return `<details class="acc cka" data-k="${esc(c)}" ${sessionStorage.getItem('ic_cadret')===c?'open':''}><summary>${cb(c)}<b>${pl(L.length,'jogadora')} · ${nm} ★</b></summary><div class="accb">
+      <div class="abtn"><a class="btn" href="#cat/${encodeURIComponent(c)}/add">${ms('person_add')}Jogadora</a><a class="btn g" href="#cat/${encodeURIComponent(c)}">${ms('edit')}Editar categoria</a></div>
+      <div class="nl">${L.map(p=>`<a class="nr" href="#ficha/${p.id}"><span class="n">${esc(p.name)}</span>${isMain(p.id,c)?`<span class="star">${ms('star',1)}</span>`:''}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div></div></details>`; }).join('')}`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
     ${off.length?`<div class="sect">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
     <div class="row2" style="margin-top:12px"><input class="field" id="nc" placeholder="Sigla, ex.: 3F3D" autocapitalize="characters"><button class="btn" id="add" style="margin:0;flex:0 0 120px">+ Categoria</button></div>
-    <div class="sect">Edição</div>
-    <select class="field" id="ed">${S.editions.map(e=>`<option value="${e.id}" ${E()&&e.id===E().id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>
-    <button class="btn g" id="ne">Criar Interclubes ${(S.editions[0]&&S.editions[0].year||new Date().getFullYear())+1}</button>
-    <p class="hint">A nova edição copia as categorias e as jogadoras de cada uma. Anuidades e jogos começam do zero.</p>`});
+    <p class="hint">Criar ${ny}: a nova edição copia as categorias e as jogadoras de cada uma. Anuidades e jogos começam do zero.</p>`});
   sessionStorage.setItem('ic_cadret','');
   $$('details.acc[data-k]').forEach(d=>{ d.ontoggle=()=>{ if(d.open) $$('details.acc[data-k]').forEach(o=>{ if(o!==d) o.open=false; }); };
     d.querySelectorAll('a').forEach(x=>x.addEventListener('click',()=>sessionStorage.setItem('ic_cadret',d.dataset.k))); });
   $('#add').onclick=()=>run(async()=>{ const c=$('#nc').value.trim().toUpperCase(); if(!c) return; if(cats.includes(c)) throw new Error('Essa categoria já existe');
     const nc=[...cats,c]; const r=await sb.from('editions').update({cats:nc}).eq('id',E().id); if(r.error) throw r.error; E().cats=nc; viewCadCats(); },'Categoria criada');
-  $('#ed').onchange=()=>run(async()=>{ localStorage.setItem('ic_ed',$('#ed').value); S.edition=S.editions.find(e=>e.id===$('#ed').value); await loadEdition(); viewCadCats(); });
+  if($('#ed')) $('#ed').onchange=()=>run(async()=>{ localStorage.setItem('ic_ed',$('#ed').value); S.edition=S.editions.find(e=>e.id===$('#ed').value); await loadEdition(); viewCadCats(); });
   arm($('#ne'),'Toque de novo para criar',()=>run(async()=>{ const prev=S.editions[0]; const year=(prev&&prev.year||new Date().getFullYear())+1;
     const r=await sb.from('editions').insert({name:'Interclubes '+year,year,club:CLUB,cats:prev?prev.cats:DEFAULT_CATS}).select().single(); if(r.error) throw r.error;
     if(prev){ const rr=await sb.from('roster').select('*').eq('edition_id',prev.id); if(rr.error) throw rr.error;
@@ -596,42 +772,48 @@ function viewCatAdd(cat){
 function viewChaves(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c));
-  frame({tab:'cad', sub:edName()+(S.admin?' · admin':''), title:'Cadastro', right:S.admin?'':`<button class="ib txt" id="out">Sair</button>`, body:`${cadTabs('k')}
-    ${S.admin?`<div class="sect" style="margin-top:4px">Importar do site da FPT</div>
-    <div class="me" style="margin-top:4px"><p class="hint" style="margin-top:0">Cole o link dos torneios (simples e duplas). O app traz as chaves femininas inteiras e os jogos do ${CLUB}.</p>
-    <textarea class="field" id="fl" rows="3" style="font-size:14px" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…">${esc(fptLinks().join('\n'))}</textarea>
-    <button class="btn" id="fb">Buscar chaves</button><div id="fr"></div></div>
-    <div class="sect">Ou enviar o PDF</div>
-    <label class="up"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>+ Enviar chave (PDF)</b><small>O PDF da FPT de uma categoria</small></label>
-    <div id="um"></div>`:''}
-    <div class="sect">Chaves<i style="font-style:normal;float:right;color:var(--mute);font:500 13px Roboto">${withB.length}</i></div>
-    ${withB.map(c=>{ const b=bracketOf(c); const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
-      return bracketHtml(b, c, {sub:drawName(b), top:gs.length?`<div class="kline" style="box-shadow:none;background:#F7F8FA">${coopLine(gs)}</div>`:'', bottom:S.admin?`<a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a>`:((S.cmeta.find(x=>x.cat===c)||{}).draw_url?`<a class="btn g" href="${esc((S.cmeta.find(x=>x.cat===c)||{}).draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:'')}).replace('id="vc"',''); }).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}
-`});
-  if($('#pdf')) $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
-  if($('#fb')) $('#fb').onclick=fptSearch;
-  const out=$('#out'); if(out) out.onclick=logout;
+  const lk=fptLinks(); const ddm=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7):'';
+  const kcard=c=>{ const b=bracketOf(c), m=S.cmeta.find(x=>x.cat===c)||{}; const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
+    const nx=gs.find(g=>!g.result), ls=[...gs].reverse().find(g=>g.result);
+    const t = nx ? `${nx.round||'Jogo'} · ${nx.opp||'?'}` : ls ? `${/^v/i.test(ls.result)?'Campeã':'Eliminada'} · ${ls.round||''}` : (drawName(b)||catName(c));
+    const src = b&&b.source==='fpt' ? 'Chave FPT sincronizada' : 'PDF publicado';
+    const info = nx ? [nx.place?`${nx.place} sedia`+(nx.time?' às '+nx.time:''):(nx.time?'Às '+nx.time:''), src].filter(Boolean).join(' · ') : ls ? `${ls.result} contra ${ls.opp||''} · ${src}` : `${CLUB} não está nesta chave · ${src}`;
+    return `<div class="kc"><div class="t">${cb(c)}<b>${esc(t)}</b>${nx?`<span class="dt">${ddm(nx.date)}</span>`:''}</div><small>${esc(info)}</small><a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a></div>`; };
+  frame({tab:'cad', top:cadTabs('k'), body:`
+    <div class="cardp"><div class="kh" style="margin:2px 0 4px">Importar do site da FPT</div>
+    <label class="lb2" for="fl1">Torneio Simples</label><input class="field sm" id="fl1" value="${esc(lk[0]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
+    <label class="lb2" for="fl2">Torneio Duplas</label><input class="field sm" id="fl2" value="${esc(lk[1]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
+    <div class="frow"><div class="chips sm" id="fo"></div><button class="btn" id="fb">${ms('sync')}Buscar chaves</button></div><div id="fr"></div></div>
+    <label class="upr"><input type="file" id="pdf" accept="application/pdf,.pdf">${ms('upload_file')}<span class="tx"><b>Enviar PDF da chave</b><small>Alternativa manual por categoria</small></span><span class="btn g sm">Selecionar</span></label>
+    <div id="um"></div>
+    <div class="kh">Chaves publicadas<i>${pl(withB.length,'chave')}</i></div>
+    ${withB.map(kcard).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}`});
+  $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
+  $('#fb').onclick=fptSearch; fptChips(); if(S.fptFound) fptRender();
 }
+function fptChips(){ const found=S.fptFound, only=localStorage.getItem('ic_fpt_only')!=='0', o=$('#fo'); if(!o) return;
+  o.innerHTML=`<button class="chip ${only?'on':''}" data-o="1">Só com o ${CLUB}${found?' ('+found.filter(f=>f.draw&&f.draw.club).length+')':''}</button><button class="chip ${only?'':'on'}" data-o="0">Todas${found?' ('+found.length+')':''}</button>`;
+  $$('[data-o]').forEach(x=>x.onclick=()=>{ localStorage.setItem('ic_fpt_only',x.dataset.o); fptChips(); if(S.fptFound) fptRender(); }); }
 /* ===== importar do site da FPT ===== */
 const FPT_DEFAULT=['https://fpt.tenisintegrado.com.br/classes/tournament/23189/draws/762','https://fpt.tenisintegrado.com.br/classes/tournament/23473/draws/762'];
 function fptLinks(){ try{ const v=JSON.parse(localStorage.getItem('ic_fpt')||'null'); if(Array.isArray(v)&&v.length) return v; }catch(e){} return FPT_DEFAULT; }
 let FPT=null;
 async function fptSearch(){
-  const b=$('#fb'), box=$('#fr'); const links=$('#fl').value.split(/\s+/).filter(Boolean);
+  const b=$('#fb'), box=$('#fr'); const links=[$('#fl1').value,$('#fl2').value].map(x=>x.trim()).filter(Boolean);
   FPT = FPT || await import('./fpt.js?v=1');
   const ids=[...new Set(links.map(FPT.fptTournamentId).filter(Boolean))];
   if(!ids.length) return toast('Cole o link de um torneio da FPT');
   localStorage.setItem('ic_fpt', JSON.stringify(links));
-  b.disabled=true; b.textContent='Buscando…'; box.innerHTML='';
+  b.disabled=true; b.textContent='Buscando…'; box.innerHTML=''; S.fptFound=null;
   const cats=E()?E().cats:[]; const found=[];
   try{
     for(const tid of ids){ const t=await FPT.fptTournament(tid);
       for(const c of t.cats){ b.textContent=`Buscando… ${c.cat||c.desc}`;
         const d=await FPT.fptDraw(tid, c.id, CLUB_RE, c.entries);
         found.push({...c, tname:t.name, draw:d, ok: !!(d&&c.cat&&cats.includes(c.cat))}); } }
-  }catch(e){ console.error(e); box.innerHTML=`<div class="msg err">Não consegui ler o site da FPT agora (${esc(e.message||e)}). Tente de novo mais tarde ou envie o PDF.</div>`; b.disabled=false; b.textContent='Buscar chaves'; return; }
-  b.disabled=false; b.textContent='Buscar de novo';
-  S.fptFound=found; fptRender();
+  }catch(e){ console.error(e); box.innerHTML=`<div class="msg err">Não consegui ler o site da FPT agora (${esc(e.message||e)}). Tente de novo mais tarde ou envie o PDF.</div>`; b.disabled=false; b.innerHTML=ms('sync')+'Buscar chaves'; return; }
+  b.disabled=false; b.innerHTML=ms('sync')+'Buscar de novo';
+  S.fptFound=found; fptChips(); fptRender();
 }
 function fptRender(){
   const found=S.fptFound||[], box=$('#fr'), cats=E()?E().cats:[];
@@ -642,12 +824,10 @@ function fptRender(){
   const only=localStorage.getItem('ic_fpt_only')!=='0';
   const shown=found.map((f,i)=>({f,i})).filter(x=>!only||x.f.coop);
   const ok=shown.filter(x=>x.f.ok).length;
-  box.innerHTML=`<div class="chips" style="margin-top:10px"><button class="chip ${only?'on':''}" data-o="1">Só com o ${CLUB} (${found.filter(f=>f.coop).length})</button><button class="chip ${only?'':'on'}" data-o="0">Todas (${found.length})</button></div>
-    <div class="card" style="box-shadow:none;border:1px solid var(--line);margin-top:6px">${shown.map(x=>row(x.f,x.i)).join('')||'<div class="empty">Nenhuma chave com o '+CLUB+'.</div>'}</div>
+  box.innerHTML=`<div class="lst" style="margin-top:12px">${shown.map(x=>row(x.f,x.i)).join('')||'<div class="empty">Nenhuma chave com o '+CLUB+'.</div>'}</div>
     ${ok?`<button class="btn" id="fi">Importar chaves marcadas</button>`:'<p class="hint">Nenhuma chave nova para importar.</p>'}`;
   const upd=()=>{ const n=$$('[data-fi]:checked').length; const x=$('#fi'); if(x){ x.disabled=!n; x.textContent=n?`Importar ${n} chave${n>1?'s':''}`:'Marque alguma chave'; } };
   $$('[data-fi]').forEach(x=>x.onchange=upd); upd();
-  $$('[data-o]').forEach(x=>x.onclick=()=>{ localStorage.setItem('ic_fpt_only',x.dataset.o); fptRender(); });
   if($('#fi')) $('#fi').onclick=fptImport;
 }
 async function fptImport(){
@@ -770,7 +950,8 @@ window.addEventListener('hashchange',()=>{ if(S.ready) route(); });
 
 async function boot(){
   if(!CFG.supabaseUrl){ app.innerHTML='<div class="empty">Configure o config.js</div>'; return; }
-  const { data } = await sb.auth.getSession();
+  let { data } = await sb.auth.getSession();
+  if(data.session && localStorage.getItem('ic_nokeep')==='1' && !sessionStorage.getItem('ic_alive')){ await sb.auth.signOut(); data={session:null}; }
   if(!data.session){ S.ready=false; viewLogin(); return; }
   try{
     const a=await sb.from('accounts').select('*').eq('user_id',data.session.user.id).maybeSingle();
@@ -785,7 +966,7 @@ async function boot(){
 async function start(){ await loadAll(); S.ready=true; route(); }
 /* ===== atualização automática ===== */
 const busy=()=>{ const h=(location.hash||'').slice(1).split('/')[0]; const el=document.activeElement;
-  return ['ficha','editar','conferir','cat'].includes(h) || (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) || document.querySelector('.pickslot:not(:empty)') || document.querySelector('details[open]'); };
+  return ['ficha','editar','conferir','cat'].includes(h) || (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) || document.querySelector('.pickslot:not(:empty)') || document.querySelector('details[open]:not(.pastacc)'); };
 let APPV=null;
 async function checkVersion(){
   try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const t=await r.text();
