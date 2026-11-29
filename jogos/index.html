@@ -884,7 +884,7 @@ function marcaConflitos(list) {
   const ok = list.filter(g => g.date && min(g.time) != null);
   for (const g of ok) for (const h of ok) {
     if (g === h || g.date !== h.date || (g.t.id === h.t.id && g.code === h.code)) continue;
-    if (Math.abs(min(g.time) - min(h.time)) < 120 && !g.conf) g.conf = `Choca com ${curtoT(h.t)} ${h.code} às ${h.time}${h.cond ? ' (se avançar)' : ''}`;
+    if (Math.abs(min(g.time) - min(h.time)) < 120 && !g.conf) g.conf = `Conflito de horário com ${curtoT(h.t)} ${h.code} (${h.time})${h.cond ? ', se avançar' : ''}`;
   }
 }
 function vHoje() {
@@ -1628,7 +1628,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795908785';
+const APPV = '1795910661';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
