@@ -1328,7 +1328,7 @@ function vOps() {
   const src = S.isrc || (['itf', 'fpt', 'letz'].includes(fonte) ? fonte : 'itf');
   const srcBody = src === 'itf'
     ? `<div class="srch"><input class="field" id="iq" placeholder="Nome do torneio, ex.: MT400 São Paulo" autocomplete="off" autocapitalize="words" value="${esc(fonte === 'itf' ? (T.itfNome || T.name || '').replace(/^ITF Masters - | - Draws$/g, '') : '')}"><button class="btn sm" id="iqgo">Buscar</button></div>`
-    : `<button class="btn ghost" id="isgo">${src === 'fpt' ? 'Buscar Interclubes de Classes (35+)' : 'Buscar meus torneios na Letzplay'} ›</button>`;
+    : '';
   main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
     + `<div class="acard"><div class="ah">Importar / atualizar torneio</div>
       <div class="seg3" role="tablist">${[['itf', 'ITF'], ['fpt', 'FPT'], ['letz', 'Letzplay']].map(([k, l]) => `<button role="tab" class="${k === src ? 'on' : ''}" data-src="${k}">${l}</button>`).join('')}</div>
@@ -1345,16 +1345,22 @@ function vOps() {
   S.lastSaved = null;
   main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => { S.isrc = b.dataset.src; vOps(); });
   if ($('#iqgo')) { const run = () => go('import', { fonte: 'itf', iq: $('#iq').value.trim() }); $('#iqgo').onclick = run; $('#iq').addEventListener('keydown', e => { if (e.key === 'Enter') run(); }); }
-  if ($('#isgo')) $('#isgo').onclick = () => go('import', { fonte: src });
   $('#man').onclick = () => go('manual', { edit: null });
   $('#auto').onclick = async () => {
     const b = $('#auto'); b.disabled = true; b.textContent = 'Atualizando…';
+    let novos = '';
+    try { // FPT e Letzplay: o Atualizar também procura torneios novos (o que antes era o botão Buscar)
+      if (src === 'fpt') { b.textContent = 'Procurando na FPT…'; const res = (await fptInterclubes(x => { b.textContent = 'Procurando na FPT… ' + x; })).filter(x => x.found.length); res.forEach(x => fptSave(x.t, x.found)); if (res.length) { await store.set('uts', S.uts); await store.set('ops', S.ops); novos = res.map(x => `${x.t.name}: ${x.found.length} chave(s)`).join(' · '); } }
+      if (src === 'letz') { b.textContent = 'Procurando no Letzplay…'; const r0 = await callFn('jg-letz', { acao: 'meus' }); const lista = (r0 && r0.torneios || []).filter(x => x.draws && Object.keys(x.draws).length || (x.jogos || []).length); if (lista.length) { const ok = lista.map(letzSave); await store.set('uts', S.uts); await store.set('ops', S.ops); novos = ok.map(x => x.t.name).join(', '); } }
+    } catch (e) { novos = 'não consegui procurar torneios novos (' + (e.message || e) + ')'; }
+    b.textContent = 'Atualizando…';
     try {
       const r = await callFn('jg-auto', {});
       const reais = Object.values(r.torneios || {}).filter(x => !x.erro).length, sim = r.simulacao;
       S.tnotice = [reais ? `${reais} torneio(s) atualizado(s)` : '', sim && sim.dia ? `simulação: jogos de ${sim.dia.split('-').reverse().slice(0, 2).join('/')} finalizados (${sim.jogos})` : sim ? 'simulação: todos os jogos já terminaram' : ''].filter(Boolean).join(' · ') || 'Nenhum torneio acontecendo agora.';
+      if (novos) S.tnotice = novos + ' · ' + S.tnotice;
       await DB.load(); if (S.tid) { const t = allT().find(x => x.id === S.tid); if (t) loadTournament(t); }
-    } catch (e) { S.tnotice = 'Não consegui atualizar: ' + (e.message || e); }
+    } catch (e) { S.tnotice = (novos ? novos + ' · ' : '') + 'Não consegui atualizar: ' + (e.message || e); }
     vOps();
   };
   $('#dpdf').onclick = () => $('#dfile').click();
@@ -1888,7 +1894,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795921172';
+const APPV = '1795976869';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
