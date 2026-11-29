@@ -340,13 +340,19 @@ nav.tabs button.on{background:var(--primary);color:#fff}
 
 /* tela de início */
 .is-home .ptitle{display:none!important}
-.ini{min-height:100vh;min-height:100dvh;margin:-8px -16px -120px;background:var(--primary);display:flex;align-items:center;justify-content:center;padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
-.ini-in{width:100%;max-width:360px;text-align:center;color:#fff}
-.ini-logo{position:relative;width:136px;height:136px;margin:0 auto 28px;border-radius:32px;padding:4px;overflow:hidden;isolation:isolate}
-.ini-glow{position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,rgba(255,255,255,.15),#fff 12%,#A9C7FF 22%,rgba(255,255,255,.15) 38%,rgba(255,255,255,.15) 60%,#A9C7FF 72%,#fff 82%,rgba(255,255,255,.15));animation:spin 3.2s linear infinite}
-.ini-logo img{display:block;width:128px;height:128px;border-radius:28px;background:#fff;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.ini-glow{animation:none}}
+.ini{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;margin:-8px -16px -120px;background:var(--primary);display:flex;align-items:center;justify-content:center;padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));isolation:isolate}
+.ini-glow,.ini-edge,.ini-core{position:absolute;pointer-events:none}
+.ini-glow,.ini-edge{inset:0;overflow:hidden;z-index:-3;-webkit-mask-image:-webkit-radial-gradient(white,black)}
+.ini-glow{filter:blur(22px);opacity:.9;z-index:-3}
+.ini-edge{z-index:-2}
+.ini-glow i,.ini-edge i{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax 0 0 -125vmax;background:conic-gradient(from 0deg,transparent 0deg,transparent 20deg,#A9C7FF 60deg,#fff 85deg,transparent 125deg,transparent 200deg,#A9C7FF 240deg,#fff 265deg,transparent 305deg);-webkit-animation:mjspin 4s linear infinite;animation:mjspin 4s linear infinite;will-change:transform}
+.ini-core{inset:4px;z-index:-1;border-radius:18px;background:radial-gradient(ellipse at center,var(--primary) 70%,rgba(0,47,98,.82) 100%)}
+.ini-in{position:relative;width:100%;max-width:360px;text-align:center;color:#fff}
+.ini-logo{position:relative;width:128px;height:128px;margin:0 auto 32px}
+.ini-logo img{display:block;width:128px;height:128px;border-radius:28px;background:var(--primary);object-fit:cover;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+@-webkit-keyframes mjspin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
+@keyframes mjspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ini-glow i,.ini-edge i{-webkit-animation-duration:10s;animation-duration:10s}}
 .ini-k{margin:0;font:600 14px/20px "Instrument Sans",sans-serif;color:#A9C7FF;letter-spacing:.04em;text-transform:uppercase}
 .ini h1{margin:6px 0 8px;font:600 28px/36px var(--head);color:#fff}
 .ini-s{margin:0 auto 20px;max-width:300px;font:400 15px/22px "Instrument Sans",sans-serif;color:#A9C7FF}
@@ -1375,8 +1381,8 @@ function vOps() {
 }
 
 function vInicio() {
-  main.innerHTML = `<div class="ini"><div class="ini-in">
-    <div class="ini-logo"><span class="ini-glow" aria-hidden="true"></span><img src="${ICON}" alt="Logo Meus Jogos" width="112" height="112"></div>
+  main.innerHTML = `<div class="ini"><span class="ini-glow" aria-hidden="true"><i></i></span><span class="ini-edge" aria-hidden="true"><i></i></span><span class="ini-core" aria-hidden="true"></span><div class="ini-in">
+    <div class="ini-logo"><img src="${ICON}" alt="Logo Meus Jogos" width="128" height="128"></div>
     <p class="ini-k">Meus Jogos</p>
     <h1>Seus torneios em um só lugar</h1>
     <p class="ini-s">Chaves, horários e conflitos da ITF, da FPT e do Letzplay juntos.</p>
@@ -1907,7 +1913,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795918985';
+const APPV = '1795919196';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
