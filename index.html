@@ -309,6 +309,7 @@ details.cka summary{gap:10px}details.cka summary b{flex:1}
 details.acc summary span.cb{margin:0;color:#fff;font-size:12px}details.acc summary span.cb.k-id{color:var(--k-id)}
 details.acc summary span.mine{margin:0}
 .dA.tm{width:58px;justify-content:center}.dA.tm b{font:700 20px/1 Poppins,sans-serif;letter-spacing:0}.dA.tm i{font:700 11px Roboto,sans-serif;letter-spacing:.6px;margin-top:2px}.dA.tm .h{font:500 11px Roboto,sans-serif;padding:1px 5px;margin-top:5px}.dA.tm small{font:500 11px Roboto,sans-serif;letter-spacing:0;text-align:center}
+.bar .bdg.n{background:var(--neu-bg);color:var(--mute)}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 </style>
 </head>
@@ -416,6 +417,8 @@ function frame(o){
 const edName = () => S.edition ? S.edition.name : 'Interclubes';
 
 /* ===== cartão de jogo ===== */
+const ended = g => !!g.result || !!(g.date && g.date<isoToday());
+const pollOpen = g => g.poll_open && !ended(g);
 function pillFor(g, pid){
   if (g.result){ const w=/^v/i.test(g.result), l=/^d/i.test(g.result); return `<span class="st ${w?'win':l?'loss':'t'}">${esc(g.result)}</span>`; }
   if (!pid || !catsOf(pid).some(r=>r.cat===g.cat)) return '';
@@ -423,7 +426,7 @@ function pillFor(g, pid){
   if (v==='sim') return `<span class="st ok">✓ ${me?'Você vai':'Vai'}</span>`;
   if (v==='talvez') return `<span class="st t">Talvez</span>`;
   if (v==='nao') return `<span class="st x">${me?'Não vou':'Não vai'}</span>`;
-  return g.poll_open ? (me?`<span class="st pend">Responder</span>`:`<span class="st none">Sem resposta</span>`) : '';
+  return pollOpen(g) ? (me?`<span class="st pend">Responder</span>`:`<span class="st none">Sem resposta</span>`) : '';
 }
 const kCls = c => kindOf(c)==='idade'?'k-id':'k-'+String(c).slice(0,2).toUpperCase();
 const cb = c => `<span class="cb ${kCls(c)}">${esc(c)}</span>`;
@@ -505,7 +508,7 @@ function viewCal(){
   const by={}; up.forEach(g=>(by[g.date]=by[g.date]||[]).push(g));
   const lab = d => (d===today?'Hoje · ':d===tomorrow?'Amanhã · ':'')+dLong(d);
   const byDay = L => { const o=[]; L.forEach(g=>{ const k=g.date||''; let x=o.find(y=>y[0]===k); if(!x) o.push(x=[k,[]]); x[1].push(g); }); return o.map(([d,gs])=>`<div class="grp">${d?dLong(d):'Sem data'}</div>${gs.map(g=>gameCard(g)).join('')}`).join(''); };
-  const pend = S.me ? S.games.filter(g=>g.date>=today && g.poll_open && mine(g) && !voteOf(g.id,S.me)).length : 0;
+  const pend = S.me ? S.games.filter(g=>g.date>=today && pollOpen(g) && mine(g) && !voteOf(g.id,S.me)).length : 0;
   frame({tab:'cal', title:'Calendário', lead:'Campeonato Paulista FPT', badge: pend?`<span class="pend">${pend} para responder</span>`:'',
     body: `${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Só minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
@@ -531,22 +534,22 @@ function viewGame(id){
     return a.name.localeCompare(b.name); };
   const ANS={sim:'Vou',talvez:'Talvez',nao:'Não vou'};
   const block = (a, title) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a).sort(cmpP);
-    return `<div class="vg ${a}">${title}<i>${ps.length}</i></div><div class="nl">${ps.map(p=>`<button class="nr ${S.admin?'adm':''}" data-p="${p.id}">${pc(p)?cb(pc(p)):'<span class="cb" style="visibility:hidden">—</span>'}<span class="n">${esc(p.name)}${p.id===S.me?' (você)':''}</span>${isMain(p.id,g.cat)?`<span class="star">${ms('star',1)}</span>`:''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<p class="hint">Ninguém</p>'}</div>`; };
+    return `<div class="vg ${a}">${title}<i>${ps.length}</i></div><div class="nl">${ps.map(p=>`<button class="nr ${S.admin&&!ended(g)?'adm':''}" data-p="${p.id}">${pc(p)?cb(pc(p)):'<span class="cb" style="visibility:hidden">—</span>'}<span class="n">${esc(p.name)}${p.id===S.me?' (você)':''}</span>${isMain(p.id,g.cat)?`<span class="star">${ms('star',1)}</span>`:''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<p class="hint">Ninguém</p>'}</div>`; };
   const mine = myCats().includes(g.cat), pl0=(g.place||'').trim();
   const res = g.result ? pillFor(g) : '';
   frame({tab:'cal', back:'#cal', title:`${g.cat}${g.round?' · '+g.round:''}`, sub:[wdm(g.date),g.time].filter(Boolean).join(' · '),
-    badge:`<span class="bdg ${g.poll_open?'':'x'}">Enquete ${g.poll_open?'aberta':'fechada'}</span>`,
+    badge: ended(g)?`<span class="bdg n">Jogo encerrado</span>`:`<span class="bdg ${g.poll_open?'':'x'}">Enquete ${g.poll_open?'aberta':'fechada'}</span>`,
     body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${pl0?`<span>Sede: ${esc(pl0)}</span>`:''}${res}</div>
       <h3>${pl0?ms('location_on'):''}${CLUB} vs ${esc(g.opp||'?')}</h3>${g.next?`<p class="nx">Próximo: ${esc(g.next)}</p>`:''}
-      ${amIn ? (g.poll_open ? `<p class="cur">Sua resposta atual: <b>${my?ANS[my]:'Sem resposta'}</b></p><div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">A enquete deste jogo está fechada.${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
-    (S.admin?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
+      ${amIn ? (pollOpen(g) ? `<p class="cur">Sua resposta atual: <b>${my?ANS[my]:'Sem resposta'}</b></p><div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">${ended(g)?'Jogo encerrado: a enquete não pode mais ser alterada.':'A enquete deste jogo está fechada.'}${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
+    (S.admin&&!ended(g)?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
     block('sim','Vão') + block('talvez','Talvez') + block('nao','Não vão') + block('none','Sem resposta') +
     (S.admin?`<button class="btn" id="wa" style="margin-top:18px">Copiar lista para o WhatsApp</button>
-      <div class="row2"><button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button><a class="btn g" href="#editar/${g.id}">Editar jogo</a></div>`:'')});
+      ${ended(g)?`<a class="btn g" href="#editar/${g.id}">Editar jogo</a>`:`<div class="row2"><button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button><a class="btn g" href="#editar/${g.id}">Editar jogo</a></div>`}`:'')});
   $$('[data-v]').forEach(b=>b.onclick=()=>run(async()=>{ const a = my===b.dataset.v ? '' : b.dataset.v; const r=await sb.rpc('vote',{p_game:g.id,p_answer:a}); if(r.error) throw r.error; await reloadVotes(g.id); viewGame(id); }, 'Resposta salva'));
   if (S.admin){
     $('#wa').onclick=()=>copy(waText(g));
-    $('#tp').onclick=()=>run(async()=>{ const r=await sb.from('games').update({poll_open:!g.poll_open}).eq('id',g.id); if(r.error) throw r.error; g.poll_open=!g.poll_open; viewGame(id); });
+    if($('#tp')) $('#tp').onclick=()=>run(async()=>{ const r=await sb.from('games').update({poll_open:!g.poll_open}).eq('id',g.id); if(r.error) throw r.error; g.poll_open=!g.poll_open; viewGame(id); });
     $$('.nr.adm').forEach(b=>b.onclick=()=>{ $$('.pickslot').forEach(x=>x.innerHTML=''); const pid=b.dataset.p, cur=voteOf(g.id,pid);
       const slot=$('#pk-'+pid); slot.innerHTML=`<div class="pick">${[['sim','Vai'],['talvez','Talvez'],['nao','Não vai'],['','Limpar']].map(([a,l])=>`<button data-a="${a}" ${cur===a?'style="border-color:var(--blue);color:var(--blue)"':''}>${l}</button>`).join('')}</div>`;
       slot.querySelectorAll('[data-a]').forEach(x=>x.onclick=()=>run(async()=>{ const a=x.dataset.a;
