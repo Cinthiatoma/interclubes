@@ -793,25 +793,34 @@ function viewCatAdd(cat){
 /* ===== 11 · chaves (admin) ===== */
 function viewChaves(){
   if(!S.admin) return route('#cats');
-  const cats=E()?E().cats:[]; const withB=cats.filter(c=>bracketOf(c));
-  const lk=fptLinks(); const ddm=iso=>iso?iso.slice(8,10)+'/'+iso.slice(5,7):'';
-  const kcard=c=>{ const b=bracketOf(c), m=S.cmeta.find(x=>x.cat===c)||{}; const gs=S.games.filter(g=>g.cat===c).sort((a,x)=>(a.round_no||0)-(x.round_no||0));
-    const nx=gs.find(g=>!g.result), ls=[...gs].reverse().find(g=>g.result);
-    const t = nx ? `${nx.round||'Jogo'} · ${nx.opp||'?'}` : ls ? `${/^v/i.test(ls.result)?'Campeã':'Eliminada'} · ${ls.round||''}` : (drawName(b)||catName(c));
-    const src = b&&b.source==='fpt' ? 'Chave FPT sincronizada' : 'PDF publicado';
-    const info = nx ? [nx.place?`${nx.place} sedia`+(nx.time?' às '+nx.time:''):(nx.time?'Às '+nx.time:''), src].filter(Boolean).join(' · ') : ls ? `${ls.result} contra ${ls.opp||''} · ${src}` : `${CLUB} não está nesta chave · ${src}`;
-    return `<div class="kc"><div class="t">${cb(c)}<b>${esc(t)}</b>${nx?`<span class="dt">${ddm(nx.date)}</span>`:''}</div><small>${esc(info)}</small><a class="btn g" href="#chave/${encodeURIComponent(c)}">Jogos, PDF e nova versão</a></div>`; };
+  const lk=fptLinks();
   frame({tab:'cad', top:cadTabs('k'), body:`
-    <div class="cardp"><div class="kh" style="margin:2px 0 4px">Importar do site da FPT</div>
+    <div class="cardp"><div class="kh" style="margin:2px 0 4px">Importar / atualizar torneio</div>
     <label class="lb2" for="fl1">Torneio Simples</label><input class="field sm" id="fl1" value="${esc(lk[0]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
     <label class="lb2" for="fl2">Torneio Duplas</label><input class="field sm" id="fl2" value="${esc(lk[1]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
-    <div class="frow"><div class="chips sm" id="fo"></div><button class="btn" id="fb">${ms('sync')}Buscar chaves</button></div><div id="fr"></div></div>
+    <div class="frow"><div class="chips sm" id="fo"></div><button class="btn" id="fb">${ms('search')}Buscar</button></div><div id="fr"></div>
+    <p class="hint" id="au" style="margin:12px 0 10px">Última atualização: …</p>
+    <button class="btn" id="aun" style="margin:0">${ms('sync')} Atualizar agora</button><div id="aum"></div></div>
     <label class="upr"><input type="file" id="pdf" accept="application/pdf,.pdf">${ms('upload_file')}<span class="tx"><b>Enviar PDF da chave</b><small>Alternativa manual por categoria</small></span><span class="btn g sm">Selecionar</span></label>
-    <div id="um"></div>
-    <div class="kh">Chaves publicadas<i>${pl(withB.length,'chave')}</i></div>
-    ${withB.map(kcard).join('') || '<p class="hint">Nenhuma chave enviada ainda.</p>'}`});
+    <div id="um"></div>`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
   $('#fb').onclick=fptSearch; fptChips(); if(S.fptFound) fptRender();
+  autoInfo(); $('#aun').onclick=autoNow;
+}
+async function autoInfo(){ const el=$('#au'); if(!el) return;
+  try{ const r=await sb.rpc('ic_auto_info'); if(r.error) throw r.error; const d=r.data||{};
+    if(Array.isArray(d.links)&&d.links.length&&!localStorage.getItem('ic_fpt')){ if($('#fl1')) $('#fl1').value=d.links[0]||''; if($('#fl2')) $('#fl2').value=d.links[1]||''; }
+    el.textContent=`Última atualização: ${d.atualizado||'ainda não atualizado'}. `+(d.ativo===false?'Atualização automática desligada.':'Atualiza sozinho às 12h e às 00h.');
+  }catch(e){ el.textContent='Atualização automática ainda não ativada. Use Buscar para importar.'; S.noAuto=true; }
+}
+async function autoSaveLinks(){ const links=[$('#fl1').value,$('#fl2').value].map(x=>x.trim()).filter(Boolean);
+  localStorage.setItem('ic_fpt', JSON.stringify(links)); try{ await sb.rpc('ic_auto_links',{p_links:links}); }catch(e){} return links; }
+async function autoNow(){ const b=$('#aun'), m=$('#aum'); if(S.noAuto){ m.innerHTML='<div class="msg err">A atualização automática ainda não foi ativada no Supabase. Use Buscar para importar.</div>'; return; }
+  b.disabled=true; b.textContent='Atualizando…'; m.innerHTML='';
+  try{ await autoSaveLinks(); const r=await sb.functions.invoke('ic-auto',{body:{}}); if(r.error) throw r.error; const d=r.data||{}; if(d.error) throw new Error(d.error);
+    const n=Object.keys(d.cats||{}).length; await loadEdition(); toast(n?`${pl(n,'chave')} atualizada${n>1?'s':''}`:'Nada novo na FPT');
+    if(location.hash==='#cad/chaves') viewChaves(); }
+  catch(e){ console.error(e); b.disabled=false; b.innerHTML=ms('sync')+' Atualizar agora'; m.innerHTML=`<div class="msg err">Não consegui atualizar agora (${esc(errMsg(e))}).</div>`; }
 }
 function fptChips(){ const found=S.fptFound, only=localStorage.getItem('ic_fpt_only')!=='0', o=$('#fo'); if(!o) return;
   o.innerHTML=`<button class="chip ${only?'on':''}" data-o="1">Só com o ${CLUB}${found?' ('+found.filter(f=>f.draw&&f.draw.club).length+')':''}</button><button class="chip ${only?'':'on'}" data-o="0">Todas${found?' ('+found.length+')':''}</button>`;
@@ -825,7 +834,7 @@ async function fptSearch(){
   FPT = FPT || await import('./fpt.js?v=1');
   const ids=[...new Set(links.map(FPT.fptTournamentId).filter(Boolean))];
   if(!ids.length) return toast('Cole o link de um torneio da FPT');
-  localStorage.setItem('ic_fpt', JSON.stringify(links));
+  localStorage.setItem('ic_fpt', JSON.stringify(links)); autoSaveLinks();
   b.disabled=true; b.textContent='Buscando…'; box.innerHTML=''; S.fptFound=null;
   const cats=E()?E().cats:[]; const found=[];
   try{
@@ -833,8 +842,8 @@ async function fptSearch(){
       for(const c of t.cats){ b.textContent=`Buscando… ${c.cat||c.desc}`;
         const d=await FPT.fptDraw(tid, c.id, CLUB_RE, c.entries);
         found.push({...c, tname:t.name, draw:d, ok: !!(d&&c.cat&&cats.includes(c.cat))}); } }
-  }catch(e){ console.error(e); box.innerHTML=`<div class="msg err">Não consegui ler o site da FPT agora (${esc(e.message||e)}). Tente de novo mais tarde ou envie o PDF.</div>`; b.disabled=false; b.innerHTML=ms('sync')+'Buscar chaves'; return; }
-  b.disabled=false; b.innerHTML=ms('sync')+'Buscar de novo';
+  }catch(e){ console.error(e); box.innerHTML=`<div class="msg err">Não consegui ler o site da FPT agora (${esc(e.message||e)}). Tente de novo mais tarde ou envie o PDF.</div>`; b.disabled=false; b.innerHTML=ms('search')+'Buscar'; return; }
+  b.disabled=false; b.innerHTML=ms('search')+'Buscar de novo';
   S.fptFound=found; fptChips(); fptRender();
 }
 function fptRender(){
