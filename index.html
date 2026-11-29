@@ -316,6 +316,9 @@ details.acc summary span.mine{margin:0}
 .cb.k-a55,details.acc summary span.cb.k-a55{background:#FCE1EC;color:#7A1E48}
 .cb.k-a60,details.acc summary span.cb.k-a60{background:#DDEEFA;color:#0B4A6F}
 .past .cb.k-id{background:var(--line2);color:var(--mute)}
+details.more{margin:10px 0 4px}details.more>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font:500 13px Roboto,sans-serif;color:var(--pri);padding:8px 2px}
+details.more>summary::-webkit-details-marker{display:none}details.more>summary i{font-style:normal;background:var(--neu-bg);color:var(--mute);border-radius:99px;padding:1px 8px;font-size:12px}
+details.more>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(45deg);margin:0 0 3px 2px;transition:transform .15s}details.more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 2px}
 .bar .bdg.n{background:var(--neu-bg);color:var(--mute)}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 </style>
@@ -623,7 +626,10 @@ function viewCats(){
     return `<details class="acc cc" ${ret===c?'open':''} data-c="${esc(c)}"><summary>${cb(c)}<b>${esc(catName(c))}</b>${mc.includes(c)?`<span class="mine">${ms('star',1)}</span>`:''}<button class="fav ${isFav(c)?'on':''}" data-fav="${esc(c)}" aria-label="Favoritar">${ms('favorite',isFav(c))}</button></summary><div class="accb">
     ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" style="margin-bottom:10px" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}
     <div class="lbx">${pl(L.length,'jogadora')}</div><div class="nl">${L.map(p=>`<a class="nr" href="#jog/${p.id}"><span class="n">${esc(p.name)}</span>${isMain(p.id,c)?`<span class="star">${ms('star',1)}</span>`:''}${ms('chevron_right')}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div></div></details>`; };
-  frame({tab:'cats', title:'Categorias', lead:'Chaves da FPT e elenco por categoria', body: (()=>{ const mineFirst=L=>[...L.filter(c=>mc.includes(c)),...L.filter(c=>!mc.includes(c))]; const fv=mineFirst(sortCats(cats.filter(isFav))); return (fv.length?`<div class="kh">Favoritas<i>${pl(fv.length,'categoria')}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=mineFirst(cats.filter(c=>kindOf(c)===k&&!isFav(c))); return cs.length?`<div class="kh">${l}<i>${pl(cs.length,'categoria')}</i></div>${cs.map(one).join('')}`:''; }).join(''); })() || '<div class="empty">Nenhuma categoria.</div>'});
+  frame({tab:'cats', title:'Categorias', lead:'Chaves da FPT e elenco por categoria', body: (()=>{ const mineFirst=L=>[...L.filter(c=>mc.includes(c)),...L.filter(c=>!mc.includes(c))]; const fv=mineFirst(sortCats(cats.filter(isFav))); return (fv.length?`<div class="kh">Favoritas<i>${pl(fv.length,'categoria')}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k&&!isFav(c)); if(!cs.length) return ''; const mi=cs.filter(c=>mc.includes(c)), ot=cs.filter(c=>!mc.includes(c));
+      const op=sessionStorage.getItem('ic_more_'+k)==='1'||ot.includes(ret);
+      return `<div class="kh">${l}<i>${pl(cs.length,'categoria')}</i></div>`+(mi.length?`<div class="lbx">Minhas categorias</div>${mi.map(one).join('')}${ot.length?`<details class="more" data-more="${k}" ${op?'open':''}><summary>Demais categorias<i>${ot.length}</i></summary>${ot.map(one).join('')}</details>`:''}`:cs.map(one).join('')); }).join(''); })() || '<div class="empty">Nenhuma categoria.</div>'});
+  $$('details.more').forEach(d=>d.ontoggle=()=>sessionStorage.setItem('ic_more_'+d.dataset.more,d.open?'1':''));
   $$('[data-fav]').forEach(b=>b.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); const c=b.dataset.fav; favs=isFav(c)?favs.filter(x=>x!==c):[...favs,c]; localStorage.setItem(fk,JSON.stringify(favs)); viewCats(); });
   $$('details.acc[data-c] a.nr').forEach(x=>x.addEventListener('click',()=>sessionStorage.setItem('ic_ret',x.closest('details').dataset.c)));
   $$('details.acc[data-c]').forEach(d=>d.ontoggle=()=>{ if(d.open){ $$('details.acc[data-c]').forEach(o=>{ if(o!==d) o.open=false; }); } });
@@ -981,7 +987,7 @@ async function boot(){
 async function start(){ await loadAll(); S.ready=true; route(); }
 /* ===== atualização automática ===== */
 const busy=()=>{ const h=(location.hash||'').slice(1).split('/')[0]; const el=document.activeElement;
-  return ['ficha','editar','conferir','cat'].includes(h) || (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) || document.querySelector('.pickslot:not(:empty)') || document.querySelector('details[open]:not(.pastacc)'); };
+  return ['ficha','editar','conferir','cat'].includes(h) || (el && /INPUT|TEXTAREA|SELECT/.test(el.tagName)) || document.querySelector('.pickslot:not(:empty)') || document.querySelector('details[open]:not(.pastacc):not(.more)'); };
 let APPV=null;
 async function checkVersion(){
   try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const t=await r.text();
