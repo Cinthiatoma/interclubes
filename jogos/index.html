@@ -340,25 +340,16 @@ nav.tabs button.on{background:var(--primary);color:#fff}
 
 /* tela de início */
 .is-home .ptitle{display:none!important}
-.ini{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;margin:-8px -16px -120px;background:var(--primary);display:flex;align-items:center;justify-content:center;padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom));isolation:isolate}
-.ini-glow,.ini-edge,.ini-core{position:absolute;pointer-events:none}
-.ini-glow,.ini-edge{inset:0;overflow:hidden;z-index:-3;-webkit-mask-image:-webkit-radial-gradient(white,black)}
-.ini-glow{filter:blur(22px);opacity:.9;z-index:-3}
-.ini-edge{z-index:-2}
-.ini-glow i,.ini-edge i{position:absolute;left:50%;top:50%;width:250vmax;height:250vmax;margin:-125vmax 0 0 -125vmax;background:conic-gradient(from 0deg,transparent 0deg,transparent 20deg,#A9C7FF 60deg,#fff 85deg,transparent 125deg,transparent 200deg,#A9C7FF 240deg,#fff 265deg,transparent 305deg);-webkit-animation:mjspin 4s linear infinite;animation:mjspin 4s linear infinite;will-change:transform}
-.ini-core{inset:4px;z-index:-1;border-radius:18px;background:radial-gradient(ellipse at center,var(--primary) 70%,rgba(0,47,98,.82) 100%)}
-.ini-in{position:relative;width:100%;max-width:360px;text-align:center;color:#fff}
-.ini-logo{position:relative;width:128px;height:128px;margin:0 auto 32px}
-.ini-logo img{display:block;width:128px;height:128px;border-radius:28px;background:var(--primary);object-fit:cover;box-shadow:0 12px 32px rgba(0,0,0,.35)}
-@-webkit-keyframes mjspin{to{-webkit-transform:rotate(360deg);transform:rotate(360deg)}}
-@keyframes mjspin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.ini-glow i,.ini-edge i{-webkit-animation-duration:10s;animation-duration:10s}}
-.ini-k{margin:0;font:600 14px/20px "Instrument Sans",sans-serif;color:#A9C7FF;letter-spacing:.04em;text-transform:uppercase}
-.ini h1{margin:6px 0 8px;font:600 28px/36px var(--head);color:#fff}
-.ini-s{margin:0 auto 20px;max-width:300px;font:400 15px/22px "Instrument Sans",sans-serif;color:#A9C7FF}
-.ini-b{display:flex;justify-content:center;gap:8px;margin-bottom:32px}
+.ini{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;margin:-8px -16px -120px;background:radial-gradient(ellipse 80% 45% at 50% 22%,rgba(169,199,255,.22),rgba(169,199,255,0) 70%),var(--primary);display:flex;flex-direction:column;align-items:center;padding:calc(28px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));color:#fff;isolation:isolate}
+.ini-court{position:absolute;inset:0;width:100%;height:100%;opacity:.07;z-index:-1;pointer-events:none}
+.ini-k{margin:0;font:500 12px/16px var(--mono);text-transform:uppercase;letter-spacing:.2em;color:rgba(169,199,255,.8)}
+.ini-hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;padding:24px 0}
+.ini-logo{width:128px;height:128px;padding:6px;background:#fff;border-radius:12px;box-shadow:0 10px 15px -3px rgba(0,0,0,.25),0 4px 6px -4px rgba(0,0,0,.2);margin-bottom:28px}
+.ini-logo img{display:block;width:116px;height:116px;border-radius:8px;object-fit:cover}
+.ini h1{margin:0 auto 20px;max-width:290px;font:600 24px/32px var(--head);color:#fff}
+.ini-b{display:flex;justify-content:center;gap:8px}
 .ini-b span{font:600 12px/16px var(--mono);border-radius:9999px;padding:4px 12px}
-.ini-go{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:#fff;color:var(--primary);font:600 16px/22px "Instrument Sans",sans-serif;cursor:pointer}
+.ini-go{display:block;width:100%;max-width:400px;min-height:52px;border:0;border-radius:16px;background:#fff;color:var(--primary);font:600 16px/22px "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 4px 6px -1px rgba(0,0,0,.2),0 2px 4px -2px rgba(0,0,0,.15)}
 .ini-go:hover{background:#EDEDF3}.ini-go:focus-visible{outline:3px solid #A9C7FF;outline-offset:3px}
 </style>
 </head>
@@ -1381,13 +1372,15 @@ function vOps() {
 }
 
 function vInicio() {
-  main.innerHTML = `<div class="ini"><span class="ini-glow" aria-hidden="true"><i></i></span><span class="ini-edge" aria-hidden="true"><i></i></span><span class="ini-core" aria-hidden="true"></span><div class="ini-in">
-    <div class="ini-logo"><img src="${ICON}" alt="Logo Meus Jogos" width="128" height="128"></div>
+  main.innerHTML = `<div class="ini">
+    <svg class="ini-court" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="40" y="60" width="280" height="660"/><path d="M75 60v660M285 60v660M75 230h210M75 550h210M180 230v320M20 390h320M180 60v10M180 710v10"/></g></svg>
     <p class="ini-k">Meus Jogos</p>
-    <h1>Seus torneios em um só lugar</h1>
-    <p class="ini-s">Chaves, horários e conflitos da ITF, da FPT e do Letzplay juntos.</p>
-    <div class="ini-b"><span style="background:#DCFCE7;color:#14532D">ITF</span><span style="background:#DBEAFE;color:#1E3A8A">FPT</span><span style="background:#FFEDD5;color:#7C2D12">Letzplay</span></div>
-    <button class="ini-go" id="inigo">Entrar →</button></div></div>`;
+    <div class="ini-hero">
+      <div class="ini-logo"><img src="${ICON}" alt="Logo Meus Jogos" width="116" height="116"></div>
+      <h1>Seus torneios em um só lugar</h1>
+      <div class="ini-b"><span style="background:#DCFCE7;color:#14532D">ITF</span><span style="background:#DBEAFE;color:#1E3A8A">FPT</span><span style="background:#FFEDD5;color:#7C2D12">Letzplay</span></div>
+    </div>
+    <button class="ini-go" id="inigo">Entrar →</button></div>`;
   $('#inigo').onclick = () => { startView(); render(); window.scrollTo(0, 0); };
 }
 function vConta() {
@@ -1913,7 +1906,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795919196';
+const APPV = '1795920433';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
