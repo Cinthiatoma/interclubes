@@ -337,6 +337,23 @@ nav.tabs button{font:600 12px/16px "Instrument Sans",sans-serif;color:var(--mute
 nav.tabs button.on{background:var(--primary);color:#fff}
 .icon:focus-visible,button:focus-visible,input:focus-visible,.row:focus-visible{outline:3px solid var(--primary)}
 .sheet .sh-in{border-radius:16px 16px 0 0}
+
+/* tela de início */
+.is-home .ptitle{display:none!important}
+.ini{min-height:100vh;min-height:100dvh;margin:-8px -16px -120px;background:var(--primary);display:flex;align-items:center;justify-content:center;padding:calc(32px + env(safe-area-inset-top)) 24px calc(32px + env(safe-area-inset-bottom))}
+.ini-in{width:100%;max-width:360px;text-align:center;color:#fff}
+.ini-logo{position:relative;width:136px;height:136px;margin:0 auto 28px;border-radius:32px;padding:4px;overflow:hidden;isolation:isolate}
+.ini-glow{position:absolute;inset:-60%;z-index:-1;background:conic-gradient(from 0deg,rgba(255,255,255,.15),#fff 12%,#A9C7FF 22%,rgba(255,255,255,.15) 38%,rgba(255,255,255,.15) 60%,#A9C7FF 72%,#fff 82%,rgba(255,255,255,.15));animation:spin 3.2s linear infinite}
+.ini-logo img{display:block;width:128px;height:128px;border-radius:28px;background:#fff;object-fit:cover;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ini-glow{animation:none}}
+.ini-k{margin:0;font:600 14px/20px "Instrument Sans",sans-serif;color:#A9C7FF;letter-spacing:.04em;text-transform:uppercase}
+.ini h1{margin:6px 0 8px;font:600 28px/36px var(--head);color:#fff}
+.ini-s{margin:0 auto 20px;max-width:300px;font:400 15px/22px "Instrument Sans",sans-serif;color:#A9C7FF}
+.ini-b{display:flex;justify-content:center;gap:8px;margin-bottom:32px}
+.ini-b span{font:600 12px/16px var(--mono);border-radius:9999px;padding:4px 12px}
+.ini-go{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:#fff;color:var(--primary);font:600 16px/22px "Instrument Sans",sans-serif;cursor:pointer}
+.ini-go:hover{background:#EDEDF3}.ini-go:focus-visible{outline:3px solid #A9C7FF;outline-offset:3px}
 </style>
 </head>
 <body>
@@ -895,10 +912,11 @@ document.addEventListener('click', e => { const i = e.target.closest && e.target
 function render() {
   setTabs();
   const v = S.view;
-  document.body.classList.toggle('is-home', false);
+  document.body.classList.toggle('is-home', v === 'inicio');
   document.body.classList.toggle('is-form', v === 'manual' || v === 'mtorneio' || v === 'import');
-  { const top = (v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v))) ? '#2b3440' : '#F9F9FF'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
+  { const top = v === 'inicio' ? '#002F62' : (v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v))) ? '#2b3440' : '#F9F9FF'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
   document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)));
+  if (v === 'inicio') return vInicio();
   if (v === 'login') return vLogin();
   if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)) return vLogin();
   if (['chave', 'tchaves', 'ops', 'add', 'manual'].includes(v) && !T) { startView(); return render(); }
@@ -926,7 +944,7 @@ const TCOR = { itf: '#15803D', fpt: '#2563EB', letz: '#EA580C', manual: '#737781
 const TBG = { itf: '#DCFCE7', fpt: '#DBEAFE', letz: '#FFEDD5', manual: '#EDEDF3' }, TTX = { itf: '#14532D', fpt: '#1E3A8A', letz: '#7C2D12', manual: '#434750' };
 const bdgT = (t, code) => code ? `<span class="bdg" style="background:${TBG[fonteDe(t)] || TBG.manual};color:${TTX[fonteDe(t)] || TTX.manual}">${esc(code)}</span>` : '';
 const corT = t => TCOR[fonteDe(t)] || TCOR.manual;
-const curtoT = t => { const f = fonteDe(t); if (f === 'fpt') return 'FPT'; if (f === 'letz') return 'Superliga'; return t.name || 'Torneio'; };
+const curtoT = t => { const f = fonteDe(t); if (f === 'fpt') return 'FPT'; if (f === 'letz') return 'Letzplay'; return t.name || 'Torneio'; };
 const dotT = t => `<span class="tdot" style="background:${corT(t)}"></span>`;
 const ddmm = iso => { if (!iso) return ''; const [, m, d] = iso.split('-'); return `${d}/${m}`; };
 const openTs = () => allT().filter(t => !isClosed(t)).sort((a, b) => (a.start || '').localeCompare(b.start || '') || a.name.localeCompare(b.name));
@@ -1013,7 +1031,7 @@ const setCell = (x, i) => `<i>${x[i]}${x[2] && x[i] < x[1 - i] ? '<sup>' + esc(x
 function gameCard(g, i) {
   const past = g.kind === 'past', late = g.kind === 'next' && g.date && g.date < todayISO();
   const tm = g.time ? (g.time === 'Em seguida' ? 'seguida' : g.time) : '';
-  const court = (g.om && g.om.court) || '';
+  const court = g.partner ? (/^X/.test(g.code || '') ? 'Mistas' : 'Duplas') : '';
   const me = [g.name || curWho() || '', ...(Array.isArray(g.partner) ? g.partner : g.partner ? [g.partner] : [])].map(clean).filter(Boolean).join(' / ');
   const head = `<span class="jh">${dotT(g.t)}<span class="jt">${esc(curtoT(g.t))}</span>${bdgT(g.t, g.code)}<span class="jr">${esc(roundTxt(g))}</span>${g.cond ? '<span class="sa">se avançar</span>' : ''}</span>`;
   const left = `<span class="jl"><b>${esc(tm || '–')}</b>${tm ? (court ? `<small>${esc(court)}</small>` : '') : (past ? '' : '<small>sem hora</small>')}</span>`;
@@ -1137,7 +1155,7 @@ function vJogo() {
     <div class="igrid">
       <div class="ic"><small>Data</small><b>${esc(dt)}</b></div>
       <div class="ic"><small>Horário</small><b class="mono">${esc(past ? (g.time || '–') : (g.time || (g.date ? 'Sem hora' : '–')))}</b></div>
-      <div class="ic wide"><small>Local</small><b>${esc(g.t.city || 'Local não informado')}</b>${court ? `<span>${esc(court)}</span>` : ''}</div>
+      <div class="ic wide"><small>Local</small><b>${esc(g.t.city || 'Local não informado')}</b></div>
       ${extra.map(([k, v]) => `<div class="ic wide"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}
     </div>
     ${g.d ? `<button class="btn" id="vch">Ver a chave ›</button>` : ''}`;
@@ -1303,7 +1321,7 @@ function vChave() {
       const rowB = `<span class="nmx ${W(m) === 2 ? 'w' : W(m) ? 'l' : ''}">${nm(m.b, m.a.length)}</span>` + sets.map(x => `<span class="${W(m) === 2 ? 'w' : 'l'}">${cell(x, 1)}</span>`).join('');
       return { dt, k: (dt || '9999') + ' ' + (/^\d/.test(hr) ? hr : '99:99') + ' ' + String(ix).padStart(3, '0'), html: `<div class="gcard g3 mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb"><span class="sbx" style="grid-template-columns:minmax(0,1fr)${' 18px'.repeat(sets.length)}">${rowA}${rowB}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></div>` };
     }).sort((a, b) => a.k.localeCompare(b.k)), x => x.dt, x => x.html) || '<p class="empty">Sem jogos nesta rodada.</p>'}
-    <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}${T.updatedLabel ? ', ' + esc(T.updatedLabel) : ''}.</p>`;
+    <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Letzplay', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}${T.updatedLabel ? ', ' + esc(T.updatedLabel) : ''}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
 }
 
@@ -1316,11 +1334,11 @@ function vOps() {
   const src = S.isrc || (['itf', 'fpt', 'letz'].includes(fonte) ? fonte : 'itf');
   const srcBody = src === 'itf'
     ? `<div class="srch"><input class="field" id="iq" placeholder="Nome do torneio, ex.: MT400 São Paulo" autocomplete="off" autocapitalize="words" value="${esc(fonte === 'itf' ? (T.itfNome || T.name || '').replace(/^ITF Masters - | - Draws$/g, '') : '')}"><button class="btn sm" id="iqgo">Buscar</button></div>`
-    : `<button class="btn ghost" id="isgo">${src === 'fpt' ? 'Buscar Interclubes de Classes (35+)' : 'Buscar meus torneios na Superliga'} ›</button>`;
+    : `<button class="btn ghost" id="isgo">${src === 'fpt' ? 'Buscar Interclubes de Classes (35+)' : 'Buscar meus torneios na Letzplay'} ›</button>`;
   main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
     + `<div class="acard tsel"><span class="grow"><small>Torneio selecionado</small><b>${dotT(T)}${esc(T.name)}</b></span>${allT().length > 1 ? '<button class="chip" id="tpick">Trocar torneio</button>' : ''}</div>`
     + `<div class="acard"><div class="ah">Importar / atualizar torneio</div>
-      <div class="seg3" role="tablist">${[['itf', 'ITF'], ['fpt', 'FPT'], ['letz', 'Superliga']].map(([k, l]) => `<button role="tab" class="${k === src ? 'on' : ''}" data-src="${k}">${l}</button>`).join('')}</div>
+      <div class="seg3" role="tablist">${[['itf', 'ITF'], ['fpt', 'FPT'], ['letz', 'Letzplay']].map(([k, l]) => `<button role="tab" class="${k === src ? 'on' : ''}" data-src="${k}">${l}</button>`).join('')}</div>
       ${srcBody}
       <p class="hint">Última atualização: ${T.updatedLabel ? esc(T.updatedLabel) : 'ainda não atualizado'}. Atualiza sozinho às 12h e às 00h.</p>
       <button class="btn" id="auto">Atualizar agora</button></div>`
@@ -1356,11 +1374,21 @@ function vOps() {
   }));
 }
 
+function vInicio() {
+  main.innerHTML = `<div class="ini"><div class="ini-in">
+    <div class="ini-logo"><span class="ini-glow" aria-hidden="true"></span><img src="${ICON}" alt="Logo Meus Jogos" width="112" height="112"></div>
+    <p class="ini-k">Meus Jogos</p>
+    <h1>Seus torneios em um só lugar</h1>
+    <p class="ini-s">Chaves, horários e conflitos da ITF, da FPT e do Letzplay juntos.</p>
+    <div class="ini-b"><span style="background:#DCFCE7;color:#14532D">ITF</span><span style="background:#DBEAFE;color:#1E3A8A">FPT</span><span style="background:#FFEDD5;color:#7C2D12">Letzplay</span></div>
+    <button class="ini-go" id="inigo">Entrar →</button></div></div>`;
+  $('#inigo').onclick = () => { startView(); render(); window.scrollTo(0, 0); };
+}
 function vConta() {
   setBar('', 'Conta', true);
   const pf = S.prefs || {};
   const tgl = (id, on, lbl, sub, dis) => `<label class="tgr"><span class="grow"><b>${lbl}</b><small>${sub}</small></span><input type="checkbox" role="switch" class="tg" id="${id}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}></label>`;
-  const feds = [['itf', 'ITF Masters'], ['fpt', 'FPT (Interclubes 35+)'], ['letz', 'Superliga (Letzplay)']];
+  const feds = [['itf', 'ITF Masters'], ['fpt', 'FPT (Interclubes 35+)'], ['letz', 'Letzplay']];
   main.innerHTML = `<div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span></div>`).join('')}</div>
     <div class="sec">Preferências</div><div class="acard lst">
       ${tgl('pconf', pf.conf !== false, 'Alertas de conflito', 'Avisa quando dois jogos ficam a menos de 2h um do outro')}
@@ -1429,8 +1457,8 @@ async function updateITF(b = $('#itfup')) { const link = $('#itflink') ? $('#itf
   vOps();
 }
 
-// ---------- fontes de torneio: ITF, Federação (FPT) e Superliga (Letzplay) ----------
-const FONTES = { itf: 'ITF', fpt: 'FPT', letz: 'Superliga', manual: 'Manual' };
+// ---------- fontes de torneio: ITF, Federação (FPT) e Letzplay ----------
+const FONTES = { itf: 'ITF', fpt: 'FPT', letz: 'Letzplay', manual: 'Manual' };
 const fonteDe = t => (t && t.fonte) || (t && t.itfId ? 'itf' : /^fpt-/.test(t && t.id || '') ? 'fpt' : /^lz-/.test(t && t.id || '') ? 'letz' : 'manual');
 const nowLabel = () => { const n = new Date(); return `${pad(n.getDate())}/${pad(n.getMonth() + 1)} às ${pad(n.getHours())}:${pad(n.getMinutes())}`; };
 const fixDates = t => { t.dates = t.start ? `${dayLabel(t.start).slice(4)} a ${dayLabel(t.end || t.start).slice(4)}` : ''; t.cats = [...new Set(Object.keys(t.draws || {}).map(k => k.split(' - ')[0]))].join(', '); };
@@ -1643,12 +1671,12 @@ function vImport() {
     });
     return;
   }
-  // Superliga (Letzplay)
+  // Letzplay
   const st = S.letz;
   if (!st) { main.innerHTML = `${msg}<p class="empty">Verificando seu acesso ao Letzplay…</p>`; callFn('jg-letz', { acao: 'status' }).then(r => { S.letz = r; }).catch(e => { S.letz = { erro: e.message || String(e) }; }).then(() => { if (S.view === 'import') vImport(); }); return; }
   if (st.erro) { main.innerHTML = `<div class="msg" role="alert">Não consegui falar com o servidor: ${esc(st.erro)}</div><button class="btn" id="lzr" style="margin-top:12px">Tentar de novo</button>`; $('#lzr').onclick = () => { S.letz = null; vImport(); }; return; }
   if (!st.conectado && !S.letzOk) {
-    main.innerHTML = `${msg}<div class="acard"><div class="ah">Jogos da Superliga (Letzplay)</div>
+    main.innerHTML = `${msg}<div class="acard"><div class="ah">Jogos da Letzplay</div>
       <p style="margin:0 2px 12px;font-size:14px;line-height:1.45">Para cadastrar os jogos do Letzplay é necessário informar seu <b>usuário e senha do Letzplay</b>. O app usa esse acesso só para ler as chaves e os horários dos torneios que você pedir.</p>
       <p class="hint" style="margin:0 2px 12px">A senha vai criptografada para o servidor e não fica guardada neste aparelho. Você pode apagar o acesso quando quiser.</p>
       <button class="btn" id="lzy">Concordo, informar usuário e senha</button>
@@ -1673,7 +1701,7 @@ function vImport() {
     });
     return;
   }
-  main.innerHTML = `${msg}<div class="acard"><div class="ah">Meus torneios da Superliga</div>
+  main.innerHTML = `${msg}<div class="acard"><div class="ah">Meus torneios da Letzplay</div>
     <button class="btn" id="lzm">Buscar meus torneios em andamento</button>
     <p class="hint">Entro em "Meus torneios" no Letzplay e trago as chaves e horários de todos que ainda não terminaram.</p></div>
     <div class="acard"><div class="ah">Ou um torneio pelo link</div>
@@ -1689,7 +1717,7 @@ function vImport() {
 // grava um torneio vindo do Letzplay (resposta do servidor) e devolve { t, n }
 function letzSave(r) {
   const id = 'lz-' + r.id; let t = S.uts.find(x => x.id === id);
-  if (!t) { t = { id, itfId: '', fonte: 'letz', name: r.name || 'Torneio Superliga', city: r.city || '', dates: '', start: r.start, end: r.end, updatedLabel: '', draws: {} }; S.uts.push(t); }
+  if (!t) { t = { id, itfId: '', fonte: 'letz', name: r.name || 'Torneio Letzplay', city: r.city || '', dates: '', start: r.start, end: r.end, updatedLabel: '', draws: {} }; S.uts.push(t); }
   t.fonte = 'letz'; t.url = `https://letzplay.me/${r.clube}/tournaments/${r.id}/draw`; if (r.name) t.name = r.name; t.draws = r.draws || {};
   if (r.start) t.start = r.start; if (r.end) t.end = r.end;
   const n = putOps(id, 'letz', 'Letzplay', r.jogos || []);
@@ -1708,7 +1736,7 @@ async function letzMeus(b, fail) {
   const ok = lista.map(letzSave);
   await store.set('uts', S.uts); await store.set('ops', S.ops);
   const t = ok[0].t; S.tid = t.id; loadTournament(t); store.set('tid', t.id);
-  S.notice = ok.length === 1 ? `${t.name}: ${Object.keys(t.draws).length} chave(s) e ${ok[0].n} jogo(s) com horário vindos da Superliga.` : `${ok.length} torneios da Superliga importados: ${ok.map(x => x.t.name).join(', ')}.`;
+  S.notice = ok.length === 1 ? `${t.name}: ${Object.keys(t.draws).length} chave(s) e ${ok[0].n} jogo(s) com horário vindos da Letzplay.` : `${ok.length} torneios da Letzplay importados: ${ok.map(x => x.t.name).join(', ')}.`;
   S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
 }
 async function letzImport(link, b, fail) {
@@ -1720,7 +1748,7 @@ async function letzImport(link, b, fail) {
   const { t, n } = letzSave(r);
   await store.set('uts', S.uts); await store.set('ops', S.ops);
   S.tid = t.id; loadTournament(t); store.set('tid', t.id);
-  S.notice = `${t.name}: ${Object.keys(r.draws).length} chave(s) e ${n} jogo(s) com horário vindos da Superliga.`; S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
+  S.notice = `${t.name}: ${Object.keys(r.draws).length} chave(s) e ${n} jogo(s) com horário vindos da Letzplay.`; S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
 }
 // atualiza o torneio aberto pela mesma fonte de onde ele veio
 async function updateFonte(b = $('#itfup')) {
@@ -1879,7 +1907,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795917505';
+const APPV = '1795918833';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
@@ -1901,7 +1929,7 @@ async function refresh() {
   const lt = store.local('tid'); const lf = store.local('favs'); const lm = store.local('me'); const lo = store.local('ops'); const lu = store.local('uts'); const ls = store.local('sel'); const lc = store.local('closed'); if (lc) S.closed = lc; S.fdraws = store.local('fdraws') || []; S.hideT = store.local('hideT') || []; S.prefs = store.local('prefs') || {};
   if (lu) S.uts = lu; if (ls) S.sel = ls; if (lf) S.favs = lf; if (lm) S.me = lm; if (lo) S.ops = lo;
   if (lt && allT().some(t => t.id === lt)) { S.tid = lt; loadTournament(allT().find(t => t.id === lt)); }
-  startView(); render();
+  startView(); S.view = 'inicio'; render();
   await DB.session();
   await refresh();
   if (sb) sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { DB.admin = false; DB.email = ''; render(); } });
