@@ -1359,7 +1359,13 @@ function vOps() {
       const reais = Object.values(r.torneios || {}).filter(x => !x.erro).length, sim = r.simulacao;
       S.tnotice = [reais ? `${reais} torneio(s) atualizado(s)` : '', sim && sim.dia ? `simulação: jogos de ${sim.dia.split('-').reverse().slice(0, 2).join('/')} finalizados (${sim.jogos})` : sim ? 'simulação: todos os jogos já terminaram' : ''].filter(Boolean).join(' · ') || 'Nenhum torneio acontecendo agora.';
       if (novos) S.tnotice = novos + ' · ' + S.tnotice;
-      await DB.load(); if (S.tid) { const t = allT().find(x => x.id === S.tid); if (t) loadTournament(t); }
+      await DB.load();
+      // atualizado pelo botão: marca "(manual)" no lugar do "(automático)" que o servidor grava
+      const ids = [...Object.entries(r.torneios || {}).filter(([, x]) => !x.erro).map(([id]) => id), ...Object.keys((sim && sim.torneios) || {})];
+      const lab = nowLabel() + ' (manual)'; let mud = false;
+      for (const id of ids) { const t = S.uts.find(x => x.id === id); if (t) { t.updatedLabel = lab; mud = true; } }
+      if (mud) await store.set('uts', S.uts);
+      if (S.tid) { const t = allT().find(x => x.id === S.tid); if (t) loadTournament(t); }
     } catch (e) { S.tnotice = (novos ? novos + ' · ' : '') + 'Não consegui atualizar: ' + (e.message || e); }
     vOps();
   };
@@ -1894,7 +1900,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795976869';
+const APPV = '1795995353';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
