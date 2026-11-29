@@ -309,6 +309,13 @@ details.cka summary{gap:10px}details.cka summary b{flex:1}
 details.acc summary span.cb{margin:0;color:#fff;font-size:12px}details.acc summary span.cb.k-id{color:var(--k-id)}
 details.acc summary span.mine{margin:0}
 .dA.tm{width:58px;justify-content:center}.dA.tm b{font:700 20px/1 Poppins,sans-serif;letter-spacing:0}.dA.tm i{font:700 11px Roboto,sans-serif;letter-spacing:.6px;margin-top:2px}.dA.tm .h{font:500 11px Roboto,sans-serif;padding:1px 5px;margin-top:5px}.dA.tm small{font:500 11px Roboto,sans-serif;letter-spacing:0;text-align:center}
+.cb.k-a29,details.acc summary span.cb.k-a29{background:#EDE7FA;color:#4B2E83}
+.cb.k-a40,details.acc summary span.cb.k-a40{background:#FFE3D6;color:#7A2E00}
+.cb.k-a45,details.acc summary span.cb.k-a45{background:#FFF1C2;color:#5C4400}
+.cb.k-a50,details.acc summary span.cb.k-a50{background:#D7F2E4;color:#0B5137}
+.cb.k-a55,details.acc summary span.cb.k-a55{background:#FCE1EC;color:#7A1E48}
+.cb.k-a60,details.acc summary span.cb.k-a60{background:#DDEEFA;color:#0B4A6F}
+.past .cb.k-id{background:var(--line2);color:var(--mute)}
 .bar .bdg.n{background:var(--neu-bg);color:var(--mute)}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 </style>
@@ -428,7 +435,7 @@ function pillFor(g, pid){
   if (v==='nao') return `<span class="st x">${me?'Não vou':'Não vai'}</span>`;
   return pollOpen(g) ? (me?`<span class="st pend">Responder</span>`:`<span class="st none">Sem resposta</span>`) : '';
 }
-const kCls = c => kindOf(c)==='idade'?'k-id':'k-'+String(c).slice(0,2).toUpperCase();
+const kCls = c => kindOf(c)==='idade'?'k-id k-a'+((String(c).match(/\d+/)||[''])[0]):'k-'+String(c).slice(0,2).toUpperCase();
 const cb = c => `<span class="cb ${kCls(c)}">${esc(c)}</span>`;
 const WDL=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'], MESL=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const wdm = iso => { if(!iso) return ''; const d=dobj(iso); return WD[d.getDay()]+', '+d.getDate()+' '+MES[d.getMonth()].toLowerCase(); };
