@@ -775,7 +775,7 @@ const ICON = "logo-mj.png";
 const TCOR = { itf: '#1f9483', fpt: '#3466d6', letz: '#ee7a1c', manual: '#8a94a3' };
 const corT = t => TCOR[fonteDe(t)] || TCOR.manual;
 const curtoT = t => { const f = fonteDe(t); if (f === 'fpt') return 'FPT'; if (f === 'letz') return 'Superliga'; return t.name || 'Torneio'; };
-const dotT = t => `<span class="tdot" style="background:${corT(t)}"></span>`;
+const dotT = t => ''; // bolinhas de cor retiradas a pedido; a cor do torneio fica só na borda do card
 const ddmm = iso => { if (!iso) return ''; const [, m, d] = iso.split('-'); return `${d}/${m}`; };
 const openTs = () => allT().filter(t => !isClosed(t)).sort((a, b) => (a.start || '').localeCompare(b.start || '') || a.name.localeCompare(b.name));
 // run fn with tournament t loaded (T, DRAWS, PLAYERS, S.tid), then restore
@@ -1628,7 +1628,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795910999';
+const APPV = '1795911131';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
