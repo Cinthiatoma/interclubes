@@ -68,7 +68,7 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .cad b{color:var(--txt);font-size:15px}.cad .btn{margin-top:6px;background:var(--teal)}
 .hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--txt);margin:20px 2px 6px}.sec .n{margin-left:auto;color:var(--mute);font-weight:600}
-.gcard{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:14px;padding:9px 10px;margin:8px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
+.gcard{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:14px;padding:11px 12px;margin:14px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
 .gcard .p.conf{color:#b4231a;font-weight:600}
 .gcard.cond{border-style:dashed;border-left-style:solid;background:#fbfcfd}
 .gcard.past{opacity:.55}
@@ -1628,7 +1628,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795910661';
+const APPV = '1795910999';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
