@@ -1103,12 +1103,11 @@ function vOps() {
   const isITF = fonte === 'itf' || fonte === 'manual';
   main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
     + `<div class="acard"><div class="ah">Importar / atualizar torneio</div>
-      <div class="srcs"><button class="src" data-src="itf"><b>ITF</b></button><button class="src" data-src="fpt"><b>FPT</b></button><button class="src" data-src="letz"><b>Superliga</b></button></div></div>`
+      <div class="srcs"><button class="src" data-src="itf"><b>ITF</b></button><button class="src" data-src="fpt"><b>FPT</b></button><button class="src" data-src="letz"><b>Superliga</b></button></div>
+      <p class="hint">Última atualização: ${T.updatedLabel ? esc(T.updatedLabel) : 'ainda não atualizado'}.</p>
+      <button class="btn" id="auto">Atualizar agora</button></div>`
     + `<div class="acard"><div class="ah">Chaves do torneio</div>
       <button class="btn ghost" id="dpdf">Enviar PDF da chave</button></div>`
-    + `<div class="acard"><div class="ah">Atualização automática</div>
-      <p class="hint" style="margin-top:0">Roda sozinha todo dia ao meio-dia e à meia-noite, nos torneios que estão acontecendo.${T.updatedLabel ? ' Última: ' + esc(T.updatedLabel) + '.' : ''}</p>
-      <button class="btn" id="auto">Atualizar agora</button></div>`
     + `<div class="acard"><div class="ah">Cadastro manual</div>
       <button class="btn ghost" id="mt">+ Torneio</button>
       <button class="btn ghost" id="man">+ Horário de jogo</button></div>`
@@ -1640,7 +1639,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795911529';
+const APPV = '1795911581';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
