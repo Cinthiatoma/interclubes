@@ -139,7 +139,7 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .mcard .p{margin-top:4px}
 .sbx{display:grid;column-gap:8px;row-gap:4px;align-items:center;font-size:15px}
 .sbx .nmx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.gcard.g3{grid-template-columns:58px minmax(0,1fr) auto;gap:10px}
+.gcard.g3{grid-template-columns:58px minmax(0,1fr);gap:12px}
 .gd.one b{font-size:16px}.gd.one span{font-size:11px;margin-top:3px}
 .pill{font-size:12px;font-weight:700;border-radius:20px;padding:4px 9px;white-space:nowrap;align-self:center}
 .pill.aj{background:#fdf1dc;color:#8a5a00}.pill.fi{background:#e8f3e6;color:#2f7a2f}.pill.ad{background:#fbe6e4;color:#b4231a}.pill.ne{background:#eef0f4;color:#5a6472}
@@ -878,7 +878,7 @@ function gameCard(g, i) {
   const pill = past ? (g.won ? '<span class="pill fi">Venceu</span>' : '<span class="pill ne">Perdeu</span>') : g.cond ? '<span class="pill ne">Se avançar</span>' : '<span class="pill aj">A jogar</span>';
   const foot = past ? g.score : (g.note || '');
   const me = [g.name || curWho() || '', ...(Array.isArray(g.partner) ? g.partner : g.partner ? [g.partner] : [])].map(clean).filter(Boolean).join(' / ');
-  return `<button class="gcard g3 ${past ? 'past' : ''} ${g.cond ? 'cond' : ''}" style="--c:${corT(g.t)}" data-g="${i}"><span class="gd one"><b>${esc(tm || '–')}</b>${tm || past ? '' : `<span class="mu">sem hora</span>`}</span><span class="gb"><span class="meta">${g.code ? `<span class="bdg">${esc(g.code)}</span>` : ''}${esc([curtoT(g.t), roundTxt(g)].filter(Boolean).join(' · '))}</span>${me ? `<span class="nm2 me">${esc(me)}</span>` : ''}<span class="nm2 op">${esc(g.opp)}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}${g.conf ? `<span class="p conf">⚠ ${esc(g.conf)}</span>` : ''}</span>${pill}</button>`;
+  return `<button class="gcard g3 ${past ? 'past' : ''} ${g.cond ? 'cond' : ''}" style="--c:${corT(g.t)}" data-g="${i}"><span class="gd one"><b>${esc(tm || '–')}</b>${tm || past ? '' : `<span class="mu">sem hora</span>`}</span><span class="gb"><span class="meta">${g.code ? `<span class="bdg">${esc(g.code)}</span>` : ''}${esc([curtoT(g.t), roundTxt(g)].filter(Boolean).join(' · '))}</span>${me ? `<span class="nm2 me">${esc(me)}</span>` : ''}<span class="nm2 op">${esc(g.opp)}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}${g.conf ? `<span class="p conf">⚠ ${esc(g.conf)}</span>` : ''}</span></button>`;
 }
 function tFilterBar(ts) {
   const hid = new Set(S.hideT || []);
@@ -1099,7 +1099,7 @@ function vChave() {
       if (W(m)) { foot = (/walkover/i.test(m.msg) ? '' : (m.score || '')) + (/retired/i.test(m.msg) ? ' · desistência' : ''); dt = m.date || ''; hr = m.time || ''; pill = /walkover/i.test(m.msg) ? '<span class="pill fi">W.O.</span>' : '<span class="pill fi">Finalizado</span>'; if (!m.a.length || !m.b.length) { foot = ''; pill = '<span class="pill ne">Bye</span>'; } }
       else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' };
         if (s.kind === 'marcado') { dt = s.h.date; hr = timeText(s.h.om) || ''; pill = '<span class="pill aj">A jogar</span>'; }
-        else if (s.kind === 'adiado') { pill = '<span class="pill ad">Adiado</span>'; foot = 'Aguardando novo horário'; }
+        else if (s.kind === 'adiado') { pill = '<span class="pill ad">Adiado</span>'; foot = 'Adiado, aguardando novo horário'; }
         else { dt = m.date || ''; hr = m.time || ''; pill = (m.a.length && m.b.length) ? '<span class="pill aj">A jogar</span>' : '<span class="pill ne">Aguardando</span>'; }
         if (woUnconfirmed(m)) foot += (foot ? ' · ' : '') + 'W.O. do site não confirmado'; }
       const gd = `<span class="gd one"><b>${hr ? esc(hr) : '–'}</b>${hr ? '' : '<span class="mu">sem hora</span>'}</span>`;
@@ -1109,7 +1109,7 @@ function vChave() {
       const cell = (x, i) => `<i>${x[i]}${x[2] && x[i] < x[1 - i] ? '<sup>' + esc(x[2]) + '</sup>' : ''}</i>`;
       const rowA = `<span class="nmx ${W(m) === 1 ? 'w' : W(m) ? 'l' : ''}">${nm(m.a, m.b.length)}</span>` + sets.map(x => `<span class="${W(m) === 1 ? 'w' : 'l'}">${cell(x, 0)}</span>`).join('');
       const rowB = `<span class="nmx ${W(m) === 2 ? 'w' : W(m) ? 'l' : ''}">${nm(m.b, m.a.length)}</span>` + sets.map(x => `<span class="${W(m) === 2 ? 'w' : 'l'}">${cell(x, 1)}</span>`).join('');
-      return { dt, k: (dt || '9999') + ' ' + (/^\d/.test(hr) ? hr : '99:99') + ' ' + String(ix).padStart(3, '0'), html: `<div class="gcard g3 mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb"><span class="sbx" style="grid-template-columns:minmax(0,1fr)${' 18px'.repeat(sets.length)}">${rowA}${rowB}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span>${pill}</div>` };
+      return { dt, k: (dt || '9999') + ' ' + (/^\d/.test(hr) ? hr : '99:99') + ' ' + String(ix).padStart(3, '0'), html: `<div class="gcard g3 mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb"><span class="sbx" style="grid-template-columns:minmax(0,1fr)${' 18px'.repeat(sets.length)}">${rowA}${rowB}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></div>` };
     }).sort((a, b) => a.k.localeCompare(b.k)), x => x.dt, x => x.html) || '<p class="empty">Sem jogos nesta rodada.</p>'}
     <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}${T.updatedLabel ? ', ' + esc(T.updatedLabel) : ''}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
@@ -1659,7 +1659,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795913029';
+const APPV = '1795913334';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
