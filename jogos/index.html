@@ -69,7 +69,7 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--txt);margin:20px 2px 6px}.sec .n{margin-left:auto;color:var(--mute);font-weight:600}
 .gcard{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:14px;padding:11px 12px;margin:14px 0;font:15px "Open Sans",sans-serif;color:var(--ink);cursor:pointer}
-.gcard .p.conf{color:#b4231a;font-weight:600}
+.gcard .p.conf{color:#b4231a;font-weight:600;white-space:normal}
 .gcard.cond{border-style:dashed;border-left-style:solid;background:#fbfcfd}
 .gcard.past{opacity:.55}
 .gd{background:var(--bg);border-radius:10px;text-align:center;padding:7px 2px;line-height:1.1}
@@ -139,6 +139,13 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .mcard .p{margin-top:4px}
 .sbx{display:grid;column-gap:8px;row-gap:4px;align-items:center;font-size:15px}
 .sbx .nmx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcard.g3{grid-template-columns:58px minmax(0,1fr) auto;gap:10px}
+.gd.one b{font-size:16px}.gd.one span{font-size:11px;margin-top:3px}
+.pill{font-size:12px;font-weight:700;border-radius:20px;padding:4px 9px;white-space:nowrap;align-self:center}
+.pill.aj{background:#fdf1dc;color:#8a5a00}.pill.fi{background:#e8f3e6;color:#2f7a2f}.pill.ad{background:#fbe6e4;color:#b4231a}.pill.ne{background:#eef0f4;color:#5a6472}
+.dh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 4px}.dh b{font-size:15px;font-weight:700}.dh span{font-size:12px;color:var(--mute);font-weight:600}
+.bdg{display:inline-block;background:#eef0f4;color:#5a6472;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:2px}
+.g3 .nm2{font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g3 .nm2.me{font-weight:700}.g3 .nm2.op{color:#4a5563}
 .sbx .w{font-weight:700;color:var(--ink)}.sbx .l{color:var(--mute);font-weight:400}
 .sbx i{font-style:normal;display:block;text-align:center}.sbx sup{font-size:10px;margin-left:1px}
 .time{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -815,7 +822,7 @@ function gamesOf(t, who) {
       const m = x.m; const base = { t, d: x.d, m, code: x.d.code, round: m.round, partner: x.partner, pkey: p.key, name: p.name };
       if (W(m)) {
         const r = resultText(x);
-        out.push(Object.assign(base, { kind: 'past', date: m.date || '', time: '', opp: sideLabel(x.opp) || 'Bye', won: r.won, score: r.txt.replace(/^[VD]( · )?/, '') }));
+        out.push(Object.assign(base, { kind: 'past', date: m.date || '', time: m.time || '', opp: sideLabel(x.opp) || 'Bye', won: r.won, score: r.txt.replace(/^[VD]( · )?/, '') }));
         continue;
       }
       const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' };
@@ -863,12 +870,15 @@ const roundTxt = g => g.roundTxt || (g.round ? roundPT(g.round) : '');
 function allGames(who) { const res = []; for (const t of openTs()) withT(t, () => res.push(...gamesOf(t, who))); return res; }
 
 // ---------- "Meus jogos": every open tournament together ----------
+const dayHead = (iso, n) => `<div class="dh"><b>${iso ? (() => { const [y, m, d] = iso.split('-').map(Number); return WDL[new Date(y, m - 1, d).getDay()] + ', ' + pad(d) + '/' + pad(m); })() : 'Sem data'}</b><span>${n} ${n === 1 ? 'jogo' : 'jogos'}</span></div>`;
+const byDay = (list, keyOf, render) => { const out = []; let cur = null, buf = []; const flush = () => { if (buf.length) out.push(dayHead(cur, buf.length) + buf.map(render).join('')); }; list.forEach(x => { const k = keyOf(x) || ''; if (k !== cur) { flush(); cur = k; buf = []; } buf.push(x); }); flush(); return out.join(''); };
 function gameCard(g, i) {
   const past = g.kind === 'past';
-  const top = g.date ? ddmm(g.date) : '—';
-  const sub = past ? (g.won ? 'Venceu' : 'Perdeu') : (g.time ? (g.time === 'Em seguida' ? 'em seguida' : g.time) : (g.date ? 'sem hora' : 'sem data'));
-  const foot = past ? g.score : (g.cond || g.note || '');
-  return `<button class="gcard ${past ? 'past' : ''} ${g.cond ? 'cond' : ''}" style="--c:${corT(g.t)}" data-g="${i}"><span class="gd"><b>${esc(top)}</b><span class="${past || g.time ? '' : 'mu'}">${esc(sub)}</span></span><span class="gb"><span class="meta">${dotT(g.t)}${esc(curtoT(g.t))} · ${esc([g.code, roundTxt(g)].filter(Boolean).join(' · '))}</span><span class="n"><span class="vs">vs</span>${esc(g.opp)}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}${g.conf ? `<span class="p conf">⚠ ${esc(g.conf)}</span>` : ''}</span></button>`;
+  const tm = g.time ? (g.time === 'Em seguida' ? 'seguida' : g.time) : '';
+  const pill = past ? (g.won ? '<span class="pill fi">Venceu</span>' : '<span class="pill ne">Perdeu</span>') : g.cond ? '<span class="pill ne">Se avançar</span>' : '<span class="pill aj">A jogar</span>';
+  const foot = past ? g.score : (g.note || '');
+  const me = [g.name || curWho() || '', ...(Array.isArray(g.partner) ? g.partner : g.partner ? [g.partner] : [])].map(clean).filter(Boolean).join(' / ');
+  return `<button class="gcard g3 ${past ? 'past' : ''} ${g.cond ? 'cond' : ''}" style="--c:${corT(g.t)}" data-g="${i}"><span class="gd one"><b>${esc(tm || '–')}</b>${tm || past ? '' : `<span class="mu">sem hora</span>`}</span><span class="gb"><span class="meta">${g.code ? `<span class="bdg">${esc(g.code)}</span>` : ''}${esc([curtoT(g.t), roundTxt(g)].filter(Boolean).join(' · '))}</span>${me ? `<span class="nm2 me">${esc(me)}</span>` : ''}<span class="nm2 op">${esc(g.opp)}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}${g.conf ? `<span class="p conf">⚠ ${esc(g.conf)}</span>` : ''}</span>${pill}</button>`;
 }
 function tFilterBar(ts) {
   const hid = new Set(S.hideT || []);
@@ -911,12 +921,12 @@ function vHoje() {
   const late = G.filter(g => g.kind === 'next' && g.date && g.date < td); // still open from earlier days (rain etc.)
   marcaConflitos(G.filter(g => g.kind === 'next'));
   const past = G.filter(g => g.kind === 'past').sort((a, b) => (b.date || '').localeCompare(a.date || '') || roundIdx(b.round) - roundIdx(a.round));
-  S.G = [...today, ...late, ...next, ...past]; let i = 0; const cards = l => l.map(g => gameCard(g, i++)).join('');
+  S.G = [...today, ...late, ...next, ...past]; let i = 0; const cards = l => byDay(l, g => g.date, g => gameCard(g, i++));
   const firstNext = next.find(g => g.date);
   const who2 = isMe(who) ? '' : `<div class="whob">Vendo os jogos de <b>${esc(clean(who))}</b><button class="lg-link" id="backme">Voltar para os meus</button></div>`;
   main.innerHTML = who2 + tFilterBar(ts)
     + (!G.length ? `<p class="empty">${ts.length ? `Nenhum jogo de ${esc(clean(who))} nos torneios em andamento.` : 'Nenhum torneio em andamento.'}</p>` : '')
-    + (G.length ? (today.length ? `<div class="sec">Hoje · ${ddmm(td)}</div>` + cards(today) : `<div class="none"><b>Nenhum jogo hoje</b>${firstNext ? `<small>Seu próximo jogo é dia ${ddmm(firstNext.date)}.</small>` : ''}</div>`) : '')
+    + (G.length ? (today.length ? `<div class="sec">Hoje</div>` + cards(today) : `<div class="none"><b>Nenhum jogo hoje</b>${firstNext ? `<small>Seu próximo jogo é dia ${ddmm(firstNext.date)}.</small>` : ''}</div>`) : '')
     + (late.length ? `<div class="sec">Ainda sem resultado</div>` + cards(late) : '')
     + (next.length ? `<div class="sec">Próximos</div>` + cards(next) : '')
     + (past.length ? `<div class="sec">Já jogados</div>` + cards(past) : '');
@@ -1083,24 +1093,24 @@ function vChave() {
   const ms = d.matches.filter(m => m.round === S.round && (m.a.length || m.b.length));
   const sideHtml = (side, won, other, done) => `<div class="side ${won ? 'win' : ''}"><span>${side.length ? side.map(n => (pks.includes(norm(n)) ? '<b>' + esc(short(n)) + '</b>' : esc(short(n))) + (seedOf(n) ? ' [' + seedOf(n) + ']' : '')).join(' / ') : (other && done ? 'Bye' : 'A definir')}</span></div>`;
   main.innerHTML = `<div class="seg" role="tablist">${d.rounds.map(r => `<button role="tab" class="${r === S.round ? 'on' : ''}" data-r="${esc(r)}">${esc(roundPT(r))}</button>`).join('')}</div>
-    ${ms.map(m => {
+    ${byDay(ms.map((m, ix) => {
       const me = pks.length && (has(m.a) || has(m.b));
-      let foot = '', dt = '', hr = '';
-      if (W(m)) { foot = (/walkover/i.test(m.msg) ? 'W.O.' : (m.score || 'Finalizado')) + (/retired/i.test(m.msg) ? ' · desistência' : ''); dt = m.date || ''; hr = m.time || ''; if (!m.a.length || !m.b.length) foot = 'Bye'; }
+      let foot = '', dt = '', hr = '', pill = '';
+      if (W(m)) { foot = (/walkover/i.test(m.msg) ? '' : (m.score || '')) + (/retired/i.test(m.msg) ? ' · desistência' : ''); dt = m.date || ''; hr = m.time || ''; pill = /walkover/i.test(m.msg) ? '<span class="pill fi">W.O.</span>' : '<span class="pill fi">Finalizado</span>'; if (!m.a.length || !m.b.length) { foot = ''; pill = '<span class="pill ne">Bye</span>'; } }
       else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' };
-        if (s.kind === 'marcado') { dt = s.h.date; hr = timeText(s.h.om) || ''; foot = 'Marcado'; }
-        else if (s.kind === 'adiado') { foot = 'Adiado, aguardando novo horário'; }
-        else { dt = m.date || ''; hr = m.time || ''; foot = (m.a.length && m.b.length) ? (dt ? 'Previsto' : 'Sem data definida') : 'Aguardando adversário'; }
-        if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
-      const gd = `<span class="gd"><b>${dt ? ddmm(dt) : '–'}</b><span class="${hr ? '' : 'mu'}">${hr ? esc(hr) : 'sem hora'}</span></span>`;
+        if (s.kind === 'marcado') { dt = s.h.date; hr = timeText(s.h.om) || ''; pill = '<span class="pill aj">A jogar</span>'; }
+        else if (s.kind === 'adiado') { pill = '<span class="pill ad">Adiado</span>'; foot = 'Aguardando novo horário'; }
+        else { dt = m.date || ''; hr = m.time || ''; pill = (m.a.length && m.b.length) ? '<span class="pill aj">A jogar</span>' : '<span class="pill ne">Aguardando</span>'; }
+        if (woUnconfirmed(m)) foot += (foot ? ' · ' : '') + 'W.O. do site não confirmado'; }
+      const gd = `<span class="gd one"><b>${hr ? esc(hr) : '–'}</b>${hr ? '' : '<span class="mu">sem hora</span>'}</span>`;
       const nm = (side, other) => side.length ? side.map(n => (pks.includes(norm(n)) ? '<b>' + esc(short(n)) + '</b>' : esc(short(n))) + (seedOf(n) ? ' [' + seedOf(n) + ']' : '')).join(' / ') : (other && m.w ? 'Bye' : 'A definir');
       let sets = W(m) && !/walkover/i.test(m.msg || '') ? [...String(m.score || '').matchAll(/(\d+)-(\d+)(?:\((\d+)\))?/g)].map(x => [+x[1], +x[2], x[3] || '']) : [];
       if (sets.length) { const wonFirst = sets.filter(x => x[0] > x[1]).length >= sets.filter(x => x[1] > x[0]).length; if ((W(m) === 1) !== wonFirst) sets = sets.map(x => [x[1], x[0], x[2]]); foot = /retired/i.test(m.msg || '') ? 'Desistência' : ''; }
       const cell = (x, i) => `<i>${x[i]}${x[2] && x[i] < x[1 - i] ? '<sup>' + esc(x[2]) + '</sup>' : ''}</i>`;
       const rowA = `<span class="nmx ${W(m) === 1 ? 'w' : W(m) ? 'l' : ''}">${nm(m.a, m.b.length)}</span>` + sets.map(x => `<span class="${W(m) === 1 ? 'w' : 'l'}">${cell(x, 0)}</span>`).join('');
       const rowB = `<span class="nmx ${W(m) === 2 ? 'w' : W(m) ? 'l' : ''}">${nm(m.b, m.a.length)}</span>` + sets.map(x => `<span class="${W(m) === 2 ? 'w' : 'l'}">${cell(x, 1)}</span>`).join('');
-      return `<div class="gcard mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb"><span class="sbx" style="grid-template-columns:minmax(0,1fr)${' 20px'.repeat(sets.length)}">${rowA}${rowB}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></div>`;
-    }).join('') || '<p class="empty">Sem jogos nesta rodada.</p>'}
+      return { dt, k: (dt || '9999') + ' ' + (/^\d/.test(hr) ? hr : '99:99') + ' ' + String(ix).padStart(3, '0'), html: `<div class="gcard g3 mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb"><span class="sbx" style="grid-template-columns:minmax(0,1fr)${' 18px'.repeat(sets.length)}">${rowA}${rowB}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span>${pill}</div>` };
+    }).sort((a, b) => a.k.localeCompare(b.k)), x => x.dt, x => x.html) || '<p class="empty">Sem jogos nesta rodada.</p>'}
     <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}${T.updatedLabel ? ', ' + esc(T.updatedLabel) : ''}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
 }
@@ -1649,7 +1659,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795911932';
+const APPV = '1795913029';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
