@@ -1361,7 +1361,7 @@ function vConta() {
   const pf = S.prefs || {};
   const tgl = (id, on, lbl, sub, dis) => `<label class="tgr"><span class="grow"><b>${lbl}</b><small>${sub}</small></span><input type="checkbox" role="switch" class="tg" id="${id}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}></label>`;
   const feds = [['itf', 'ITF Masters'], ['fpt', 'FPT (Interclubes 35+)'], ['letz', 'Superliga (Letzplay)']];
-  main.innerHTML = `<div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span><span class="ok">Ativa</span></div>`).join('')}</div>
+  main.innerHTML = `<div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span></div>`).join('')}</div>
     <div class="sec">Preferências</div><div class="acard lst">
       ${tgl('pconf', pf.conf !== false, 'Alertas de conflito', 'Avisa quando dois jogos ficam a menos de 2h um do outro')}
       ${tgl('pauto', S.autoOn !== false, 'Atualização automática', DB.admin ? 'Atualiza os torneios ativos às 12h e às 00h' : 'Entre na conta para mudar', !DB.admin)}
@@ -1879,7 +1879,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795916991';
+const APPV = '1795917505';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
