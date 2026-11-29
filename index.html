@@ -798,13 +798,12 @@ function viewChaves(){
     <div class="cardp"><div class="kh" style="margin:2px 0 4px">Importar / atualizar torneio</div>
     <label class="lb2" for="fl1">Torneio Simples</label><input class="field sm" id="fl1" value="${esc(lk[0]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
     <label class="lb2" for="fl2">Torneio Duplas</label><input class="field sm" id="fl2" value="${esc(lk[1]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
-    <div class="frow"><div class="chips sm" id="fo"></div><button class="btn" id="fb">${ms('search')}Buscar</button></div><div id="fr"></div>
+    <div id="fr"></div>
     <p class="hint" id="au" style="margin:12px 0 10px">Última atualização: …</p>
     <button class="btn" id="aun" style="margin:0">${ms('sync')} Atualizar agora</button><div id="aum"></div></div>
     <label class="upr"><input type="file" id="pdf" accept="application/pdf,.pdf">${ms('upload_file')}<span class="tx"><b>Enviar PDF da chave</b><small>Alternativa manual por categoria</small></span><span class="btn g sm">Selecionar</span></label>
     <div id="um"></div>`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
-  $('#fb').onclick=()=>fptSearch(); fptChips(); if(S.fptFound) fptRender();
   autoInfo(); $('#aun').onclick=autoNow;
 }
 function autoInfo(){ const el=$('#au'); if(!el) return;
