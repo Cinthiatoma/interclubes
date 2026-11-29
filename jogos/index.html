@@ -137,6 +137,10 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .mcard .vsl{font-size:12px;color:var(--mute);margin:1px 0 1px 0}
 .mcard.fin .side:not(.win){color:var(--mute);font-weight:400}
 .mcard .p{margin-top:4px}
+.sbx{display:grid;column-gap:8px;row-gap:4px;align-items:center;font-size:15px}
+.sbx .nmx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbx .w{font-weight:700;color:var(--ink)}.sbx .l{color:var(--mute);font-weight:400}
+.sbx i{font-style:normal;display:block;text-align:center}.sbx sup{font-size:10px;margin-left:1px}
 .time{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .box{background:var(--teal);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:15px;line-height:1.2}
 .box small{display:block;font-size:13px;font-weight:400;opacity:.85}
@@ -1089,7 +1093,13 @@ function vChave() {
         else { dt = m.date || ''; hr = m.time || ''; foot = (m.a.length && m.b.length) ? (dt ? 'Previsto' : 'Sem data definida') : 'Aguardando adversário'; }
         if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
       const gd = `<span class="gd"><b>${dt ? ddmm(dt) : '–'}</b><span class="${hr ? '' : 'mu'}">${hr ? esc(hr) : 'sem hora'}</span></span>`;
-      return `<div class="gcard mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}<span class="vsl">vs</span>${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<span class="p">${esc(foot)}</span></span></div>`;
+      const nm = (side, other) => side.length ? side.map(n => (pks.includes(norm(n)) ? '<b>' + esc(short(n)) + '</b>' : esc(short(n))) + (seedOf(n) ? ' [' + seedOf(n) + ']' : '')).join(' / ') : (other && m.w ? 'Bye' : 'A definir');
+      let sets = W(m) && !/walkover/i.test(m.msg || '') ? [...String(m.score || '').matchAll(/(\d+)-(\d+)(?:\((\d+)\))?/g)].map(x => [+x[1], +x[2], x[3] || '']) : [];
+      if (sets.length) { const wonFirst = sets.filter(x => x[0] > x[1]).length >= sets.filter(x => x[1] > x[0]).length; if ((W(m) === 1) !== wonFirst) sets = sets.map(x => [x[1], x[0], x[2]]); foot = /retired/i.test(m.msg || '') ? 'Desistência' : ''; }
+      const cell = (x, i) => `<i>${x[i]}${x[2] && x[i] < x[1 - i] ? '<sup>' + esc(x[2]) + '</sup>' : ''}</i>`;
+      const rowA = `<span class="nmx ${W(m) === 1 ? 'w' : W(m) ? 'l' : ''}">${nm(m.a, m.b.length)}</span>` + sets.map(x => `<span class="${W(m) === 1 ? 'w' : 'l'}">${cell(x, 0)}</span>`).join('');
+      const rowB = `<span class="nmx ${W(m) === 2 ? 'w' : W(m) ? 'l' : ''}">${nm(m.b, m.a.length)}</span>` + sets.map(x => `<span class="${W(m) === 2 ? 'w' : 'l'}">${cell(x, 1)}</span>`).join('');
+      return `<div class="gcard mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb"><span class="sbx" style="grid-template-columns:minmax(0,1fr)${' 20px'.repeat(sets.length)}">${rowA}${rowB}</span>${foot ? `<span class="p">${esc(foot)}</span>` : ''}</span></div>`;
     }).join('') || '<p class="empty">Sem jogos nesta rodada.</p>'}
     <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}${T.updatedLabel ? ', ' + esc(T.updatedLabel) : ''}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
@@ -1639,7 +1649,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795911581';
+const APPV = '1795911932';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
