@@ -308,6 +308,7 @@ details.cka summary{gap:10px}details.cka summary b{flex:1}
 .st.warn{background:var(--warn-bg);color:var(--warn)}.st.pend:before{display:none}
 details.acc summary span.cb{margin:0;color:#fff;font-size:12px}details.acc summary span.cb.k-id{color:var(--k-id)}
 details.acc summary span.mine{margin:0}
+.dA.tm{width:62px;justify-content:center}.dA.tm b{font:700 16px Poppins,sans-serif;letter-spacing:0}.dA.tm small{font:500 11px Roboto,sans-serif;letter-spacing:0;text-align:center}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 </style>
 </head>
@@ -436,9 +437,10 @@ function catName(c){ c=String(c).toUpperCase(); const d=/D$/.test(c);
   return b+(d?' Duplas':pre==='EF'?' Feminina':'')+(AGEN[n]?' · '+AGEN[n]:''); }
 function gameRow(g,pid){ const past=g.date&&g.date<isoToday();
   return `<a class="gr${past?' past':''}" href="#jogo/${g.id}"><div><div class="t">${cb(g.cat)}<b>${CLUB} vs ${esc(g.opp||'?')}</b></div><small>${[wdm(g.date),g.time,g.place].filter(Boolean).map(esc).join(' · ')}</small></div>${pillFor(g,pid)||ms('chevron_right')}</a>`; }
-const dLong = iso => { const d=dobj(iso); return `${WDL[d.getDay()]}, ${d.getDate()} de ${MESL[d.getMonth()]}`; };
+const dLong = iso => { const d=dobj(iso); return `${d.getDate()} de ${MESL[d.getMonth()]}`; };
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
-function dateCol(g){ if(!g.date) return `<div class="dA"><b>—</b></div>`;
+function dateCol(g){ return `<div class="dA tm">${g.time?`<b>${esc(g.time)}</b>`:'<small>A definir</small>'}</div>`; }
+function dateColFull(g){ if(!g.date) return `<div class="dA"><b>—</b></div>`;
   const d=dobj(g.date), wd=WD[d.getDay()].toUpperCase(), dd=pad(d.getDate()), mo=MES[d.getMonth()], h=g.time||'';
   return `<div class="dA"><small>${wd}</small><b>${dd}</b><i>${mo}</i>${h?`<span class="h">${esc(h)}</span>`:''}</div>`; }
 function gameCard(g, o={}){
@@ -501,14 +503,15 @@ function viewCal(){
   if (only) { up = up.filter(mine); old = old.filter(mine); }
   const by={}; up.forEach(g=>(by[g.date]=by[g.date]||[]).push(g));
   const lab = d => (d===today?'Hoje · ':d===tomorrow?'Amanhã · ':'')+dLong(d);
+  const byDay = L => { const o=[]; L.forEach(g=>{ const k=g.date||''; let x=o.find(y=>y[0]===k); if(!x) o.push(x=[k,[]]); x[1].push(g); }); return o.map(([d,gs])=>`<div class="grp">${d?dLong(d):'Sem data'}</div>${gs.map(g=>gameCard(g)).join('')}`).join(''); };
   const pend = S.me ? S.games.filter(g=>g.date>=today && g.poll_open && mine(g) && !voteOf(g.id,S.me)).length : 0;
   frame({tab:'cal', title:'Calendário', lead:'Campeonato Paulista FPT', badge: pend?`<span class="pend">${pend} para responder</span>`:'',
     body: `${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Só minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
     <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
-    <div id="pastl">${showPast?(old.map(g=>gameCard(g)).join('')||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
+    <div id="pastl">${showPast?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
   $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_only',b.dataset.f); viewCal(); });
-  const pa=$('.pastacc'); pa.ontoggle=()=>{ sessionStorage.setItem('ic_past',pa.open?'1':''); $('#pastl').innerHTML=pa.open?(old.map(g=>gameCard(g)).join('')||'<div class="empty">Nenhum jogo anterior.</div>'):''; };
+  const pa=$('.pastacc'); pa.ontoggle=()=>{ sessionStorage.setItem('ic_past',pa.open?'1':''); $('#pastl').innerHTML=pa.open?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''; };
 }
 
 /* ===== 3 · jogo e enquete ===== */
