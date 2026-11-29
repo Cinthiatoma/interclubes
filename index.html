@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2A66BF">
 <title>Interclubes · Cooper Tênis</title>
-<link rel="icon" href="icone.png">
-<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone_ic.png">
+<link rel="apple-touch-icon" href="icone_ic.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&family=Montserrat:ital,wght@0,700;1,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=block" rel="stylesheet">
@@ -236,7 +236,7 @@ nav.tabs a .ms{font-size:22px}
 details.acc summary b{font:600 14px/20px Poppins,sans-serif}
 /* login v3 */
 .login{background:none}
-.lgtop{padding:44px 20px 18px}.lgtop img{width:132px}
+.lgtop{padding:44px 20px 18px}.lgtop img.lgfull{width:250px;margin-bottom:6px}.lgtop img{width:132px}
 .lgsub{margin:6px 0 0;color:var(--mute);font-size:13px}
 .lgcard{border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px 22px 14px;margin:0 16px}
 .lgcard .ll{display:block;font:500 15px Roboto,sans-serif;color:var(--ink);margin:0 0 6px}
@@ -416,7 +416,7 @@ function frame(o){
   const tab=o.tab; const yr=(E()&&E().year)||new Date().getFullYear();
   const head = o.back
     ? `<header class="bar"><button class="ib" id="bk" aria-label="Voltar">${ms('arrow_back')}</button><div class="t"><h1>${esc(o.title)}</h1>${o.sub?`<small>${esc(o.sub)}</small>`:''}</div>${o.badge||''}</header>`
-    : `<header class="bar"><div class="brand"><span class="lg"><img src="icone.png" alt=""></span><span><b>COOPER TÊNIS</b><small>Interclubes Feminino · ${yr}</small></span></div>
+    : `<header class="bar"><div class="brand"><span class="lg"><img src="icone_ic.png" alt=""></span><span><b>COOPER TÊNIS</b><small>Interclubes Feminino · ${yr}</small></span></div>
        <div class="who" id="who"><button type="button" aria-haspopup="true">${esc(o.who||whoLabel())}</button><div class="menu"><button type="button" id="out">${ms('logout')}Sair</button></div></div></header>`;
   const ph = !o.back && o.title ? `<section class="ph"><div><h2>${esc(o.title)}</h2>${o.lead?`<p>${o.lead}</p>`:''}</div>${o.badge||''}</section>` : '';
   app.innerHTML = `${head}<main id="v">${o.top||''}${ph}${o.body}</main>
@@ -473,7 +473,7 @@ function gameCard(g, o={}){
 
 /* ===== login ===== */
 function viewLogin(msg){
-  app.innerHTML = `<div class="login"><div class="lgtop"><img src="logo.png" alt="Cooper Tênis"><h1 class="lgt">Interclubes</h1><p class="lgsub">Campeonato Paulista da FPT · Temporada ${new Date().getFullYear()}</p></div>
+  app.innerHTML = `<div class="login"><div class="lgtop"><img class="lgfull" src="logo_ic.png" alt="Cooper Tênis Interclubes"><p class="lgsub">Campeonato Paulista da FPT · Temporada ${new Date().getFullYear()}</p></div>
   <form class="lgcard" id="lf" autocomplete="on">
     <label class="ll" for="u">Usuário</label>
     <div class="lgf">${ms('person')}<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nome.sobrenome" required></div>
@@ -495,7 +495,7 @@ function viewLogin(msg){
     boot(); };
 }
 function viewChangePw(){
-  app.innerHTML = `<div class="login"><div class="lgtop" style="padding-top:40px"><img src="logo.png" alt="Cooper Tênis" style="width:110px"><h1 class="lgt" style="font-size:26px">Nova senha</h1><p class="hint">Olá${S.me&&P(S.me)?', '+esc(P(S.me).name.split(' ')[0]):''}! Troque a senha provisória por uma só sua.</p></div>
+  app.innerHTML = `<div class="login"><div class="lgtop" style="padding-top:40px"><img src="logo_ic.png" alt="Cooper Tênis Interclubes" style="width:170px"><h1 class="lgt" style="font-size:26px">Nova senha</h1><p class="hint">Olá${S.me&&P(S.me)?', '+esc(P(S.me).name.split(' ')[0]):''}! Troque a senha provisória por uma só sua.</p></div>
   <form class="lgcard" id="cf"><label class="lb" for="p1">Nova senha (mínimo 6 caracteres)</label><input class="field" id="p1" type="password" autocomplete="new-password" minlength="6" required>
   <label class="lb" for="p2">Repita a senha</label><input class="field" id="p2" type="password" autocomplete="new-password" minlength="6" required>
   <div id="cm"></div><button class="btn">Salvar e entrar</button></form><p class="lgft"><button class="lgl" id="out" style="margin:0">Sair</button></p></div>`;
