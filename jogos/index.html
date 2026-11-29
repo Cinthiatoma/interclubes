@@ -130,6 +130,13 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .side.win{font-weight:700;color:var(--win);background:#eaf6e6}.side.win span::after{content:" ✓";font-weight:700}
 .match.fin .side:not(.win){color:var(--mute)}
 .match small{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.mcard{cursor:default;align-items:center}
+.mcard.me{border-width:2px;border-left-width:6px}
+.mcard .side{font-weight:600;font-size:15px;line-height:1.3}
+.mcard .side span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mcard .vsl{font-size:12px;color:var(--mute);margin:1px 0 1px 0}
+.mcard.fin .side:not(.win){color:var(--mute);font-weight:400}
+.mcard .p{margin-top:4px}
 .time{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .box{background:var(--teal);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:15px;line-height:1.2}
 .box small{display:block;font-size:13px;font-weight:400;opacity:.85}
@@ -1074,10 +1081,15 @@ function vChave() {
   main.innerHTML = `<div class="seg" role="tablist">${d.rounds.map(r => `<button role="tab" class="${r === S.round ? 'on' : ''}" data-r="${esc(r)}">${esc(roundPT(r))}</button>`).join('')}</div>
     ${ms.map(m => {
       const me = pks.length && (has(m.a) || has(m.b));
-      let foot = '';
-      if (W(m)) { foot = (/walkover/i.test(m.msg) ? 'W.O.' : (m.score || '')) + (/retired/i.test(m.msg) ? ' · desistência' : '') + (m.date ? ' · ' + ddmm(m.date) : ''); if (!m.a.length || !m.b.length) foot = 'Bye'; }
-      else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' }; foot = s.kind === 'marcado' ? `${ddmm(s.h.date)} · ${timeText(s.h.om) || 'sem hora'}` : s.kind === 'adiado' ? 'Adiado, aguardando novo OP' : (m.date ? ddmm(m.date) + (m.time ? ' · ' + m.time : ' · sem hora') : 'Sem data'); if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
-      return `<div class="match ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<small>${esc(foot)}</small></div>`;
+      let foot = '', dt = '', hr = '';
+      if (W(m)) { foot = (/walkover/i.test(m.msg) ? 'W.O.' : (m.score || 'Finalizado')) + (/retired/i.test(m.msg) ? ' · desistência' : ''); dt = m.date || ''; hr = m.time || ''; if (!m.a.length || !m.b.length) foot = 'Bye'; }
+      else { const s = (m.a.length && m.b.length) ? schedule(m) : { kind: 'aguardando' };
+        if (s.kind === 'marcado') { dt = s.h.date; hr = timeText(s.h.om) || ''; foot = 'Marcado'; }
+        else if (s.kind === 'adiado') { foot = 'Adiado, aguardando novo horário'; }
+        else { dt = m.date || ''; hr = m.time || ''; foot = (m.a.length && m.b.length) ? (dt ? 'Previsto' : 'Sem data definida') : 'Aguardando adversário'; }
+        if (woUnconfirmed(m)) foot += ' · W.O. do site não confirmado'; }
+      const gd = `<span class="gd"><b>${dt ? ddmm(dt) : '–'}</b><span class="${hr ? '' : 'mu'}">${hr ? esc(hr) : 'sem hora'}</span></span>`;
+      return `<div class="gcard mcard ${me ? 'me' : ''} ${W(m) ? 'fin' : ''}" style="--c:${corT(T)}">${gd}<span class="gb">${sideHtml(m.a, W(m) === 1, m.b.length, m.w)}<span class="vsl">vs</span>${sideHtml(m.b, W(m) === 2, m.a.length, m.w)}<span class="p">${esc(foot)}</span></span></div>`;
     }).join('') || '<p class="empty">Sem jogos nesta rodada.</p>'}
     <p class="hint">Fonte: ${({ itf: 'site da ITF Masters', fpt: 'site da FPT', letz: 'Superliga (Letzplay)', manual: 'cadastro manual ou arquivo enviado' })[fonteDe(T)]}${T.updatedLabel ? ', ' + esc(T.updatedLabel) : ''}.</p>`;
   main.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => { S.round = b.dataset.r; vChave(); }));
@@ -1628,7 +1640,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795911131';
+const APPV = '1795911529';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
