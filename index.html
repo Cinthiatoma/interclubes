@@ -236,7 +236,8 @@ nav.tabs a .ms{font-size:22px}
 details.acc summary b{font:600 14px/20px Poppins,sans-serif}
 /* login v3 */
 .login{background:none}
-.lgtop{padding:44px 20px 18px}.lgtop img.lgfull{width:250px;margin-bottom:6px}.lgtop img{width:132px}
+.lgtop{padding:clamp(16px,5vh,44px) 20px clamp(10px,2.5vh,18px)}.lgtop img.lgfull{width:min(220px,30vh);margin:0 auto}
+.lgcard .lgf{margin-bottom:12px}.lgcard .lgk{margin:4px 0 14px}.lgcard .lgl{margin:6px 0 0}.lgft{padding:14px 32px 14px}.lgtop img{width:132px}
 .lgsub{margin:6px 0 0;color:var(--mute);font-size:13px}
 .lgcard{border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:20px 22px 14px;margin:0 16px}
 .lgcard .ll{display:block;font:500 15px Roboto,sans-serif;color:var(--ink);margin:0 0 6px}
@@ -473,11 +474,10 @@ function gameCard(g, o={}){
 
 /* ===== login ===== */
 function viewLogin(msg){
-  app.innerHTML = `<div class="login"><div class="lgtop"><img class="lgfull" src="logo_ic.png" alt="Cooper Tênis Interclubes"><p class="lgsub">Campeonato Paulista da FPT · Temporada ${new Date().getFullYear()}</p></div>
+  app.innerHTML = `<div class="login"><div class="lgtop"><img class="lgfull" src="logo_ic.png" alt="Cooper Tênis Interclubes"></div>
   <form class="lgcard" id="lf" autocomplete="on">
     <label class="ll" for="u">Usuário</label>
     <div class="lgf">${ms('person')}<input id="u" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="nome.sobrenome" required></div>
-    <p class="lgh">Use o padrão nome.sobrenome</p>
     <label class="ll" for="pw">Senha</label>
     <div class="lgf">${ms('lock')}<input id="pw" type="password" name="password" autocomplete="current-password" placeholder="Sua senha" required><button type="button" id="eye" aria-label="Mostrar senha">${ms('visibility')}</button></div>
     <label class="lgk"><input type="checkbox" id="keep" ${localStorage.getItem('ic_nokeep')==='1'?'':'checked'}>Lembrar meu acesso neste celular</label>
