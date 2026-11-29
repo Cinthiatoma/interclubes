@@ -492,7 +492,7 @@ async function logout(){ await sb.auth.signOut(); location.hash=''; location.rel
 
 /* ===== 2 · calendário ===== */
 function viewCal(){
-  const only = localStorage.getItem('ic_only')==='1' && myCats().length;
+  const only = sessionStorage.getItem('ic_only')!=='0' && myCats().length;
   const today=isoToday(), tm=new Date(); tm.setDate(tm.getDate()+1); const tomorrow=tm.getFullYear()+'-'+pad(tm.getMonth()+1)+'-'+pad(tm.getDate());
   const showPast = sessionStorage.getItem('ic_past')==='1';
   const mine = g => myCats().includes(g.cat);
@@ -502,11 +502,11 @@ function viewCal(){
   const lab = d => (d===today?'Hoje · ':d===tomorrow?'Amanhã · ':'')+dLong(d);
   const pend = S.me ? S.games.filter(g=>g.date>=today && g.poll_open && mine(g) && !voteOf(g.id,S.me)).length : 0;
   frame({tab:'cal', title:'Calendário', lead:'Campeonato Paulista FPT', badge: pend?`<span class="pend">${pend} para responder</span>`:'',
-    body: `${myCats().length?`<div class="seg" style="grid-template-columns:1fr 1.45fr"><button class="${only?'':'on'}" data-f="0">Todos</button><button class="${only?'on':''}" data-f="1">Só minhas categorias</button></div>`:''}
+    body: `${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Só minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
     <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
     <div id="pastl">${showPast?(old.map(g=>gameCard(g)).join('')||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
-  $$('[data-f]').forEach(b=>b.onclick=()=>{ localStorage.setItem('ic_only',b.dataset.f); viewCal(); });
+  $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_only',b.dataset.f); viewCal(); });
   const pa=$('.pastacc'); pa.ontoggle=()=>{ sessionStorage.setItem('ic_past',pa.open?'1':''); $('#pastl').innerHTML=pa.open?(old.map(g=>gameCard(g)).join('')||'<div class="empty">Nenhum jogo anterior.</div>'):''; };
 }
 
