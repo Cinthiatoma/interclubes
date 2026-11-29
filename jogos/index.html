@@ -16,11 +16,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600&family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /*
-VOICE: calmo e direto, uma tarefa por tela.
-IDEA: irmão do site da ITF Masters, mesmas cores e fonte.
-PICTURE: o próprio app, coluna de celular centralizada.
-COLOUR and TYPE: petróleo #0d4354, cinza #707585, fundo #f2f7fa, verde e amarelo só em status; Open Sans 20/15/13.
-LAYOUT: barra petróleo no topo, conteúdo, abas fixas embaixo.
+VOICE: calmo e direto,uma tarefa por tela.
+IDEA: irmão do site da ITF Masters,mesmas cores e fonte.
+PICTURE: o próprio app,coluna de celular centralizada.
+COLOUR and TYPE: petróleo #0d4354,cinza #707585,fundo #f2f7fa,verde e amarelo só em status; Open Sans 20/15/13.
+LAYOUT: barra petróleo no topo,conteúdo,abas fixas embaixo.
 */
 :root{color-scheme:light;--bg:#F9F9FF;--paper:#F9F9FF;--ink:#1A1C20;--txt:#1A1C20;--mute:#434750;--line:#C3C6D2;--teal:#002F62;--gray:#737781;--soft:#EDEDF3;--green:#15803D;--win:#15803D;--red:#BA1A1A;--yellow:#f2b705;--primary:#002F62;--primary-c:#134684;--low:#F3F3F9;--outline:#737781;--errc:#FFDAD6;--onerrc:#93000A;--head:"Lexend",system-ui,sans-serif;--mono:"Red Hat Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -45,7 +45,7 @@ input[type=time].field{padding-right:44px;background:#fff url("data:image/svg+xm
 input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .btn+.btn{margin-top:10px}
 .acard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:14px;box-shadow:0 2px 8px rgba(13,67,84,.05)}.acard:first-child{margin-top:4px}
-.srcs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.src{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink)}.src b{display:block;font:700 15px "Instrument Sans",sans-serif;color:var(--txt)}.src span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.src:active{background:var(--soft)}
+.src{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;cursor:pointer;text-align:center;font-family:inherit;color:var(--ink)}.src b{display:block;font:700 15px "Instrument Sans",sans-serif;color:var(--txt)}.src span{display:block;font-size:12px;color:var(--mute);margin-top:2px}.src:active{background:var(--soft)}
 .hc-f{font-weight:600;opacity:.8}
 .ah{display:flex;align-items:center;font:700 15px "Instrument Sans",sans-serif;color:var(--txt);margin:0 2px 12px}.ah .n{margin-left:auto;font-size:13px;color:var(--mute);font-weight:600}
 .msg.ok{background:#eaf6e6;color:#1f5f14;font-weight:600;margin:0 0 4px}
@@ -61,11 +61,11 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .ferr{color:var(--red);font-size:14px;font-weight:600;min-height:0}.ferr:empty{display:none}
 .mform .btn+.btn{margin-top:-4px}
 .mform{display:grid;gap:14px}.mform label{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--txt)}.mform .btn{background:var(--teal);margin-top:6px}
-.wel{background:var(--teal);color:#fff;border-radius:16px;padding:18px 18px 16px;margin:4px 0 6px}
-.wel h2{margin:0 0 4px;font:700 20px "Instrument Sans",sans-serif}.wel p{margin:0;font-size:14px;opacity:.85}
+
+
 .row .go{color:var(--mute);font-size:20px;padding:0 4px}
-.cad{display:flex;flex-direction:column;gap:6px;margin:30px 0 10px;padding:16px;border:1px dashed var(--line);border-radius:14px;text-align:center;color:var(--mute);font-size:14px}
-.cad b{color:var(--txt);font-size:15px}.cad .btn{margin-top:6px;background:var(--teal)}
+
+
 .hint{font-size:13px;color:var(--mute);margin:8px 2px 0}
 .sec{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--txt);margin:20px 2px 6px}.sec .n{margin-left:auto;color:var(--mute);font-weight:600}
 .gcard{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-left:6px solid var(--c,var(--teal));border-radius:14px;padding:11px 12px;margin:14px 0;font:15px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer}
@@ -94,13 +94,13 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .lrow .tn{color:var(--mute);font-size:13px;font-weight:600}.lrow.hot small{color:var(--txt);font-weight:700}
 .mine{display:inline-block;align-self:flex-start;background:#eceff3;color:var(--txt);font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;margin-top:3px}
 .found{background:#eceff3;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--txt);margin-bottom:8px}
-.jd{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:16px;margin-bottom:14px}
-.jd-d{font-size:26px;font-weight:700;color:var(--txt);line-height:1.05}.jd-h{font-size:16px;font-weight:700;color:var(--txt);margin-bottom:6px}
-.jd-k{font-size:12.5px;color:var(--mute);margin-top:10px}.jd-v{font-size:15px;font-weight:600;color:var(--ink)}
+
+
+
 .tsw.fav{background:#f2b705;border-color:#f2b705;color:#2b3440}
-.grp{display:flex;align-items:center;gap:10px;font:700 17px "Instrument Sans",sans-serif;color:var(--txt);margin:26px 2px 10px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
-.grp:first-child{margin-top:4px}
-.grp .n{margin-left:auto;font-size:13px;font-weight:600;color:var(--mute)}
+
+
+
 .row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 2px;font:15px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:52px}
 .row .grow{flex:1}
 .row small,.sub{display:block;color:var(--mute);font-size:13px}
@@ -110,16 +110,15 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .btn.ghost{background:none;color:var(--txt);border:1.5px solid var(--line)}
 .next{background:var(--soft);border-radius:18px;padding:16px;margin-bottom:6px}
 .next small{color:var(--mute);font-size:13px;display:block}
-.next .big{font-size:20px;font-weight:700;line-height:1.25;margin:4px 0}
-.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:10px;padding:2px 10px;background:#fff;border:1px solid var(--line);white-space:nowrap}
-.badge::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--mute)}
-.badge.ok::before{background:var(--green)}.badge.pend::before{background:var(--yellow)}.badge.post::before{background:var(--red)}
-.res{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:13px 2px;border-bottom:1px solid var(--line)}
+
+
+
+
 .w{color:var(--win);font-weight:700;white-space:nowrap}.l{color:var(--red);font-weight:700;white-space:nowrap}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 0}
+
 .chip{border:1px solid var(--line);background:#fff;border-radius:16px;padding:6px 12px;font:600 13px "Instrument Sans",sans-serif;color:var(--ink);cursor:pointer;min-height:36px}
 .chip.on{background:var(--teal);color:#fff;border-color:var(--txt)}
-.chip.act{display:inline-flex;align-items:center;gap:6px;background:#eef1f3;border-color:#c5ced3;color:var(--txt);box-shadow:0 1px 2px rgba(30,61,70,.12)}.chip.act svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.chip.act:hover{background:#e3e8eb}
+
 .seg{display:flex;background:var(--soft);border-radius:12px;padding:3px;margin-bottom:14px;overflow-x:auto}
 .seg button{flex:1 0 auto;border:0;background:none;padding:8px 10px;border-radius:10px;font:13px "Instrument Sans",sans-serif;color:var(--mute);cursor:pointer;min-height:40px;white-space:nowrap}
 .seg button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
@@ -134,7 +133,7 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .mcard.me{border-width:2px;border-left-width:6px}
 .mcard .side{font-weight:600;font-size:15px;line-height:1.3}
 .mcard .side span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mcard .vsl{font-size:12px;color:var(--mute);margin:1px 0 1px 0}
+
 .mcard.fin .side:not(.win){color:var(--mute);font-weight:400}
 .mcard .p{margin-top:4px}
 .sbx{display:grid;column-gap:8px;row-gap:4px;align-items:center;font-size:15px}
@@ -145,12 +144,12 @@ input.field[list]::-webkit-calendar-picker-indicator{display:none!important}
 .pill.aj{background:#fdf1dc;color:#8a5a00}.pill.fi{background:#e8f3e6;color:#2f7a2f}.pill.ad{background:#fbe6e4;color:#b4231a}.pill.ne{background:#eef0f4;color:#5a6472}
 .dh{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 4px}.dh b{font-size:15px;font-weight:700}.dh span{font-size:12px;color:var(--mute);font-weight:600}
 .bdg{display:inline-block;background:#eef0f4;color:#5a6472;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-right:2px}
-.g3 .nm2{font-size:15px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g3 .nm2.me{font-weight:700}.g3 .nm2.op{color:#4a5563}
+
 .sbx .w{font-weight:700;color:var(--ink)}.sbx .l{color:var(--mute);font-weight:400}
 .sbx i{font-style:normal;display:block;text-align:center}.sbx sup{font-size:10px;margin-left:1px}
 .time{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.box{background:var(--teal);color:#fff;border-radius:10px;text-align:center;padding:8px 2px;font-weight:700;font-size:15px;line-height:1.2}
-.box small{display:block;font-size:13px;font-weight:400;opacity:.85}
+
+
 .day{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 2px;border-bottom:1px solid var(--line)}
 .old{font-size:13px;color:var(--mute);text-decoration:line-through}
 .empty{color:var(--mute);text-align:center;padding:30px 10px}
@@ -165,52 +164,52 @@ nav.tabs button.on svg{transform:translateY(-1px)}
 @media (prefers-reduced-motion:no-preference){main{animation:in .18s ease-out}@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}}
 
 .is-home .bar,.is-home .tabs{display:none!important}.is-form .tabs{display:none!important}
-.hm{min-height:100vh;margin:-18px -20px -120px;background:var(--bg);padding:0 0 48px}
-.hm-in{padding:0 16px;margin-top:-46px;position:relative}
-.hm-top{text-align:center;color:#fff;background:linear-gradient(180deg,#2b3440,#232a34);padding:calc(40px + env(safe-area-inset-top)) 20px 70px}.hm-top img{display:block;margin:0 auto;border-radius:24px;box-shadow:0 10px 26px rgba(0,0,0,.35)}
-.hm-top h1{font:700 clamp(20px,6.2vw,24px)/1.25 "Instrument Sans",sans-serif;margin:12px 0 4px}.hm-top p{margin:0 auto;max-width:300px;opacity:.85;font-size:14px}
-.hm-acc{position:absolute;top:-6px;right:0;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#fff;border-radius:99px;padding:0 14px;min-height:36px;font:600 13px "Instrument Sans",sans-serif;cursor:pointer}
-.hm-card{background:#fff;border-radius:20px;padding:16px 14px 8px;box-shadow:0 10px 30px rgba(30,61,70,.12);margin-bottom:16px}
-.hm-h{font:700 13px "Instrument Sans",sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);margin:0 4px 10px}
-.hc{display:flex;align-items:center;gap:14px;padding:12px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:12px}.hm-h+.hc{border-top:0}
+
+
+
+
+
+
+
+.hc{display:flex;align-items:center;gap:14px;padding:12px 6px;border-top:1px solid var(--line);cursor:pointer;border-radius:12px}
 .hc:hover{background:var(--bg)}.hc:focus-visible{outline:3px solid var(--green);outline-offset:2px}
 .hc-d{flex:none;width:58px;height:58px;border-radius:14px;background:var(--teal);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .hc-d b{font-size:16px}.hc-d span{font-size:12px;text-transform:uppercase;opacity:.8}
 .hc.done .hc-d{background:#c5ccd3}.hc.done{opacity:.75}
 .hc-b{flex:1;display:flex;flex-direction:column}.hc-b b{font-size:16px;color:var(--ink)}.hc-b small{color:var(--mute);font-size:13px}
-.hc-s{align-self:flex-start;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-bottom:3px;background:#e3ecef;color:var(--txt)}
-.hc.live .hc-s{background:var(--green);color:#fff}.hc.done .hc-s{background:var(--line);color:var(--mute)}
-.hc-go{color:var(--mute);font-size:22px;padding:0 4px}
-.hc-s{white-space:nowrap}.hc-x{align-self:flex-start;border:0;background:none;padding:6px 0 0;color:var(--txt);font:600 12.5px "Instrument Sans",sans-serif;text-decoration:underline;cursor:pointer}
-.hm-adm .chip{margin-left:4px}
-.hm-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
-.hm-steps div{background:#fff;border-radius:14px;padding:12px 8px;text-align:center;font-size:12.5px;line-height:1.3;color:var(--ink);box-shadow:0 2px 8px rgba(30,61,70,.06)}
-.hm-steps i{display:flex;align-items:center;justify-content:center;width:26px;height:26px;margin:0 auto 6px;border-radius:50%;background:#e3ecef;color:var(--txt);font:700 13px "Instrument Sans",sans-serif}
-.hm .cad{background:#fff;border:0;box-shadow:0 2px 8px rgba(30,61,70,.06);margin-top:16px}
-.hm-adm{text-align:center;color:var(--mute);font-size:14px;margin-top:20px}
-.is-login .bar,.is-login .tabs{display:none!important}
-.lg{min-height:100vh;margin:-18px -20px -120px;background:linear-gradient(180deg,#2b3440 0 300px,var(--bg) 300px);padding:calc(56px + env(safe-area-inset-top)) 20px 60px}
-.lg-top{text-align:center;color:#fff;margin-bottom:22px}.lg-top img{border-radius:20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.lg-top h1{font:700 26px "Instrument Sans",sans-serif;margin:14px 0 4px}.lg-top p{margin:0;opacity:.85;font-size:15px}
-.lg-card{background:#fff;border-radius:20px;padding:22px 18px;box-shadow:0 10px 30px rgba(30,61,70,.14);display:grid;gap:12px;max-width:420px;margin:0 auto}
-.lg-f{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:14px;padding:0 12px;min-height:52px;background:#fff}.lg-f:focus-within{border-color:var(--txt)}
-.lg-f svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--mute);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.lg-f input{flex:1;border:0;outline:0;font:16px "Instrument Sans",sans-serif;color:var(--ink);background:none;min-height:48px}
-.lg-eye{border:0;background:none;color:var(--mute);font:600 13px "Instrument Sans",sans-serif;cursor:pointer;padding:8px 4px}
-.lg-go{background:var(--teal)}.lg-hint{margin:0;text-align:center;font-size:13px;color:var(--mute)}
-.lg-link{border:0;background:none;color:var(--txt);font:600 14px "Instrument Sans",sans-serif;cursor:pointer;padding:10px;text-decoration:underline}
-.lg-who{margin:0 0 4px;text-align:center;font-size:15px}
 
-.dg.today .sec,.dg.next .sec{color:var(--txt)}
-.tag-hoje,.tag-prox{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;vertical-align:1px}
-.tag-hoje{background:var(--green);color:#fff}.tag-prox{background:#e3ecef;color:var(--txt)}
-.dg.today .gcard{border:2px solid var(--teal);box-shadow:0 4px 14px rgba(30,61,70,.14)}
-.dg.next .gcard{border-color:#b9c7cc;box-shadow:0 2px 8px rgba(30,61,70,.08)}
-.dg.past .gcard{opacity:.5;filter:grayscale(.7);box-shadow:none}.dg.past .gcard:hover,.dg.past .gcard:focus-visible{opacity:.85;filter:none}
-.dg.past .sec{opacity:.7}
-.pastdiv{margin:28px 2px 0;padding-top:12px;border-top:1px dashed var(--line);font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
-@media (max-width:380px){.bar{padding:calc(14px + env(safe-area-inset-top)) 14px 12px;gap:8px}.bar h1{font-size:18px}.tsw{padding:0 10px;font-size:12px;min-height:32px}main{padding-left:14px;padding-right:14px}.hm{margin-left:-14px;margin-right:-14px}.lg{margin-left:-14px;margin-right:-14px}}
-/* ===== Redesign (azul cobalto, cores por torneio, Lexend / Instrument Sans / Red Hat Mono) ===== */
+
+.hc-go{color:var(--mute);font-size:22px;padding:0 4px}
+.hc-x{align-self:flex-start;border:0;background:none;padding:6px 0 0;color:var(--txt);font:600 12.5px "Instrument Sans",sans-serif;text-decoration:underline;cursor:pointer}
+
+
+
+
+
+
+.is-login .bar,.is-login .tabs{display:none!important}
+
+
+
+
+
+
+
+
+
+.lg-link{border:0;background:none;color:var(--txt);font:600 14px "Instrument Sans",sans-serif;cursor:pointer;padding:10px;text-decoration:underline}
+
+
+
+
+
+
+
+
+
+
+@media (max-width:380px){.bar{padding:calc(14px + env(safe-area-inset-top)) 14px 12px;gap:8px}.bar h1{font-size:18px}.tsw{padding:0 10px;font-size:12px;min-height:32px}main{padding-left:14px;padding-right:14px}}
+/* ===== Redesign (azul cobalto,cores por torneio,Lexend / Instrument Sans / Red Hat Mono) ===== */
 body{background:var(--bg);font-variant-numeric:tabular-nums}
 .app{background:var(--bg);box-shadow:none;max-width:460px}
 .bar{background:rgba(249,249,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #E3E4EC;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;gap:8px;min-height:58px}
@@ -229,7 +228,7 @@ body{background:var(--bg);font-variant-numeric:tabular-nums}
 .pdesc{font:400 14px/20px "Instrument Sans",sans-serif;color:var(--mute);margin-top:4px}
 .is-login .ptitle{display:none}
 main{padding:8px 16px 120px}
-.mono,.jl b,.gd b,.sbx i,.jd-d{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mono,.jl b,.gd b,.sbx i{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .sec{font:600 18px/24px var(--head);color:var(--ink);margin:24px 0 8px;display:flex;align-items:center;gap:8px}
 .sec .n{font:500 12px/16px "Instrument Sans",sans-serif;color:var(--mute);margin-left:auto}
 .dh{margin:16px 2px 8px}.dh b{font:600 14px/20px "Instrument Sans",sans-serif;color:var(--ink)}.dh span{font:500 12px/16px "Instrument Sans",sans-serif;color:var(--mute)}
@@ -350,6 +349,11 @@ nav.tabs button.on{background:var(--primary);color:#fff}
 .ini-b{display:flex;justify-content:center;gap:8px}
 .ini-b span{font:600 12px/16px var(--mono);border-radius:9999px;padding:4px 12px}
 .ini-go{display:block;width:100%;max-width:400px;min-height:52px;border:0;border-radius:16px;background:#fff;color:var(--primary);font:600 16px/22px "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 4px 6px -1px rgba(0,0,0,.2),0 2px 4px -2px rgba(0,0,0,.15)}
+.ini-f{width:100%;max-width:400px;display:grid;gap:10px}
+.ini-in2{width:100%;height:50px;border-radius:12px;border:1px solid rgba(169,199,255,.45);background:rgba(255,255,255,.08);color:#fff;font:400 16px "Instrument Sans",sans-serif;padding:0 14px;outline:0}
+.ini-in2::placeholder{color:rgba(169,199,255,.85)}.ini-in2:focus{border-color:#fff;background:rgba(255,255,255,.12)}
+.ini-err{color:#FFDAD6;font:600 13px/18px "Instrument Sans",sans-serif;text-align:center}.ini-err:empty{display:none}
+.ini-skip{border:0;background:none;color:#A9C7FF;font:600 14px/20px "Instrument Sans",sans-serif;padding:8px;cursor:pointer;text-decoration:underline}
 .ini-go:hover{background:#EDEDF3}.ini-go:focus-visible{outline:3px solid #A9C7FF;outline-offset:3px}
 </style>
 </head>
@@ -362,7 +366,6 @@ nav.tabs button.on{background:var(--primary);color:#fff}
 <nav class="tabs hide" id="tabs"><div class="in">
   <button data-tab="hoje"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2"/></svg><span>Meus jogos</span></button><button data-tab="buscar"><svg viewBox="0 0 24 24"><path d="M3 5h5v5H3zM3 14h5v5H3zM8 7.5h4v9H8M12 12h4M16 9.5h5v5h-5z"/></svg><span>Chaves</span></button><button data-tab="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>Adicionar</span></button>
 </div></nav>
-<input type="file" id="file" accept="application/pdf,.pdf" multiple class="hide">
 <input type="file" id="dfile" accept="application/pdf,.pdf" multiple class="hide">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
 <script>const TOURNAMENTS = [];
@@ -671,7 +674,6 @@ const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${pad(
 const WD = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
 const WDL = ['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const dayLabel = iso => { const [y,m,d] = iso.split('-').map(Number); const dt = new Date(y, m-1, d); return `${WD[dt.getDay()]} ${pad(d)}/${pad(m)}`; };
-const dayLong = iso => { const [y,m,d] = iso.split('-').map(Number); const dt = new Date(y, m-1, d); return `${WDL[dt.getDay()]}, ${pad(d)}/${pad(m)}`; };
 const siteDate = s => { const m = String(s||'').match(/(\d{2})\/(\d{2})\/(\d{4})/); return m ? `${m[3]}-${m[2]}-${m[1]}` : null; };
 const ROUNDS = {'Round of 128':'1ª rodada','Round of 64':'1ª rodada','Round of 32':'2ª rodada','Round of 16':'Oitavas','Quarter final':'Quartas','Semi final':'Semi','Final':'Final'};
 const RORDER = ['Round of 128','Round of 64','Round of 32','Round of 16','Quarter final','Semi final','Final'];
@@ -808,7 +810,6 @@ function loadTournament(t) {
   DRAWS.sort((x, y) => x.code.slice(2).localeCompare(y.code.slice(2)) || x.code.localeCompare(y.code) || x.key.localeCompare(y.key));
   PLAYERS = [...pmap.values()].sort((a, b) => a.name.localeCompare(b.name));
 }
-const findPlayer = name => PLAYERS.find(p => p.key === norm(name));
 
 // ---------- OPs ----------
 function opsForTournament() { return [...SEED_OPS.filter(o => o.tid === S.tid), ...S.ops.filter(o => o.tid === S.tid)]; }
@@ -853,7 +854,6 @@ function schedule(m) {
 const woUnconfirmed = m => /walkover/i.test(m.msg || '') && !m.date && m.a.length && m.b.length && !opFind(m).length;
 const W = m => woUnconfirmed(m) ? 0 : m.w;
 const timeText = om => om.kind === 'followed by' ? 'Em seguida' : (om.time || '');
-const timeBox = om => om.kind === 'followed by' ? `<div class="box">Em<small>seguida</small></div>` : `<div class="box">${esc(om.time || '?')}${om.kind === 'not before' ? '<small>não antes</small>' : ''}</div>`;
 
 // ---------- player matches ----------
 function playerMatches(p) {
@@ -909,13 +909,13 @@ document.addEventListener('click', e => { const i = e.target.closest && e.target
 function render() {
   setTabs();
   const v = S.view;
-  document.body.classList.toggle('is-home', v === 'inicio');
+  const loginV = v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v));
+  document.body.classList.toggle('is-home', v === 'inicio' || loginV);
   document.body.classList.toggle('is-form', v === 'manual' || v === 'mtorneio' || v === 'import');
-  { const top = v === 'inicio' ? '#002F62' : (v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v))) ? '#2b3440' : '#F9F9FF'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
-  document.body.classList.toggle('is-login', v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)));
+  { const top = (v === 'inicio' || loginV) ? '#002F62' : '#F9F9FF'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
+  document.body.classList.toggle('is-login', loginV);
   if (v === 'inicio') return vInicio();
-  if (v === 'login') return vLogin();
-  if (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v)) return vLogin();
+  if (loginV) return vInicio(true);
   if (['chave', 'tchaves', 'ops', 'add', 'manual'].includes(v) && !T) { startView(); return render(); }
   if (v === 'torneio') return vTorneio();
   if (v === 'tchaves') return vTChaves();
@@ -1048,7 +1048,7 @@ function gameCard(g, i) {
 }
 // --- informar placar (jogos que ficaram sem resultado) ---
 function informarPlacar(g) {
-  if (!DB.admin) { go('login', {}); return; }
+  if (!DB.admin) { S.iniForm = true; go('login', {}); return; }
   const m = g.m, meA = sideHas(m.a, g.pkey);
   const nmA = m.a.map(clean).join(' / ') || 'A definir', nmB = m.b.map(clean).join(' / ') || 'A definir';
   let sh = document.getElementById('ipsheet'); if (sh) sh.remove();
@@ -1258,7 +1258,6 @@ function vTorneio() {
     S.closed = Object.assign({}, S.closed, { [t.id]: !now }); store.set('closed', S.closed); vTorneio();
   }));
 }
-function openTournament(id) { useT(id); S.stack = []; S.tab = 'buscar'; S.view = 'tchaves'; render(); }
 function startView() { S.tab = 'hoje'; S.view = curWho() ? 'hoje' : 'quem'; }
 // brackets of one tournament, with filters
 function vTChaves() {
@@ -1283,7 +1282,6 @@ function vTChaves() {
   main.querySelectorAll('[data-dk]').forEach(r => { const open = e => { if (e.target.closest('[data-fd]')) return; go('chave', { draw: r.dataset.dk, round: null, player: S.me }); }; r.addEventListener('click', open); r.addEventListener('keydown', e => { if (e.key === 'Enter') open(e); }); });
   main.querySelectorAll('[data-fd]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); toggleFavD(T.id, b.closest('[data-dk]').dataset.dk); vTChaves(); }));
 }
-function vPlayer() { S.view = 'hoje'; return vHoje(); }
 
 function vChave() {
   const d = DRAWS.find(x => x.key === S.draw); if (!d) return back();
@@ -1371,7 +1369,17 @@ function vOps() {
   }));
 }
 
-function vInicio() {
+function vInicio(form) {
+  form = form || S.iniForm;
+  const done = () => { S.iniForm = false; S.stack = []; startView(); render(); window.scrollTo(0, 0); };
+  const base = form && !DB.admin
+    ? `<form class="ini-f" id="lf" autocomplete="on">
+        <input class="ini-in2" id="lu" name="username" aria-label="Usuário" placeholder="Usuário" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+        <input class="ini-in2" id="lp" type="password" name="password" aria-label="Senha" placeholder="Senha" autocomplete="current-password" required>
+        <div class="ini-err" id="lm" role="alert"></div>
+        <button class="ini-go" id="lgo" type="submit">Entrar →</button>
+        <button class="ini-skip" id="lgb" type="button">Continuar sem entrar</button></form>`
+    : `<button class="ini-go" id="inigo">Entrar →</button>`;
   main.innerHTML = `<div class="ini">
     <svg class="ini-court" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="40" y="60" width="280" height="660"/><path d="M75 60v660M285 60v660M75 230h210M75 550h210M180 230v320M20 390h320M180 60v10M180 710v10"/></g></svg>
     <p class="ini-k">Meus Jogos</p>
@@ -1380,8 +1388,15 @@ function vInicio() {
       <h1>Seus torneios em um só lugar</h1>
       <div class="ini-b"><span style="background:#DCFCE7;color:#14532D">ITF</span><span style="background:#DBEAFE;color:#1E3A8A">FPT</span><span style="background:#FFEDD5;color:#7C2D12">Letzplay</span></div>
     </div>
-    <button class="ini-go" id="inigo">Entrar →</button></div>`;
-  $('#inigo').onclick = () => { startView(); render(); window.scrollTo(0, 0); };
+    ${base}</div>`;
+  if ($('#inigo')) $('#inigo').onclick = () => { if (DB.admin) return done(); S.iniForm = true; vInicio(); $('#lu').focus(); };
+  if ($('#lgb')) $('#lgb').onclick = done;
+  if ($('#lf')) $('#lf').addEventListener('submit', async e => {
+    e.preventDefault(); const b = $('#lgo'); b.disabled = true; b.textContent = 'Entrando…'; $('#lm').textContent = '';
+    const err = await DB.login($('#lu').value, $('#lp').value);
+    if (err) { b.disabled = false; b.textContent = 'Entrar →'; $('#lm').textContent = err; return; }
+    done();
+  });
 }
 function vConta() {
   setBar('', 'Conta', true);
@@ -1394,44 +1409,13 @@ function vConta() {
       ${tgl('pauto', S.autoOn !== false, 'Atualização automática', DB.admin ? 'Atualiza os torneios ativos às 12h e às 00h' : 'Entre na conta para mudar', !DB.admin)}
     </div>
     <div class="ferr" id="cerr"></div>
-    ${DB.admin ? '<button class="btn danger" id="csair">Sair da conta</button>' : '<button class="btn" id="centrar">Entrar</button>'}`;
+    <button class="btn danger" id="csair">Sair da conta</button>`;
   $('#pconf').onchange = e => { S.prefs = { ...(S.prefs || {}), conf: e.target.checked }; store.local('prefs', S.prefs); };
   $('#pauto').onchange = async e => { const v = e.target.checked; e.target.disabled = true;
     try { const r = await sb.rpc('jg_auto_ativo', { v }); if (r.error) throw r.error; S.autoOn = r.data !== false; } catch (er) { e.target.checked = !v; $('#cerr').textContent = 'Não consegui salvar: ' + (er.message || er); }
     e.target.disabled = false; };
   if (DB.admin && sb && S.autoOn === undefined) sb.rpc('jg_auto_ativo', {}).then(r => { if (!r.error) { S.autoOn = r.data !== false; if (S.view === 'conta' && $('#pauto')) $('#pauto').checked = S.autoOn; } });
-  if ($('#csair')) $('#csair').onclick = async () => { await DB.logout(); S.stack = []; startView(); render(); };
-  if ($('#centrar')) $('#centrar').onclick = () => go('login', {});
-}
-function vLogin() {
-  const back = () => { S.stack = []; startView(); render(); window.scrollTo(0, 0); };
-  const head = `<div class="lg-top"><img src="${ICON}" alt="" width="76" height="76"><h1>Meus Jogos</h1><p>${DB.admin ? 'Você está conectada' : 'Entre para editar torneios e horários'}</p></div>`;
-  if (DB.admin) {
-    main.innerHTML = `<div class="lg">${head}<div class="lg-card">
-      <p class="lg-who">Conectada como <b>${esc(DB.email.split('@')[0])}</b></p>
-      ${T ? '<button class="btn lg-go" id="lga" type="button">Ir para Adicionar</button>' : ''}
-      <button class="btn ghost" id="lgs" type="button">Sair</button>
-      <button class="lg-link" id="lgb" type="button">Voltar ao app</button></div></div>`;
-    if ($('#lga')) $('#lga').onclick = () => { S.stack = []; S.tab = 'add'; S.view = 'ops'; render(); window.scrollTo(0, 0); };
-    $('#lgs').onclick = async () => { await DB.logout(); back(); };
-    $('#lgb').onclick = back; return;
-  }
-  main.innerHTML = `<div class="lg">${head}<form class="lg-card" id="lf" autocomplete="on">
-    <label class="lg-f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><input id="lu" name="username" aria-label="Usuário" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required placeholder="Usuário"></label>
-    <label class="lg-f"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="lp" type="password" name="password" aria-label="Senha" autocomplete="current-password" required placeholder="Senha"><button type="button" class="lg-eye" id="lge" aria-label="Mostrar senha">ver</button></label>
-    <div id="lm"></div>
-    <button class="btn lg-go" id="lgo" type="submit">Entrar</button>
-    <p class="lg-hint">Use o mesmo usuário e senha do app do Interclubes.</p>
-    <button class="lg-link" id="lgb" type="button">Continuar sem entrar</button>
-  </form></div>`;
-  $('#lge').onclick = () => { const p = $('#lp'); p.type = p.type === 'password' ? 'text' : 'password'; $('#lge').textContent = p.type === 'password' ? 'ver' : 'ocultar'; };
-  $('#lgb').onclick = back;
-  $('#lf').addEventListener('submit', async e => {
-    e.preventDefault(); const b = $('#lgo'); b.disabled = true; b.textContent = 'Entrando…';
-    const err = await DB.login($('#lu').value, $('#lp').value);
-    if (err) { b.disabled = false; b.textContent = 'Entrar'; $('#lm').innerHTML = `<div class="msg" role="alert">${esc(err)}</div>`; return; }
-    S.stack = []; if (!T) { const t = openTs()[0] || allT()[0]; if (t) useT(t.id); } if (T) { S.tab = 'add'; S.view = 'ops'; } else startView(); render(); window.scrollTo(0, 0);
-  });
+  $('#csair').onclick = async () => { if (DB.admin) await DB.logout(); S.iniForm = false; S.stack = []; S.view = 'inicio'; render(); window.scrollTo(0, 0); };
 }
 
 async function updateITF(b = $('#itfup')) { const link = $('#itflink') ? $('#itflink').value : '';
@@ -1750,22 +1734,6 @@ async function letzImport(link, b, fail) {
   S.notice = `${t.name}: ${Object.keys(r.draws).length} chave(s) e ${n} jogo(s) com horário vindos da Letzplay.`; S.stack = []; S.view = 'ops'; render(); window.scrollTo(0, 0);
 }
 // atualiza o torneio aberto pela mesma fonte de onde ele veio
-async function updateFonte(b = $('#itfup')) {
-  const f = fonteDe(T);
-  if (f === 'letz') return letzImport(T.url, b, m => { S.tnotice = m; vOps(); });
-  if (f === 'fpt' && T.fptTid) {
-    b.disabled = true; b.textContent = 'Buscando na FPT…';
-    try {
-      const t = await fptTournament(T.fptTid); const cats = t.cats.filter(c => (T.fptCats || []).includes(c.id)); const found = [];
-      for (const c of cats) { const d = await fptDraw(T.fptTid, c); if (d) found.push({ cat: c, d }); }
-      if (!found.length) throw new Error('nenhuma chave voltou');
-      const { n } = fptSave(t, found); await store.set('uts', S.uts); await store.set('ops', S.ops); loadTournament(T);
-      S.tnotice = `Chaves da FPT atualizadas: ${found.length} chave(s), ${n} jogo(s) com horário.`;
-    } catch (e) { S.tnotice = 'Não consegui buscar na FPT: ' + (e.message || e); }
-    return vOps();
-  }
-  return updateITF(b);
-}
 
 function vManual() {
   const ed = S.edit ? S.ops.find(o => o.id === S.edit) : null; const em = ed ? ed.matches[0] : null;
@@ -1810,6 +1778,23 @@ function vManual() {
     S.lastSaved = id; S.notice = `${ed ? 'Jogo atualizado' : 'Jogo salvo'}: ${dayLabel(g('date'))} às ${g('time')}. Já aparece no calendário.`; S.edit = null; S.stack = []; S.view = 'ops'; S.tab = 'add'; render(); window.scrollTo(0, 0);
   });
 }
+$('#dfile').addEventListener('change', async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  S.tnotice = 'Lendo ' + files.length + ' arquivo(s)...'; if (S.view === 'ops') vOps();
+  const msgs = []; let lastId = null;
+  for (const f of files) {
+    try {
+      const pages = await readPDF(f); const type = detectFile(pages);
+      if (type === 'fpt-chave') { const id = importFPT(pages, f, msgs); if (id) lastId = id; continue; }
+      if (type !== 'lz-chave') { msgs.push(`${f.name}: não reconheci como chave.`); continue; }
+      const id = importDraw(pages, f, msgs); if (id) lastId = id;
+    } catch (err) { msgs.push(`${f.name}: não consegui ler o PDF.`); }
+  }
+  await store.set('uts', S.uts);
+  S.tnotice = msgs.join(' ');
+  if (lastId && S.tid === lastId) loadTournament(allT().find(x => x.id === lastId));
+  render();
+});
 function findT(name) {
   const n = norm(name || ''); if (!n) return null;
   const L = allT();
@@ -1906,7 +1891,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795920433';
+const APPV = '1795920811';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
