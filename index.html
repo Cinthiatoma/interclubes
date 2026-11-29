@@ -484,7 +484,7 @@ function viewLogin(msg){
     <div id="lm">${msg?`<div class="msg err">${esc(msg)}</div>`:''}</div>
     <button class="btn" id="go">Entrar no app</button>
     <button type="button" class="lgl" id="forgot">Esqueci minha senha</button>
-  </form><p class="lgft">Primeiro acesso? Use a senha provisória enviada pela capitania do ${CLUB} para criar a sua.</p></div>`;
+  </form><p class="lgft">Primeiro acesso? Use a senha provisória enviada para criar a sua.</p></div>`;
   $('#eye').onclick=()=>{ const p=$('#pw'); p.type=p.type==='password'?'text':'password'; $('#eye').innerHTML=ms(p.type==='password'?'visibility':'visibility_off'); };
   $('#forgot').onclick=()=>{ $('#lm').innerHTML='<div class="msg ok">Peça para a administração do time criar uma senha provisória para você. No próximo login você escolhe uma nova.</div>'; };
   $('#lf').onsubmit=async ev=>{ ev.preventDefault(); const b=$('#go'); b.disabled=true; b.textContent='Entrando…';
