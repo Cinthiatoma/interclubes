@@ -308,7 +308,7 @@ details.cka summary{gap:10px}details.cka summary b{flex:1}
 .st.warn{background:var(--warn-bg);color:var(--warn)}.st.pend:before{display:none}
 details.acc summary span.cb{margin:0;color:#fff;font-size:12px}details.acc summary span.cb.k-id{color:var(--k-id)}
 details.acc summary span.mine{margin:0}
-.dA.tm{width:62px;justify-content:center}.dA.tm b{font:700 16px Poppins,sans-serif;letter-spacing:0}.dA.tm small{font:500 11px Roboto,sans-serif;letter-spacing:0;text-align:center}
+.dA.tm{width:58px;justify-content:center}.dA.tm b{font:700 20px/1 Poppins,sans-serif;letter-spacing:0}.dA.tm i{font:700 11px Roboto,sans-serif;letter-spacing:.6px;margin-top:2px}.dA.tm .h{font:500 11px Roboto,sans-serif;padding:1px 5px;margin-top:5px}.dA.tm small{font:500 11px Roboto,sans-serif;letter-spacing:0;text-align:center}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 </style>
 </head>
@@ -437,9 +437,10 @@ function catName(c){ c=String(c).toUpperCase(); const d=/D$/.test(c);
   return b+(d?' Duplas':pre==='EF'?' Feminina':'')+(AGEN[n]?' · '+AGEN[n]:''); }
 function gameRow(g,pid){ const past=g.date&&g.date<isoToday();
   return `<a class="gr${past?' past':''}" href="#jogo/${g.id}"><div><div class="t">${cb(g.cat)}<b>${CLUB} vs ${esc(g.opp||'?')}</b></div><small>${[wdm(g.date),g.time,g.place].filter(Boolean).map(esc).join(' · ')}</small></div>${pillFor(g,pid)||ms('chevron_right')}</a>`; }
-const dLong = iso => { const d=dobj(iso); return `${d.getDate()} de ${MESL[d.getMonth()]}`; };
+const dLong = iso => { const d=dobj(iso); return `${WDL[d.getDay()]}, ${d.getDate()} de ${MESL[d.getMonth()]}`; };
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
-function dateCol(g){ return `<div class="dA tm">${g.time?`<b>${esc(g.time)}</b>`:'<small>A definir</small>'}</div>`; }
+function dateCol(g){ if(!g.date) return `<div class="dA tm"><small>A definir</small></div>`; const d=dobj(g.date);
+  return `<div class="dA tm"><b>${pad(d.getDate())}</b><i>${MES[d.getMonth()]}</i>${g.time?`<span class="h">${esc(g.time)}</span>`:''}</div>`; }
 function dateColFull(g){ if(!g.date) return `<div class="dA"><b>—</b></div>`;
   const d=dobj(g.date), wd=WD[d.getDay()].toUpperCase(), dd=pad(d.getDate()), mo=MES[d.getMonth()], h=g.time||'';
   return `<div class="dA"><small>${wd}</small><b>${dd}</b><i>${mo}</i>${h?`<span class="h">${esc(h)}</span>`:''}</div>`; }
