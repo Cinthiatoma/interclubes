@@ -307,7 +307,6 @@ main{padding:8px 16px 120px}
 /* adicionar */
 .acard{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:none;padding:16px}
 .ah{font:600 18px/24px var(--head);color:var(--ink)}
-.tsel{display:flex;align-items:center;gap:10px}.tsel .chip{white-space:nowrap;flex:none}.tsel .grow{flex:1}.tsel small{display:block;font:500 12px/16px "Instrument Sans",sans-serif;color:var(--mute)}.tsel b{display:flex;align-items:center;gap:8px;font:600 16px/22px "Instrument Sans",sans-serif;color:var(--ink)}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);background:var(--soft);border-radius:9999px;padding:4px;margin-bottom:12px}
 .seg3 button{border:0;background:none;border-radius:9999px;min-height:36px;font:600 14px/20px "Instrument Sans",sans-serif;color:var(--mute);cursor:pointer}
 .seg3 button.on{background:var(--primary);color:#fff}
@@ -1331,7 +1330,6 @@ function vOps() {
     ? `<div class="srch"><input class="field" id="iq" placeholder="Nome do torneio, ex.: MT400 São Paulo" autocomplete="off" autocapitalize="words" value="${esc(fonte === 'itf' ? (T.itfNome || T.name || '').replace(/^ITF Masters - | - Draws$/g, '') : '')}"><button class="btn sm" id="iqgo">Buscar</button></div>`
     : `<button class="btn ghost" id="isgo">${src === 'fpt' ? 'Buscar Interclubes de Classes (35+)' : 'Buscar meus torneios na Letzplay'} ›</button>`;
   main.innerHTML = (note ? `<div class="msg ok" role="status">${esc(note)}</div>` : '')
-    + `<div class="acard tsel"><span class="grow"><small>Torneio selecionado</small><b>${dotT(T)}${esc(T.name)}</b></span>${allT().length > 1 ? '<button class="chip" id="tpick">Trocar torneio</button>' : ''}</div>`
     + `<div class="acard"><div class="ah">Importar / atualizar torneio</div>
       <div class="seg3" role="tablist">${[['itf', 'ITF'], ['fpt', 'FPT'], ['letz', 'Letzplay']].map(([k, l]) => `<button role="tab" class="${k === src ? 'on' : ''}" data-src="${k}">${l}</button>`).join('')}</div>
       ${srcBody}
@@ -1348,7 +1346,6 @@ function vOps() {
   main.querySelectorAll('[data-src]').forEach(b => b.onclick = () => { S.isrc = b.dataset.src; vOps(); });
   if ($('#iqgo')) { const run = () => go('import', { fonte: 'itf', iq: $('#iq').value.trim() }); $('#iqgo').onclick = run; $('#iq').addEventListener('keydown', e => { if (e.key === 'Enter') run(); }); }
   if ($('#isgo')) $('#isgo').onclick = () => go('import', { fonte: src });
-  if ($('#tpick')) $('#tpick').onclick = () => go('torneio', { pick: true });
   $('#man').onclick = () => go('manual', { edit: null });
   $('#auto').onclick = async () => {
     const b = $('#auto'); b.disabled = true; b.textContent = 'Atualizando…';
@@ -1891,7 +1888,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795920811';
+const APPV = '1795921172';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
