@@ -1,5 +1,6 @@
 -- Interclubes · atualização automática das chaves da FPT (12h e 00h, horário de Brasília)
--- Rodar uma vez no SQL Editor do Supabase. Depois, publicar a função ic-auto (pasta supabase/functions/ic-auto).
+-- AINDA NÃO USADO: por enquanto a atualização é só pelo botão "Atualizar agora" no app.
+-- Para ativar o automático: rodar uma vez no SQL Editor do Supabase e publicar a função ic-auto (pasta supabase/functions/ic-auto).
 
 create table if not exists public.ic_auto_cfg (
   id int primary key default 1 check (id = 1),
