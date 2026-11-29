@@ -319,6 +319,7 @@ details.acc summary span.mine{margin:0}
 details.more{margin:10px 0 4px}details.more>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font:500 13px Roboto,sans-serif;color:var(--pri);padding:8px 2px}
 details.more>summary::-webkit-details-marker{display:none}details.more>summary i{font-style:normal;background:var(--neu-bg);color:var(--mute);border-radius:99px;padding:1px 8px;font-size:12px}
 details.more>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(45deg);margin:0 0 3px 2px;transition:transform .15s}details.more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 2px}
+.mnx{background:#FFF1F0;color:#BA1A1A;font-weight:500}.mnx b{font-weight:700}.mc.past .mnx{background:var(--surf);color:var(--mute)}
 .bar .bdg.n{background:var(--neu-bg);color:var(--mute)}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 </style>
@@ -466,8 +467,8 @@ function gameCard(g, o={}){
   return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
   <div class="top">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
   <div class="tms">${atHome?pin:''}${CLUB}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">${ms('location_on')} ${esc(pl)}</div>`:''}</div>
-  <div class="gs">${pillFor(g, o.pid||S.me)||''}${o.noarrow?'':`<span class="go">${ms('chevron_right')}</span>`}</div></div>
-  ${g.next?`<div class="mnx"><span class="sp">Próximo: ${esc(g.next)}</span></div>`:''}</a>`;
+  <div class="gs">${g.result?'':(pillFor(g, o.pid||S.me)||'')}${o.noarrow?'':`<span class="go">${ms('chevron_right')}</span>`}</div></div>
+  ${g.next?`<div class="mnx"><span class="sp"><b>Próximo:</b> ${esc(g.next)}</span></div>`:''}</a>`;
 }
 
 /* ===== login ===== */
