@@ -1395,7 +1395,6 @@ function vInicio(form) {
     <div class="ini-hero">
       <div class="ini-logo"><img src="${ICON}" alt="Logo Meus Jogos" width="116" height="116"></div>
       <h1>Seus torneios em um só lugar</h1>
-      <div class="ini-b"><span style="background:#DCFCE7;color:#14532D">ITF</span><span style="background:#DBEAFE;color:#1E3A8A">FPT</span><span style="background:#FFEDD5;color:#7C2D12">Letzplay</span></div>
     </div>
     ${base}</div>`;
   if ($('#inigo')) $('#inigo').onclick = () => { if (DB.admin) return done(); S.iniForm = true; vInicio(); $('#lu').focus(); };
@@ -1900,7 +1899,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1795995353';
+const APPV = '1795999315';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
