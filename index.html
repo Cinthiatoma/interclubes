@@ -571,7 +571,7 @@ function viewCal(){
     ${nx?`<div class="big">${esc((nx.date===today?'Hoje':nx.date===tomorrow?'Amanhã':wdm(nx.date))+(nx.time?' · '+nx.time:''))}</div><p>${cb(nx.cat)} ${CLUB} vs ${esc(nx.opp||'?')}${nx.place?' · '+esc(nx.place):''}</p>`:'<div class="big mute">Nenhum jogo marcado</div>'}</a>
     <div class="tiles"><div class="tile ${pend?'warn':''}"><small>Para responder</small><b>${pend}</b></div><div class="tile"><small>Próximos 7 dias</small><b>${pl(nWeek,'jogo')}</b></div></div>`;
   frame({tab:'cal',
-    body: `${hero}${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Só minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
+    body: `${hero}${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
     <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
     <div id="pastl">${showPast?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
