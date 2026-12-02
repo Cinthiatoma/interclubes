@@ -443,6 +443,10 @@ nav.tabs button.on{background:var(--tint);color:var(--primary)}
 .row.lrow > b{color:var(--primary)}
 /* fundo creme (opção 2) */
 :root{--cline:#EAE2D5;--soft:#EFE8DD;--low:#F1EBE1}
+.tsw.who{cursor:default;pointer-events:none}
+.pwho .grow{flex:1}
+.pwho{width:100%;background:none;border:0;text-align:left;font:inherit;color:inherit}
+.pwho .av{width:36px;height:36px;font-size:15px;flex:none}.pwho .chv{font-size:22px;color:var(--gray);line-height:1}
 </style>
 </head>
 <body>
@@ -979,7 +983,7 @@ function setBar(sub, title, back) {
   $('#lgh').classList.toggle('hide', back || S.view === 'login' || S.view === 'conta'); $('#lgh').textContent = 'Conta';
   $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#bbadge').innerHTML = ''; $('#back').classList.toggle('hide', !back);
   const w = $('#who'); w.classList.toggle('hide', !(mainV && curWho()));
-  if (mainV && curWho()) { const fn = clean(curWho()).split(' ')[0]; w.innerHTML = `<span class="av">${esc(fn.charAt(0).toUpperCase())}</span>${esc(fn)} ▾`; w.onclick = () => { S.aq = ''; go('atleta', {}); }; }
+  if (mainV && curWho()) { const fn = clean(curWho()).split(' ')[0]; w.innerHTML = `<span class="av">${esc(fn.charAt(0).toUpperCase())}</span>${esc(fn)}`; w.onclick = null; w.tabIndex = -1; }
   const b = $('#tsw'); b.classList.remove('fav'); b.onclick = null; b.classList.add('hide'); }
 function setTabs() { $('#tabs').classList.toggle('hide', S.view === 'login' || (S.view === 'quem' && !S.me)); const ab = document.querySelector('[data-tab="add"]'); if (ab) ab.classList.toggle('hide', !DB.admin); document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === S.tab)); }
 function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
@@ -1500,13 +1504,16 @@ function vConta() {
   const pf = S.prefs || {};
   const tgl = (id, on, lbl, sub, dis) => `<label class="tgr"><span class="grow"><b>${lbl}</b><small>${sub}</small></span><input type="checkbox" role="switch" class="tg" id="${id}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}></label>`;
   const feds = [['itf', 'ITF Masters'], ['fpt', 'FPT (Interclubes 35+)'], ['letz', 'Letzplay']];
-  main.innerHTML = `<div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span></div>`).join('')}</div>
+  const wn = curWho() ? clean(curWho()) : '';
+  main.innerHTML = `<div class="sec">Jogador</div><div class="acard lst"><button class="tgr pwho" id="cwho"><span class="av">${esc((wn || '?').charAt(0).toUpperCase())}</span><span class="grow"><b>${wn ? esc(wn) : 'Ninguém escolhido'}</b><small>Trocar jogador</small></span><span class="chv">›</span></button></div>
+    <div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span></div>`).join('')}</div>
     <div class="sec">Preferências</div><div class="acard lst">
       ${tgl('pconf', pf.conf !== false, 'Alertas de conflito', 'Avisa quando dois jogos ficam a menos de 2h um do outro')}
       ${tgl('pauto', S.autoOn !== false, 'Atualização automática', DB.admin ? 'Atualiza os torneios ativos às 12h e às 00h' : 'Entre na conta para mudar', !DB.admin)}
     </div>
     <div class="ferr" id="cerr"></div>
     <button class="btn danger" id="csair">Sair da conta</button>`;
+  $('#cwho').onclick = () => { S.aq = ''; go('atleta', {}); };
   $('#pconf').onchange = e => { S.prefs = { ...(S.prefs || {}), conf: e.target.checked }; store.local('prefs', S.prefs); };
   $('#pauto').onchange = async e => { const v = e.target.checked; e.target.disabled = true;
     try { const r = await sb.rpc('jg_auto_ativo', { v }); if (r.error) throw r.error; S.autoOn = r.data !== false; } catch (er) { e.target.checked = !v; $('#cerr').textContent = 'Não consegui salvar: ' + (er.message || er); }
@@ -1988,7 +1995,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796235734';
+const APPV = '1796236036';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
