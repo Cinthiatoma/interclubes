@@ -332,7 +332,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);letter-spacing:-.00
 .app{background:linear-gradient(rgba(244,245,247,.94),rgba(244,245,247,.94)),url(espiral_ic.png) center 60%/70% auto no-repeat fixed,var(--bg)}
 .hd{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:16px 18px 12px;background:rgba(244,245,247,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .hd .t{flex:1;min-width:0}.hd small{display:block;font:500 13px/1.3 Inter,sans-serif;color:var(--mute)}
-.hd b{display:block;font:700 22px/1.2 Inter,sans-serif;letter-spacing:-.025em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd b{display:block;font:800 24px/1.2 Inter,sans-serif;letter-spacing:-.025em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd .hlg{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px;border:1px solid var(--line);flex:none}
 .hd .av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;border:0;font:700 16px Inter,sans-serif;cursor:pointer;padding:0}
 .hd .who .menu .mh{padding:8px 12px 4px;font:600 13px Inter,sans-serif;color:var(--mute)}
@@ -367,7 +367,7 @@ main{padding-top:6px}
 .btn{font:600 15px Inter,sans-serif;letter-spacing:-.005em}
 nav.tabs{background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.on{color:var(--blue)}
-.ph h2{font-size:22px}.ph p{white-space:nowrap}.ph>div{min-width:0}
+.ph h2{font-size:22px}.ph>div>p:first-child{margin-top:-8px}.ph p{white-space:nowrap}.ph>div{min-width:0}
 .ph .btn{min-height:36px;padding:0 14px 0 10px;font-size:14px;gap:4px;white-space:nowrap;flex:none}.ph .btn .ms{font-size:18px}
 .addc{display:flex;gap:8px;align-items:center;margin-top:14px}.addc .field{flex:1;min-width:0;margin:0;height:44px}.addc .btn{height:44px;min-height:0}
 </style>
@@ -464,11 +464,12 @@ function hello(){ const p=S.me&&P(S.me); return p?'Olá, '+p.name.trim().split(/
 function initial(){ const p=S.me&&P(S.me); return p?p.name.trim()[0].toUpperCase():(S.admin?'A':'?'); }
 function frame(o){
   const tab=o.tab; const yr=(E()&&E().year)||new Date().getFullYear();
+  const htitle = tab==='cal'?hello():tab==='cats'?'Categorias':'Cadastro';
   const head = o.back
     ? `<header class="hd bk"><button class="ib" id="bk" aria-label="Voltar">${ms('arrow_back')}</button><div class="t"><b>${esc(o.title)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</div>${o.badge||''}</header>`
-    : `<header class="hd${tab==='cal'?'':' min'}">${tab==='cal'?`<div class="t"><b>${esc(hello())}</b></div>`:`<img class="hlg" src="icone_ic.png" alt=""><div class="t"><img class="brandi" src="interclubes_txt.png" alt="Interclubes"></div>`}
+    : `<header class="hd"><div class="t"><small>Interclubes ${yr}</small><b>${esc(htitle)}</b></div>
        <div class="who" id="who"><button type="button" class="av" aria-haspopup="true" aria-label="Conta">${esc(initial())}</button><div class="menu"><div class="mh">${esc(whoLabel())}</div><button type="button" id="out">${ms('logout')}Sair</button></div></div></header>`;
-  const ph = !o.back && o.title ? `<section class="ph"><div><h2>${esc(o.title)}</h2>${o.lead?`<p>${o.lead}</p>`:''}</div>${o.badge||''}</section>` : '';
+  const ph = !o.back && (o.title||o.lead) ? `<section class="ph"><div>${o.title&&o.title!==htitle?`<h2>${esc(o.title)}</h2>`:''}${o.lead?`<p>${o.lead}</p>`:''}</div>${o.badge||''}</section>` : '';
   app.innerHTML = `${head}<main id="v">${o.top||''}${ph}${o.body}</main>
   <nav class="tabs">${[['cal','Calendário','#cal'],['cats','Categorias','#cats'],['cad','Cadastro','#cad']].map(([k,l,h])=>`<a href="${h}" class="${k===tab?'on':''}">${ms(ICONS[k],k===tab)}${l}</a>`).join('')}</nav>`;
   const bk=$('#bk'); if(bk) bk.onclick=()=>{ if(history.length>1) history.back(); else location.hash=o.back; };
