@@ -447,6 +447,14 @@ nav.tabs button.on{background:var(--tint);color:var(--primary)}
 .pwho .grow{flex:1}
 .pwho{width:100%;background:none;border:0;text-align:left;font:inherit;color:inherit}
 .pwho .av{width:36px;height:36px;font-size:15px;flex:none}.pwho .chv{font-size:22px;color:var(--gray);line-height:1}
+#lgh{width:40px;height:40px;min-height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+#lgh.hide{display:none}
+#lgh svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#mmenu{position:fixed;top:calc(58px + env(safe-area-inset-top));right:max(16px,calc(50vw - 214px));z-index:8;min-width:200px;background:#fff;border:1px solid var(--cline);border-radius:16px;box-shadow:0 12px 32px rgba(16,24,40,.16);padding:6px;animation:mmin .14s ease-out}
+#mmenu button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;border-radius:10px;padding:12px;font:500 15px/20px -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",sans-serif;color:var(--ink);cursor:pointer;text-align:left}
+#mmenu button:hover,#mmenu button:active{background:var(--soft)}
+#mmenu svg{width:20px;height:20px;fill:none;stroke:var(--gray);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes mmin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -980,7 +988,7 @@ function resultText(x) {
 const main = $('#main');
 function setBar(sub, title, back) {
   const mainV = !back && ['hoje', 'buscar', 'ops', 'add'].includes(S.view);
-  $('#lgh').classList.toggle('hide', back || S.view === 'login' || S.view === 'conta'); $('#lgh').textContent = 'Conta';
+  $('#lgh').classList.toggle('hide', back || S.view === 'login' || S.view === 'conta'); $('#lgh').innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'; $('#lgh').setAttribute('aria-label', 'Menu'); closeMenu();
   $('#bsub').textContent = sub || ''; $('#btitle').textContent = title; $('#bbadge').innerHTML = ''; $('#back').classList.toggle('hide', !back);
   const w = $('#who'); w.classList.toggle('hide', !(mainV && curWho()));
   if (mainV && curWho()) { const fn = clean(curWho()).split(' ')[0]; w.innerHTML = `<span class="av">${esc(fn.charAt(0).toUpperCase())}</span>${esc(fn)}`; w.onclick = null; w.tabIndex = -1; }
@@ -989,7 +997,14 @@ function setTabs() { $('#tabs').classList.toggle('hide', S.view === 'login' || (
 function go(view, opts = {}, push = true) { if (push) S.stack.push({ view: S.view, player: S.player, draw: S.draw, round: S.round, tab: S.tab }); Object.assign(S, opts, { view }); render(); window.scrollTo(0, 0); }
 function back() { const p = S.stack.pop(); if (!p) return; Object.assign(S, p); render(); }
 $('#back').addEventListener('click', back);
-$('#lgh').addEventListener('click', () => go('conta', {}));
+function closeMenu() { const m = document.getElementById('mmenu'); if (m) m.remove(); }
+$('#lgh').addEventListener('click', e => { e.stopPropagation(); if (document.getElementById('mmenu')) return closeMenu();
+  const m = document.createElement('div'); m.id = 'mmenu'; m.setAttribute('role', 'menu');
+  m.innerHTML = `<button role="menuitem" data-m="conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Conta</button><button role="menuitem" data-m="trocar"><svg viewBox="0 0 24 24"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>Trocar jogador</button>`;
+  document.body.appendChild(m);
+  m.onclick = ev => { const b = ev.target.closest('[data-m]'); if (!b) return; closeMenu(); if (b.dataset.m === 'conta') go('conta', {}); else { S.aq = ''; go('atleta', {}); } };
+});
+document.addEventListener('click', e => { if (!e.target.closest('#mmenu')) closeMenu(); });
 document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
   S.stack = []; S.tab = b.dataset.tab; S.pick = false;
   if (S.tab === 'add' && !T) { const t = openTs()[0] || allT()[0]; if (t) useT(t.id); }
@@ -1504,16 +1519,13 @@ function vConta() {
   const pf = S.prefs || {};
   const tgl = (id, on, lbl, sub, dis) => `<label class="tgr"><span class="grow"><b>${lbl}</b><small>${sub}</small></span><input type="checkbox" role="switch" class="tg" id="${id}" ${on ? 'checked' : ''} ${dis ? 'disabled' : ''}></label>`;
   const feds = [['itf', 'ITF Masters'], ['fpt', 'FPT (Interclubes 35+)'], ['letz', 'Letzplay']];
-  const wn = curWho() ? clean(curWho()) : '';
-  main.innerHTML = `<div class="sec">Jogador</div><div class="acard lst"><button class="tgr pwho" id="cwho"><span class="av">${esc((wn || '?').charAt(0).toUpperCase())}</span><span class="grow"><b>${wn ? esc(wn) : 'Ninguém escolhido'}</b><small>Trocar jogador</small></span><span class="chv">›</span></button></div>
-    <div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span></div>`).join('')}</div>
+  main.innerHTML = `<div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span></div>`).join('')}</div>
     <div class="sec">Preferências</div><div class="acard lst">
       ${tgl('pconf', pf.conf !== false, 'Alertas de conflito', 'Avisa quando dois jogos ficam a menos de 2h um do outro')}
       ${tgl('pauto', S.autoOn !== false, 'Atualização automática', DB.admin ? 'Atualiza os torneios ativos às 12h e às 00h' : 'Entre na conta para mudar', !DB.admin)}
     </div>
     <div class="ferr" id="cerr"></div>
     <button class="btn danger" id="csair">Sair da conta</button>`;
-  $('#cwho').onclick = () => { S.aq = ''; go('atleta', {}); };
   $('#pconf').onchange = e => { S.prefs = { ...(S.prefs || {}), conf: e.target.checked }; store.local('prefs', S.prefs); };
   $('#pauto').onchange = async e => { const v = e.target.checked; e.target.disabled = true;
     try { const r = await sb.rpc('jg_auto_ativo', { v }); if (r.error) throw r.error; S.autoOn = r.data !== false; } catch (er) { e.target.checked = !v; $('#cerr').textContent = 'Não consegui salvar: ' + (er.message || er); }
@@ -1995,7 +2007,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796236036';
+const APPV = '1796237282';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
