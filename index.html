@@ -323,6 +323,7 @@ details.more>summary::-webkit-details-marker{display:none}details.more>summary i
 details.more>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(45deg);margin:0 0 3px 2px;transition:transform .15s}details.more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 2px}
 .mnx{background:#FFF1F0;color:#BA1A1A;font-weight:500}.mnx b{font-weight:700}.mc.past .mnx{background:var(--surf);color:var(--mute)}
 .bar .bdg.n{background:var(--neu-bg);color:var(--mute)}
+.locked{opacity:.55;margin-top:22px}.locked .lb{display:flex;align-items:center;gap:6px}.locked .btn[disabled]{cursor:not-allowed}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
 
 /* ===== v4 · moderno (Inter) ===== */
@@ -661,7 +662,7 @@ function fichaRO(pid, back, tab){
     ${(()=>{ const m=mainsOf(pid), a=sortCats(alsoOf(pid)); if(!m.length&&!a.length) return '<div class="kh">Categorias</div><div class="cardp"><span class="hint">Nenhuma categoria nesta edição</span></div>';
       const ch=(L,c)=>`<div class="chips cg">${L.map(x=>`<span class="chip ro ${c}">${esc(x)}${c==='pri'?'<span class="sb">★</span>':''}</span>`).join('')}</div>`;
       return `<div class="kh">Categorias</div><div class="cardp">${m.length?`<div class="kh sm">Prioridade</div>${ch(m,'pri')}`:''}${a.length?`<div class="kh sm">Elegíveis (sem prioridade)</div>${ch(a,'inc')}`:''}</div>`; })()}
-    ${S.admin&&tab!=='cad'?`<a class="btn g" href="#ficha/${pid}" style="margin-top:14px">Editar cadastro</a>`:''}`});
+    ${S.admin&&tab!=='cad'?`<a class="btn g" href="#ficha/${pid}" style="margin-top:14px">Editar cadastro</a>`:!S.admin&&pid===S.me?`<a class="btn g" href="#ficha/${pid}/editar" style="margin-top:14px">Editar meu cadastro</a>`:''}`});
 }
 /* ===== 6 · categorias ===== */
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -706,8 +707,8 @@ function viewCad(){
   $('#q').oninput=draw; const fs=$('#fsem'); if(fs) fs.onclick=()=>{ sessionStorage.setItem('ic_cf',f==='sem'?'all':'sem'); viewCad(); }; draw();
 }
 /* ===== 8 · ficha ===== */
-function viewFicha(pid){
-  if (!S.admin) return fichaRO(pid,'#cad','cad');
+function viewFicha(pid, mode){
+  if (!S.admin) return (mode==='editar'&&pid===S.me) ? viewMyEdit(pid) : fichaRO(pid,'#cad','cad');
   const novo = pid==='novo'; const p = novo ? {name:'',birth_date:'',reg:''} : P(pid); if(!p) return route('#cad');
   const cats=E()?E().cats:[]; const st = {}; if(!novo) catsOf(pid).forEach(r=>st[r.cat]=r.main?'main':'also'); let paid = novo?false:feePaid(pid);
   const acc = novo?null:S.accounts.find(a=>a.player_id===pid);
@@ -765,6 +766,28 @@ function viewFicha(pid){
   arm($('#dl'),'Toque de novo: apaga de todas as edições',()=>run(async()=>{ const r=await sb.from('players').delete().eq('id',pid); if(r.error) throw r.error; await loadAll(); location.hash='#cad'; },'Jogadora excluída'));
 }
 
+/* ===== 8b · a jogadora edita o próprio cadastro ===== */
+function viewMyEdit(pid){
+  const p=P(pid); if(!p) return route('#cad'); let paid=feePaid(pid);
+  const acc=S.acct||{}; const cats=catsOf(pid);
+  frame({tab:'cad', back:'#ficha/'+pid, title:'Meu cadastro', sub:'Editar', body:`
+    <label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
+    <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
+    <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
+    <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
+    <button class="btn" id="sv">Salvar</button>
+    <div class="locked"><div class="lb">${ms('lock')} Só a administração altera</div>
+      <div class="cardp">${cats.length?catChipsRO(pid):'<span class="hint">Nenhuma categoria nesta edição</span>'}</div>
+      <div class="sect">Acesso ao app</div><div class="me"><div class="ro" style="box-shadow:none;border:0;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username||'—')}</b></div>
+      <button class="btn del" disabled>Remover acesso</button></div>
+      <button class="btn del" disabled>Excluir jogadora</button></div>`});
+  $('#bd').oninput=()=>{ const v=$('#bd').value; $('#ag').textContent=v?ageOf(v)+' anos':''; };
+  $('#fp').onclick=()=>{ paid=true; $('#fp').className='on'; $('#fn').className=''; };
+  $('#fn').onclick=()=>{ paid=false; $('#fn').className='on x'; $('#fp').className=''; };
+  $('#sv').onclick=async()=>{ const nm=$('#nm').value.trim(); if(!nm) return toast('Informe o nome');
+    if(await run(async()=>{ const r=await sb.rpc('update_my_player',{p_edition:E()?E().id:null,p_name:nm,p_birth:$('#bd').value||null,p_reg:$('#rg').value.trim()||null,p_tid:$('#ti').value.trim()||null,p_paid:paid});
+      if(r.error) throw (/update_my_player|could not find the function/i.test(errMsg(r.error))?new Error('A edição pela jogadora ainda não foi liberada no banco. Fale com a administração.'):r.error); await loadAll(); },'Salvo')) location.hash='#ficha/'+pid; };
+}
 /* ===== 9 · categorias (admin) ===== */
 function viewCadCats(){
   if(!S.admin) return route('#cats');
@@ -1016,7 +1039,7 @@ function route(h){
     case 'jog': return viewPlayerGames(b);
     case 'cats': return viewCats();
     case 'cad': return b==='cats'?viewCadCats():b==='chaves'?viewChaves():viewCad();
-    case 'ficha': return viewFicha(b);
+    case 'ficha': return viewFicha(b, c);
     case 'cat': return c==='add'?viewCatAdd(b):viewCat(b);
     case 'chave': return viewChave(b);
     case 'conferir': return viewConferir();
