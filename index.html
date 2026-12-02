@@ -336,7 +336,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--ink);letter-spacing:-.00
 .hd .hlg{width:34px;height:34px;border-radius:50%;background:#fff;padding:3px;border:1px solid var(--line);flex:none}
 .hd .av{width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;border:0;font:700 16px Inter,sans-serif;cursor:pointer;padding:0}
 .hd .who .menu .mh{padding:8px 12px 4px;font:600 13px Inter,sans-serif;color:var(--mute)}
-.hd.min{padding:10px 16px 2px}.hd.min .t{flex:1}
+.hd.min{padding:12px 16px 6px}.hd.min .t{flex:1}.hd .brandt{font-size:19px;color:var(--blue);font-style:italic;font-weight:800;letter-spacing:-.01em}
 .hd.bk{padding:12px 16px}.hd.bk b{font-size:18px}
 .hd .ib{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none;padding:0}.hd .ib .ms{font-size:22px}
 .hd .bdg{font:600 12px Inter,sans-serif;border-radius:99px;padding:5px 11px;white-space:nowrap;background:#E3ECFB;color:var(--pri)}
@@ -463,7 +463,7 @@ function frame(o){
   const tab=o.tab; const yr=(E()&&E().year)||new Date().getFullYear();
   const head = o.back
     ? `<header class="hd bk"><button class="ib" id="bk" aria-label="Voltar">${ms('arrow_back')}</button><div class="t"><b>${esc(o.title)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</div>${o.badge||''}</header>`
-    : `<header class="hd${tab==='cal'?'':' min'}">${tab==='cal'?`<img class="hlg" src="icone_ic.png" alt=""><div class="t"><small>Interclubes Feminino · ${yr}</small><b>${esc(hello())}</b></div>`:'<div class="t"></div>'}
+    : `<header class="hd${tab==='cal'?'':' min'}">${tab==='cal'?`<div class="t"><b>${esc(hello())}</b></div>`:`<img class="hlg" src="icone_ic.png" alt=""><div class="t"><b class="brandt">Interclubes</b></div>`}
        <div class="who" id="who"><button type="button" class="av" aria-haspopup="true" aria-label="Conta">${esc(initial())}</button><div class="menu"><div class="mh">${esc(whoLabel())}</div><button type="button" id="out">${ms('logout')}Sair</button></div></div></header>`;
   const ph = !o.back && o.title ? `<section class="ph"><div><h2>${esc(o.title)}</h2>${o.lead?`<p>${o.lead}</p>`:''}</div>${o.badge||''}</section>` : '';
   app.innerHTML = `${head}<main id="v">${o.top||''}${ph}${o.body}</main>
