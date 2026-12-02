@@ -47,7 +47,7 @@ select.field{appearance:auto}
 .cg .chip{border-color:#d5dae1;color:var(--mute);background:#fff}
 .chips.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
 .cg .chip{width:100%;justify-content:space-between;padding:0 5px 0 12px}.cg .chip.ro{cursor:default}
-.cg .chip.inc{border-color:var(--blue);color:var(--blue)}
+.cg .chip.inc{border-color:var(--blue);color:var(--blue)}.cardp .cg .chip.inc{justify-content:center;padding:0 12px}
 .cg .chip.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .cg .chip .sb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;flex:none;border-radius:50%;margin-left:6px;font-size:13px;line-height:1}
 .cg .chip .sb{background:#eef1f5;color:#c3cad4}
@@ -657,8 +657,10 @@ function fichaRO(pid, back, tab){
   const gs=S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
   frame({tab, back, title:'Ficha da Jogadora', sub:'Modo consulta', badge: inEd?`<span class="bdg ${paid?'ok':'x'}">${paid?'Ativo':'Inativo'}</span>`:'', body:`
     <div class="pf"><div class="pfh"><span class="av">${esc(ini)}</span><div><h3>${esc(p.name)}</h3><small>${[p.age!=null?p.age+' anos':'', bd?'Nasc. '+bd:''].filter(Boolean).join(' · ')}</small></div></div>
-    <div class="pfg"><div><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div><div><span>Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div><div><span>Anuidade</span><b class="${paid?'ok':'x'}">${inEd?(paid?'Paga':'Pendente'):'—'}</b></div></div></div>
-    <div class="kh">Categorias inscritas</div><div class="cardp">${catChipsRO(pid)}</div>
+    <div class="pfg" style="grid-template-columns:1fr 1fr"><div><span>Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div><div><span>Anuidade</span><b class="${paid?'ok':'x'}">${inEd?(paid?'Paga':'Pendente'):'—'}</b></div></div></div>
+    ${(()=>{ const m=mainsOf(pid), a=sortCats(alsoOf(pid)); if(!m.length&&!a.length) return '<div class="kh">Categorias</div><div class="cardp"><span class="hint">Nenhuma categoria nesta edição</span></div>';
+      const ch=(L,c)=>`<div class="chips cg">${L.map(x=>`<span class="chip ro ${c}">${esc(x)}${c==='pri'?'<span class="sb">★</span>':''}</span>`).join('')}</div>`;
+      return `<div class="kh">Categorias</div><div class="cardp">${m.length?`<div class="kh sm">Prioridade</div>${ch(m,'pri')}`:''}${a.length?`<div class="kh sm">Elegíveis (sem prioridade)</div>${ch(a,'inc')}`:''}</div>`; })()}
     <div class="kh">Próximos jogos elegíveis<i>${gs.length||''}</i></div>${gs.map(g=>gameRow(g,pid)).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}
     ${S.admin&&tab!=='cad'?`<a class="btn g" href="#ficha/${pid}" style="margin-top:14px">Editar cadastro</a>`:''}`});
 }
@@ -693,14 +695,14 @@ function viewCad(){
   const pend = inEd.filter(p=>!feePaid(p.id)).length, ativ = inEd.length-pend;
   frame({tab:'cad', top:cadTabs('j'), title:'Jogadoras', lead:`${pl(S.players.length,'cadastrada')} · ${pl(ativ,'ativa')}`,
     badge: S.admin?`<a class="btn" href="#ficha/novo">${ms('add')}Nova jogadora</a>`:'', body:`
-    <label class="srch">${ms('search')}<input id="q" type="search" placeholder="Buscar por nome, código FPT ou ID…" value="${esc(q)}" autocomplete="off"></label>
+    <label class="srch">${ms('search')}<input id="q" type="search" placeholder="Buscar pelo nome" value="${esc(q)}" autocomplete="off"></label>
     ${S.admin?`<div class="cad-f"><button class="chip ${f==='sem'?'on':''}" id="fsem">Sem categoria</button>${pend?`<span>${pl(pend,'pendente')} de anuidade</span>`:''}</div>`:'<div style="height:12px"></div>'}
     <div id="res"></div>`});
   const draw=()=>{ const t=norm($('#q').value); sessionStorage.setItem('ic_cq',$('#q').value);
     let L=S.players.filter(p=>!t||norm(p.name).includes(t)||String(p.reg||'').includes(t)||String(p.tid||'').includes(t));
     if(f==='sem') L=L.filter(p=>!catsOf(p.id).length);
     $('#res').innerHTML=`<div class="lst">${L.map(p=>{ const ed=catsOf(p.id).length, mc=mainOf(p.id);
-      const info=[p.age!=null?p.age+' anos':'', p.reg?'FPT '+p.reg:'', ed?(mc?mc+' ★':sortCats(catsOf(p.id).map(r=>r.cat))[0]):'Sem categoria'].filter(Boolean).join(' · ');
+      const info=[p.age!=null?p.age+' anos':'', ed?(mc?mc+' ★':sortCats(catsOf(p.id).map(r=>r.cat))[0]):'Sem categoria'].filter(Boolean).join(' · ');
       return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${ed?(feePaid(p.id)?'<span class="st ok">Ativo</span>':'<span class="st warn">Inativo</span>'):''}${ms('chevron_right')}</a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
   $('#q').oninput=draw; const fs=$('#fsem'); if(fs) fs.onclick=()=>{ sessionStorage.setItem('ic_cf',f==='sem'?'all':'sem'); viewCad(); }; draw();
 }
