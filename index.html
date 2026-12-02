@@ -661,7 +661,6 @@ function fichaRO(pid, back, tab){
     ${(()=>{ const m=mainsOf(pid), a=sortCats(alsoOf(pid)); if(!m.length&&!a.length) return '<div class="kh">Categorias</div><div class="cardp"><span class="hint">Nenhuma categoria nesta edição</span></div>';
       const ch=(L,c)=>`<div class="chips cg">${L.map(x=>`<span class="chip ro ${c}">${esc(x)}${c==='pri'?'<span class="sb">★</span>':''}</span>`).join('')}</div>`;
       return `<div class="kh">Categorias</div><div class="cardp">${m.length?`<div class="kh sm">Prioridade</div>${ch(m,'pri')}`:''}${a.length?`<div class="kh sm">Elegíveis (sem prioridade)</div>${ch(a,'inc')}`:''}</div>`; })()}
-    <div class="kh">Próximos jogos elegíveis<i>${gs.length||''}</i></div>${gs.map(g=>gameRow(g,pid)).join('')||'<div class="empty">Nenhum jogo marcado.</div>'}
     ${S.admin&&tab!=='cad'?`<a class="btn g" href="#ficha/${pid}" style="margin-top:14px">Editar cadastro</a>`:''}`});
 }
 /* ===== 6 · categorias ===== */
