@@ -455,6 +455,8 @@ nav.tabs button.on{background:var(--tint);color:var(--primary)}
 #mmenu button:hover,#mmenu button:active{background:var(--soft)}
 #mmenu svg{width:20px;height:20px;fill:none;stroke:var(--gray);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @keyframes mmin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.ini{margin:-8px -20px -128px}
+.ini-logo{background:none;padding:0;border-radius:28px;box-shadow:0 12px 28px rgba(0,0,0,.35)}.ini-logo img{width:128px;height:128px;border-radius:28px}
 </style>
 </head>
 <body>
@@ -2007,7 +2009,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796237282';
+const APPV = '1796258615';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
