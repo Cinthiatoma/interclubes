@@ -274,6 +274,7 @@ details.cc .mine .ms{font-size:18px;color:var(--org)}
 /* ficha consulta */
 .pf{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 6px}
 .pfh{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pfh:last-child{border-bottom:0;padding-bottom:0}
 .av{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font:600 18px Inter,sans-serif;flex:none}
 .pfh h3{margin:0;font:600 20px/1.25 Inter,sans-serif}.pfh small{color:var(--mute);font-size:14px}
 .pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:12px}.pfg span{display:block;font-size:13px;color:var(--mute)}.pfg b{font:700 15px Inter,sans-serif}.pfg b.ok{color:var(--ok)}.pfg b.x{color:var(--err)}
@@ -717,13 +718,15 @@ function fichaRO(pid, back, tab){
   const w=p.name.trim().split(/\s+/); const ini=(w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();
   const bd=p.birth_date?p.birth_date.split('-').reverse().join('/'):'';
   const gs=S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
-  frame({tab, back, title:'Ficha da Jogadora', body:`
+  frame({tab, back, title:back?'Ficha da Jogadora':'', body:`
     <div class="pf"><div class="pfh"><span class="av">${esc(ini)}</span><div><h3>${esc(p.name)}</h3><small>${bd?'Nasc. '+bd:''}</small></div></div>
-    <div class="pfg" style="grid-template-columns:1fr 1fr"><div><span>Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div><div><span>Anuidade</span><b class="${paid?'ok':'x'}">${inEd?(paid?'Paga':'Pendente'):'—'}</b></div></div></div>
-    ${(S.admin||pid===S.me)&&S.priv&&S.priv[pid]?(()=>{ const v=S.priv[pid]; const f=[['E-mail',v.email],['RG',v.rg],['CPF',v.cpf],['Veículo',[v.car_model,v.car_plate].filter(Boolean).join(' · ')]].filter(x=>x[1]); return f.length?`<div class="kh">Dados pessoais</div><div class="cardp pvx">${f.map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:''; })():''}
+</div>
+    ${(S.admin||pid===S.me)&&S.priv&&(S.priv[pid]||(pid===S.me&&!S.admin))?(()=>{ const v=S.priv[pid]||{}; const own=pid===S.me&&!S.admin; const f=[['E-mail',v.email],['RG',v.rg],['CPF',v.cpf],['Veículo',[v.car_model,v.car_plate].filter(Boolean).join(' · ')]].map(x=>[x[0],x[1]||(own?'—':'')]).filter(x=>x[1]); return f.length?`<div class="kh">Dados pessoais</div><div class="cardp pvx">${f.map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:''; })():''}
+    <div class="kh">Códigos e anuidade</div><div class="cardp"><div class="pfg" style="grid-template-columns:1fr 1fr 1fr;margin:0;padding:0;border:0"><div><span>Código FPT</span><b>${esc(p.reg||'—')}</b></div><div><span>Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div><div><span>Anuidade</span><b class="${paid?'ok':'x'}">${inEd?(paid?'Paga':'Pendente'):'—'}</b></div></div></div>
     ${(()=>{ const m=mainsOf(pid), a=sortCats(alsoOf(pid)); if(!m.length&&!a.length) return '<div class="kh">Categorias</div><div class="cardp"><span class="hint">Nenhuma categoria nesta edição</span></div>';
       const ch=(L,c)=>`<div class="chips cg">${L.map(x=>`<span class="chip ro ${c}">${esc(x)}${c==='pri'?'<span class="sb">★</span>':''}</span>`).join('')}</div>`;
       return `<div class="kh">Categorias</div><div class="cardp">${m.length?`<div class="kh sm">Prioridade</div>${ch(m,'pri')}`:''}${a.length?`<div class="kh sm">Elegíveis (sem prioridade)</div>${ch(a,'inc')}`:''}</div>`; })()}
+    ${!S.admin&&pid===S.me&&S.acct&&S.acct.username?`<div class="kh">Acesso ao app</div><div class="cardp pvx"><div><span>Usuário</span><b>${esc(S.acct.username)}</b></div></div>`:''}
     ${S.admin&&tab!=='cad'?`<a class="btn g" href="#ficha/${pid}" style="margin-top:14px">Editar cadastro</a>`:!S.admin&&pid===S.me?`<a class="btn g" href="#ficha/${pid}/editar" style="margin-top:14px">Editar meu cadastro</a>`:''}`});
 }
 /* ===== 6 · categorias ===== */
@@ -767,6 +770,7 @@ function viewCatsOld(){
 /* ===== 7 · cadastro ===== */
 function cadTabs(on){ if(!S.admin) return ''; return `<div class="seg s3"><a href="#cad" class="${on==='j'?'on':''}">Jogadoras</a><a href="#cad/cats" class="${on==='c'?'on':''}">Categorias</a><a href="#cad/chaves" class="${on==='k'?'on':''}">Chaves</a></div>`; }
 function viewCad(){
+  if(!S.admin) return S.me&&P(S.me) ? fichaRO(S.me,null,'cad') : frame({tab:'cad',body:'<div class="empty">Seu cadastro não está vinculado a uma jogadora.</div>'});
   let f = sessionStorage.getItem('ic_cf')||'all'; if(f!=='sem'||!S.admin) f='all'; const q=sessionStorage.getItem('ic_cq')||'';
   const inEd = S.players.filter(p=>catsOf(p.id).length);
   const pend = inEd.filter(p=>!feePaid(p.id)).length, ativ = inEd.length-pend;
@@ -860,27 +864,17 @@ function playersList(g){ const L=inCat(g.cat).filter(p=>voteOf(g.id,p.id)==='sim
   return {L, text: head+'\n\nJogadoras ('+L.length+')\n\n'+(lines.join('\n\n')||'Ninguém confirmou ainda.')}; }
 /* ===== 8b · a jogadora edita o próprio cadastro ===== */
 function viewMyEdit(pid){
-  const p=P(pid); if(!p) return route('#cad'); let paid=feePaid(pid);
-  const acc=S.acct||{}; const cats=catsOf(pid);
-  frame({tab:'cad', back:'#ficha/'+pid, title:'Meu cadastro', sub:'Editar', body:`
+  const p=P(pid); if(!p) return route('#cad'); const paid=feePaid(pid);
+  frame({tab:'cad', back:'#cad', title:'Meu cadastro', body:`
     <div class="sect" style="margin-top:6px">Dados pessoais</div><label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
     ${privFields(pid)}
-    <div class="sect">Códigos e anuidade</div><div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
-    <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
-    <button class="btn" id="sv">Salvar</button>
-    <div class="locked"><div class="lb">${ms('lock')} Só a administração altera</div>
-      <div class="cardp">${cats.length?catChipsRO(pid):'<span class="hint">Nenhuma categoria nesta edição</span>'}</div>
-      <div class="sect">Acesso ao app</div><div class="me"><label class="lb">Usuário</label><input class="field" value="${esc(acc.username||'—')}" readonly>
-      <button class="btn del" disabled>Remover acesso</button></div>
-      <button class="btn del" disabled>Excluir jogadora</button></div>`});
+    <button class="btn" id="sv">Salvar</button>`});
   $('#bd').oninput=()=>{ const v=$('#bd').value; $('#ag').textContent=v?ageOf(v)+' anos':''; };
-  $('#fp').onclick=()=>{ paid=true; $('#fp').className='on'; $('#fn').className=''; };
-  $('#fn').onclick=()=>{ paid=false; $('#fn').className='on x'; $('#fp').className=''; };
   $('#sv').onclick=async()=>{ const nm=$('#nm').value.trim(); if(!nm) return toast('Informe o nome');
-    if(await run(async()=>{ const r=await sb.rpc('update_my_player',{p_edition:E()?E().id:null,p_name:nm,p_birth:$('#bd').value||null,p_reg:$('#rg').value.trim()||null,p_tid:$('#ti').value.trim()||null,p_paid:paid});
+    if(await run(async()=>{ const r=await sb.rpc('update_my_player',{p_edition:E()?E().id:null,p_name:nm,p_birth:$('#bd').value||null,p_reg:p.reg||null,p_tid:p.tid||null,p_paid:paid});
       if(!r.error) await savePriv(pid);
-      if(r.error) throw (/update_my_player|could not find the function/i.test(errMsg(r.error))?new Error('A edição pela jogadora ainda não foi liberada no banco. Fale com a administração.'):r.error); await loadAll(); },'Salvo')) location.hash='#ficha/'+pid; };
+      if(r.error) throw (/update_my_player|could not find the function/i.test(errMsg(r.error))?new Error('A edição pela jogadora ainda não foi liberada no banco. Fale com a administração.'):r.error); await loadAll(); },'Salvo')) location.hash='#cad'; };
 }
 /* ===== 9 · categorias (admin) ===== */
 function cadGrid(cats, o={}){ // classe × idade × simples/duplas numa tabela compacta
