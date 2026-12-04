@@ -381,13 +381,13 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .ph .btn{min-height:36px;padding:0 14px 0 10px;font-size:14px;gap:4px;white-space:nowrap;flex:none}.ph .btn .ms{font-size:18px}
 .addc{display:flex;gap:8px;align-items:center;margin-top:14px}.addc .field{flex:1;min-width:0;margin:0;height:44px}.addc .btn{height:44px;min-height:0}
 .glist{margin-top:12px}.gt .glr{padding:10px 0;border-bottom:1px solid var(--line)}.gt .glr:last-child{border-bottom:0}.gt .glr b{display:block;font:600 15px Inter,sans-serif}.gt .glr span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.cgl,.cgr{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;align-items:center}
+.cgl,.cgr{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center}
 .cgl{padding:0 14px 4px;font-size:12px;font-weight:600;color:var(--mute);text-align:center}
 .cgk{background:#fff;border-radius:16px;padding:10px 14px;margin:0 0 10px;box-shadow:0 4px 12px -8px rgba(29,34,40,.3)}
 .cgh{display:flex;align-items:center;gap:8px;padding:2px 0 6px}.cgh b{font:600 15px Inter,sans-serif}
 .cgr{padding:6px 0;border-top:1px solid var(--line)}.cga{font-size:14px;color:var(--ink)}
 .cgc{display:flex;align-items:center;justify-content:center;gap:4px;height:36px;border-radius:10px;background:#EEF3FB;color:var(--blue);text-decoration:none}
-.cgc b{font:700 15px Inter,sans-serif}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
+.cgc b{font:700 15px Inter,sans-serif}.cgc i{font:600 10px Inter,sans-serif;font-style:normal;color:var(--mute);margin-right:2px}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
 .cgx{text-align:center;color:#c3c7cf}
 .cgi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.cgi:first-child{border-top:0}
 .cgi span:not(.cb):not(.ms){flex:1}.cgi b{font:700 15px Inter,sans-serif;color:var(--blue);min-width:28px;text-align:right}.cgi .ms{color:var(--mute);font-size:20px}
@@ -847,7 +847,7 @@ function viewMyEdit(pid){
 /* ===== 9 · categorias (admin) ===== */
 function cadGrid(cats){ // classe × idade × simples/duplas numa tabela compacta
   const cell=c=>{ if(!cats.includes(c)) return '<span class="cgx">—</span>'; const n=inCat(c).length, st=S.roster.filter(r=>r.cat===c&&r.main).length;
-    return `<a class="cgc" href="#cat/${encodeURIComponent(c)}"><b>${n}</b><small>${st?st+' '+ms('star',1):''}</small></a>`; };
+    return `<a class="cgc" href="#cat/${encodeURIComponent(c)}"><i>${esc(c)}</i><b>${n}</b><small>${st?st+' '+ms('star',1):''}</small></a>`; };
   const cl=cats.filter(c=>kindOf(c)==='classe'), pres=[...new Set(cl.map(c=>c.slice(0,2)))].sort((a,b)=>'EF1F2F3F4FPF'.indexOf(a)-'EF1F2F3F4FPF'.indexOf(b));
   const out=pres.map(pr=>{ const ages=[...new Set(cl.filter(c=>c.slice(0,2)===pr).map(c=>c.slice(2).replace(/D$/,'')))].sort();
     const nm=pr==='EF'?'Especial':pr==='PF'?'Principiante':pr[0]+'ª Classe';
