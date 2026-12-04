@@ -882,7 +882,7 @@ function viewCadCats(){
 /* ===== 10 · editar categoria ===== */
 function viewCat(cat){
   if(!S.admin) return route('#cats');
-  const cats=E().cats; const active=cats.includes(cat); const L=inCat(cat); const hasGames=S.games.some(g=>g.cat===cat);
+  const cats=E().cats; const active=cats.includes(cat); const L=inCat(cat).sort((a,b)=>(isMain(b.id,cat)-isMain(a.id,cat))||a.name.localeCompare(b.name)); const hasGames=S.games.some(g=>g.cat===cat);
   let act=active;
   frame({tab:'cad', back:'#cad/cats', sub:'Cadastro · Categorias', title:cat, body:`
     <label class="lb">Sigla</label><input class="field" id="sg" value="${esc(cat)}" autocapitalize="characters">
