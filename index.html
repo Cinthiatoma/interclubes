@@ -381,6 +381,16 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .ph .btn{min-height:36px;padding:0 14px 0 10px;font-size:14px;gap:4px;white-space:nowrap;flex:none}.ph .btn .ms{font-size:18px}
 .addc{display:flex;gap:8px;align-items:center;margin-top:14px}.addc .field{flex:1;min-width:0;margin:0;height:44px}.addc .btn{height:44px;min-height:0}
 .glist{margin-top:12px}.gt .glr{padding:10px 0;border-bottom:1px solid var(--line)}.gt .glr:last-child{border-bottom:0}.gt .glr b{display:block;font:600 15px Inter,sans-serif}.gt .glr span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.cgl,.cgr{display:grid;grid-template-columns:1fr 64px 64px;gap:8px;align-items:center}
+.cgl{padding:0 14px 4px;font-size:12px;font-weight:600;color:var(--mute);text-align:center}
+.cgk{background:#fff;border-radius:16px;padding:10px 14px;margin:0 0 10px;box-shadow:0 4px 12px -8px rgba(29,34,40,.3)}
+.cgh{display:flex;align-items:center;gap:8px;padding:2px 0 6px}.cgh b{font:600 15px Inter,sans-serif}
+.cgr{padding:6px 0;border-top:1px solid var(--line)}.cga{font-size:14px;color:var(--ink)}
+.cgc{display:flex;align-items:center;justify-content:center;gap:4px;height:36px;border-radius:10px;background:#EEF3FB;color:var(--blue);text-decoration:none}
+.cgc b{font:700 15px Inter,sans-serif}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
+.cgx{text-align:center;color:#c3c7cf}
+.cgi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.cgi:first-child{border-top:0}
+.cgi span:not(.cb):not(.ms){flex:1}.cgi b{font:700 15px Inter,sans-serif;color:var(--blue);min-width:28px;text-align:right}.cgi .ms{color:var(--mute);font-size:20px}
 .cardp.pvx{border-top:0;margin-top:0}
 .pvx{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}.pvx span{display:block;font-size:13px;color:var(--mute)}.pvx b{font:600 14px Inter,sans-serif;word-break:break-word}
 </style>
@@ -835,6 +845,16 @@ function viewMyEdit(pid){
       if(r.error) throw (/update_my_player|could not find the function/i.test(errMsg(r.error))?new Error('A edição pela jogadora ainda não foi liberada no banco. Fale com a administração.'):r.error); await loadAll(); },'Salvo')) location.hash='#ficha/'+pid; };
 }
 /* ===== 9 · categorias (admin) ===== */
+function cadGrid(cats){ // classe × idade × simples/duplas numa tabela compacta
+  const cell=c=>{ if(!cats.includes(c)) return '<span class="cgx">—</span>'; const n=inCat(c).length, st=S.roster.filter(r=>r.cat===c&&r.main).length;
+    return `<a class="cgc" href="#cat/${encodeURIComponent(c)}"><b>${n}</b><small>${st?st+' '+ms('star',1):''}</small></a>`; };
+  const cl=cats.filter(c=>kindOf(c)==='classe'), pres=[...new Set(cl.map(c=>c.slice(0,2)))].sort((a,b)=>'EF1F2F3F4FPF'.indexOf(a)-'EF1F2F3F4FPF'.indexOf(b));
+  const out=pres.map(pr=>{ const ages=[...new Set(cl.filter(c=>c.slice(0,2)===pr).map(c=>c.slice(2).replace(/D$/,'')))].sort();
+    const nm=pr==='EF'?'Especial':pr==='PF'?'Principiante':pr[0]+'ª Classe';
+    return `<div class="cgk"><div class="cgh">${cb(pr)}<b>${nm}</b></div>${ages.map(a=>`<div class="cgr"><span class="cga">${a?esc(AGEN[a]||a):'Livre'}</span>${cell(pr+a)}${cell(pr+a+'D')}</div>`).join('')}</div>`; }).join('');
+  const id=sortCats(cats.filter(c=>kindOf(c)==='idade'));
+  return (cl.length?`<div class="kh">Por classe<i>${pl(cl.length,'categoria')}</i></div><div class="cgl"><span></span><span>Simples</span><span>Duplas</span></div>${out}`:'')
+    +(id.length?`<div class="kh">Por idade<i>${pl(id.length,'categoria')}</i></div><div class="cgk">${id.map(c=>`<a class="cgi" href="#cat/${encodeURIComponent(c)}">${cb(c)}<span>${esc(catName(c))}</span><b>${inCat(c).length}</b>${ms('chevron_right')}</a>`).join('')}</div>`:''); }
 function viewCadCats(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
@@ -842,10 +862,8 @@ function viewCadCats(){
   frame({tab:'cad', top:cadTabs('c'), body:`
     <div class="edc"><div><small>Edição ativa</small><b>${esc(edName())}</b></div><button class="btn g sm" id="ne">${ms('content_copy')}Criar ${ny}</button></div>
     ${S.editions.length>1?`<select class="field" id="ed" style="margin-top:6px">${S.editions.map(e=>`<option value="${e.id}" ${E()&&e.id===E().id?'selected':''}>${esc(e.name)}</option>`).join('')}</select>`:''}
-    ${KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k); return cs.length?`<div class="kh">${l}<i>${pl(cs.length,'categoria')}</i></div>${cs.map(c=>{ const L=inCat(c).sort((x,y)=>(isMain(y.id,c)-isMain(x.id,c))||x.name.localeCompare(y.name)); const nm=S.roster.filter(r=>r.cat===c&&r.main).length;
-      return `<details class="acc cka" data-k="${esc(c)}" ${sessionStorage.getItem('ic_cadret')===c?'open':''}><summary>${cb(c)}<b>${pl(L.length,'jogadora')} · ${nm} ★</b></summary><div class="accb">
-      <div class="abtn"><a class="btn" href="#cat/${encodeURIComponent(c)}/add">${ms('person_add')}Jogadora</a><a class="btn g" href="#cat/${encodeURIComponent(c)}">${ms('edit')}Editar categoria</a></div>
-      <div class="nl">${L.map(p=>`<a class="nr" href="#ficha/${p.id}"><span class="n">${esc(p.name)}</span>${isMain(p.id,c)?`<span class="star">${ms('star',1)}</span>`:''}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div></div></details>`; }).join('')}`:''; }).join('')||'<div class="empty">Nenhuma categoria.</div>'}
+    ${cadGrid(cats)}
+    ${cats.length?'':'<div class="empty">Nenhuma categoria.</div>'}
     ${off.length?`<div class="sect">Fora desta edição</div><div class="card">${off.map(c=>`<a class="item" href="#cat/${encodeURIComponent(c)}"><span class="g" style="color:var(--mute)">${esc(c)}</span><span class="go">›</span></a>`).join('')}</div>`:''}
     <div class="addc"><input class="field" id="nc" placeholder="Nova categoria, ex.: 3F3D" autocapitalize="characters"><button class="btn sm" id="add">${ms('add')}Criar</button></div>
     <p class="hint">Criar ${ny}: a nova edição copia as categorias e as jogadoras de cada uma. Anuidades e jogos começam do zero.</p>`});
