@@ -859,14 +859,14 @@ function cadGrid(cats){ // classe × idade × simples/duplas numa tabela compact
   const cl=cats.filter(c=>kindOf(c)==='classe'), pres=[...new Set(cl.map(c=>c.slice(0,2)))].sort((a,b)=>'EF1F2F3F4FPF'.indexOf(a)-'EF1F2F3F4FPF'.indexOf(b));
   const out=pres.map(pr=>{ const ages=[...new Set(cl.filter(c=>c.slice(0,2)===pr).map(c=>c.slice(2).replace(/D$/,'')))].sort();
     const nm=pr==='EF'?'Especial':pr==='PF'?'Principiante':pr[0]+'ª Classe';
-    return `<div class="cgk"><div class="cgh"><span class="cgn">${cb(pr)}<b>${nm}</b></span><span>Simples</span><span>Duplas</span></div>${ages.map(a=>`<div class="cgr"><span class="cga">${esc(pr+a)}</span>${cell(pr+a)}${cell(pr+a+'D')}</div>`).join('')}</div>`; }).join('');
+    return `<div class="cgk"><div class="cgh"><span class="cgn">${cb(pr)}</span><span>Simples</span><span>Duplas</span></div>${ages.map(a=>`<div class="cgr"><span class="cga">${esc(pr+a)}</span>${cell(pr+a)}${cell(pr+a+'D')}</div>`).join('')}</div>`; }).join('');
   const ic=cats.filter(c=>kindOf(c)==='idade'), part=c=>{ const m=String(c).match(/^(DF)?(\d+)F?([A-Z]?)$/); return m?{d:!!m[1],a:m[2],l:m[3]}:null; };
   const ages=[...new Set(ic.map(c=>(part(c)||{}).a).filter(Boolean))].sort((x,y)=>x-y), odd=ic.filter(c=>!part(c));
   const icell=c=>cats.includes(c)?cell(c):'<span class="cgx">—</span>';
   const idOut=ages.map(a=>{ const lv=[...new Set(ic.filter(c=>(part(c)||{}).a===a).map(c=>part(c).l))].sort();
     return `<div class="cgk"><div class="cgh"><span class="cgn"><span class="cb k-id k-a${a}">${a}+</span></span><span>Simples</span><span>Duplas</span></div>${lv.map(l=>`<div class="cgr"><span class="cga">${esc(a+'F'+l)}</span>${icell(a+'F'+l)}${icell('DF'+a+l)}</div>`).join('')}</div>`; }).join('');
-  return (cl.length?`<div class="kh">Por classe<i>${pl(cl.length,'categoria')}</i></div><p class="hint cgd">O número no final da sigla é a faixa de idade: <b>1</b> = 13 a 34 anos · <b>2</b> = 35 a 49 anos · <b>3</b> = 50 a 59 anos${cl.some(c=>/^[1-4P]F4/.test(c))?' · <b>4</b> = 60 anos ou mais':''}. D = duplas.</p>${out}`:'')
-    +(ic.length?`<div class="kh">Por idade<i>${pl(ic.length,'categoria')}</i></div><p class="hint cgd">O número é a idade mínima e a letra no final é o nível (A ou B). Nas duplas a sigla começa com DF, por exemplo DF40A.</p>${idOut}${odd.length?`<div class="cgk">${odd.map(c=>`<a class="cgi" href="#cat/${encodeURIComponent(c)}">${cb(c)}<span>${esc(catName(c))}</span><b>${inCat(c).length}</b>${ms('chevron_right')}</a>`).join('')}</div>`:''}`:''); }
+  return (cl.length?`<div class="kh">Por classe<i>${pl(cl.length,'categoria')}</i></div>${out}`:'')
+    +(ic.length?`<div class="kh">Por idade<i>${pl(ic.length,'categoria')}</i></div>${idOut}${odd.length?`<div class="cgk">${odd.map(c=>`<a class="cgi" href="#cat/${encodeURIComponent(c)}">${cb(c)}<span>${esc(catName(c))}</span><b>${inCat(c).length}</b>${ms('chevron_right')}</a>`).join('')}</div>`:''}`:''); }
 function viewCadCats(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
