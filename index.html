@@ -388,7 +388,7 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .cgc{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;column-gap:4px;height:38px;border-radius:10px;background:#EEF3FB;color:var(--blue);text-decoration:none}
 .cgc b{font:700 15px Inter,sans-serif}.cgc i{flex-basis:100%;text-align:center;font:600 11px/13px Inter,sans-serif;font-style:normal;color:var(--mute)}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
 .tile{text-align:center!important}.tile b{text-align:center}
-.pin{display:inline-flex;vertical-align:-3px;margin-right:2px}.pin .ms{font-size:17px;color:var(--org)!important}.vsx{font-weight:400;color:var(--mute);margin:0 5px;font-size:.85em}.hvs{display:block!important}.nw{white-space:nowrap}.g3 .gm .tms .nw{font:inherit;color:inherit;margin:0}.g3 .gm .tms{display:block}.g3 .gm .tms .vsx{font:500 12px Inter,sans-serif;margin:0 5px}.gcard h3.hvs .vsx{font-size:15px}.pinx{color:var(--mute);font-weight:400;font-size:.85em;margin-left:4px}
+.pin{display:inline-flex;vertical-align:-3px;margin-right:2px}.pin .ms{font-size:17px;color:var(--org)!important}.vsx{font-weight:400;color:var(--mute);margin:0 5px;font-size:.85em}.hvs{display:block!important}.nw{white-space:nowrap}.gcard .top .grd{margin-left:auto;font:500 13px Inter,sans-serif;color:var(--mute)}.g3 .gm .tms .nw{font:inherit;color:inherit;margin:0}.g3 .gm .tms{display:block}.g3 .gm .tms .vsx{font:500 12px Inter,sans-serif;margin:0 5px}.gcard h3.hvs .vsx{font-size:15px}.pinx{color:var(--mute);font-weight:400;font-size:.85em;margin-left:4px}
 .hvs .pin .ms{font-size:18px}
 .cgx{text-align:center;color:#c3c7cf}button.tile{font:inherit;text-align:left;cursor:pointer;width:100%}.tile.on{box-shadow:inset 0 0 0 2px var(--blue)}.tfx{display:flex;align-items:center;gap:6px;margin:12px 2px 0;font-size:14px;color:var(--mute)}.tfx b{color:var(--ink)}.tfx button{margin-left:auto;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;color:var(--pri);cursor:pointer}.tfx button .ms{font-size:16px}.mygrid>.kh{font-size:14px;margin:10px 2px 6px}.mygrid>.kh:before{display:none}.mygrid>.kh i{display:none}details.more>.kh{font-size:17px;margin-top:20px}details.more>.kh:before{height:20px;width:5px}details.more>.kh i{font-size:13px}.cgs{display:inline-flex;align-items:center;gap:1px;color:var(--org);font-size:12px}.cgs .ms{font-size:14px;color:var(--org)!important}.cgc.me{background:#FFF4EB;color:var(--org);box-shadow:inset 0 0 0 1.5px #F7C9A6}
 .cgi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.cgi:first-child{border-top:0}
@@ -558,7 +558,7 @@ function gameCard(g, o={}){
   const pin=`<span class="pin">${ms('location_on')}</span>`;
   const past=g.date&&g.date<isoToday();
   return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
-  <div class="top">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
+  <div class="top">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}</div>
   <div class="tms">${vsHtml(g)}</div></div>
   <div class="gs">${g.result?'':(pillFor(g, o.pid||S.me)||'')}${o.noarrow?'':`<span class="go">${ms('chevron_right')}</span>`}</div></div>
   ${g.next?`<div class="mnx"><span class="sp"><b>Próximo:</b> ${esc(g.next)}</span></div>`:''}</a>`;
@@ -652,7 +652,7 @@ function viewGame(id){
   const res = g.result ? pillFor(g) : '';
   frame({tab:'cal', back:'#cal', title:`${g.cat}${g.round?' · '+g.round:''}`, sub:[wdm(g.date),g.time].filter(Boolean).join(' · '),
     badge: ended(g)?`<span class="bdg n">Jogo encerrado</span>`:`<span class="bdg ${g.poll_open?'':'x'}">Enquete ${g.poll_open?'aberta':'fechada'}</span>`,
-    body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${res}</div>
+    body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${res}${g.round?`<span class="grd">${esc(g.round)}</span>`:''}</div>
       <h3 class="hvs">${vsHtml(g)}</h3>
       ${amIn ? (pollOpen(g) ? `<p class="cur">Sua resposta atual: <b>${my?ANS[my]:'Sem resposta'}</b></p><div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">${ended(g)?'Jogo encerrado: a enquete não pode mais ser alterada.':'A enquete deste jogo está fechada.'}${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
     block('sim','Vão') + block('talvez','Talvez') + block('nao','Não vão') + block('none','Sem resposta') +
