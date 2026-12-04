@@ -147,10 +147,10 @@ input.field::-webkit-date-and-time-value{text-align:left}
 .lgtop{text-align:center;padding:56px 20px 20px}.lgtop img{width:150px;display:block;margin:0 auto 12px}
 .lgt{font:italic 800 34px Inter,sans-serif;letter-spacing:.5px;background:linear-gradient(90deg,#1399D7,#2A66BF 55%,#3F3F9A);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block;padding:0 6px;margin:0}
 .lgcard{background:#fff;margin:0 18px;border-radius:20px;padding:18px 16px 10px;box-shadow:0 10px 26px -12px rgba(29,34,40,.35)}
- .bl{display:grid;grid-template-columns:44px 1fr 38px 1fr;gap:8px;align-items:center;padding:8px 6px;border-top:1px solid var(--line);font-size:14px}
-.bl .tA{text-align:right}.bl .pin{color:var(--org);margin-right:2px;vertical-align:-3px}.bl .pin .ms{font-size:16px;color:var(--org)!important}.blk{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin:6px 2px 0}.blk .ms{font-size:15px;color:var(--org)!important}.bl b{font-weight:700}.bl .sc{font:700 12px Inter,sans-serif;color:var(--mute);background:#F1F3F5;border-radius:99px;padding:2px 8px;white-space:nowrap}
+ .bl{display:grid;grid-template-columns:44px auto auto 1fr;justify-content:start;gap:8px;align-items:center;padding:8px 6px;border-top:1px solid var(--line);font-size:14px}
+.bl .tA{text-align:left}.bl .pin{color:var(--org);margin-right:2px;vertical-align:-3px}.bl .pin .ms{font-size:16px;color:var(--org)!important}.blk{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);margin:6px 2px 0}.blk .ms{font-size:15px;color:var(--org)!important}.bl b{font-weight:700}.bl .sc{font:700 12px Inter,sans-serif;color:var(--mute);background:#F1F3F5;border-radius:99px;padding:2px 8px;white-space:nowrap}
 .bl small{display:flex;flex-direction:column;color:var(--mute);font-size:11px;line-height:14px;border-right:1px solid var(--line);padding-right:6px}.bl small b{font:600 12px Inter,sans-serif;color:var(--ink)}.bl .tA,.bl .tB{font-size:13px;line-height:17px;overflow-wrap:anywhere}
-.bl.my{background:#FFF4EB;border-radius:10px;border-top-color:transparent}.bl .sc{text-align:center;padding:2px 0!important}.bl .w{color:var(--teal)}.bl .l{color:var(--mute)}
+.bl.my{background:#FFF4EB;border-radius:10px;border-top-color:transparent}.bl .sc{text-align:center;padding:2px 8px!important}.bl .w{color:var(--teal)}.bl .l{color:var(--mute)}
 .kline{background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;box-shadow:0 4px 12px -8px rgba(29,34,40,.3);font-size:14px}
 .kline b{font:700 15px Inter,sans-serif}.kline small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
 .lgf{display:flex;align-items:center;gap:10px;border:1.5px solid #d5dae1;border-radius:14px;padding:0 12px;margin-bottom:10px;background:#fff}
@@ -1156,9 +1156,11 @@ const busy=()=>{ const h=(location.hash||'').slice(1).split('/')[0]; const el=do
 let APPV=null;
 async function checkVersion(){
   try{ const r=await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}); if(!r.ok) return; const t=await r.text();
-    let h=0; for(let i=0;i<t.length;i++) h=(h*31+t.charCodeAt(i))|0;
-    if(APPV===null){ APPV=h; return; }
-    if(h!==APPV){ if(!busy()) location.reload(); else if(!S.newv){ S.newv=1; toast('Nova versão do app: ela entra quando você sair desta tela'); } }
+    // compara com o código que está rodando agora (e não com a 1ª busca), para pegar também versão velha vinda do cache
+    const cur=([...document.scripts].find(x=>x.textContent.includes('function checkVersion'))||{}).textContent||'';
+    if(!cur || t.includes(cur)) return;
+    const last=+sessionStorage.getItem('ic_rl')||0; if(Date.now()-last<60000) return;
+    if(!busy()){ sessionStorage.setItem('ic_rl',Date.now()); location.reload(); } else if(!S.newv){ S.newv=1; toast('Nova versão do app: ela entra quando você sair desta tela'); }
   }catch(e){}
 }
 async function refreshData(){
