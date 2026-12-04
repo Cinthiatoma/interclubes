@@ -626,7 +626,7 @@ function viewGame(id){
     (S.admin&&!ended(g)?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
     block('sim','Vão') + block('talvez','Talvez') + block('nao','Não vão') + block('none','Sem resposta') +
     (S.admin?`<button class="btn" id="wa" style="margin-top:18px">${ms('list_alt')} Gerar lista de jogadoras</button><div id="gl"></div>
-      ${ended(g)?`<a class="btn g" href="#editar/${g.id}">Editar jogo</a>`:`<div class="row2"><button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button><a class="btn g" href="#editar/${g.id}">Editar jogo</a></div>`}`:'')});
+      ${ended(g)?'':`<button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button>`}`:'')});
   $$('[data-v]').forEach(b=>b.onclick=()=>run(async()=>{ const a = my===b.dataset.v ? '' : b.dataset.v; const r=await sb.rpc('vote',{p_game:g.id,p_answer:a}); if(r.error) throw r.error; await reloadVotes(g.id); viewGame(id); }, 'Resposta salva'));
   if (S.admin){
     $('#wa').onclick=()=>{ const {L,text}=playersList(g); const miss=L.filter(p=>{ const d=S.priv[p.id]||{}; return !d.rg||!d.cpf; }).length;
