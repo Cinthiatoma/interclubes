@@ -327,9 +327,10 @@ details.acc summary span.mine{margin:0}
 .cb.k-a55,details.acc summary span.cb.k-a55{background:#FCE1EC;color:#7A1E48}
 .cb.k-a60,details.acc summary span.cb.k-a60{background:#DDEEFA;color:#0B4A6F}
 .past .cb.k-id{background:var(--line2);color:var(--mute)}
-details.more{margin:10px 0 4px}details.more>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font:500 13px Inter,sans-serif;color:var(--pri);padding:8px 2px}
-details.more>summary::-webkit-details-marker{display:none}details.more>summary i{font-style:normal;background:var(--neu-bg);color:var(--mute);border-radius:99px;padding:1px 8px;font-size:12px}
-details.more>summary::after{content:"";width:7px;height:7px;border-right:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(45deg);margin:0 0 3px 2px;transition:transform .15s}details.more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 2px}
+details.more{margin:10px 0 4px}details.more>summary{list-style:none;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;font:600 15px Inter,sans-serif;color:var(--pri);background:#fff;border:1px solid var(--line);border-radius:99px;min-height:48px;padding:0 16px}
+details.more[open]>summary{background:#EEF3FB;border-color:#d6e2f3;margin-bottom:8px}
+details.more>summary::-webkit-details-marker{display:none}details.more>summary i{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600}
+details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(45deg);margin:0 0 3px 2px;transition:transform .15s}details.more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 2px}
 .mnx{background:#FFF1F0;color:#BA1A1A;font-weight:500}.mnx b{font-weight:700}.mc.past .mnx{background:var(--surf);color:var(--mute)}
 .bar .bdg.n{background:var(--neu-bg);color:var(--mute)}
 .locked{opacity:.55;margin-top:22px}.locked .lb{display:flex;align-items:center;gap:6px}.locked .btn[disabled]{cursor:not-allowed}
@@ -706,7 +707,7 @@ function viewCats(){
     <div class="lbx">${pl(L.length,'jogadora')}</div><div class="nl">${L.map(p=>`<a class="nr" href="#jog/${p.id}"><span class="n">${esc(p.name)}</span>${isMain(p.id,c)?`<span class="star">${ms('star',1)}</span>`:''}${ms('chevron_right')}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div></div></details>`; };
   frame({tab:'cats', title:'Categorias', lead:'Chaves da FPT e elenco por categoria', body: (()=>{ const mineFirst=L=>[...L.filter(c=>mc.includes(c)),...L.filter(c=>!mc.includes(c))]; const fv=mineFirst(sortCats(cats.filter(isFav))); return (fv.length?`<div class="kh">Favoritas<i>${pl(fv.length,'categoria')}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k&&!isFav(c)); if(!cs.length) return ''; const mi=cs.filter(c=>mc.includes(c)), ot=cs.filter(c=>!mc.includes(c));
       const op=sessionStorage.getItem('ic_more_'+k)==='1'||ot.includes(ret);
-      return `<div class="kh">${l}<i>${pl(cs.length,'categoria')}</i></div>`+(mi.length?`<div class="lbx">Minhas categorias</div>${mi.map(one).join('')}${ot.length?`<details class="more" data-more="${k}" ${op?'open':''}><summary>Demais categorias<i>${ot.length}</i></summary>${ot.map(one).join('')}</details>`:''}`:cs.map(one).join('')); }).join(''); })() || '<div class="empty">Nenhuma categoria.</div>'});
+      return `<div class="kh">${l}<i>${pl(cs.length,'categoria')}</i></div>`+(mi.length?`<div class="lbx">Minhas categorias</div>${mi.map(one).join('')}${ot.length?`<details class="more" data-more="${k}" ${op?'open':''}><summary>Ver demais categorias<i>${ot.length}</i></summary>${ot.map(one).join('')}</details>`:''}`:cs.map(one).join('')); }).join(''); })() || '<div class="empty">Nenhuma categoria.</div>'});
   $$('details.more').forEach(d=>d.ontoggle=()=>sessionStorage.setItem('ic_more_'+d.dataset.more,d.open?'1':''));
   $$('[data-fav]').forEach(b=>b.onclick=ev=>{ ev.preventDefault(); ev.stopPropagation(); const c=b.dataset.fav; favs=isFav(c)?favs.filter(x=>x!==c):[...favs,c]; localStorage.setItem(fk,JSON.stringify(favs)); viewCats(); });
   $$('details.acc[data-c] a.nr').forEach(x=>x.addEventListener('click',()=>sessionStorage.setItem('ic_ret',x.closest('details').dataset.c)));
