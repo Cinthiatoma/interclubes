@@ -928,10 +928,11 @@ function autoInfo(){ const el=$('#au'); if(!el) return;
   if(!t){ el.textContent='Última atualização: ainda não atualizado.'; return; }
   const d=new Date(t); el.textContent=`Última atualização: ${pad(d.getDate())}/${pad(d.getMonth()+1)} às ${pad(d.getHours())}:${pad(d.getMinutes())}.`; }
 function autoSaveLinks(){ const links=[$('#fl1').value,$('#fl2').value].map(x=>x.trim()).filter(Boolean); localStorage.setItem('ic_fpt', JSON.stringify(links)); return links; }
+const is35=c=>/^[1-4P]F[234]D?$/.test(c||''); // feminino 35+, 50+ e 60+, simples e duplas
 async function autoNow(){ const b=$('#aun'), m=$('#aum'); m.innerHTML='';
   const found=await fptSearch({btn:b, label:ms('sync')+' Atualizar agora', silent:true}); if(!found) return;
-  const sel=found.filter(f=>f.ok&&f.draw&&f.draw.club);
-  if(!sel.length){ b.disabled=false; b.innerHTML=ms('sync')+' Atualizar agora'; m.innerHTML=`<div class="msg ok">Nenhuma chave com o ${CLUB} nas categorias do app.</div>`; return; }
+  const sel=found.filter(f=>f.draw&&is35(f.cat));
+  if(!sel.length){ b.disabled=false; b.innerHTML=ms('sync')+' Atualizar agora'; m.innerHTML=`<div class="msg ok">Nenhuma chave do feminino 35+ publicada ainda.</div>`; return; }
   await fptImport(sel, b);
 }
 function fptChips(){ const found=S.fptFound, only=localStorage.getItem('ic_fpt_only')!=='0', o=$('#fo'); if(!o) return;
@@ -979,6 +980,8 @@ async function fptImport(selArg, btn){
   const b=btn||$('#fi'); b.disabled=true; b.textContent='Importando…';
   const y=(E()&&E().year)||new Date().getFullYear();
   const ok=await run(async()=>{ const eid=E().id;
+    const nc=[...new Set(sel.map(f=>f.cat))].filter(c=>!E().cats.includes(c));
+    if(nc.length){ const all=[...E().cats,...nc]; const r=await sb.from('editions').update({cats:all}).eq('id',eid); if(r.error) throw r.error; E().cats=all; }
     for(const f of sel){ const res=f.draw, cat=f.cat;
       const bracket={title:res.title,entries:res.entries,rounds:res.rounds,matches:res.matches,source:'fpt'};
       const c=await sb.from('categories').upsert({edition_id:eid,cat,draw_url:f.url,draw_name:'Site da FPT',draw_at:new Date().toISOString(),notes:JSON.stringify({bracket})}); if(c.error) throw c.error;
