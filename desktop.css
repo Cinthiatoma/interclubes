@@ -1,0 +1,74 @@
+/* ===== Versão web (computador) =====
+   Carregado só em telas com 900px ou mais (ver <link media> no index.html).
+   Não muda nada no celular. Menu de baixo vira barra lateral, conteúdo fica centralizado e mais largo. */
+:root{--side:248px;--wide:1040px;--narrow:780px}
+html,body{background:var(--bg)}
+body{font-size:15px}
+
+/* moldura: sem a "coluna de celular" */
+.app{max-width:none;margin:0;padding-left:var(--side);box-shadow:none;
+  background:linear-gradient(rgba(244,245,247,.95),rgba(244,245,247,.95)),url(espiral_ic.png) calc(50% + var(--side)/2) 55%/560px auto no-repeat fixed,var(--bg)}
+
+/* barra lateral */
+nav.tabs{top:0;bottom:0;left:0;transform:none;width:var(--side);max-width:none;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:4px;
+  padding:0 14px 20px;border-top:0;border-right:1px solid var(--line);background:#fff}
+nav.tabs::before{content:"";display:block;height:150px;margin:22px 10px 22px;background:url(logo_ic.png) center/contain no-repeat}
+nav.tabs a{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;min-height:48px;padding:0 16px;border-radius:12px;
+  font:600 15px Inter,sans-serif;color:var(--mute);transition:background .12s,color .12s}
+nav.tabs a .ms{font-size:24px}
+nav.tabs a:hover{background:var(--surf);color:var(--ink)}
+nav.tabs a.on{background:#E3ECFB;color:var(--blue)}
+
+/* cabeçalho e conteúdo centralizados */
+.hd,.hd.min,.hd.bk{padding:22px max(32px,calc((100% - var(--wide))/2 + 32px)) 14px}
+.hd b{font-size:28px}.hd.bk b{font-size:22px}
+main{width:100%;max-width:var(--wide);margin:0 auto;padding:8px 32px 56px}
+/* telas de detalhe (com botão voltar) ficam mais estreitas, como uma folha */
+.app:has(.hd.bk) .hd{padding-left:max(32px,calc((100% - var(--narrow))/2 + 32px));padding-right:max(32px,calc((100% - var(--narrow))/2 + 32px))}
+.app:has(.hd.bk) main{max-width:var(--narrow)}
+
+/* calendário: destaque + resumos lado a lado, jogos em 2 colunas */
+main#v:has(> .hero){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px;align-content:start}
+main#v:has(> .hero)>*{grid-column:1/-1}
+main#v:has(> .hero)>.hero{grid-column:1/2;margin:0 0 16px;display:flex;flex-direction:column;justify-content:center}
+main#v:has(> .hero)>.tiles{grid-column:2/3;margin:0 0 16px}
+main#v:has(> .hero)>.seg{max-width:420px}
+main#v:has(> .hero)>a.mc{grid-column:auto;margin:6px 0}
+#pastl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}
+#pastl>*{grid-column:1/-1}#pastl>a.mc{grid-column:auto;margin:6px 0}
+.hero .big{font-size:30px}
+
+/* listas de categorias e cadastro: largura confortável */
+.seg{max-width:560px}
+.seg.s3{max-width:520px}
+.srch{max-width:560px}
+.lst .item,.nl .nr,.accb .nr{transition:background .12s}
+.lst .item:hover,.nl a.nr:hover,.nr.adm:hover{background:var(--surf)}
+.mc,.gr,.krow,.hero{transition:box-shadow .15s,transform .15s}
+a.mc:hover,a.gr:hover,a.krow:hover,a.hero[href]:hover{box-shadow:0 8px 24px -12px rgba(16,24,40,.25);transform:translateY(-1px)}
+details.acc summary:hover b{color:var(--blue)}
+.btn{cursor:pointer}.btn:not([disabled]):hover{filter:brightness(1.06)}
+.btn.g:hover{background:var(--surf);filter:none}
+
+/* chaves com mais espaço */
+.bl{font-size:15px;padding:9px 8px}
+
+/* ficha: dados em 3 colunas já existem; categorias mais largas */
+.chips.cg{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+
+/* botões de formulário não esticam a tela toda */
+.ph .btn,.btn.sm{width:auto}
+
+/* login e troca de senha: cartão centralizado */
+.app:has(.login){padding-left:0}
+.login{max-width:460px;width:100%;margin:0 auto;justify-content:center}
+.login .lgft{margin-top:0}
+
+/* avisos */
+.toast{bottom:32px;left:calc(50% + var(--side)/2)}
+.app:has(.login) ~ .toast,.app:has(.login) .toast{left:50%}
+
+/* ajustes */
+.app:has(.login){background-position:0 0,center 55%,0 0}
+main#v:has(> .hero)>a.mc,#pastl>a.mc{display:flex;flex-direction:column}
+main#v:has(> .hero)>a.mc>.gcw,#pastl>a.mc>.gcw{flex:1}
