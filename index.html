@@ -981,7 +981,7 @@ async function autoNow(){ if(S.upd) return; const b=$('#aun'), m=$('#aum'); m.in
   try{
     const found=await fptSearch({btn:b, label:ms('sync')+' Atualizar agora', silent:true});
     if(!found){ updBar('Não consegui ler o site da FPT agora. Tente de novo mais tarde.','err'); return; }
-    const sel=found.filter(f=>f.draw&&is35(f.cat));
+    const sel=found.filter(f=>f.draw&&is35(f.cat)&&!(S.cmeta.find(x=>x.cat===f.cat)||{}).draw_name?.startsWith?.('Simula')); // não mexe nas chaves simuladas
     if(!sel.length){ b.disabled=false; b.innerHTML=ms('sync')+' Atualizar agora'; m.innerHTML=`<div class="msg ok">Nenhuma chave do feminino 35+ publicada ainda.</div>`; updBar('Atualização concluída: nenhuma chave do feminino 35+ publicada ainda.','ok'); return; }
     updBar(`Gravando ${pl(sel.length,'chave')}…`);
     const ok=await fptImport(sel, b);
