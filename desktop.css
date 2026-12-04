@@ -87,3 +87,6 @@ main#v:has(> .hero) a.mc .g3 .gs,#pastl a.mc .g3 .gs{width:150px;justify-content
 main#v:has(> .hero)>a.mc:not(:has(.mnx))::after,#pastl>a.mc:not(:has(.mnx))::after{content:"";width:260px;flex:none;border-left:1px solid var(--line);background:var(--surf)}
 main#v:has(> .hero) a.mc .mnx,#pastl a.mc .mnx{font-size:14px}
 main#v:has(> .hero) a.mc .g3 .gm .tms,#pastl a.mc .g3 .gm .tms{font-size:16px}
+
+/* faixa de atualização: centralizada no conteúdo, não na tela toda */
+#upd{left:calc(var(--side) + 12px)}
