@@ -504,11 +504,11 @@ function whoLabel(){ const p=S.me&&P(S.me); if(p){ const w=p.name.trim().split(/
 function hello(){ const p=S.me&&P(S.me); return p?'Olá, '+p.name.trim().split(/\s+/)[0]:'Olá!'; }
 function initial(){ const p=S.me&&P(S.me); return p?p.name.trim()[0].toUpperCase():(S.admin?'A':'?'); }
 function frame(o){
-  const tab=o.tab; const yr=(E()&&E().year)||new Date().getFullYear();
+  const tab=o.tab;
   const htitle = tab==='cal'?hello():tab==='cats'?'Categorias':'Cadastro';
   const head = o.back
     ? `<header class="hd bk"><button class="ib" id="bk" aria-label="Voltar">${ms('arrow_back')}</button><div class="t"><b>${esc(o.title)}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</div>${o.badge||''}</header>`
-    : `<header class="hd"><div class="t"><small>Interclubes ${yr}</small><b>${esc(htitle)}</b></div>
+    : `<header class="hd"><div class="t"><b>${esc(htitle)}</b></div>
        <div class="who" id="who"><button type="button" class="av" aria-haspopup="true" aria-label="Conta">${esc(initial())}</button><div class="menu"><div class="mh">${esc(whoLabel())}</div><button type="button" id="out">${ms('logout')}Sair</button></div></div></header>`;
   const ph = !o.back && (o.title||o.lead) ? `<section class="ph"><div>${o.title&&o.title!==htitle?`<h2>${esc(o.title)}</h2>`:''}${o.lead?`<p>${o.lead}</p>`:''}</div>${o.badge||''}</section>` : '';
   app.innerHTML = `${head}<main id="v">${o.top||''}${ph}${o.body}</main>
@@ -650,11 +650,11 @@ function viewGame(id){
     return a.name.localeCompare(b.name); };
   const ANS={sim:'Vou',talvez:'Talvez',nao:'Não vou'};
   const block = (a, title) => { const ps = L.filter(p=>(voteOf(g.id,p.id)||'none')===a).sort(cmpP);
-    return `<div class="vg ${a}">${title}<i>${ps.length}</i></div><div class="nl">${ps.map(p=>`<button class="nr ${S.admin&&!ended(g)?'adm':''}" data-p="${p.id}">${pc(p)?cb(pc(p)):'<span class="cb" style="visibility:hidden">—</span>'}<span class="n">${esc(p.name)}${p.id===S.me?' (você)':''}</span>${isMain(p.id,g.cat)?`<span class="star">${ms('star',1)}</span>`:''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<p class="hint">Ninguém</p>'}</div>`; };
+    return `<div class="vg ${a}">${title}<i>${ps.length}</i></div><div class="nl">${ps.map(p=>`<button class="nr ${S.admin&&!ended(g)?'adm':''}" data-p="${p.id}"><span class="n">${esc(p.name)}${p.id===S.me?' (você)':''}</span>${isMain(p.id,g.cat)?`<span class="star">${ms('star',1)}</span>`:''}</button><div class="pickslot" id="pk-${p.id}"></div>`).join('')||'<p class="hint">Ninguém</p>'}</div>`; };
   const mine = myCats().includes(g.cat), pl0=(g.place||'').trim();
   const res = g.result ? pillFor(g) : '';
-  frame({tab:'cal', back:'#cal', title:`${g.cat}${g.round?' · '+g.round:''}`, sub:[wdm(g.date),g.time].filter(Boolean).join(' · '),
-    badge: ended(g)?`<span class="bdg n">Jogo encerrado</span>`:`<span class="bdg ${g.poll_open?'':'x'}">Enquete ${g.poll_open?'aberta':'fechada'}</span>`,
+  frame({tab:'cal', back:'#cal', title:[wdm(g.date),g.time].filter(Boolean).join(' · ')||g.cat,
+    badge: ended(g)?`<span class="bdg n">Jogo encerrado</span>`:g.poll_open?'':`<span class="bdg x">Enquete fechada</span>`,
     body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${res}${g.round?`<span class="grd">${esc(g.round)}</span>`:''}</div>
       <h3 class="hvs">${vsHtml(g)}</h3>
       ${amIn ? (pollOpen(g) ? `<div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">${ended(g)?'Jogo encerrado: a enquete não pode mais ser alterada.':'A enquete deste jogo está fechada.'}${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
@@ -717,8 +717,8 @@ function fichaRO(pid, back, tab){
   const w=p.name.trim().split(/\s+/); const ini=(w[0][0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();
   const bd=p.birth_date?p.birth_date.split('-').reverse().join('/'):'';
   const gs=S.games.filter(g=>cats.includes(g.cat)&&g.date>=today);
-  frame({tab, back, title:'Ficha da Jogadora', sub:'Modo consulta', badge: inEd?`<span class="bdg ${paid?'ok':'x'}">${paid?'Ativo':'Inativo'}</span>`:'', body:`
-    <div class="pf"><div class="pfh"><span class="av">${esc(ini)}</span><div><h3>${esc(p.name)}</h3><small>${[p.age!=null?p.age+' anos':'', bd?'Nasc. '+bd:''].filter(Boolean).join(' · ')}</small></div></div>
+  frame({tab, back, title:'Ficha da Jogadora', body:`
+    <div class="pf"><div class="pfh"><span class="av">${esc(ini)}</span><div><h3>${esc(p.name)}</h3><small>${bd?'Nasc. '+bd:''}</small></div></div>
     <div class="pfg" style="grid-template-columns:1fr 1fr"><div><span>Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div><div><span>Anuidade</span><b class="${paid?'ok':'x'}">${inEd?(paid?'Paga':'Pendente'):'—'}</b></div></div></div>
     ${(S.admin||pid===S.me)&&S.priv&&S.priv[pid]?(()=>{ const v=S.priv[pid]; const f=[['E-mail',v.email],['RG',v.rg],['CPF',v.cpf],['Veículo',[v.car_model,v.car_plate].filter(Boolean).join(' · ')]].filter(x=>x[1]); return f.length?`<div class="kh">Dados pessoais</div><div class="cardp pvx">${f.map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:''; })():''}
     ${(()=>{ const m=mainsOf(pid), a=sortCats(alsoOf(pid)); if(!m.length&&!a.length) return '<div class="kh">Categorias</div><div class="cardp"><span class="hint">Nenhuma categoria nesta edição</span></div>';
@@ -741,7 +741,7 @@ function viewCats(){
 }
 function viewCatV(cat){
   const m=S.cmeta.find(x=>x.cat===cat); const L=inCat(cat).sort((a,b)=>(isMain(b.id,cat)-isMain(a.id,cat))||a.name.localeCompare(b.name));
-  frame({tab:'cats', back:'#cats', sub:'Categorias', title:cat, body:`
+  frame({tab:'cats', back:'#cats', title:cat, body:`
     <div class="kbt">${bracketOf(cat)?bracketHtml(bracketOf(cat),'Ver chave',{btn:1}):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${ms(/\.pdf/i.test(m.draw_url)?'picture_as_pdf':'open_in_new')} ${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}${!bracketOf(cat)&&!(m&&m.draw_url)?'<p class="hint">Ainda sem chave publicada.</p>':''}</div>
     <div class="lbx">${pl(L.length,'jogadora')}</div><div class="nl">${L.map(p=>`<a class="nr" href="#jog/${p.id}"><span class="n">${esc(p.name)}${p.id===S.me?' (você)':''}</span>${isMain(p.id,cat)?`<span class="star">${ms('star',1)}</span>`:''}${ms('chevron_right')}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div>`});
 }
@@ -770,7 +770,7 @@ function viewCad(){
   let f = sessionStorage.getItem('ic_cf')||'all'; if(f!=='sem'||!S.admin) f='all'; const q=sessionStorage.getItem('ic_cq')||'';
   const inEd = S.players.filter(p=>catsOf(p.id).length);
   const pend = inEd.filter(p=>!feePaid(p.id)).length, ativ = inEd.length-pend;
-  frame({tab:'cad', top:cadTabs('j'), title:'Jogadoras', lead:`${pl(S.players.length,'cadastrada')} · ${pl(ativ,'ativa')}`,
+  frame({tab:'cad', top:cadTabs('j'), lead:`${pl(S.players.length,'cadastrada')} · ${pl(ativ,'ativa')}`,
     badge: S.admin?`<a class="btn" href="#ficha/novo">${ms('add')}Nova</a>`:'', body:`
     <label class="srch">${ms('search')}<input id="q" type="search" placeholder="Buscar pelo nome" value="${esc(q)}" autocomplete="off"></label>
     ${S.admin?`<div class="cad-f"><button class="chip ${f==='sem'?'on':''}" id="fsem">Sem categoria</button>${pend?`<span>${pl(pend,'pendente')} de anuidade</span>`:''}</div>`:'<div style="height:12px"></div>'}
@@ -790,7 +790,7 @@ function viewFicha(pid, mode){
   const cats=E()?E().cats:[]; const st = {}; if(!novo) catsOf(pid).forEach(r=>st[r.cat]=r.main?'main':'also'); let paid = novo?false:feePaid(pid);
   const acc = novo?null:S.accounts.find(a=>a.player_id===pid);
   const sug = norm(p.name).replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean); const sugU = sug.length?(sug[0]+(sug.length>1?'.'+sug[sug.length-1]:'')):'';
-  frame({tab:'cad', back:'#cad', sub:'Cadastro', title:novo?'Nova jogadora':p.name, body:`
+  frame({tab:'cad', back:'#cad', title:novo?'Nova jogadora':p.name, body:`
     <div class="sect" style="margin-top:6px">Dados pessoais</div><label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
     ${privFields(novo?'':pid)}
@@ -927,14 +927,14 @@ function viewCat(cat){
   if(!S.admin) return route('#cats');
   const cats=E().cats; const active=cats.includes(cat); const L=inCat(cat).sort((a,b)=>(isMain(b.id,cat)-isMain(a.id,cat))||a.name.localeCompare(b.name)); const hasGames=S.games.some(g=>g.cat===cat);
   let act=active;
-  frame({tab:'cad', back:'#cad/cats', sub:'Cadastro · Categorias', title:cat, body:`
+  frame({tab:'cad', back:'#cad/cats', title:cat, body:`
     <label class="lb">Sigla</label><input class="field" id="sg" value="${esc(cat)}" autocapitalize="characters">
     <div class="lb">Nesta edição</div><div class="seg2"><button id="on" class="${act?'on':''}">Ativa</button><button id="off" class="${act?'':'on t'}">Fora</button></div>
-    <div class="lb">Jogadoras <span style="float:right">${L.length}</span></div><p class="hint" style="margin-top:0">Para mudar a <span class="star">★</span> de prioritária, toque no nome e ajuste na ficha da jogadora.</p>
+    <div class="lb">Jogadoras</div>
     <div class="card">${L.map(p=>`<div class="item" style="cursor:default"><button class="g" data-t="${p.id}" style="background:none;border:0;text-align:left;padding:0;cursor:pointer;font-size:15px">${esc(p.name)}${isMain(p.id,cat)?' <span class="star">★</span>':''}</button><button class="rm" data-r="${p.id}" aria-label="Tirar">✕</button></div>`).join('')||'<div class="hint">Nenhuma jogadora.</div>'}</div>
     <a class="btn g" href="#cat/${encodeURIComponent(cat)}/add">+ Adicionar jogadora</a>
     <button class="btn" id="sv">Salvar</button>
-    <button class="btn del" id="dl">${hasGames?'Excluir categoria (tem jogos: exclua os jogos antes)':'Excluir categoria'}</button>`});
+    <button class="btn del" id="dl"${hasGames?' title="Exclua os jogos antes"':''}>Excluir categoria</button>`});
   $('#on').onclick=()=>{ act=true; $('#on').className='on'; $('#off').className=''; };
   $('#off').onclick=()=>{ act=false; $('#off').className='on t'; $('#on').className=''; };
   $$('[data-t]').forEach(b=>b.onclick=()=>{ location.hash='#ficha/'+b.dataset.t; });
@@ -975,8 +975,7 @@ function viewChaves(){
   if(!S.admin) return route('#cats');
   const lk=fptLinks();
   frame({tab:'cad', top:cadTabs('k'), body:`
-    <div class="cardp"><div class="kh" style="margin:2px 0 4px">Importar / atualizar torneio</div>
-    <label class="lb2" for="fl1">Torneio Simples</label><input class="field sm" id="fl1" value="${esc(lk[0]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
+    <div class="cardp"><label class="lb2" for="fl1">Torneio Simples</label><input class="field sm" id="fl1" value="${esc(lk[0]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
     <label class="lb2" for="fl2">Torneio Duplas</label><input class="field sm" id="fl2" value="${esc(lk[1]||'')}" placeholder="https://fpt.tenisintegrado.com.br/classes/tournament/…" autocomplete="off">
     <div id="fr"></div>
     <p class="hint" id="au" style="margin:12px 0 10px">Última atualização: …</p>
@@ -1108,7 +1107,7 @@ function bracketHtml(b, label, opts={}){
 function viewChave(cat){
   if(!S.admin) return route('#cal');
   const m=S.cmeta.find(x=>x.cat===cat); const gs=S.games.filter(g=>g.cat===cat).sort((a,b)=>(a.round_no||0)-(b.round_no||0)||a.date.localeCompare(b.date)); const b=bracketOf(cat);
-  frame({tab:'cad', back:'#cad/chaves', sub:'Chaves', title:cat, body:`
+  frame({tab:'cad', back:'#cad/chaves', title:cat, body:`
     ${gs.length?`<div class="kline">${coopLine(gs)}</div>`:''}
     ${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver PDF'+(m.draw_name?' · '+esc(m.draw_name):''):'Ver no site da FPT'}</a>`:'<p class="hint">Ainda sem chave para esta categoria.</p>'}
     <label class="up" style="margin-top:10px"><input type="file" id="pdf" accept="application/pdf,.pdf"><b>${m&&m.draw_url?'Enviar chave atualizada (PDF)':'+ Enviar chave (PDF)'}</b><small>Os jogos do ${CLUB} são lidos do PDF</small></label><div id="um"></div>
