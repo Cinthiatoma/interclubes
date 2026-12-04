@@ -387,7 +387,7 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .cgr{padding:6px 0;border-top:1px solid var(--line)}.cga{font:600 14px Inter,sans-serif;color:var(--ink)}.cgd{margin:-4px 2px 10px}.cgd b{color:var(--ink)}
 .cgc{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;column-gap:4px;height:38px;border-radius:10px;background:#EEF3FB;color:var(--blue);text-decoration:none}
 .cgc b{font:700 15px Inter,sans-serif}.cgc i{flex-basis:100%;text-align:center;font:600 11px/13px Inter,sans-serif;font-style:normal;color:var(--mute)}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
-.cgx{text-align:center;color:#c3c7cf}.mygrid>.kh{font-size:14px;margin:10px 2px 6px}.mygrid>.kh:before{display:none}.mygrid>.kh i{display:none}details.more>.kh{font-size:17px;margin-top:20px}details.more>.kh:before{height:20px;width:5px}details.more>.kh i{font-size:13px}.cgs{display:inline-flex;align-items:center;gap:1px;color:var(--org);font-size:12px}.cgs .ms{font-size:14px;color:var(--org)!important}.cgc.me{background:#FFF4EB;color:var(--org);box-shadow:inset 0 0 0 1.5px #F7C9A6}
+.cgx{text-align:center;color:#c3c7cf}button.tile{font:inherit;text-align:left;cursor:pointer;width:100%}.tile.on{box-shadow:inset 0 0 0 2px var(--blue)}.tfx{display:flex;align-items:center;gap:6px;margin:12px 2px 0;font-size:14px;color:var(--mute)}.tfx b{color:var(--ink)}.tfx button{margin-left:auto;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px;font:600 13px Inter,sans-serif;color:var(--pri);cursor:pointer}.tfx button .ms{font-size:16px}.mygrid>.kh{font-size:14px;margin:10px 2px 6px}.mygrid>.kh:before{display:none}.mygrid>.kh i{display:none}details.more>.kh{font-size:17px;margin-top:20px}details.more>.kh:before{height:20px;width:5px}details.more>.kh i{font-size:13px}.cgs{display:inline-flex;align-items:center;gap:1px;color:var(--org);font-size:12px}.cgs .ms{font-size:14px;color:var(--org)!important}.cgc.me{background:#FFF4EB;color:var(--org);box-shadow:inset 0 0 0 1.5px #F7C9A6}
 .cgi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.cgi:first-child{border-top:0}
 .cgi span:not(.cb):not(.ms){flex:1}.cgi b{font:700 15px Inter,sans-serif;color:var(--blue);min-width:28px;text-align:right}.cgi .ms{color:var(--mute);font-size:20px}
 #upd{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;font:500 14px Inter,sans-serif;box-shadow:0 8px 24px -10px rgba(29,34,40,.45);max-width:560px;margin:0 auto}
@@ -601,7 +601,11 @@ function viewCal(){
   const mine = g => myCats().includes(g.cat);
   let up = S.games.filter(g=>g.date>=today), old = S.games.filter(g=>g.date<today).slice().reverse();
   if (only) { up = up.filter(mine); old = old.filter(mine); }
-  const by={}; up.forEach(g=>(by[g.date]=by[g.date]||[]).push(g));
+  const tf=sessionStorage.getItem('ic_tf')||''; // filtro pelos quadros: 'pend' ou 'wk'
+  const isPend = g => S.me && pollOpen(g) && mine(g) && !voteOf(g.id,S.me);
+  const wk0=new Date(); wk0.setDate(wk0.getDate()+7); const wkI0=wk0.getFullYear()+'-'+pad(wk0.getMonth()+1)+'-'+pad(wk0.getDate());
+  const shown = tf==='pend' ? S.games.filter(g=>g.date>=today && isPend(g)) : tf==='wk' ? up.filter(g=>g.date<=wkI0) : up;
+  const by={}; shown.forEach(g=>(by[g.date]=by[g.date]||[]).push(g));
   const lab = d => (d===today?'Hoje · ':d===tomorrow?'Amanhã · ':'')+dLong(d);
   const byDay = L => { const o=[]; L.forEach(g=>{ const k=g.date||''; let x=o.find(y=>y[0]===k); if(!x) o.push(x=[k,[]]); x[1].push(g); }); return o.map(([d,gs])=>`<div class="grp">${d?dLong(d):'Sem data'}</div>${gs.map(g=>gameCard(g)).join('')}`).join(''); };
   const pend = S.me ? S.games.filter(g=>g.date>=today && pollOpen(g) && mine(g) && !voteOf(g.id,S.me)).length : 0;
@@ -609,13 +613,14 @@ function viewCal(){
   const nWeek = up.filter(g=>g.date<=wkI).length;
   const hero = `<a class="hero" ${nx?`href="#jogo/${nx.id}"`:''}><small>${nx?(only?'Seu próximo jogo':'Próximo jogo do '+CLUB):'Próximo jogo'}</small>
     ${nx?`<div class="big">${esc((nx.date===today?'Hoje':nx.date===tomorrow?'Amanhã':wdm(nx.date))+(nx.time?' · '+nx.time:''))}</div><p>${cb(nx.cat)} ${CLUBN} vs ${esc(nx.opp||'?')}${nx.place?' · '+esc(plc(nx.place)):''}</p>`:'<div class="big mute">Nenhum jogo marcado</div>'}</a>
-    <div class="tiles"><div class="tile ${pend?'warn':''}"><small>Para responder</small><b>${pend}</b></div><div class="tile"><small>Próximos 7 dias</small><b>${pl(nWeek,'jogo')}</b></div></div>`;
+    <div class="tiles"><button class="tile ${pend?'warn':''}${tf==='pend'?' on':''}" data-tf="pend"><small>Para responder</small><b>${pend}</b></button><button class="tile${tf==='wk'?' on':''}" data-tf="wk"><small>Próximos 7 dias</small><b>${pl(nWeek,'jogo')}</b></button></div>`;
   frame({tab:'cal',
-    body: `${hero}${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
+    body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
     <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
     <div id="pastl">${showPast?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
   $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_only',b.dataset.f); viewCal(); });
+  $$('[data-tf]').forEach(b=>b.onclick=()=>{ const v=b.dataset.tf; sessionStorage.setItem('ic_tf', v&&v!==tf?v:''); viewCal(); });
   const pa=$('.pastacc'); pa.ontoggle=()=>{ sessionStorage.setItem('ic_past',pa.open?'1':''); $('#pastl').innerHTML=pa.open?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''; };
 }
 
