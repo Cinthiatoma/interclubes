@@ -749,7 +749,7 @@ function viewCad(){
     if(f==='sem') L=L.filter(p=>!catsOf(p.id).length);
     $('#res').innerHTML=`<div class="lst">${L.map(p=>{ const ed=catsOf(p.id).length, mc=mainOf(p.id);
       const info=[p.age!=null?p.age+' anos':'', ed?(mc?mc+' ★':sortCats(catsOf(p.id).map(r=>r.cat))[0]):'Sem categoria'].filter(Boolean).join(' · ');
-      return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}<small>${esc(info)}</small></span>${ed?(feePaid(p.id)?'<span class="st ok">Ativo</span>':'<span class="st warn">Inativo</span>'):''}${ms('chevron_right')}</a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
+      return `<a class="item" href="#ficha/${p.id}"><span class="g">${esc(p.name)}</span>${ed?(feePaid(p.id)?'<span class="st ok">Ativo</span>':'<span class="st warn">Inativo</span>'):''}${ms('chevron_right')}</a>`; }).join('')||'<div class="empty">Ninguém encontrada.</div>'}</div>`; };
   $('#q').oninput=draw; const fs=$('#fsem'); if(fs) fs.onclick=()=>{ sessionStorage.setItem('ic_cf',f==='sem'?'all':'sem'); viewCad(); }; draw();
 }
 /* ===== 8 · ficha ===== */
