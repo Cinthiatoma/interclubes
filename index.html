@@ -1071,7 +1071,7 @@ function bracketHtml(b, label, opts={}){
   return `<details class="acc${opts.btn?' bt':''}" id="vc" ${opts.open?'open':''}>${opts.btn?`<summary>${ms('account_tree')}<b>${esc(label)}</b></summary>`:`<summary><b>${esc(label||'Chave')}</b><span>${esc(opts.sub||b.entries+' clubes')}</span></summary>`}<div class="accb">${opts.top||''}
     ${rounds.map(r=>{ const ms=b.matches.filter(m=>m.r===r); return `<details class="acc" style="box-shadow:none;margin:6px 0;background:#F7F8FA" ${r===openR?'open':''}><summary><b style="font-size:14px">${esc(ms[0].round)}</b><span>${ms.length} jogo${ms.length>1?'s':''}</span></summary><div class="accb">
       ${ms.map(m=>`<div class="bl ${m.mine?'my':''}"><small>${m.date||m.time?`<b>${esc(m.date||'')}</b>${esc(m.time||'')}`:'a definir'}</small>${side({...m,winner:nm(m.winner)},nm(m.a),'tA',hostOf(m)==='a')}<span class="sc">${esc(m.score||'x')}</span>${side({...m,winner:nm(m.winner)},nm(m.b),'tB',hostOf(m)==='b')}</div>`).join('')}</div></details>`; }).join('')}
-  ${b.matches.some(m=>hostOf(m))?`<div class="blk">${ms('location_on',1)} sede do jogo</div>`:''}${opts.bottom||''}</div></details>`;
+  ${opts.bottom||''}</div></details>`;
 }
 function viewChave(cat){
   if(!S.admin) return route('#cal');
