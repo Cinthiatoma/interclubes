@@ -630,7 +630,7 @@ function viewGame(id){
   if (S.admin){
     $('#wa').onclick=()=>{ const {L,text}=playersList(g); const miss=L.filter(p=>{ const d=S.priv[p.id]||{}; return !d.rg||!d.cpf; }).length;
       $('#gl').innerHTML=`<div class="cardp glist"><div class="kh" style="margin:2px 0 8px">Lista das que vão<i>${L.length}</i></div>
-        ${L.length?`<div class="gt">${L.map((p,i)=>{ const d=S.priv[p.id]||{}; return `<div class="glr"><b>${i+1}. ${esc(p.name)}</b><span>RG ${esc(d.rg||'—')} · CPF ${esc(d.cpf||'—')}</span><span>Veículo ${esc(d.car_model||'—')} · Placa ${esc(d.car_plate||'—')}</span></div>`; }).join('')}</div>`:'<p class="hint">Ninguém confirmou ainda.</p>'}
+        ${L.length?`<div class="gt">${L.map((p,i)=>{ const d=S.priv[p.id]||{}; return `<div class="glr"><b>${i+1}. ${esc(p.name)}</b><span>RG: ${esc(d.rg||'—')}</span><span>CPF: ${esc(d.cpf||'—')}</span><span>Veículo: ${esc(d.car_model||'—')}</span><span>Placa: ${esc(d.car_plate||'—')}</span></div>`; }).join('')}</div>`:'<p class="hint">Ninguém confirmou ainda.</p>'}
         ${S.noPriv?'<p class="hint">Os dados pessoais ainda não foram liberados no banco.</p>':miss?`<p class="hint">${pl(miss,'jogadora')} sem RG ou CPF no cadastro.</p>`:''}
         ${L.length?`<div class="row2" style="margin-top:10px"><button class="btn g" id="glc" style="margin:0">${ms('content_copy')} Copiar</button>${navigator.share?`<button class="btn g" id="gls" style="margin:0">${ms('share')} Compartilhar</button>`:''}</div>`:''}</div>`;
       const c=$('#glc'); if(c) c.onclick=async()=>{ try{ await navigator.clipboard.writeText(text); toast('Lista copiada'); }catch{ prompt('Copie a lista:', text); } };
@@ -807,7 +807,7 @@ async function savePriv(pid){ if(!$('#pv_email')) return;
   const r=await sb.from('player_private').upsert(row); if(r.error){ if(/player_private|does not exist|schema cache/i.test(errMsg(r.error))) throw new Error('Os dados pessoais ainda não foram liberados no banco (falta rodar o SQL).'); throw r.error; } }
 function playersList(g){ const L=inCat(g.cat).filter(p=>voteOf(g.id,p.id)==='sim').sort((a,b)=>a.name.localeCompare(b.name));
   const head=`${g.cat}${g.round?' · '+g.round:''} · ${wdm(g.date)}${g.time?' · '+g.time:''}\n${CLUB} vs ${g.opp||'?'}${g.place?' · '+g.place:''}`;
-  const lines=L.map((p,i)=>{ const d=S.priv[p.id]||{}; return `${i+1}. ${p.name}\n   RG: ${d.rg||'—'} · CPF: ${d.cpf||'—'}\n   Veículo: ${d.car_model||'—'} · Placa: ${d.car_plate||'—'}`; });
+  const lines=L.map((p,i)=>{ const d=S.priv[p.id]||{}; return `${i+1}. ${p.name}\nRG: ${d.rg||'—'}\nCPF: ${d.cpf||'—'}\nVeículo: ${d.car_model||'—'}\nPlaca: ${d.car_plate||'—'}`; });
   return {L, text: head+'\n\nJogadoras ('+L.length+')\n\n'+(lines.join('\n\n')||'Ninguém confirmou ainda.')}; }
 /* ===== 8b · a jogadora edita o próprio cadastro ===== */
 function viewMyEdit(pid){
