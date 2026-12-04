@@ -718,10 +718,10 @@ function viewCats(){
   const cats = E()?E().cats:[];
   const ret=sessionStorage.getItem('ic_ret'); sessionStorage.setItem('ic_ret','');
   const fk='ic_fav_'+((S.acct&&S.acct.user_id)||'adm'); let favs=[]; try{ favs=JSON.parse(localStorage.getItem(fk)||'[]'); }catch(e){}
-  const isFav=c=>favs.includes(c);
+  const isFav=()=>false; // favoritas removidas
   const mc=myCats();
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
-    return `<details class="acc cc" ${ret===c?'open':''} data-c="${esc(c)}"><summary>${cb(c)}<b></b>${mc.includes(c)?`<span class="mine">${ms('star',1)}</span>`:''}<button class="fav ${isFav(c)?'on':''}" data-fav="${esc(c)}" aria-label="Favoritar">${ms('favorite',isFav(c))}</button></summary><div class="accb">
+    return `<details class="acc cc" ${ret===c?'open':''} data-c="${esc(c)}"><summary>${cb(c)}<b></b>${mc.includes(c)?`<span class="mine">${ms('star',1)}</span>`:''}</summary><div class="accb">
     <div class="kbt">${bracketOf(c)?bracketHtml(bracketOf(c),'Ver chave',{btn:1}):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${ms(/\.pdf/i.test(m.draw_url)?'picture_as_pdf':'open_in_new')} ${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}</div>
     <div class="lbx">${pl(L.length,'jogadora')}</div><div class="nl">${L.map(p=>`<a class="nr" href="#jog/${p.id}"><span class="n">${esc(p.name)}</span>${isMain(p.id,c)?`<span class="star">${ms('star',1)}</span>`:''}${ms('chevron_right')}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div></div></details>`; };
   frame({tab:'cats', title:'Categorias', body: (()=>{ const mineFirst=L=>[...L.filter(c=>mc.includes(c)),...L.filter(c=>!mc.includes(c))]; const fv=mineFirst(sortCats(cats.filter(isFav))); return (fv.length?`<div class="kh">Favoritas<i>${pl(fv.length,'categoria')}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k&&!isFav(c)); if(!cs.length) return ''; const mi=cs.filter(c=>mc.includes(c)), ot=cs.filter(c=>!mc.includes(c));
