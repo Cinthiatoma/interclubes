@@ -391,6 +391,10 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .cgx{text-align:center;color:#c3c7cf}
 .cgi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.cgi:first-child{border-top:0}
 .cgi span:not(.cb):not(.ms){flex:1}.cgi b{font:700 15px Inter,sans-serif;color:var(--blue);min-width:28px;text-align:right}.cgi .ms{color:var(--mute);font-size:20px}
+#upd{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;font:500 14px Inter,sans-serif;box-shadow:0 8px 24px -10px rgba(29,34,40,.45);max-width:560px;margin:0 auto}
+#upd>span:not(.ms){flex:1;text-align:left}#upd button{background:none;border:0;color:inherit;padding:2px;cursor:pointer;display:flex}#upd .ms{font-size:20px}
+#upd.run{background:var(--ink);color:#fff}#upd.run>.ms{animation:spin 1.2s linear infinite}#upd.ok{background:#E6F4EA;color:#0B6B2E;border:1px solid #B7DFC3}#upd.err{background:#FDECEE;color:#9B1C31;border:1px solid #F3C2CA}
+@keyframes spin{to{transform:rotate(360deg)}}
 .cardp.pvx{border-top:0;margin-top:0}
 .pvx{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}.pvx span{display:block;font-size:13px;color:var(--mute)}.pvx b{font:600 14px Inter,sans-serif;word-break:break-word}
 </style>
@@ -423,6 +427,11 @@ const wdd = iso => WD[dobj(iso).getDay()]+' '+ddmm(iso);
 function ageOf(b){ if(!b) return null; const d=dobj(b), t=new Date(); let a=t.getFullYear()-d.getFullYear(); if(t.getMonth()<d.getMonth()||(t.getMonth()===d.getMonth()&&t.getDate()<d.getDate())) a--; return a; }
 function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 function errMsg(e){ const m=(e&&(e.message||e.error_description||e.msg))||String(e); if(/Invalid login credentials/i.test(m)) return 'Usuário ou senha não conferem'; if(/JWT|session/i.test(m)) return 'Sua sessão expirou. Entre de novo.'; return m; }
+function updBar(t, kind){ let d=document.getElementById('upd'); if(!t){ if(d) d.remove(); return; }
+  if(!d){ d=document.createElement('div'); d.id='upd'; document.body.appendChild(d); }
+  d.className=kind||'run'; d.innerHTML=`${ms(kind==='ok'?'check_circle':kind==='err'?'error':'sync')}<span>${esc(t)}</span>${kind?'<button aria-label="Fechar">'+ms('close')+'</button>':''}`;
+  const x=d.querySelector('button'); if(x) x.onclick=()=>d.remove();
+  clearTimeout(updBar.t); if(kind==='ok') updBar.t=setTimeout(()=>{ const e=document.getElementById('upd'); if(e&&e.className==='ok') e.remove(); },12000); }
 async function run(fn, ok){ try{ await fn(); if(ok) toast(ok); return true; }catch(e){ console.error(e); toast(errMsg(e)); return false; } }
 async function copy(text){ try{ await navigator.clipboard.writeText(text); toast('Copiado. É só colar no WhatsApp.'); }catch{ prompt('Copie o texto:', text); } }
 function arm(btn, label, fn){ let armed=false; btn.onclick=()=>{ if(!armed){ armed=true; btn.dataset.old=btn.textContent; btn.textContent=label; btn.classList.add('armed'); setTimeout(()=>{ if(armed){armed=false; btn.textContent=btn.dataset.old; btn.classList.remove('armed');} },4000); return; } armed=false; fn(); }; }
@@ -856,7 +865,7 @@ function cadGrid(cats){ // classe × idade × simples/duplas numa tabela compact
   const ages=[...new Set(ic.map(c=>(part(c)||{}).a).filter(Boolean))].sort((x,y)=>x-y), odd=ic.filter(c=>!part(c));
   const icell=c=>cats.includes(c)?cell(c):'<span class="cgx">—</span>';
   const idOut=ages.map(a=>{ const lv=[...new Set(ic.filter(c=>(part(c)||{}).a===a).map(c=>part(c).l))].sort();
-    return `<div class="cgk"><div class="cgh"><span class="cgn"><span class="cb k-id k-a${a}">${a}+</span><b>Feminina</b></span><span>Simples</span><span>Duplas</span></div>${lv.map(l=>`<div class="cgr"><span class="cga">${esc(a+'F'+l)}</span>${icell(a+'F'+l)}${icell('DF'+a+l)}</div>`).join('')}</div>`; }).join('');
+    return `<div class="cgk"><div class="cgh"><span class="cgn"><span class="cb k-id k-a${a}">${a}+</span></span><span>Simples</span><span>Duplas</span></div>${lv.map(l=>`<div class="cgr"><span class="cga">${esc(a+'F'+l)}</span>${icell(a+'F'+l)}${icell('DF'+a+l)}</div>`).join('')}</div>`; }).join('');
   return (cl.length?`<div class="kh">Por classe<i>${pl(cl.length,'categoria')}</i></div><p class="hint cgd">O número no final da sigla é a faixa de idade: <b>1</b> = 13 a 34 anos · <b>2</b> = 35 a 49 anos · <b>3</b> = 50 a 59 anos${cl.some(c=>/^[1-4P]F4/.test(c))?' · <b>4</b> = 60 anos ou mais':''}. D = duplas.</p>${out}`:'')
     +(ic.length?`<div class="kh">Por idade<i>${pl(ic.length,'categoria')}</i></div><p class="hint cgd">O número é a idade mínima e a letra no final é o nível (A ou B). Nas duplas a sigla começa com DF, por exemplo DF40A.</p>${idOut}${odd.length?`<div class="cgk">${odd.map(c=>`<a class="cgi" href="#cat/${encodeURIComponent(c)}">${cb(c)}<span>${esc(catName(c))}</span><b>${inCat(c).length}</b>${ms('chevron_right')}</a>`).join('')}</div>`:''}`:''); }
 function viewCadCats(){
@@ -945,7 +954,7 @@ function viewChaves(){
     <label class="upr"><input type="file" id="pdf" accept="application/pdf,.pdf">${ms('upload_file')}<span class="tx"><b>Enviar PDF da chave</b><small>Alternativa manual por categoria</small></span><span class="btn g sm">Selecionar</span></label>
     <div id="um"></div>`});
   $('#pdf').onchange=()=>readPdf($('#pdf').files[0], null);
-  autoInfo(); $('#aun').onclick=autoNow;
+  autoInfo(); $('#aun').onclick=autoNow; if(S.upd){ $('#aun').disabled=true; $('#aun').textContent='Atualizando…'; }
 }
 function autoInfo(){ const el=$('#au'); if(!el) return;
   const t=S.cmeta.filter(c=>c.draw_name==='Site da FPT'&&c.draw_at).map(c=>c.draw_at).sort().pop();
@@ -953,11 +962,18 @@ function autoInfo(){ const el=$('#au'); if(!el) return;
   const d=new Date(t); el.textContent=`Última atualização: ${pad(d.getDate())}/${pad(d.getMonth()+1)} às ${pad(d.getHours())}:${pad(d.getMinutes())}.`; }
 function autoSaveLinks(){ const links=[$('#fl1').value,$('#fl2').value].map(x=>x.trim()).filter(Boolean); localStorage.setItem('ic_fpt', JSON.stringify(links)); return links; }
 const is35=c=>/^[1-4P]F[234]D?$/.test(c||''); // feminino 35+, 50+ e 60+, simples e duplas
-async function autoNow(){ const b=$('#aun'), m=$('#aum'); m.innerHTML='';
-  const found=await fptSearch({btn:b, label:ms('sync')+' Atualizar agora', silent:true}); if(!found) return;
-  const sel=found.filter(f=>f.draw&&is35(f.cat));
-  if(!sel.length){ b.disabled=false; b.innerHTML=ms('sync')+' Atualizar agora'; m.innerHTML=`<div class="msg ok">Nenhuma chave do feminino 35+ publicada ainda.</div>`; return; }
-  await fptImport(sel, b);
+async function autoNow(){ if(S.upd) return; const b=$('#aun'), m=$('#aum'); m.innerHTML='';
+  S.upd=true; updBar('Atualizando chaves da FPT…');
+  try{
+    const found=await fptSearch({btn:b, label:ms('sync')+' Atualizar agora', silent:true});
+    if(!found){ updBar('Não consegui ler o site da FPT agora. Tente de novo mais tarde.','err'); return; }
+    const sel=found.filter(f=>f.draw&&is35(f.cat));
+    if(!sel.length){ b.disabled=false; b.innerHTML=ms('sync')+' Atualizar agora'; m.innerHTML=`<div class="msg ok">Nenhuma chave do feminino 35+ publicada ainda.</div>`; updBar('Atualização concluída: nenhuma chave do feminino 35+ publicada ainda.','ok'); return; }
+    updBar(`Gravando ${pl(sel.length,'chave')}…`);
+    const ok=await fptImport(sel, b);
+    if(ok) updBar(`Atualização concluída: ${pl(sel.length,'chave')} ${sel.length>1?'atualizadas':'atualizada'}.`,'ok');
+    else updBar('A atualização não terminou. Toque em "Atualizar agora" de novo.','err');
+  } finally { S.upd=false; const x=$('#aun'); if(x&&location.hash==='#cad/chaves'){ x.disabled=false; x.innerHTML=ms('sync')+' Atualizar agora'; } }
 }
 function fptChips(){ const found=S.fptFound, only=localStorage.getItem('ic_fpt_only')!=='0', o=$('#fo'); if(!o) return;
   o.innerHTML=`<button class="chip ${only?'on':''}" data-o="1">Só com o ${CLUB}${found?' ('+found.filter(f=>f.draw&&f.draw.club).length+')':''}</button><button class="chip ${only?'':'on'}" data-o="0">Todas${found?' ('+found.length+')':''}</button>`;
@@ -967,7 +983,7 @@ const FPT_DEFAULT=['https://fpt.tenisintegrado.com.br/classes/tournament/23189/d
 function fptLinks(){ try{ const v=JSON.parse(localStorage.getItem('ic_fpt')||'null'); if(Array.isArray(v)&&v.length) return v; }catch(e){} return FPT_DEFAULT; }
 let FPT=null;
 async function fptSearch(opt={}){
-  const b=opt.btn||$('#fb'), box=$('#fr'), lab=opt.label||ms('search')+'Buscar'; const links=[$('#fl1').value,$('#fl2').value].map(x=>x.trim()).filter(Boolean);
+  const b=opt.btn||$('#fb')||document.createElement('button'), box=$('#fr')||document.createElement('div'), lab=opt.label||ms('search')+'Buscar'; const links=[$('#fl1').value,$('#fl2').value].map(x=>x.trim()).filter(Boolean);
   FPT = FPT || await import('./fpt.js?v=1');
   const ids=[...new Set(links.map(FPT.fptTournamentId).filter(Boolean))];
   if(!ids.length) return toast('Cole o link de um torneio da FPT');
@@ -976,7 +992,7 @@ async function fptSearch(opt={}){
   const cats=E()?E().cats:[]; const found=[];
   try{
     for(const tid of ids){ const t=await FPT.fptTournament(tid);
-      for(const c of t.cats){ b.textContent=`Buscando… ${c.cat||c.desc}`;
+      for(const c of t.cats){ b.textContent=`Buscando… ${c.cat||c.desc}`; if(S.upd) updBar(`Atualizando chaves da FPT… ${c.cat||c.desc}`);
         const d=await FPT.fptDraw(tid, c.id, CLUB_RE, c.entries);
         found.push({...c, tname:t.name, draw:d, ok: !!(d&&c.cat&&cats.includes(c.cat))}); } }
   }catch(e){ console.error(e); box.innerHTML=`<div class="msg err">Não consegui ler o site da FPT agora (${esc(e.message||e)}). Tente de novo mais tarde ou envie o PDF.</div>`; b.disabled=false; b.innerHTML=lab; return null; }
@@ -1015,8 +1031,9 @@ async function fptImport(selArg, btn){
           place:(old&&old.place)||oppPlace(g), result:g.score?(g.won?'Vitória ':'Derrota ')+g.score:null}; }).filter(Boolean);
       if(rows.length){ const r=await sb.from('games').upsert(rows,{onConflict:'edition_id,cat,round_no'}); if(r.error) throw r.error; }
     }
-    await loadEdition(); }, `${sel.length} chave${sel.length>1?'s':''} importada${sel.length>1?'s':''}`);
-  if(ok){ S.fptFound=null; viewChaves(); } else { b.disabled=false; b.textContent='Tentar de novo'; if(btn) b.onclick=autoNow; }
+    await loadEdition(); }, btn?null:`${sel.length} chave${sel.length>1?'s':''} importada${sel.length>1?'s':''}`);
+  if(ok){ S.fptFound=null; if(location.hash==='#cad/chaves') viewChaves(); } else { b.disabled=false; b.textContent='Tentar de novo'; if(btn) b.onclick=autoNow; }
+  return ok;
 }
 let pdfjsLib=null;
 async function pdfItems(file){
