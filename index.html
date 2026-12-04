@@ -95,7 +95,7 @@ select.field{appearance:auto}
 .card{background:#fff;border-radius:16px;padding:6px 14px;margin:8px 0;box-shadow:0 4px 14px -8px rgba(29,34,40,.3)}
 .card .item:last-child{border-bottom:0}
 .me{background:#fff;border-radius:16px;padding:12px 14px;margin:12px 0;box-shadow:0 4px 14px -8px rgba(29,34,40,.3)}
-.me .lb{margin-top:0}
+.me .lb{margin-top:0}.me .field[readonly]{background:#F7F8FA;color:var(--ink)}.me .field+.item,.me .field+.lb{margin-top:6px}
 .vote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .vote button{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 0;font:700 15px Inter,sans-serif;cursor:pointer;min-height:48px}
 .vote button.on.sim{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -742,15 +742,15 @@ function viewFicha(pid, mode){
   const acc = novo?null:S.accounts.find(a=>a.player_id===pid);
   const sug = norm(p.name).replace(/[^a-z ]/g,'').split(/\s+/).filter(Boolean); const sugU = sug.length?(sug[0]+(sug.length>1?'.'+sug[sug.length-1]:'')):'';
   frame({tab:'cad', back:'#cad', sub:'Cadastro', title:novo?'Nova jogadora':p.name, body:`
-    <label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
+    <div class="sect" style="margin-top:6px">Dados pessoais</div><label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
-    <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
-    <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
-    <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Toque no nome para incluir ou tirar a categoria. Toque na estrela para marcar como prioritária (azul com <span class="star">★</span>).</p><div id="cg"></div>
     ${privFields(novo?'':pid)}
+    <div class="sect">Códigos e anuidade</div><div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
+    <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
+    <div class="sect">Categorias</div><p class="hint" style="margin-top:0">Toque no nome para incluir ou tirar a categoria. Toque na estrela para marcar como prioritária (azul com <span class="star">★</span>).</p><div id="cg"></div>
     <button class="btn" id="sv">Salvar</button>
     ${novo?'':`<div class="sect">Acesso ao app</div><div class="me" id="acc">${acc?`
-      <div class="ro" style="box-shadow:none;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username)}</b></div>
+      <label class="lb">Usuário</label><input class="field" value="${esc(acc.username)}" readonly>
       <label class="item" style="border:0;min-height:44px;padding:4px 0"><span class="g">Administradora</span><input type="checkbox" id="adm" ${acc.is_admin?'checked':''} style="width:22px;height:22px"></label>
       <label class="lb">Nova senha provisória</label><div class="row2"><input class="field" id="np" autocomplete="off" placeholder="mínimo 6"><button class="btn" id="spw" style="margin:0;flex:0 0 96px">Definir</button></div>
       ${acc.must_change?'<p class="hint">Ainda não trocou a senha provisória.</p>':''}
@@ -799,10 +799,10 @@ function viewFicha(pid, mode){
 /* ===== dados pessoais ===== */
 const PRIV=[['email','E-mail','email','email'],['rg','RG','text','off'],['cpf','CPF','text','off'],['car_model','Modelo do veículo','text','off'],['car_plate','Placa do veículo','text','off']];
 function privFields(pid){ const d=S.priv[pid]||{};
-  return `<div class="sect">Dados pessoais</div><p class="hint" style="margin-top:0">Só a administração e a própria jogadora veem estes dados.</p>
-  <label class="lb" for="pv_email">E-mail</label><input class="field" id="pv_email" type="email" value="${esc(d.email||'')}" autocomplete="email" inputmode="email">
+  return `<label class="lb" for="pv_email">E-mail</label><input class="field" id="pv_email" type="email" value="${esc(d.email||'')}" autocomplete="email" inputmode="email">
   <div class="row2"><div><label class="lb" for="pv_rg">RG</label><input class="field" id="pv_rg" value="${esc(d.rg||'')}" autocomplete="off"></div><div><label class="lb" for="pv_cpf">CPF</label><input class="field" id="pv_cpf" value="${esc(d.cpf||'')}" inputmode="numeric" autocomplete="off"></div></div>
-  <div class="row2"><div><label class="lb" for="pv_car_model">Modelo do veículo</label><input class="field" id="pv_car_model" value="${esc(d.car_model||'')}" autocomplete="off"></div><div><label class="lb" for="pv_car_plate">Placa</label><input class="field" id="pv_car_plate" value="${esc(d.car_plate||'')}" autocapitalize="characters" autocomplete="off"></div></div>`; }
+  <div class="row2"><div><label class="lb" for="pv_car_model">Modelo do veículo</label><input class="field" id="pv_car_model" value="${esc(d.car_model||'')}" autocomplete="off"></div><div><label class="lb" for="pv_car_plate">Placa</label><input class="field" id="pv_car_plate" value="${esc(d.car_plate||'')}" autocapitalize="characters" autocomplete="off"></div></div>
+  <p class="hint">${ms('lock')} E-mail, RG, CPF e veículo: só a administração e a própria jogadora veem.</p>`; }
 async function savePriv(pid){ if(!$('#pv_email')) return;
   const row={player_id:pid, updated_at:new Date().toISOString()}; PRIV.forEach(([k])=>{ const v=$('#pv_'+k).value.trim(); row[k]=v?(k==='car_plate'?v.toUpperCase():v):null; });
   const r=await sb.from('player_private').upsert(row); if(r.error){ if(/player_private|does not exist|schema cache/i.test(errMsg(r.error))) throw new Error('Os dados pessoais ainda não foram liberados no banco (falta rodar o SQL).'); throw r.error; } }
@@ -815,15 +815,15 @@ function viewMyEdit(pid){
   const p=P(pid); if(!p) return route('#cad'); let paid=feePaid(pid);
   const acc=S.acct||{}; const cats=catsOf(pid);
   frame({tab:'cad', back:'#ficha/'+pid, title:'Meu cadastro', sub:'Editar', body:`
-    <label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
+    <div class="sect" style="margin-top:6px">Dados pessoais</div><label class="lb" for="nm">Nome</label><input class="field" id="nm" value="${esc(p.name)}" autocomplete="off">
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
-    <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
-    <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
     ${privFields(pid)}
+    <div class="sect">Códigos e anuidade</div><div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
+    <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
     <button class="btn" id="sv">Salvar</button>
     <div class="locked"><div class="lb">${ms('lock')} Só a administração altera</div>
       <div class="cardp">${cats.length?catChipsRO(pid):'<span class="hint">Nenhuma categoria nesta edição</span>'}</div>
-      <div class="sect">Acesso ao app</div><div class="me"><div class="ro" style="box-shadow:none;border:0;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username||'—')}</b></div>
+      <div class="sect">Acesso ao app</div><div class="me"><label class="lb">Usuário</label><input class="field" value="${esc(acc.username||'—')}" readonly>
       <button class="btn del" disabled>Remover acesso</button></div>
       <button class="btn del" disabled>Excluir jogadora</button></div>`});
   $('#bd').oninput=()=>{ const v=$('#bd').value; $('#ag').textContent=v?ageOf(v)+' anos':''; };
