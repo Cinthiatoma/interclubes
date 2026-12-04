@@ -550,7 +550,7 @@ function gameCard(g, o={}){
   const atHome=pl&&base(pl)===base(CLUB), atOpp=pl&&!atHome&&base(pl)===base(op.split(' ou ')[0]);
   const pin=`<span class="pin">${ms('location_on')}</span>`;
   const past=g.date&&g.date<isoToday();
-  return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateColFull(g)}<div class="gm">
+  return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
   <div class="top">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
   <div class="tms">${CLUBN}<span>vs</span>${esc(op)}</div>${pl&&pl!=='A definir'?`<div class="loc">${ms('location_on')} Sede: ${esc(plc(pl))}</div>`:''}</div>
   <div class="gs">${g.result?'':(pillFor(g, o.pid||S.me)||'')}${o.noarrow?'':`<span class="go">${ms('chevron_right')}</span>`}</div></div>
