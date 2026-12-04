@@ -330,7 +330,7 @@ details.more{margin:10px 0 4px}details.more>summary{list-style:none;display:flex
 details.more[open]>summary{background:#EEF3FB;border-color:#d6e2f3;margin-bottom:8px}
 details.more>summary::-webkit-details-marker{display:none}details.more>summary i{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;padding:1px 9px;font-size:13px;font-weight:600}
 details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--pri);border-bottom:2px solid var(--pri);transform:rotate(45deg);margin:0 0 3px 2px;transition:transform .15s}details.more[open]>summary::after{transform:rotate(-135deg);margin:3px 0 0 2px}
-.mnx{background:#FFF1F0;color:#BA1A1A;font-weight:500}.mnx b{font-weight:700}.mc.past .mnx{background:var(--surf);color:var(--mute)}
+.mnx{background:var(--surf);color:var(--mute);font-weight:400}.mnx b{font-weight:600;color:var(--ink)}.mc.past .mnx{background:var(--surf);color:var(--mute)}
 .bar .bdg.n{background:var(--neu-bg);color:var(--mute)}
 .locked{opacity:.55;margin-top:22px}.locked .lb{display:flex;align-items:center;gap:6px}.locked .btn[disabled]{cursor:not-allowed}
 .kc small{display:block;color:var(--mute);font-size:13px;margin:8px 0 10px}.kc .btn{margin:0;min-height:42px;font-size:14px}
@@ -550,9 +550,9 @@ function gameCard(g, o={}){
   const atHome=pl&&base(pl)===base(CLUB), atOpp=pl&&!atHome&&base(pl)===base(op.split(' ou ')[0]);
   const pin=`<span class="pin">${ms('location_on')}</span>`;
   const past=g.date&&g.date<isoToday();
-  return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
+  return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateColFull(g)}<div class="gm">
   <div class="top">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
-  <div class="tms">${atHome?pin:''}${CLUBN}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">${ms('location_on')} ${esc(pl)}</div>`:''}</div>
+  <div class="tms">${CLUBN}<span>vs</span>${esc(op)}</div>${pl&&pl!=='A definir'?`<div class="loc">${ms('location_on')} Sede: ${esc(plc(pl))}</div>`:''}</div>
   <div class="gs">${g.result?'':(pillFor(g, o.pid||S.me)||'')}${o.noarrow?'':`<span class="go">${ms('chevron_right')}</span>`}</div></div>
   ${g.next?`<div class="mnx"><span class="sp"><b>Próximo:</b> ${esc(g.next)}</span></div>`:''}</a>`;
 }
@@ -612,7 +612,7 @@ function viewCal(){
     <div class="tiles"><div class="tile ${pend?'warn':''}"><small>Para responder</small><b>${pend}</b></div><div class="tile"><small>Próximos 7 dias</small><b>${pl(nWeek,'jogo')}</b></div></div>`;
   frame({tab:'cal',
     body: `${hero}${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
-    ${Object.keys(by).map(d=>`<div class="grp">${lab(d)}</div>${by[d].map(g=>gameCard(g)).join('')}`).join('') || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
+    ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
     <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
     <div id="pastl">${showPast?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
   $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_only',b.dataset.f); viewCal(); });
