@@ -72,3 +72,18 @@ details.acc summary:hover b{color:var(--blue)}
 .app:has(.login){background-position:0 0,center 55%,0 0}
 main#v:has(> .hero)>a.mc,#pastl>a.mc{display:flex;flex-direction:column}
 main#v:has(> .hero)>a.mc>.gcw,#pastl>a.mc>.gcw{flex:1}
+
+/* calendário: cada jogo numa faixa na largura toda, "Próximo" à direita (substitui as 2 colunas) */
+main#v:has(> .hero)>a.mc,#pastl>a.mc{grid-column:1/-1;flex-direction:row;margin:8px 0}
+main#v:has(> .hero) a.mc>.gcw,#pastl a.mc>.gcw{flex:1}
+main#v:has(> .hero) a.mc .dA,#pastl a.mc .dA{width:76px}
+main#v:has(> .hero) a.mc .g3 .gm,#pastl a.mc .g3 .gm{flex-direction:row;align-items:center;gap:18px;padding:14px 18px}
+main#v:has(> .hero) a.mc .g3 .gm .top,#pastl a.mc .g3 .gm .top{width:190px;flex:none}
+main#v:has(> .hero) a.mc .g3 .gs,#pastl a.mc .g3 .gs{padding-right:16px}
+main#v:has(> .hero) a.mc .mnx,#pastl a.mc .mnx{width:260px;flex:none;border-top:0;border-left:1px solid var(--line);display:flex;align-items:center;padding:10px 16px}
+main#v:has(> .hero) a.mc .g3 .gm,#pastl a.mc .g3 .gm{justify-content:flex-start}
+main#v:has(> .hero) a.mc .g3 .gm .tms,#pastl a.mc .g3 .gm .tms{flex:1}
+main#v:has(> .hero) a.mc .g3 .gs,#pastl a.mc .g3 .gs{width:150px;justify-content:flex-end}
+main#v:has(> .hero)>a.mc:not(:has(.mnx))::after,#pastl>a.mc:not(:has(.mnx))::after{content:"";width:260px;flex:none;border-left:1px solid var(--line);background:var(--surf)}
+main#v:has(> .hero) a.mc .mnx,#pastl a.mc .mnx{font-size:14px}
+main#v:has(> .hero) a.mc .g3 .gm .tms,#pastl a.mc .g3 .gm .tms{font-size:16px}
