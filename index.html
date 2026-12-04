@@ -1063,7 +1063,7 @@ function coopLine(gs){ // uma linha: situação do Cooper na chave
 function drawName(b){ const t=((b&&b.title)||'').split(' · ').slice(-1)[0].replace(/^CATEGORIA:\s*/i,''); return t? t.toLowerCase().replace(/(^|\s)(\S)/g,(m,a,c)=>a+c.toUpperCase()).replace(/ (De|Do|Da|A|E|Anos)\b/g,m=>m.toLowerCase()) : ''; }
 function bracketHtml(b, label, opts={}){
   if(!b||!b.matches||!b.matches.length) return '';
-  const fm=b.matches.find(m=>m.mine); const cs=fm?fm[fm.mine]:null; const nm=t=>t&&cs?t.split(' ou ').map(x=>x===cs?CLUB:x).join(' ou '):t;
+  const fm=b.matches.find(m=>m.mine); const cs=fm?fm[fm.mine]:null; const nm=t=>t; // mostra o nome como vem na chave (ex.: CAC, CAC 1)
   const rounds=[...new Set(b.matches.map(m=>m.r))];
   const openR=(b.matches.find(m=>m.mine&&!m.winner)||{}).r;
   const hostOf=m=>m.host||(/LM1/.test(m.venue||'')?'a':/LM2/.test(m.venue||'')?'b':null);
