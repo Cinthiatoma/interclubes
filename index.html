@@ -765,7 +765,7 @@ function viewFicha(pid, mode){
     ${privFields(novo?'':pid)}
     <div class="sect">Códigos e anuidade</div><div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
     <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
-    <div class="sect">Categorias</div><p class="hint" style="margin-top:0">Toque no nome para incluir ou tirar a categoria. Toque na estrela para marcar como prioritária (azul com <span class="star">★</span>).</p><div id="cg"></div>
+    <div class="sect">Categorias</div><div id="cg"></div>
     <button class="btn" id="sv">Salvar</button>
     ${novo?'':`<div class="sect">Acesso ao app</div><div class="me" id="acc">${acc?`
       <label class="lb">Usuário</label><input class="field" value="${esc(acc.username)}" readonly>
@@ -819,8 +819,7 @@ const PRIV=[['email','E-mail','email','email'],['rg','RG','text','off'],['cpf','
 function privFields(pid){ const d=S.priv[pid]||{};
   return `<label class="lb" for="pv_email">E-mail</label><input class="field" id="pv_email" type="email" value="${esc(d.email||'')}" autocomplete="email" inputmode="email">
   <div class="row2"><div><label class="lb" for="pv_rg">RG</label><input class="field" id="pv_rg" value="${esc(d.rg||'')}" autocomplete="off"></div><div><label class="lb" for="pv_cpf">CPF</label><input class="field" id="pv_cpf" value="${esc(d.cpf||'')}" inputmode="numeric" autocomplete="off"></div></div>
-  <div class="row2"><div><label class="lb" for="pv_car_model">Modelo do veículo</label><input class="field" id="pv_car_model" value="${esc(d.car_model||'')}" autocomplete="off"></div><div><label class="lb" for="pv_car_plate">Placa</label><input class="field" id="pv_car_plate" value="${esc(d.car_plate||'')}" autocapitalize="characters" autocomplete="off"></div></div>
-  <p class="hint">${ms('lock')} E-mail, RG, CPF e veículo: só a administração e a própria jogadora veem.</p>`; }
+  <div class="row2"><div><label class="lb" for="pv_car_model">Modelo do veículo</label><input class="field" id="pv_car_model" value="${esc(d.car_model||'')}" autocomplete="off"></div><div><label class="lb" for="pv_car_plate">Placa</label><input class="field" id="pv_car_plate" value="${esc(d.car_plate||'')}" autocapitalize="characters" autocomplete="off"></div></div>`; }
 async function savePriv(pid){ if(!$('#pv_email')) return;
   const row={player_id:pid, updated_at:new Date().toISOString()}; PRIV.forEach(([k])=>{ const v=$('#pv_'+k).value.trim(); row[k]=v?(k==='car_plate'?v.toUpperCase():v):null; });
   const r=await sb.from('player_private').upsert(row); if(r.error){ if(/player_private|does not exist|schema cache/i.test(errMsg(r.error))) throw new Error('Os dados pessoais ainda não foram liberados no banco (falta rodar o SQL).'); throw r.error; } }
