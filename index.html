@@ -408,6 +408,8 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 const CFG = window.INTERCLUBES_CONFIG || {};
 const LOGIN_DOMAIN = 'interclubes.local';
 const CLUB = 'Cooper';
+const CLUBN = 'CAC'; // nome do Cooper como aparece nas chaves da FPT
+const plc = p => p && String(p).trim().toUpperCase()===CLUB.toUpperCase() ? CLUBN : p; // sede 'Cooper' aparece como CAC
 const CLUB_RE = /coopercotia|cooper\b/i;
 const DEFAULT_CATS = ['PF2D','PF2','PF3','1F2D','1F2','2F2D','2F3D','2F3','3F2D','4F2D','4F3D'];
 const sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey, {auth:{persistSession:true,autoRefreshToken:true}});
@@ -534,7 +536,7 @@ function catName(c){ c=String(c).toUpperCase(); const d=/D$/.test(c);
   const b=pre==='EF'?'Especial':pre==='PF'?'Principiante':/^\dF$/.test(pre)?pre[0]+'ª Classe':c;
   return b+(d?' Duplas':pre==='EF'?' Feminina':'')+(AGEN[n]?' · '+AGEN[n]:''); }
 function gameRow(g,pid){ const past=g.date&&g.date<isoToday();
-  return `<a class="gr${past?' past':''}" href="#jogo/${g.id}"><div><div class="t">${cb(g.cat)}<b>${CLUB} vs ${esc(g.opp||'?')}</b></div><small>${[wdm(g.date),g.time,g.place].filter(Boolean).map(esc).join(' · ')}</small></div>${pillFor(g,pid)||ms('chevron_right')}</a>`; }
+  return `<a class="gr${past?' past':''}" href="#jogo/${g.id}"><div><div class="t">${cb(g.cat)}<b>${CLUBN} vs ${esc(g.opp||'?')}</b></div><small>${[wdm(g.date),g.time,plc(g.place)].filter(Boolean).map(esc).join(' · ')}</small></div>${pillFor(g,pid)||ms('chevron_right')}</a>`; }
 const dLong = iso => { const d=dobj(iso); return `${WDL[d.getDay()]}, ${d.getDate()} de ${MESL[d.getMonth()]}`; };
 const MES=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
 function dateCol(g){ if(!g.date) return `<div class="dA tm"><small>A definir</small></div>`; const d=dobj(g.date);
@@ -550,7 +552,7 @@ function gameCard(g, o={}){
   const past=g.date&&g.date<isoToday();
   return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
   <div class="top">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</div>
-  <div class="tms">${atHome?pin:''}${CLUB}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">${ms('location_on')} ${esc(pl)}</div>`:''}</div>
+  <div class="tms">${atHome?pin:''}${CLUBN}<span>vs</span>${atOpp?pin:''}${esc(op)}</div>${pl&&!atHome&&!atOpp?`<div class="loc">${ms('location_on')} ${esc(pl)}</div>`:''}</div>
   <div class="gs">${g.result?'':(pillFor(g, o.pid||S.me)||'')}${o.noarrow?'':`<span class="go">${ms('chevron_right')}</span>`}</div></div>
   ${g.next?`<div class="mnx"><span class="sp"><b>Próximo:</b> ${esc(g.next)}</span></div>`:''}</a>`;
 }
@@ -606,7 +608,7 @@ function viewCal(){
   const nx = up[0]; const wk=new Date(); wk.setDate(wk.getDate()+7); const wkI=wk.getFullYear()+'-'+pad(wk.getMonth()+1)+'-'+pad(wk.getDate());
   const nWeek = up.filter(g=>g.date<=wkI).length;
   const hero = `<a class="hero" ${nx?`href="#jogo/${nx.id}"`:''}><small>${nx?(only?'Seu próximo jogo':'Próximo jogo do '+CLUB):'Próximo jogo'}</small>
-    ${nx?`<div class="big">${esc((nx.date===today?'Hoje':nx.date===tomorrow?'Amanhã':wdm(nx.date))+(nx.time?' · '+nx.time:''))}</div><p>${cb(nx.cat)} ${CLUB} vs ${esc(nx.opp||'?')}${nx.place?' · '+esc(nx.place):''}</p>`:'<div class="big mute">Nenhum jogo marcado</div>'}</a>
+    ${nx?`<div class="big">${esc((nx.date===today?'Hoje':nx.date===tomorrow?'Amanhã':wdm(nx.date))+(nx.time?' · '+nx.time:''))}</div><p>${cb(nx.cat)} ${CLUBN} vs ${esc(nx.opp||'?')}${nx.place?' · '+esc(plc(nx.place)):''}</p>`:'<div class="big mute">Nenhum jogo marcado</div>'}</a>
     <div class="tiles"><div class="tile ${pend?'warn':''}"><small>Para responder</small><b>${pend}</b></div><div class="tile"><small>Próximos 7 dias</small><b>${pl(nWeek,'jogo')}</b></div></div>`;
   frame({tab:'cal',
     body: `${hero}${myCats().length?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
@@ -621,7 +623,7 @@ function viewCal(){
 function waText(g){
   const L = inCat(g.cat), grp = a => L.filter(p=>voteOf(g.id,p.id)===a).map(p=>p.name);
   const none = L.filter(p=>!voteOf(g.id,p.id)).map(p=>p.name);
-  return `*${g.cat}* · ${wdd(g.date)}${g.time?' · '+g.time:''}${g.place?' · '+g.place:''}\n${CLUB} x ${g.opp||'?'}\n\n✅ Vão (${grp('sim').length}): ${grp('sim').join(', ')||'-'}\n❔ Talvez: ${grp('talvez').join(', ')||'-'}\n❌ Não vão: ${grp('nao').join(', ')||'-'}\n⏳ Sem resposta: ${none.join(', ')||'-'}`;
+  return `*${g.cat}* · ${wdd(g.date)}${g.time?' · '+g.time:''}${g.place?' · '+plc(g.place):''}\n${CLUBN} x ${g.opp||'?'}\n\n✅ Vão (${grp('sim').length}): ${grp('sim').join(', ')||'-'}\n❔ Talvez: ${grp('talvez').join(', ')||'-'}\n❌ Não vão: ${grp('nao').join(', ')||'-'}\n⏳ Sem resposta: ${none.join(', ')||'-'}`;
 }
 function viewGame(id){
   const g = S.games.find(x=>x.id===id); if(!g){ frame({tab:'cal',title:'Jogo',back:'#cal',body:'<div class="empty">Jogo não encontrado.</div>'}); return; }
@@ -638,8 +640,8 @@ function viewGame(id){
   const res = g.result ? pillFor(g) : '';
   frame({tab:'cal', back:'#cal', title:`${g.cat}${g.round?' · '+g.round:''}`, sub:[wdm(g.date),g.time].filter(Boolean).join(' · '),
     badge: ended(g)?`<span class="bdg n">Jogo encerrado</span>`:`<span class="bdg ${g.poll_open?'':'x'}">Enquete ${g.poll_open?'aberta':'fechada'}</span>`,
-    body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${pl0?`<span>Sede: ${esc(pl0)}</span>`:''}${res}</div>
-      <h3>${pl0?ms('location_on'):''}${CLUB} vs ${esc(g.opp||'?')}</h3>${g.next?`<p class="nx">Próximo: ${esc(g.next)}</p>`:''}
+    body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${pl0?`<span>Sede: ${esc(plc(pl0))}</span>`:''}${res}</div>
+      <h3>${pl0?ms('location_on'):''}${CLUBN} vs ${esc(g.opp||'?')}</h3>${g.next?`<p class="nx">Próximo: ${esc(g.next)}</p>`:''}
       ${amIn ? (pollOpen(g) ? `<p class="cur">Sua resposta atual: <b>${my?ANS[my]:'Sem resposta'}</b></p><div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">${ended(g)?'Jogo encerrado: a enquete não pode mais ser alterada.':'A enquete deste jogo está fechada.'}${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
     (S.admin&&!ended(g)?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
     block('sim','Vão') + block('talvez','Talvez') + block('nao','Não vão') + block('none','Sem resposta') +
@@ -839,7 +841,7 @@ async function savePriv(pid){ if(!$('#pv_email')) return;
   const row={player_id:pid, updated_at:new Date().toISOString()}; PRIV.forEach(([k])=>{ const v=$('#pv_'+k).value.trim(); row[k]=v?(k==='car_plate'?v.toUpperCase():v):null; });
   const r=await sb.from('player_private').upsert(row); if(r.error){ if(/player_private|does not exist|schema cache/i.test(errMsg(r.error))) throw new Error('Os dados pessoais ainda não foram liberados no banco (falta rodar o SQL).'); throw r.error; } }
 function playersList(g){ const L=inCat(g.cat).filter(p=>voteOf(g.id,p.id)==='sim').sort((a,b)=>a.name.localeCompare(b.name));
-  const head=`${g.cat}${g.round?' · '+g.round:''} · ${wdm(g.date)}${g.time?' · '+g.time:''}\n${CLUB} vs ${g.opp||'?'}${g.place?' · '+g.place:''}`;
+  const head=`${g.cat}${g.round?' · '+g.round:''} · ${wdm(g.date)}${g.time?' · '+g.time:''}\n${CLUBN} vs ${g.opp||'?'}${g.place?' · '+plc(g.place):''}`;
   const lines=L.map((p,i)=>{ const d=S.priv[p.id]||{}; return `${i+1}. ${p.name}\nRG: ${d.rg||'—'}\nCPF: ${d.cpf||'—'}\nVeículo: ${d.car_model||'—'}\nPlaca: ${d.car_plate||'—'}`; });
   return {L, text: head+'\n\nJogadoras ('+L.length+')\n\n'+(lines.join('\n\n')||'Ninguém confirmou ainda.')}; }
 /* ===== 8b · a jogadora edita o próprio cadastro ===== */
@@ -1072,7 +1074,7 @@ function bracketOf(cat){ const m=S.cmeta.find(x=>x.cat===cat); try{ return m&&m.
 function coopLine(gs){ // uma linha: situação do Cooper na chave
   const fmt=g=>[g.round, g.date?wdd(g.date):'', g.time].filter(Boolean).join(' · ');
   const next=gs.find(g=>!g.result); const last=[...gs].reverse().find(g=>g.result);
-  if(next) return `<b>${CLUB} vs ${esc(next.opp||'?')}</b><small>Próximo jogo: ${esc(fmt(next))}${next.place?' · '+esc(next.place):''}</small>`;
+  if(next) return `<b>${CLUBN} vs ${esc(next.opp||'?')}</b><small>Próximo jogo: ${esc(fmt(next))}${next.place?' · '+esc(plc(next.place)):''}</small>`;
   if(last) return `<b>${/^v/i.test(last.result)?'Campeã!':'Eliminada'} · ${esc(last.round||'')}</b><small>${esc(last.result)} contra ${esc(last.opp||'')}</small>`;
   return `<b>${CLUB} não está nesta chave</b>`;
 }
