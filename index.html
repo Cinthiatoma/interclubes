@@ -387,7 +387,7 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .cgr{padding:6px 0;border-top:1px solid var(--line)}.cga{font:600 14px Inter,sans-serif;color:var(--ink)}.cgd{margin:-4px 2px 10px}.cgd b{color:var(--ink)}
 .cgc{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;column-gap:4px;height:38px;border-radius:10px;background:#EEF3FB;color:var(--blue);text-decoration:none}
 .cgc b{font:700 15px Inter,sans-serif}.cgc i{flex-basis:100%;text-align:center;font:600 11px/13px Inter,sans-serif;font-style:normal;color:var(--mute)}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
-.cgx{text-align:center;color:#c3c7cf}
+.cgx{text-align:center;color:#c3c7cf}.cgs{display:inline-flex;align-items:center;gap:1px;color:var(--org);font-size:12px}.cgs .ms{font-size:14px;color:var(--org)!important}.cgc.me{background:#FFF4EB;color:var(--org);box-shadow:inset 0 0 0 1.5px #F7C9A6}
 .cgi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.cgi:first-child{border-top:0}
 .cgi span:not(.cb):not(.ms){flex:1}.cgi b{font:700 15px Inter,sans-serif;color:var(--blue);min-width:28px;text-align:right}.cgi .ms{color:var(--mute);font-size:20px}
 #upd{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:20;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-radius:14px;font:500 14px Inter,sans-serif;box-shadow:0 8px 24px -10px rgba(29,34,40,.45);max-width:560px;margin:0 auto}
@@ -715,6 +715,21 @@ const pl=(n,w)=>n+' '+w+(n===1?'':'s');
 function catChipsRO(pid){ const all=[...mainsOf(pid),...alsoOf(pid)]; if(!all.length) return '<span class="hint">Nenhuma categoria nesta edição</span>';
   return KINDS.map(([k,l])=>{ const cs=sortCats(all.filter(c=>kindOf(c)===k)); return cs.length?`<div class="kh sm">${l}<i>${cs.length}</i></div><div class="chips cg">${cs.map(c=>`<span class="chip ro ${isMain(pid,c)?'pri':'inc'}">${esc(c)}<span class="sb">★</span></span>`).join('')}</div>`:''; }).join(''); }
 function viewCats(){
+  const cats=E()?E().cats:[]; const mc=myCats();
+  const mine=sortCats(cats.filter(c=>mc.includes(c))), op=sessionStorage.getItem('ic_more_all')==='1'||!mine.length;
+  const row=c=>{ const n=inCat(c).length, st=S.roster.filter(r=>r.cat===c&&r.main).length; return `<a class="cgi" href="#catv/${encodeURIComponent(c)}">${cb(c)}<span></span>${st?`<small class="cgs">${st} ${ms('star',1)}</small>`:''}<b>${n}</b>${ms('chevron_right')}</a>`; };
+  frame({tab:'cats', title:'Categorias', body: !cats.length?'<div class="empty">Nenhuma categoria.</div>':
+    (mine.length?`<div class="kh">Minhas categorias<i>${pl(mine.length,'categoria')}</i></div><div class="cgk">${mine.map(row).join('')}</div>`:'')
+    +(mine.length?`<details class="more" data-more="all" ${op?'open':''}><summary>Ver demais categorias<i>${cats.length-mine.length}</i></summary>${cadGrid(cats.filter(c=>!mc.includes(c)),{base:'#catv/',skip:mine})}</details>`:cadGrid(cats,{base:'#catv/'}))});
+  $$('details.more').forEach(d=>d.ontoggle=()=>sessionStorage.setItem('ic_more_'+d.dataset.more,d.open?'1':''));
+}
+function viewCatV(cat){
+  const m=S.cmeta.find(x=>x.cat===cat); const L=inCat(cat).sort((a,b)=>(isMain(b.id,cat)-isMain(a.id,cat))||a.name.localeCompare(b.name));
+  frame({tab:'cats', back:'#cats', sub:'Categorias', title:cat, body:`
+    <div class="kbt">${bracketOf(cat)?bracketHtml(bracketOf(cat),'Ver chave',{btn:1}):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${ms(/\.pdf/i.test(m.draw_url)?'picture_as_pdf':'open_in_new')} ${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}${!bracketOf(cat)&&!(m&&m.draw_url)?'<p class="hint">Ainda sem chave publicada.</p>':''}</div>
+    <div class="lbx">${pl(L.length,'jogadora')}</div><div class="nl">${L.map(p=>`<a class="nr" href="#jog/${p.id}"><span class="n">${esc(p.name)}${p.id===S.me?' (você)':''}</span>${isMain(p.id,cat)?`<span class="star">${ms('star',1)}</span>`:''}${ms('chevron_right')}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div>`});
+}
+function viewCatsOld(){
   const cats = E()?E().cats:[];
   const ret=sessionStorage.getItem('ic_ret'); sessionStorage.setItem('ic_ret','');
   const fk='ic_fav_'+((S.acct&&S.acct.user_id)||'adm'); let favs=[]; try{ favs=JSON.parse(localStorage.getItem(fk)||'[]'); }catch(e){}
@@ -852,9 +867,10 @@ function viewMyEdit(pid){
       if(r.error) throw (/update_my_player|could not find the function/i.test(errMsg(r.error))?new Error('A edição pela jogadora ainda não foi liberada no banco. Fale com a administração.'):r.error); await loadAll(); },'Salvo')) location.hash='#ficha/'+pid; };
 }
 /* ===== 9 · categorias (admin) ===== */
-function cadGrid(cats){ // classe × idade × simples/duplas numa tabela compacta
-  const cell=c=>{ if(!cats.includes(c)) return '<span class="cgx">—</span>'; const n=inCat(c).length, st=S.roster.filter(r=>r.cat===c&&r.main).length;
-    return `<a class="cgc" href="#cat/${encodeURIComponent(c)}"><b>${n}</b><small>${st?st+' '+ms('star',1):''}</small></a>`; };
+function cadGrid(cats, o={}){ // classe × idade × simples/duplas numa tabela compacta
+  const base=o.base||'#cat/', mine=o.mine||[], skip=o.skip||[];
+  const cell=c=>{ if(skip.includes(c)) return '<span></span>'; if(!cats.includes(c)) return '<span class="cgx">—</span>'; const n=inCat(c).length, st=S.roster.filter(r=>r.cat===c&&r.main).length;
+    return `<a class="cgc${mine.includes(c)?' me':''}" href="${base}${encodeURIComponent(c)}"><b>${n}</b><small>${st?st+' '+ms('star',1):''}</small></a>`; };
   const cl=cats.filter(c=>kindOf(c)==='classe'), pres=[...new Set(cl.map(c=>c.slice(0,2)))].sort((a,b)=>'EF1F2F3F4FPF'.indexOf(a)-'EF1F2F3F4FPF'.indexOf(b));
   const out=pres.map(pr=>{ const ages=[...new Set(cl.filter(c=>c.slice(0,2)===pr).map(c=>c.slice(2).replace(/D$/,'')))].sort();
     const nm=pr==='EF'?'Especial':pr==='PF'?'Principiante':pr[0]+'ª Classe';
@@ -865,7 +881,7 @@ function cadGrid(cats){ // classe × idade × simples/duplas numa tabela compact
   const idOut=ages.map(a=>{ const lv=[...new Set(ic.filter(c=>(part(c)||{}).a===a).map(c=>part(c).l))].sort();
     return `<div class="cgk"><div class="cgh"><span class="cgn"><span class="cb k-id k-a${a}">${a}+</span></span><span>Simples</span><span>Duplas</span></div>${lv.map(l=>`<div class="cgr"><span class="cga">${esc(a+'F'+l)}</span>${icell(a+'F'+l)}${icell('DF'+a+l)}</div>`).join('')}</div>`; }).join('');
   return (cl.length?`<div class="kh">Por classe<i>${pl(cl.length,'categoria')}</i></div>${out}`:'')
-    +(ic.length?`<div class="kh">Por idade<i>${pl(ic.length,'categoria')}</i></div>${idOut}${odd.length?`<div class="cgk">${odd.map(c=>`<a class="cgi" href="#cat/${encodeURIComponent(c)}">${cb(c)}<span>${esc(catName(c))}</span><b>${inCat(c).length}</b>${ms('chevron_right')}</a>`).join('')}</div>`:''}`:''); }
+    +(ic.length?`<div class="kh">Por idade<i>${pl(ic.length,'categoria')}</i></div>${idOut}${odd.length?`<div class="cgk">${odd.map(c=>`<a class="cgi" href="${base}${encodeURIComponent(c)}">${cb(c)}<span>${esc(catName(c))}</span><b>${inCat(c).length}</b>${ms('chevron_right')}</a>`).join('')}</div>`:''}`:''); }
 function viewCadCats(){
   if(!S.admin) return route('#cats');
   const cats=E()?E().cats:[]; const known=new Set([...S.cmeta.map(c=>c.cat),...S.roster.map(r=>r.cat)]); const off=[...known].filter(c=>!cats.includes(c)).sort();
@@ -1124,6 +1140,7 @@ function route(h){
     case 'jogadoras': return viewSearch();
     case 'jog': return viewPlayerGames(b);
     case 'cats': return viewCats();
+    case 'catv': return viewCatV(b);
     case 'cad': return b==='cats'?viewCadCats():b==='chaves'?viewChaves():viewCad();
     case 'ficha': return viewFicha(b, c);
     case 'cat': return c==='add'?viewCatAdd(b):viewCat(b);
