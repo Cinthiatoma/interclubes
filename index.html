@@ -294,6 +294,15 @@ details.cc .mine .ms{font-size:18px;color:var(--org)}
 .edc{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 6px}
 .edc small{display:block;font-size:13px;color:var(--mute)}.edc b{font:600 18px Inter,sans-serif}
 .btn.sm{width:auto;min-height:40px;margin:0;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-size:14px;flex:none}
+.kbt{margin:4px 0 12px}.kbt .btn.g{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+details.acc.bt{background:none;box-shadow:none;margin:0;border:0!important;border-radius:0}
+details.acc.bt>summary{justify-content:center;background:#fff;border:1px solid var(--line);border-radius:99px;min-height:48px;padding:0 16px;color:var(--ink);font:500 14px Inter,sans-serif}
+details.acc.bt>summary b{font:500 14px Inter,sans-serif}
+details.acc.bt>summary .ms{font-size:18px;color:var(--blue)}
+details.acc.bt>summary::after{margin-left:2px}
+details.acc.bt[open]>summary{background:#EEF3FB;border-color:#d6e2f3}
+details.acc.bt>.accb{padding:6px 0 0}
+.kbt .btn.g .ms{color:var(--blue)}
 .btn .ms{font-size:18px}
 .abtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 10px}.abtn .btn{margin:0;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;font-size:14px}
 details.cka summary{gap:10px}details.cka summary b{flex:1}
@@ -370,6 +379,9 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .ph h2{font-size:22px}.ph>div>p:first-child{margin-top:-8px}.ph p{white-space:nowrap}.ph>div{min-width:0}
 .ph .btn{min-height:36px;padding:0 14px 0 10px;font-size:14px;gap:4px;white-space:nowrap;flex:none}.ph .btn .ms{font-size:18px}
 .addc{display:flex;gap:8px;align-items:center;margin-top:14px}.addc .field{flex:1;min-width:0;margin:0;height:44px}.addc .btn{height:44px;min-height:0}
+.glist{margin-top:12px}.gt .glr{padding:10px 0;border-bottom:1px solid var(--line)}.gt .glr:last-child{border-bottom:0}.gt .glr b{display:block;font:600 15px Inter,sans-serif}.gt .glr span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.cardp.pvx{border-top:0;margin-top:0}
+.pvx{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding-top:12px;margin-top:12px;border-top:1px solid var(--line)}.pvx span{display:block;font-size:13px;color:var(--mute)}.pvx b{font:600 14px Inter,sans-serif;word-break:break-word}
 </style>
 </head>
 <body>
@@ -437,6 +449,7 @@ async function loadAll(){
   const want = localStorage.getItem('ic_ed');
   S.edition = S.editions.find(e=>e.id===want) || S.editions[0] || null;
   if (S.admin){ const a = await sb.from('accounts').select('*'); if(a.error) throw a.error; S.accounts=a.data; } else S.accounts=[];
+  S.priv={}; if(S.admin||S.me){ try{ let q=sb.from('player_private').select('*'); if(!S.admin) q=q.eq('player_id',S.me); const r=await q; if(!r.error) (r.data||[]).forEach(x=>S.priv[x.player_id]=x); else S.noPriv=true; }catch(e){ S.noPriv=true; } }
   await loadEdition();
 }
 async function loadEdition(){
@@ -610,11 +623,18 @@ function viewGame(id){
       ${amIn ? (pollOpen(g) ? `<p class="cur">Sua resposta atual: <b>${my?ANS[my]:'Sem resposta'}</b></p><div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">${ended(g)?'Jogo encerrado: a enquete não pode mais ser alterada.':'A enquete deste jogo está fechada.'}${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
     (S.admin&&!ended(g)?'<p class="hint">Toque num nome para marcar a resposta de quem respondeu fora do app.</p>':'') +
     block('sim','Vão') + block('talvez','Talvez') + block('nao','Não vão') + block('none','Sem resposta') +
-    (S.admin?`<button class="btn" id="wa" style="margin-top:18px">Copiar lista para o WhatsApp</button>
+    (S.admin?`<button class="btn" id="wa" style="margin-top:18px">${ms('list_alt')} Gerar lista de jogadoras</button><div id="gl"></div>
       ${ended(g)?`<a class="btn g" href="#editar/${g.id}">Editar jogo</a>`:`<div class="row2"><button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button><a class="btn g" href="#editar/${g.id}">Editar jogo</a></div>`}`:'')});
   $$('[data-v]').forEach(b=>b.onclick=()=>run(async()=>{ const a = my===b.dataset.v ? '' : b.dataset.v; const r=await sb.rpc('vote',{p_game:g.id,p_answer:a}); if(r.error) throw r.error; await reloadVotes(g.id); viewGame(id); }, 'Resposta salva'));
   if (S.admin){
-    $('#wa').onclick=()=>copy(waText(g));
+    $('#wa').onclick=()=>{ const {L,text}=playersList(g); const miss=L.filter(p=>{ const d=S.priv[p.id]||{}; return !d.rg||!d.cpf; }).length;
+      $('#gl').innerHTML=`<div class="cardp glist"><div class="kh" style="margin:2px 0 8px">Lista das que vão<i>${L.length}</i></div>
+        ${L.length?`<div class="gt">${L.map((p,i)=>{ const d=S.priv[p.id]||{}; return `<div class="glr"><b>${i+1}. ${esc(p.name)}</b><span>RG ${esc(d.rg||'—')} · CPF ${esc(d.cpf||'—')}</span><span>Veículo ${esc(d.car_model||'—')} · Placa ${esc(d.car_plate||'—')}</span></div>`; }).join('')}</div>`:'<p class="hint">Ninguém confirmou ainda.</p>'}
+        ${S.noPriv?'<p class="hint">Os dados pessoais ainda não foram liberados no banco.</p>':miss?`<p class="hint">${pl(miss,'jogadora')} sem RG ou CPF no cadastro.</p>`:''}
+        ${L.length?`<div class="row2" style="margin-top:10px"><button class="btn g" id="glc" style="margin:0">${ms('content_copy')} Copiar</button>${navigator.share?`<button class="btn g" id="gls" style="margin:0">${ms('share')} Compartilhar</button>`:''}</div>`:''}</div>`;
+      const c=$('#glc'); if(c) c.onclick=async()=>{ try{ await navigator.clipboard.writeText(text); toast('Lista copiada'); }catch{ prompt('Copie a lista:', text); } };
+      const sh=$('#gls'); if(sh) sh.onclick=()=>navigator.share({title:'Lista de jogadoras', text}).catch(()=>{});
+      $('#gl').scrollIntoView({behavior:'smooth',block:'start'}); };
     if($('#tp')) $('#tp').onclick=()=>run(async()=>{ const r=await sb.from('games').update({poll_open:!g.poll_open}).eq('id',g.id); if(r.error) throw r.error; g.poll_open=!g.poll_open; viewGame(id); });
     $$('.nr.adm').forEach(b=>b.onclick=()=>{ $$('.pickslot').forEach(x=>x.innerHTML=''); const pid=b.dataset.p, cur=voteOf(g.id,pid);
       const slot=$('#pk-'+pid); slot.innerHTML=`<div class="pick">${[['sim','Vai'],['talvez','Talvez'],['nao','Não vai'],['','Limpar']].map(([a,l])=>`<button data-a="${a}" ${cur===a?'style="border-color:var(--blue);color:var(--blue)"':''}>${l}</button>`).join('')}</div>`;
@@ -664,6 +684,7 @@ function fichaRO(pid, back, tab){
   frame({tab, back, title:'Ficha da Jogadora', sub:'Modo consulta', badge: inEd?`<span class="bdg ${paid?'ok':'x'}">${paid?'Ativo':'Inativo'}</span>`:'', body:`
     <div class="pf"><div class="pfh"><span class="av">${esc(ini)}</span><div><h3>${esc(p.name)}</h3><small>${[p.age!=null?p.age+' anos':'', bd?'Nasc. '+bd:''].filter(Boolean).join(' · ')}</small></div></div>
     <div class="pfg" style="grid-template-columns:1fr 1fr"><div><span>Tênis Integrado</span><b>${esc(p.tid||'—')}</b></div><div><span>Anuidade</span><b class="${paid?'ok':'x'}">${inEd?(paid?'Paga':'Pendente'):'—'}</b></div></div></div>
+    ${(S.admin||pid===S.me)&&S.priv&&S.priv[pid]?(()=>{ const v=S.priv[pid]; const f=[['E-mail',v.email],['RG',v.rg],['CPF',v.cpf],['Veículo',[v.car_model,v.car_plate].filter(Boolean).join(' · ')]].filter(x=>x[1]); return f.length?`<div class="kh">Dados pessoais</div><div class="cardp pvx">${f.map(x=>`<div><span>${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>`:''; })():''}
     ${(()=>{ const m=mainsOf(pid), a=sortCats(alsoOf(pid)); if(!m.length&&!a.length) return '<div class="kh">Categorias</div><div class="cardp"><span class="hint">Nenhuma categoria nesta edição</span></div>';
       const ch=(L,c)=>`<div class="chips cg">${L.map(x=>`<span class="chip ro ${c}">${esc(x)}${c==='pri'?'<span class="sb">★</span>':''}</span>`).join('')}</div>`;
       return `<div class="kh">Categorias</div><div class="cardp">${m.length?`<div class="kh sm">Prioridade</div>${ch(m,'pri')}`:''}${a.length?`<div class="kh sm">Elegíveis (sem prioridade)</div>${ch(a,'inc')}`:''}</div>`; })()}
@@ -681,7 +702,7 @@ function viewCats(){
   const mc=myCats();
   const one = c => { const L=inCat(c).sort((a,b)=>(isMain(b.id,c)-isMain(a.id,c))||a.name.localeCompare(b.name)); const m=S.cmeta.find(x=>x.cat===c);
     return `<details class="acc cc" ${ret===c?'open':''} data-c="${esc(c)}"><summary>${cb(c)}<b>${esc(catName(c))}</b>${mc.includes(c)?`<span class="mine">${ms('star',1)}</span>`:''}<button class="fav ${isFav(c)?'on':''}" data-fav="${esc(c)}" aria-label="Favoritar">${ms('favorite',isFav(c))}</button></summary><div class="accb">
-    ${bracketOf(c)?bracketHtml(bracketOf(c),'Chave'+(drawName(bracketOf(c))?' · '+drawName(bracketOf(c)):'')):''}${m&&m.draw_url?`<a class="btn g" style="margin-bottom:10px" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}
+    <div class="kbt">${bracketOf(c)?bracketHtml(bracketOf(c),'Ver chave',{btn:1}):''}${m&&m.draw_url?`<a class="btn g" href="${esc(m.draw_url)}" target="_blank" rel="noopener">${ms(/\.pdf/i.test(m.draw_url)?'picture_as_pdf':'open_in_new')} ${/\.pdf/i.test(m.draw_url)?'Ver chave (PDF)':'Ver chave no site da FPT'}</a>`:''}</div>
     <div class="lbx">${pl(L.length,'jogadora')}</div><div class="nl">${L.map(p=>`<a class="nr" href="#jog/${p.id}"><span class="n">${esc(p.name)}</span>${isMain(p.id,c)?`<span class="star">${ms('star',1)}</span>`:''}${ms('chevron_right')}</a>`).join('')||'<p class="hint">Nenhuma jogadora ainda</p>'}</div></div></details>`; };
   frame({tab:'cats', title:'Categorias', lead:'Chaves da FPT e elenco por categoria', body: (()=>{ const mineFirst=L=>[...L.filter(c=>mc.includes(c)),...L.filter(c=>!mc.includes(c))]; const fv=mineFirst(sortCats(cats.filter(isFav))); return (fv.length?`<div class="kh">Favoritas<i>${pl(fv.length,'categoria')}</i></div>${fv.map(one).join('')}`:'') + KINDS.map(([k,l])=>{ const cs=cats.filter(c=>kindOf(c)===k&&!isFav(c)); if(!cs.length) return ''; const mi=cs.filter(c=>mc.includes(c)), ot=cs.filter(c=>!mc.includes(c));
       const op=sessionStorage.getItem('ic_more_'+k)==='1'||ot.includes(ret);
@@ -724,6 +745,7 @@ function viewFicha(pid, mode){
     <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
     <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
     <div class="lb">Categorias</div><p class="hint" style="margin-top:0">Toque no nome para incluir ou tirar a categoria. Toque na estrela para marcar como prioritária (azul com <span class="star">★</span>).</p><div id="cg"></div>
+    ${privFields(novo?'':pid)}
     <button class="btn" id="sv">Salvar</button>
     ${novo?'':`<div class="sect">Acesso ao app</div><div class="me" id="acc">${acc?`
       <div class="ro" style="box-shadow:none;padding:4px 0;margin:0"><span>Usuário</span><b>${esc(acc.username)}</b></div>
@@ -757,6 +779,7 @@ function viewFicha(pid, mode){
         const rows=Object.entries(st).map(([c,v])=>({edition_id:eid,cat:c,player_id:id,main:v==='main'}));
         if(rows.length){ const i=await sb.from('roster').insert(rows); if(i.error) throw i.error; }
         const f=await sb.from('fees').upsert({edition_id:eid,player_id:id,paid}); if(f.error) throw f.error; }
+      await savePriv(id);
       await loadAll(); },'Salvo')) { if(novo) location.hash='#ficha/'+id; else viewFicha(pid); } };
   if(novo) return;
   const am=m=>$('#am').innerHTML=m;
@@ -771,6 +794,20 @@ function viewFicha(pid, mode){
   arm($('#dl'),'Toque de novo: apaga de todas as edições',()=>run(async()=>{ const r=await sb.from('players').delete().eq('id',pid); if(r.error) throw r.error; await loadAll(); location.hash='#cad'; },'Jogadora excluída'));
 }
 
+/* ===== dados pessoais ===== */
+const PRIV=[['email','E-mail','email','email'],['rg','RG','text','off'],['cpf','CPF','text','off'],['car_model','Modelo do veículo','text','off'],['car_plate','Placa do veículo','text','off']];
+function privFields(pid){ const d=S.priv[pid]||{};
+  return `<div class="sect">Dados pessoais</div><p class="hint" style="margin-top:0">Só a administração e a própria jogadora veem estes dados.</p>
+  <label class="lb" for="pv_email">E-mail</label><input class="field" id="pv_email" type="email" value="${esc(d.email||'')}" autocomplete="email" inputmode="email">
+  <div class="row2"><div><label class="lb" for="pv_rg">RG</label><input class="field" id="pv_rg" value="${esc(d.rg||'')}" autocomplete="off"></div><div><label class="lb" for="pv_cpf">CPF</label><input class="field" id="pv_cpf" value="${esc(d.cpf||'')}" inputmode="numeric" autocomplete="off"></div></div>
+  <div class="row2"><div><label class="lb" for="pv_car_model">Modelo do veículo</label><input class="field" id="pv_car_model" value="${esc(d.car_model||'')}" autocomplete="off"></div><div><label class="lb" for="pv_car_plate">Placa</label><input class="field" id="pv_car_plate" value="${esc(d.car_plate||'')}" autocapitalize="characters" autocomplete="off"></div></div>`; }
+async function savePriv(pid){ if(!$('#pv_email')) return;
+  const row={player_id:pid, updated_at:new Date().toISOString()}; PRIV.forEach(([k])=>{ const v=$('#pv_'+k).value.trim(); row[k]=v?(k==='car_plate'?v.toUpperCase():v):null; });
+  const r=await sb.from('player_private').upsert(row); if(r.error){ if(/player_private|does not exist|schema cache/i.test(errMsg(r.error))) throw new Error('Os dados pessoais ainda não foram liberados no banco (falta rodar o SQL).'); throw r.error; } }
+function playersList(g){ const L=inCat(g.cat).filter(p=>voteOf(g.id,p.id)==='sim').sort((a,b)=>a.name.localeCompare(b.name));
+  const head=`${g.cat}${g.round?' · '+g.round:''} · ${wdm(g.date)}${g.time?' · '+g.time:''}\n${CLUB} vs ${g.opp||'?'}${g.place?' · '+g.place:''}`;
+  const lines=L.map((p,i)=>{ const d=S.priv[p.id]||{}; return `${i+1}. ${p.name}\n   RG: ${d.rg||'—'} · CPF: ${d.cpf||'—'}\n   Veículo: ${d.car_model||'—'} · Placa: ${d.car_plate||'—'}`; });
+  return {L, text: head+'\n\nJogadoras ('+L.length+')\n\n'+(lines.join('\n\n')||'Ninguém confirmou ainda.')}; }
 /* ===== 8b · a jogadora edita o próprio cadastro ===== */
 function viewMyEdit(pid){
   const p=P(pid); if(!p) return route('#cad'); let paid=feePaid(pid);
@@ -780,6 +817,7 @@ function viewMyEdit(pid){
     <label class="lb" for="bd">Data de nascimento</label><div class="age"><input class="field" id="bd" type="date" value="${esc(p.birth_date||'')}"><b id="ag">${p.birth_date?ageOf(p.birth_date)+' anos':''}</b></div>
     <div class="row2"><div><label class="lb" for="rg">Código FPT</label><input class="field" id="rg" value="${esc(p.reg||'')}" inputmode="numeric"></div><div><label class="lb" for="ti">ID Tênis Integrado</label><input class="field" id="ti" value="${esc(p.tid||'')}" inputmode="numeric"></div></div>
     <div class="lb">Anuidade ${E()?E().year||'':''}</div><div class="seg2"><button id="fp" class="${paid?'on':''}">Paga</button><button id="fn" class="${paid?'':'on x'}">Pendente</button></div>
+    ${privFields(pid)}
     <button class="btn" id="sv">Salvar</button>
     <div class="locked"><div class="lb">${ms('lock')} Só a administração altera</div>
       <div class="cardp">${cats.length?catChipsRO(pid):'<span class="hint">Nenhuma categoria nesta edição</span>'}</div>
@@ -791,6 +829,7 @@ function viewMyEdit(pid){
   $('#fn').onclick=()=>{ paid=false; $('#fn').className='on x'; $('#fp').className=''; };
   $('#sv').onclick=async()=>{ const nm=$('#nm').value.trim(); if(!nm) return toast('Informe o nome');
     if(await run(async()=>{ const r=await sb.rpc('update_my_player',{p_edition:E()?E().id:null,p_name:nm,p_birth:$('#bd').value||null,p_reg:$('#rg').value.trim()||null,p_tid:$('#ti').value.trim()||null,p_paid:paid});
+      if(!r.error) await savePriv(pid);
       if(r.error) throw (/update_my_player|could not find the function/i.test(errMsg(r.error))?new Error('A edição pela jogadora ainda não foi liberada no banco. Fale com a administração.'):r.error); await loadAll(); },'Salvo')) location.hash='#ficha/'+pid; };
 }
 /* ===== 9 · categorias (admin) ===== */
@@ -987,7 +1026,7 @@ function bracketHtml(b, label, opts={}){
   const openR=(b.matches.find(m=>m.mine&&!m.winner)||{}).r;
   const hostOf=m=>m.host||(/LM1/.test(m.venue||'')?'a':/LM2/.test(m.venue||'')?'b':null);
   const side=(m,t,x,h)=>{ const w=m.winner&&m.winner===t; const lost=m.winner&&!w; return `<span class="${x}${w?' w':''}${lost?' l':''}">${h?'<span class="pin">📍</span>':''}${w?'<b>':''}${esc(t)}${w?'</b>':''}</span>`; };
-  return `<details class="acc" id="vc" ${opts.open?'open':''}><summary><b>${esc(label||'Chave')}</b><span>${esc(opts.sub||b.entries+' clubes')}</span></summary><div class="accb">${opts.top||''}
+  return `<details class="acc${opts.btn?' bt':''}" id="vc" ${opts.open?'open':''}>${opts.btn?`<summary>${ms('account_tree')}<b>${esc(label)}</b></summary>`:`<summary><b>${esc(label||'Chave')}</b><span>${esc(opts.sub||b.entries+' clubes')}</span></summary>`}<div class="accb">${opts.top||''}
     ${rounds.map(r=>{ const ms=b.matches.filter(m=>m.r===r); return `<details class="acc" style="box-shadow:none;margin:6px 0;background:#F7F8FA" ${r===openR?'open':''}><summary><b style="font-size:14px">${esc(ms[0].round)}</b><span>${ms.length} jogo${ms.length>1?'s':''}</span></summary><div class="accb">
       ${ms.map(m=>`<div class="bl ${m.mine?'my':''}">${side({...m,winner:nm(m.winner)},nm(m.a),'tA',hostOf(m)==='a')}<span class="sc">${esc(m.score||'vs')}</span>${side({...m,winner:nm(m.winner)},nm(m.b),'tB',hostOf(m)==='b')}<small>${[m.date,m.time].filter(Boolean).join(' · ')||'Data a definir'}</small></div>`).join('')}</div></details>`; }).join('')}
   ${opts.bottom||''}</div></details>`;
