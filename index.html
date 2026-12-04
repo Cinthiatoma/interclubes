@@ -255,7 +255,7 @@ details.acc summary b{font:600 14px/20px Inter,sans-serif}
 .gcard h3{margin:8px 0 6px;font:600 20px/1.25 Inter,sans-serif;display:flex;align-items:center;gap:4px}.gcard h3 .ms{color:var(--org);font-size:22px}
 .gcard .cur{margin:6px 0 12px;font-size:14px}.gcard .nx{margin:0 0 6px;font-size:13px;color:var(--mute)}
 .gcard .vote button{border-radius:99px;border:1px solid var(--line);font:500 15px Inter,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 4px}
-.gcard .vote{gap:6px}.gcard .vote button{min-height:36px;font:500 14px Inter,sans-serif;gap:4px;padding:0 2px}.gcard .vote button .ms{font-size:18px}
+.gcard .vote{gap:6px;margin-top:12px}.gcard .vote button{min-height:36px;font:500 14px Inter,sans-serif;gap:4px;padding:0 2px}.gcard .vote button .ms{font-size:18px}
 .gcard .vote button.on.sim{background:var(--ok);border-color:var(--ok)}.gcard .vote button.on.talvez{background:var(--org);border-color:var(--org)}.gcard .vote button.on.nao{background:#BA1A1A;border-color:#BA1A1A}
 .vg{display:flex;align-items:center;gap:8px;font:600 15px Inter,sans-serif;margin:16px 2px 8px}.vg:before{content:"";width:4px;height:18px;border-radius:99px;background:var(--c,#737783)}
 .vg i{margin-left:auto;font:700 12px Inter,sans-serif;font-style:normal;border-radius:99px;padding:2px 8px;background:var(--neu-bg);color:var(--mute)}
@@ -656,7 +656,7 @@ function viewGame(id){
     badge: ended(g)?`<span class="bdg n">Jogo encerrado</span>`:`<span class="bdg ${g.poll_open?'':'x'}">Enquete ${g.poll_open?'aberta':'fechada'}</span>`,
     body: `<div class="gcard"><div class="top">${cb(g.cat)}${mine?`<span class="mine">${ms('star',1)}</span>`:''}${res}${g.round?`<span class="grd">${esc(g.round)}</span>`:''}</div>
       <h3 class="hvs">${vsHtml(g)}</h3>
-      ${amIn ? (pollOpen(g) ? `<p class="cur">Sua resposta atual: <b>${my?ANS[my]:'Sem resposta'}</b></p><div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">${ended(g)?'Jogo encerrado: a enquete não pode mais ser alterada.':'A enquete deste jogo está fechada.'}${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
+      ${amIn ? (pollOpen(g) ? `<div class="vote">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([a,l,i])=>`<button class="${a} ${my===a?'on':''}" data-v="${a}">${ms(i)}${l}</button>`).join('')}</div>` : `<p class="cur">${ended(g)?'Jogo encerrado: a enquete não pode mais ser alterada.':'A enquete deste jogo está fechada.'}${my?' Sua resposta: <b>'+ANS[my]+'</b>.':''}</p>`) : ''}</div>` +
     block('sim','Vão') + block('talvez','Talvez') + block('nao','Não vão') + block('none','Sem resposta') +
     (S.admin?`<button class="btn" id="wa" style="margin-top:18px">${ms('list_alt')} Gerar lista de jogadoras</button><div id="gl"></div>
       ${ended(g)?'':`<button class="btn g" id="tp">${g.poll_open?'Fechar enquete':'Reabrir enquete'}</button>`}`:'')});
