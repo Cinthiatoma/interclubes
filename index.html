@@ -381,13 +381,13 @@ nav.tabs a{border-top:0;font:600 12px Inter,sans-serif;color:#9CA3AF}nav.tabs a.
 .ph .btn{min-height:36px;padding:0 14px 0 10px;font-size:14px;gap:4px;white-space:nowrap;flex:none}.ph .btn .ms{font-size:18px}
 .addc{display:flex;gap:8px;align-items:center;margin-top:14px}.addc .field{flex:1;min-width:0;margin:0;height:44px}.addc .btn{height:44px;min-height:0}
 .glist{margin-top:12px}.gt .glr{padding:10px 0;border-bottom:1px solid var(--line)}.gt .glr:last-child{border-bottom:0}.gt .glr b{display:block;font:600 15px Inter,sans-serif}.gt .glr span{display:block;font-size:13px;color:var(--mute);margin-top:2px}
-.cgl,.cgr{display:grid;grid-template-columns:1fr 76px 76px;gap:8px;align-items:center}
+.cgl,.cgr{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center}
 .cgl{padding:0 14px 4px;font-size:12px;font-weight:600;color:var(--mute);text-align:center}
 .cgk{background:#fff;border-radius:16px;padding:10px 14px;margin:0 0 10px;box-shadow:0 4px 12px -8px rgba(29,34,40,.3)}
 .cgh{display:flex;align-items:center;gap:8px;padding:2px 0 6px}.cgh b{font:600 15px Inter,sans-serif}
 .cgr{padding:6px 0;border-top:1px solid var(--line)}.cga{font:600 14px Inter,sans-serif;color:var(--ink)}.cgd{margin:-4px 2px 10px}.cgd b{color:var(--ink)}
-.cgc{display:flex;align-items:center;justify-content:center;gap:4px;height:36px;border-radius:10px;background:#EEF3FB;color:var(--blue);text-decoration:none}
-.cgc b{font:700 15px Inter,sans-serif}.cgc i{font:600 10px Inter,sans-serif;font-style:normal;color:var(--mute);margin-right:2px}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
+.cgc{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;column-gap:4px;height:46px;border-radius:10px;background:#EEF3FB;color:var(--blue);text-decoration:none}
+.cgc b{font:700 15px Inter,sans-serif}.cgc i{flex-basis:100%;text-align:center;font:600 11px/13px Inter,sans-serif;font-style:normal;color:var(--mute)}.cgc small{display:inline-flex;align-items:center;font-size:12px;color:var(--org)}.cgc small .ms{font-size:14px}
 .cgx{text-align:center;color:#c3c7cf}
 .cgi{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14px}.cgi:first-child{border-top:0}
 .cgi span:not(.cb):not(.ms){flex:1}.cgi b{font:700 15px Inter,sans-serif;color:var(--blue);min-width:28px;text-align:right}.cgi .ms{color:var(--mute);font-size:20px}
@@ -847,13 +847,13 @@ function viewMyEdit(pid){
 /* ===== 9 · categorias (admin) ===== */
 function cadGrid(cats){ // classe × idade × simples/duplas numa tabela compacta
   const cell=c=>{ if(!cats.includes(c)) return '<span class="cgx">—</span>'; const n=inCat(c).length, st=S.roster.filter(r=>r.cat===c&&r.main).length;
-    return `<a class="cgc" href="#cat/${encodeURIComponent(c)}"><b>${n}</b><small>${st?st+' '+ms('star',1):''}</small></a>`; };
+    return `<a class="cgc" href="#cat/${encodeURIComponent(c)}"><i>${/D$/.test(c)?'Duplas':'Simples'}</i><b>${n}</b><small>${st?st+' '+ms('star',1):''}</small></a>`; };
   const cl=cats.filter(c=>kindOf(c)==='classe'), pres=[...new Set(cl.map(c=>c.slice(0,2)))].sort((a,b)=>'EF1F2F3F4FPF'.indexOf(a)-'EF1F2F3F4FPF'.indexOf(b));
   const out=pres.map(pr=>{ const ages=[...new Set(cl.filter(c=>c.slice(0,2)===pr).map(c=>c.slice(2).replace(/D$/,'')))].sort();
     const nm=pr==='EF'?'Especial':pr==='PF'?'Principiante':pr[0]+'ª Classe';
     return `<div class="cgk"><div class="cgh">${cb(pr)}<b>${nm}</b></div>${ages.map(a=>`<div class="cgr"><span class="cga">${esc(pr+a)}</span>${cell(pr+a)}${cell(pr+a+'D')}</div>`).join('')}</div>`; }).join('');
   const id=sortCats(cats.filter(c=>kindOf(c)==='idade'));
-  return (cl.length?`<div class="kh">Por classe<i>${pl(cl.length,'categoria')}</i></div><p class="hint cgd">O número no final da sigla é a faixa de idade: <b>1</b> = 13 a 34 anos · <b>2</b> = 35 a 49 anos · <b>3</b> = 50 a 59 anos${cl.some(c=>/^[1-4P]F4/.test(c))?' · <b>4</b> = 60 anos ou mais':''}. D = duplas.</p><div class="cgl"><span></span><span>Simples</span><span>Duplas</span></div>${out}`:'')
+  return (cl.length?`<div class="kh">Por classe<i>${pl(cl.length,'categoria')}</i></div><p class="hint cgd">O número no final da sigla é a faixa de idade: <b>1</b> = 13 a 34 anos · <b>2</b> = 35 a 49 anos · <b>3</b> = 50 a 59 anos${cl.some(c=>/^[1-4P]F4/.test(c))?' · <b>4</b> = 60 anos ou mais':''}. D = duplas.</p>${out}`:'')
     +(id.length?`<div class="kh">Por idade<i>${pl(id.length,'categoria')}</i></div><div class="cgk">${id.map(c=>`<a class="cgi" href="#cat/${encodeURIComponent(c)}">${cb(c)}<span>${esc(catName(c))}</span><b>${inCat(c).length}</b>${ms('chevron_right')}</a>`).join('')}</div>`:''); }
 function viewCadCats(){
   if(!S.admin) return route('#cats');
