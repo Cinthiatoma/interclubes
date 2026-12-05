@@ -28,7 +28,7 @@ A Cinthia altera este repositório por dois caminhos: o **OpenCode** no computad
 
 - **Antes de qualquer alteração:** `git pull` (no branch em que for trabalhar). Se houver conflito, pare e explique à Cinthia antes de resolver.
 - **Depois de cada alteração aprovada:** `git add` + `git commit` (mensagem curta em português) + `git push`. O que não foi enviado com push o outro lado não vê.
-- **`main` = site no ar.** O GitHub Pages publica o `main` (Interclubes em https://cinthiatoma.github.io/interclubes/ e Meus Jogos em https://cinthiatoma.github.io/interclubes/jogos/). Push no `main` só com o OK da Cinthia para publicar.
+- **`main` = site no ar.** O GitHub Pages publica o `main` (Interclubes em https://cinthiatoma.github.io/interclubes/ e Meus Jogos em https://cinthiatoma.github.io/interclubes/jogos/). Push no `main` só com o OK da Cinthia para publicar. **Quando ela diz "aplicar" (ou "pode"), isso já é o OK para publicar no `main`.**
 - **Trabalho ainda não aprovado:** use um branch (ex.: `rascunho/telas-novas`) e dê push nele. O outro lado vê com `git fetch` + `git switch <branch>`. Para publicar, junte no `main` (merge) com o OK da Cinthia.
 - **Meus Jogos:** o código-fonte é o próprio `jogos/index.html` (não há template nem build). Ao alterá-lo, rode `python3 scripts/nova-versao.py` antes do commit, para o app aberto nos celulares recarregar sozinho.
 - **Repositório público:** nada de dados pessoais de jogadoras (nomes reais, telefone, CPF, e-mail, datas de nascimento) nem cargas de dados (`privado/`, `carga_*.sql`, já no `.gitignore`). Esses dados ficam só no Supabase.
