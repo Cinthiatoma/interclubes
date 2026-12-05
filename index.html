@@ -700,7 +700,7 @@ nav.tabs a{border-radius:10px}
 .hx-p{display:inline-flex;align-items:center;gap:3px;margin-left:10px;font:500 13px Archivo,sans-serif;color:var(--mute)}
 .hx-p .ms{font-size:15px;color:var(--org)!important}
 .hx0 .hx-v b{font-size:16px;color:var(--mute)}
-.seg{margin-bottom:6px}
+.seg{margin-bottom:6px}.seg.seg-cal{gap:0;margin:2px 0 8px}.seg.seg-cal button{text-align:center;padding:10px 0 11px}
 .mc .dA{align-self:flex-start;padding:16px 0 0}
 .tpin,.g3 .gm .tms .tpin{display:inline-flex;vertical-align:-2px;margin:0 0 0 3px;font-size:17px}.tpin .ms{margin:0!important;font-size:18px!important;color:var(--org)!important}.hx-v .vsx,.g3 .gm .tms .vsx{margin:0!important}
 .tplc{display:inline-flex;align-items:center;gap:2px;margin-left:8px;font:500 13px Archivo,sans-serif;color:var(--mute)}.tplc .tpin{margin:0}
@@ -936,7 +936,7 @@ function viewCal(){
     <div class="hx-m"><div class="hx-d">${hxd?`<b>${pad(hxd.getDate())}</b><i>${MES[hxd.getMonth()].toLowerCase()}</i>`:''}<em>${esc(hxDay)}</em></div><div class="hx-t">${esc(nx.time||'')}</div></div>
     <div class="hx-v">${teamsPin(nx)}</div></a>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
   frame({tab:'cal',
-    body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
+    body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg seg-cal" style="grid-template-columns:1fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
     <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
     <div id="pastl">${showPast?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
