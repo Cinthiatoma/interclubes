@@ -730,6 +730,11 @@ nav.tabs a{border-radius:10px}
 .hx .vote button+button{border-left:1px solid var(--line)!important}
 .hx .vote button .ms{font-size:15px}
 .hx-r{margin-top:12px;padding-top:0;border-top:0}
+/* cards: times menores e mais espaço útil */
+.mc .g3 .gm .tms .tm{font-size:18px!important}.mc .g3 .gm .tms{gap:7px;margin:2px 0 0}
+.mc .dA{width:62px!important}.mc .g3 .gm{padding-left:14px!important;padding-right:14px!important}
+.mc .g3 .gm .top{flex-wrap:nowrap}.mc .g3 .gm .top .st{white-space:nowrap;flex:none}
+.nx2{font-size:12.5px!important}
 </style>
 <link rel="stylesheet" href="desktop.css?v=20261205b" media="(min-width:900px)">
 </head>
@@ -896,7 +901,7 @@ function gameCard(g, o={}){
   return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
   <div class="top"><span class="tl">${cb(g.cat)}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</span>${pill||'<span></span>'}</div>
   <div class="tms">${teamsPin(g)}</div>
-  ${g.next?`<div class="nx2"><b>Próximo:</b> ${esc(g.next).replace(/-/g,'\u2011')}</div>`:''}</div></div></a>`;
+  ${g.next?`<div class="nx2"><b>Próximo:</b> ${esc(g.next).replace(/-/g,'\u2011').replace(/ ou /g,'\u00a0ou\u00a0')}</div>`:''}</div></div></a>`;
 }
 
 /* ===== login ===== */
