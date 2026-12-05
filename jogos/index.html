@@ -518,6 +518,8 @@ nav.tabs button.on{background:var(--bola)!important;color:var(--ink)!important}
 .ini-f .ini-go{margin-top:4px}
 .ini-go:hover{background:#E4F77A}
 .ini-skip{color:#C9D2E8;text-decoration:none}
+.is-home .ini{position:fixed;inset:0;margin:0;height:auto;z-index:3}
+html.home-lock{background:#0F2147}
 </style>
 </head>
 <body>
@@ -1550,7 +1552,7 @@ function vOps() {
 }
 
 function vInicio(form) {
-  form = form || S.iniForm;
+  form = form || S.iniForm || !DB.admin;
   const done = () => { S.iniForm = false; S.stack = []; startView(); render(); window.scrollTo(0, 0); };
   const base = form && !DB.admin
     ? `<form class="ini-f" id="lf" autocomplete="on">
@@ -1570,6 +1572,7 @@ function vInicio(form) {
     ${base}</div>`;
   if ($('#inigo')) $('#inigo').onclick = () => { if (DB.admin) return done(); S.iniForm = true; vInicio(); $('#lu').focus(); };
   if ($('#lgb')) $('#lgb').onclick = done;
+  document.querySelectorAll('.ini-in2').forEach(i => i.addEventListener('blur', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.classList.contains('ini-in2')) window.scrollTo(0, 0); }, 50)));
   if ($('#lf')) $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); const b = $('#lgo'); b.disabled = true; b.textContent = 'Entrando…'; $('#lm').textContent = '';
     const err = await DB.login($('#lu').value, $('#lp').value);
@@ -2070,7 +2073,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796489824';
+const APPV = '1796490931';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
