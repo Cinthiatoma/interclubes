@@ -17,6 +17,7 @@ Dois apps da Cinthia que compartilham o mesmo projeto Supabase (região us-east-
 - `supabase_*.sql` — banco do Interclubes; `supabase/meus_jogos_schema.sql` — tabelas `jg_*` e RLS.
 - `supabase/functions/ic-auto` — atualização automática do Interclubes.
 - `supabase/functions/jg-itf`, `jg-letz`, `jg-auto` — importação e atualização do Meus Jogos.
+- `.opencode/skills/` — skills do OpenCode (ex.: `frontend-design`, trazida do projeto Tabi).
 
 ## Regras
 

@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interclubes · prévia do visual Meus Jogos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=block" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F9; --ink:#0F1B33; --mute:#5A6980; --line:#E2E7F0; --soft:#E9EDF4;
+  --pri:#004DA2; --blue:#2A66BF; --sky:#1399D7; --skybg:#E7F1FB; --skyink:#0B5E8E;
+  --org:#E8690B; --teal:#1F7F88; --mag:#8E1B76;
+  --ok:#0F6B3D; --ok-bg:#E4F4EA; --warn:#7A3D00; --warn-bg:#FDEDE0; --err:#A61B1B; --err-bg:#FBE7E5;
+  --card:#fff; --r:16px;
+}
+*{box-sizing:border-box}
+html{background:#F7F9FC}
+body{margin:0;background:#F7F9FC;color:var(--ink);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;vertical-align:middle;font-variation-settings:'FILL' 0}
+.ms.f{font-variation-settings:'FILL' 1}
+
+/* ===== moldura da prévia ===== */
+.pv-head{max-width:1400px;margin:0 auto;padding:34px 28px 10px;display:flex;align-items:center;gap:16px}
+.pv-head img{width:56px;height:56px;border-radius:16px;background:#fff;padding:6px;box-shadow:0 6px 18px rgba(15,33,71,.12)}
+.pv-head h1{margin:0;font-stretch:75%;font-weight:800;font-size:28px;letter-spacing:-.3px}
+.pv-head p{margin:3px 0 0;color:var(--mute);font-size:14px}
+.pv-note{max-width:1400px;margin:6px auto 0;padding:0 28px;color:var(--mute);font-size:13px}
+.gallery{max-width:1400px;margin:0 auto;padding:22px 28px 60px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+figure{margin:0}
+figcaption{font-stretch:76%;font-weight:800;font-size:14px;color:var(--ink);margin:0 0 10px 4px}
+figcaption span{font-weight:500;color:var(--mute);font-stretch:100%}
+.phone{width:400px;height:800px;border-radius:30px;overflow:hidden;background:var(--bg);box-shadow:0 24px 60px -30px rgba(15,33,71,.45),0 0 0 1px rgba(15,33,71,.06)}
+
+/* ===== base das telas ===== */
+.screen{height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+.hd{display:flex;align-items:center;gap:12px;padding:20px 20px 10px;flex:none}
+.hd .t{flex:1;min-width:0}
+.hd small{display:block;font:500 13px/1.3 Archivo,sans-serif;color:var(--mute)}
+.hd b{display:block;font-stretch:78%;font-weight:800;font-size:28px;line-height:1.02;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd .bk{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+main{flex:1;overflow:auto;padding:2px 20px 108px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.av{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-stretch:72%;font-weight:800;font-size:14px;flex:none}
+
+.card{background:#fff;border-radius:var(--r);padding:14px 16px}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--pri);color:#fff;font-stretch:78%;font-weight:800;font-size:15px;padding:12px;min-height:46px;cursor:pointer}
+.btn.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+
+/* chips de categoria */
+.cb{display:inline-flex;align-items:center;gap:2px;font-stretch:70%;font-weight:800;font-size:12px;letter-spacing:.3px;background:var(--skybg);color:var(--skyink);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.cb.lime{background:var(--pri);color:#fff}
+
+/* pílulas de status */
+.st{display:inline-flex;align-items:center;gap:4px;font-stretch:74%;font-weight:800;font-size:12px;border-radius:99px;padding:3px 9px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.st .ms{font-size:13px}
+.st.ok{background:var(--ok-bg);color:var(--ok)}
+.st.pend{background:var(--warn-bg);color:var(--warn)}
+.st.no{background:var(--err-bg);color:var(--err)}
+.st.win{background:var(--ok-bg);color:var(--ok)}
+
+/* barra de abas inferior */
+.tabs{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:20px;display:flex;gap:2px;padding:6px;box-shadow:0 10px 24px rgba(17,24,39,.14);backdrop-filter:blur(14px)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-stretch:74%;font-weight:700;font-size:11px;color:#9CA3AF;text-decoration:none;padding:8px 0 7px;border-radius:14px}
+.tabs a.on{background:var(--pri);color:#fff}
+.tabs .ms{font-size:22px}
+
+/* ===== 1 · login ===== */
+.screen.login{background:linear-gradient(180deg,var(--skybg) 0%,var(--bg) 55%);color:var(--ink)}
+.login .lgtop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px 26px 18px}
+.login .lgtop img{width:220px;max-width:72%;height:auto;border-radius:0;box-shadow:none}
+.login .k{font:700 12px Archivo,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--skyink);margin:22px 0 0}
+.login h1{font-stretch:60%;font-weight:800;font-size:42px;line-height:.92;letter-spacing:-.6px;margin:8px 0 10px;color:var(--pri)}
+.login p{color:var(--mute);font-size:14px;margin:0;max-width:280px}
+.login .form{padding:0 26px 26px;display:grid;gap:7px}
+.login label{font:600 13px Archivo,sans-serif;color:var(--ink);margin-top:6px}
+.in{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:#fff;border-radius:14px;padding:0 14px;height:50px}
+.in .ms{color:var(--mute)}
+.in input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--ink);font:400 16px Archivo,sans-serif}
+.in input::placeholder{color:#9AA3B2}
+.keep{display:flex;align-items:center;gap:8px;font:500 13px Archivo,sans-serif;color:var(--mute);margin:10px 0 12px}
+.keep input{width:16px;height:16px;accent-color:var(--pri)}
+.btn.lime{background:var(--pri);color:#fff;margin-top:2px}
+.lgl{background:none;border:0;color:var(--pri);font:600 14px Archivo,sans-serif;padding:10px;text-decoration:underline;cursor:pointer}
+
+/* ===== 2 · calendário ===== */
+.hero{display:block;background:#fff;border-radius:var(--r);padding:16px;margin:0 0 10px;color:inherit;text-decoration:none;text-align:center}
+.hero small{font:500 13px Archivo,sans-serif;color:var(--mute)}
+.hero .big{font-stretch:66%;font-weight:800;font-size:31px;line-height:1;letter-spacing:-.4px;margin:8px 0 10px;color:var(--pri)}
+.hero .p{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;color:var(--mute);font-size:14px}
+.hero .p b{color:var(--ink)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.tile{background:#fff;border:0;border-radius:var(--r);padding:12px 14px;text-align:center;font-family:inherit;color:var(--ink)}
+.tile small{display:block;font:500 12px Archivo,sans-serif;color:var(--mute)}
+.tile b{display:block;font-stretch:66%;font-weight:800;font-size:22px;line-height:1;margin-top:7px}
+.tile.dark{background:var(--pri);color:#fff}
+.tile.dark small{color:rgba(255,255,255,.8)}
+.tile.dark b{color:#fff}
+.seg{display:flex;gap:20px;border-bottom:2px solid var(--line);margin:0 0 8px}
+.seg button{border:0;background:none;padding:9px 2px 10px;font:600 14px Archivo,sans-serif;color:var(--mute);cursor:pointer;font-family:inherit}
+.seg button.on{color:var(--pri);font-weight:800;box-shadow:inset 0 -4px 0 var(--pri)}
+.mo{font-stretch:76%;font-weight:800;font-size:18px;margin:16px 2px 8px}
+.mc{display:block;background:#fff;border-radius:var(--r);margin:0 0 10px;overflow:hidden;color:inherit;text-decoration:none}
+.mc .row{display:flex}
+.dA{width:60px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 0;border-right:1px solid var(--line)}
+.dA b{font-stretch:66%;font-weight:800;font-size:24px;line-height:1}
+.dA i{font-style:normal;font-stretch:70%;font-weight:800;font-size:11px;letter-spacing:.6px;color:var(--mute);margin-top:2px}
+.dA .h{margin-top:5px;font-stretch:68%;font-weight:800;font-size:12px;background:var(--pri);color:#fff;border-radius:99px;padding:2px 8px}
+.gm{flex:1;min-width:0;padding:7px 14px 13px;display:flex;flex-direction:column;justify-content:center;align-items:stretch;text-align:left;gap:12px}
+.top{display:flex;align-items:center;gap:6px}
+.mc .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}
+.mc .top .cb{justify-self:start}
+.mc .top .st{justify-self:end}
+.mc .rd{font:600 11.5px Archivo,sans-serif;color:var(--mute)}
+.mc .teams{display:grid;gap:1px}
+.mc .tm{display:flex;align-items:center;gap:8px;font-stretch:80%;font-weight:800;font-size:16.5px;line-height:1.3}
+.mc .tm .dot{width:6px;height:6px;border-radius:50%;background:var(--line);flex:none}
+.mc .tm.me .dot{background:var(--pri)}
+.mc .tm.op{color:var(--mute);font-weight:600}
+.mc .pin{font-size:15px;color:var(--org);margin-right:-4px}
+.mc .tms{justify-content:flex-start}
+.top .rd{margin-left:auto;font-size:12px;color:var(--mute)}
+.tms{display:flex;align-items:center;gap:7px;font-stretch:80%;font-weight:800;font-size:16px;white-space:nowrap;overflow:hidden}
+.tms .x{font:600 10px Archivo,sans-serif;color:var(--mute);background:var(--soft);border-radius:99px;padding:1px 6px;font-stretch:100%}
+.tms .op{overflow:hidden;text-overflow:ellipsis}
+.mnx{border-top:1px solid var(--line);padding:7px 14px;font-size:12.5px;color:var(--mute)}
+.mnx b{color:#BA1A1A}
+details.pastacc{background:#fff;border-radius:var(--r);margin:16px 0 0}
+details.pastacc summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px 16px;cursor:pointer;font:600 14px Archivo,sans-serif}
+details.pastacc summary::-webkit-details-marker{display:none}
+details.pastacc summary span{margin-left:auto;color:var(--mute);font-size:13px}
+
+/* ===== 3 · jogo ===== */
+.gcard{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:14px}
+.gcard .top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gcard .top .rd{margin-left:auto;font:600 12px Archivo,sans-serif;color:var(--mute)}
+.vsx{display:flex;align-items:center;justify-content:center;gap:10px;margin:18px 0 6px;font-stretch:72%;font-weight:800;font-size:23px;letter-spacing:-.2px}
+.vsx .x{font:600 11px Archivo,sans-serif;color:var(--mute);background:var(--soft);border-radius:99px;padding:3px 8px;letter-spacing:0}
+.vsx .loc{display:block;text-align:center;font:500 12px Archivo,sans-serif;color:var(--mute);margin-top:2px}
+.vote{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.vote button{border:1px solid var(--line);background:#fff;border-radius:12px;min-height:42px;font:600 13px Archivo,sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-family:inherit}
+.vote button .ms{font-size:18px}
+.vote button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.vote button.on .ms{color:#fff}
+.vg{display:flex;align-items:center;gap:8px;font-stretch:78%;font-weight:800;font-size:15px;margin:18px 2px 8px}
+.vg i{margin-left:auto;font-style:normal;font:700 12px Archivo,sans-serif;background:var(--soft);border-radius:99px;padding:2px 9px;color:var(--mute)}
+.vg.sim i{background:var(--ok-bg);color:var(--ok)}
+.nl{background:#fff;border-radius:var(--r);overflow:hidden}
+.nr{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line);background:none;font:400 15px Archivo,sans-serif;color:var(--ink);text-align:left;font-family:inherit}
+.nl .nr:first-child{border-top:0}
+.nr .n{flex:1;min-width:0}
+.nr .you{font-size:12px;color:var(--mute);margin-left:6px}
+.nr .star{color:var(--org)}
+.nr .ms.chev{color:#9AA6BE;font-size:20px}
+
+/* ===== 4 · categorias ===== */
+.cgi{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:13px 14px;margin:0 0 8px;text-decoration:none;color:inherit}
+.cgi .nm{flex:1;min-width:0;font:600 14px Archivo,sans-serif}
+.cgi .nm small{display:block;font:400 12.5px Archivo,sans-serif;color:var(--mute);margin-top:1px}
+.cgi b{font-stretch:66%;font-weight:800;font-size:18px}
+.cgi .ms{color:#9AA6BE}
+.cgi.star-row{box-shadow:inset 0 0 0 2px var(--pri)}
+.more-row{display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border-radius:var(--r);padding:14px;margin-top:12px;font:700 14px Archivo,sans-serif}
+.more-row i{font-style:normal;background:var(--pri);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px}
+
+/* ===== 5 · cadastro ===== */
+.hd .mini-bt{width:auto;min-height:38px;padding:0 14px;border-radius:99px;display:inline-flex;align-items:center;gap:4px;font:700 13px Archivo,sans-serif;background:var(--pri);color:#fff;border:0;font-family:inherit}
+.hd .mini-bt .ms{font-size:18px;color:#fff}
+.srch{display:flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:0 16px;margin:0 0 12px}
+.srch .ms{color:var(--mute)}
+.srch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 15px Archivo,sans-serif;padding:14px 0;color:var(--ink)}
+.lst{background:#fff;border-radius:var(--r);overflow:hidden}
+.item{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);text-align:left;cursor:pointer;font:600 15px Archivo,sans-serif;font-family:Archivo,sans-serif}
+.lst .item:first-child{border-top:0}
+.item .g{flex:1;min-width:0}
+.item small{display:block;font:400 12.5px Archivo,sans-serif;color:var(--mute);margin-top:2px}
+.item .ms.chev{color:#9AA6BE}
+
+/* ===== 6 · ficha ===== */
+.pf{background:#fff;border-radius:var(--r);padding:18px}
+.pfh{display:flex;align-items:center;gap:14px}
+.pfh .av{width:56px;height:56px;font-size:19px}
+.pfh h3{margin:0;font-stretch:78%;font-weight:800;font-size:21px}
+.pfh small{color:var(--mute);font-size:13.5px}
+.kh{font-stretch:78%;font-weight:800;font-size:16px;margin:20px 2px 8px;display:flex;align-items:center}
+.kh i{margin-left:auto;font-style:normal;font:600 12px Archivo,sans-serif;color:var(--mute)}
+.pvx{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.pvx span{display:block;font-size:12px;color:var(--mute)}
+.pvx b{font:600 14px Archivo,sans-serif;word-break:break-word}
+.pfg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pfg span{display:block;font-size:12px;color:var(--mute)}
+.pfg b{font:700 14px Archivo,sans-serif}
+.pfg b.ok{color:var(--ok);background:var(--ok-bg);border-radius:6px;padding:1px 7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font:600 13px Archivo,sans-serif}
+.chip.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.chip .star{font-size:14px;color:var(--org)}
+/* ===== telas extras (app completo) ===== */
+.lb{display:block;font:700 12px Archivo,sans-serif;letter-spacing:.02em;color:var(--mute);margin:14px 2px 6px}
+.lb2{display:block;font:600 12px Archivo,sans-serif;color:var(--ink);margin:10px 2px 4px}
+.field{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:400 15px Archivo,sans-serif;background:#fff;color:var(--ink);min-height:46px;outline:0}
+.field:focus{border-color:var(--pri)}
+.field[readonly]{background:var(--soft);color:var(--ink)}
+select.field{appearance:auto}
+.row2{display:flex;gap:8px}.row2>*{flex:1;min-width:0}
+.seg2{display:flex;gap:6px}
+.seg2 button{flex:1;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px 0;font:600 13px Archivo,sans-serif;color:var(--mute);min-height:40px;cursor:pointer;font-family:inherit}
+.seg2 button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.seg2 button.on.x{background:var(--org);border-color:var(--org)}
+.sect{font-stretch:78%;font-weight:800;font-size:17px;margin:20px 2px 8px}
+.hint{font-size:12.5px;color:var(--mute);margin:8px 2px}
+.age{display:flex;gap:10px;align-items:center}.age .field{flex:1}.age b{white-space:nowrap;color:var(--pri);font-size:13px}
+.btn.sm{width:auto;min-height:40px;margin:0;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;flex:none}
+.seg.s3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--soft);border:0;border-radius:99px;padding:4px;margin:0 0 14px}
+.seg.s3 a{display:flex;align-items:center;justify-content:center;border-radius:99px;min-height:38px;font:600 13px Archivo,sans-serif;color:var(--mute);text-decoration:none}
+.seg.s3 a.on{background:var(--pri);color:#fff;font-weight:700;box-shadow:none}
+.edc{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.edc small{display:block;font-size:12px;color:var(--mute)}
+.edc b{font-stretch:78%;font-weight:800;font-size:17px}
+.cgk{background:#fff;border-radius:16px;padding:12px 14px;margin:0 0 10px}
+.cgh{display:grid;grid-template-columns:1fr 76px 76px;gap:8px;align-items:center;padding:2px 0 8px}
+.cgh>span:not(.cgn){text-align:center;font:600 11px Archivo,sans-serif;color:var(--mute)}
+.cgn{display:flex;align-items:center;gap:8px;font:600 14px Archivo,sans-serif}
+.cgr{display:grid;grid-template-columns:1fr 76px 76px;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font:600 13px Archivo,sans-serif}
+.cgc{display:flex;align-items:center;justify-content:center;gap:3px;height:34px;border-radius:8px;background:var(--skybg);color:var(--pri);font:700 14px Archivo,sans-serif;text-decoration:none}
+.cgc.me{background:var(--warn-bg);color:var(--org)}
+.cgx{text-align:center;color:#C3C7CF}
+.addc{display:flex;gap:8px;align-items:center;margin-top:12px}
+.addc .field{flex:1;margin:0;height:44px}
+.addc .btn{height:44px;min-height:0;width:auto;padding:0 16px}
+.kline{background:#fff;border-radius:14px;padding:13px 14px;margin:0 0 10px;font-size:13px;color:var(--mute);line-height:1.45}
+.kline b{display:block;font-stretch:76%;font-weight:800;font-size:15px;color:var(--ink);margin-bottom:2px}
+.upr{display:flex;align-items:center;gap:12px;border:1.5px dashed #8C909C;border-radius:14px;padding:14px;margin:10px 0;background:#fff}
+.upr>.ms{color:var(--pri);font-size:26px}
+.upr b{display:block;font:700 14px Archivo,sans-serif}
+.upr small{color:var(--mute);font-size:12px}
+.msg{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:13px}
+.msg.ok{background:var(--ok-bg);color:var(--ok)}
+.msg.err{background:var(--err-bg);color:var(--err)}
+details.acc{background:#fff;border-radius:14px;margin:8px 0;overflow:hidden}
+details.acc>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:13px 14px;cursor:pointer}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary b{flex:1;font-stretch:78%;font-weight:800;font-size:15px}
+details.acc>summary span{font:600 12px Archivo,sans-serif;color:var(--mute)}
+.accb{padding:0 12px 10px}
+details.acc details.acc{background:#F7F8FA;margin:6px 0}
+.bl{display:grid;grid-template-columns:64px 1fr auto 1fr;gap:8px;align-items:center;padding:8px 6px;border-top:1px solid var(--line);font-size:13px}
+.bl:first-of-type{border-top:0}
+.bl small{display:flex;flex-direction:column;font-size:11px;color:var(--mute);line-height:14px;border-right:1px solid var(--line);padding-right:6px}
+.bl small b{font:600 11px Archivo,sans-serif;color:var(--ink)}
+.bl .tA,.bl .tB{overflow-wrap:anywhere}
+.bl .sc{font:700 12px Archivo,sans-serif;color:var(--mute);background:var(--soft);border-radius:99px;padding:2px 8px;text-align:center}
+.bl.my{background:var(--warn-bg);border-radius:10px}
+.chips.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.cg .chip{justify-content:space-between;padding:0 6px 0 12px;height:36px;width:100%}
+.chip .sb{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#EEF1F5;color:#C3CAD4;font-size:12px}
+.chip.pri .sb{background:#fff;color:var(--org)}
+.chip.inc{border-color:var(--pri);color:var(--pri)}
+.ckbox{width:24px;height:24px;border-radius:7px;border:1.5px solid #C9CED6;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none;color:#fff}
+.ckbox.on{background:var(--pri);border-color:var(--pri)}
+.ckbox.done{background:var(--ok-bg);border-color:var(--ok-bg);color:var(--ok)}
+.item.off{opacity:.5}
+.pickrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+.pickrow:first-child{border-top:0}
+.rmx{background:none;border:0;color:var(--err);font-weight:800;font-size:16px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.pick-list{max-height:332px;overflow:auto}
+.item.sel{background:var(--skybg)}
+.como-card{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px}
+.como-card .lb{margin:0 0 8px}
+/* ===== comparação lado a lado (variante B) ===== */
+.pair{display:flex;gap:16px}
+figure.alt{
+  /* paleta derivada do logo do Cooper: azul #2C88CB, índigo #353273 e água #AEDCDA */
+  --bg:#F2F5F9; --ink:#1B2340; --mute:#5B6987; --line:#DEE7F1; --soft:#E9EFF7;
+  --pri:#1F6DA8; --skybg:#E3F1FA; --skyink:#155E8A;
+}
+.tagB{display:inline-block;font:700 10px Archivo,sans-serif;font-style:normal;background:var(--pri);color:#fff;border-radius:99px;padding:1px 8px;margin-left:4px;vertical-align:1px}
+</style>
+</head>
+<body>
+
+<header class="pv-head">
+  <img src="logo_ic.png" alt="">
+  <div>
+    <h1>Interclubes · prévia do visual</h1>
+    <p>Telas do Interclubes com a linguagem visual do Meus Jogos (navy, lima, Archivo). Nada foi aplicado ao app ainda.</p>
+  </div>
+</header>
+<p class="pv-note">Mockups estáticos com dados de exemplo. Compare com o app atual em <b>index.html</b> e o estilo de referência em <b>jogos/index.html</b>.</p>
+
+<div class="gallery">
+
+<!-- ============ 1 · LOGIN ============ -->
+<figure>
+<figcaption>1 · Login <span>— viewLogin</span></figcaption>
+<div class="phone"><div class="screen login">
+  <div class="lgtop">
+    <img src="logo_ic.png" alt="Cooper Tênis Interclubes">
+  </div>
+  <div class="form">
+    <label>Usuário</label>
+    <div class="in"><span class="ms">person</span><input value="cinthia.toma"></div>
+    <label>Senha</label>
+    <div class="in"><span class="ms">lock</span><input type="password" value="••••••••"><span class="ms">visibility</span></div>
+    <label class="keep"><input type="checkbox" checked> Lembrar meu acesso neste celular</label>
+    <button class="btn lime">Entrar no app</button>
+    <button class="lgl">Esqueci minha senha</button>
+    <p style="text-align:center;font-size:12px;color:var(--mute);margin:10px 0 0">Primeiro acesso? Use a senha provisória enviada para criar a sua.</p>
+  </div>
+</div></div>
+</figure>
+
+<!-- ============ 2 · CALENDÁRIO ============ -->
+<figure>
+<figcaption>2 · Calendário <span>— viewCal</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd">
+    <div class="t"><small>Interclubes 2026</small><b>Olá, Cinthia</b></div>
+    <div class="av">CT</div>
+  </header>
+  <main>
+    <a class="hero">
+      <small>Seu próximo jogo</small>
+      <div class="big">SÁB 12 · 09:00</div>
+      <div class="p"><span class="cb lime">2F3</span> <b>CAC</b> vs CAP-B</div>
+    </a>
+    <div class="tiles">
+      <button class="tile"><small>Para responder</small><b style="color:var(--org)">2</b></button>
+      <button class="tile"><small>Próximos 7 dias</small><b>3 jogos</b></button>
+    </div>
+    <div class="seg"><button class="on">Minhas categorias</button><button>Todos</button></div>
+    <div class="mo">Dezembro</div>
+    <a class="mc">
+      <div class="row">
+        <div class="dA"><b>12</b><i>DEZ</i><span class="h">09:00</span></div>
+        <div class="gm">
+          <div class="top"><span class="cb">2F3</span><span class="rd">Semifinal</span><span class="st pend">Responder</span></div>
+          <div class="tms"><span class="ms pin">location_on</span>CAC <span class="x">vs</span> <span class="op">CAP-B</span></div>
+        </div>
+      </div>
+    </a>
+    <a class="mc">
+      <div class="row">
+        <div class="dA"><b>13</b><i>DEZ</i><span class="h">10:00</span></div>
+        <div class="gm">
+          <div class="top"><span class="cb">3F2D</span><span class="rd">Quartas</span><span class="st ok"><span class="ms f">check_circle</span>Vou</span></div>
+          <div class="tms">CAC <span class="x">vs</span> <span class="op"><span class="ms pin">location_on</span>Paulistano</span></div>
+        </div>
+      </div>
+    </a>
+    <a class="mc">
+      <div class="row">
+        <div class="dA"><b>07</b><i>DEZ</i><span class="h">08:00</span></div>
+        <div class="gm">
+          <div class="top"><span class="cb">DF50</span><span class="rd">2ª rodada</span><span class="st win">Vitória 2x0</span></div>
+          <div class="tms"><span class="ms pin">location_on</span>CAC <span class="x">vs</span> <span class="op">Hebraica</span></div>
+        </div>
+      </div>
+      <div class="mnx"><b>Próximo:</b> 14/12 · FIN · NCC-B ou CCP</div>
+    </a>
+    <details class="pastacc"><summary><span class="ms">history</span>Ver jogos anteriores<span>4</span></summary></details>
+  </main>
+  <nav class="tabs">
+    <a class="on"><span class="ms f">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a><span class="ms">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 3 · JOGO / ENQUETE ============ -->
+<figure>
+<figcaption>3 · Jogo e enquete <span>— viewGame</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd">
+    <span class="bk"><span class="ms">arrow_back</span></span>
+    <div class="t"><small>Semifinal · Interclubes 2026</small><b>Sáb, 12 de dezembro</b></div>
+  </header>
+  <main>
+    <div class="gcard">
+      <div class="top"><span class="cb">2F3</span><span class="st ok"><span class="ms f">star</span>Minha categoria</span><span class="rd">09:00 · Cooper</span></div>
+      <div class="vsx">CAC <span class="x">vs</span> CAP-B</div>
+      <div class="vote">
+        <button class="on"><span class="ms f">check_circle</span>Vou</button>
+        <button><span class="ms">help</span>Talvez</button>
+        <button><span class="ms">cancel</span>Não vou</button>
+      </div>
+    </div>
+
+    <div class="vg sim">Vão<i>3</i></div>
+    <div class="nl">
+      <button class="nr"><span class="n">Ana Beatriz Lima</span><span class="star ms f">star</span></button>
+      <button class="nr"><span class="n">Cinthia Toma<span class="you">(você)</span></span></button>
+      <button class="nr"><span class="n">Fernanda Souza</span><span class="ms chev">chevron_right</span></button>
+    </div>
+
+    <div class="vg">Talvez<i>1</i></div>
+    <div class="nl">
+      <button class="nr"><span class="n">Marcela Prado</span></button>
+    </div>
+
+    <div class="vg">Não vão<i>1</i></div>
+    <div class="nl">
+      <button class="nr"><span class="n">Juliana Reis</span></button>
+    </div>
+
+    <div class="vg">Sem resposta<i>2</i></div>
+    <div class="nl">
+      <button class="nr"><span class="n">Camila Duarte</span></button>
+      <button class="nr"><span class="n">Renata Campos</span></button>
+    </div>
+  </main>
+</div></div>
+</figure>
+
+<!-- ============ 4 · CATEGORIAS ============ -->
+<figure>
+<figcaption>4 · Categorias <span>— viewCats</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd">
+    <div class="t"><small>Interclubes 2026</small><b>Categorias</b></div>
+    <div class="av">CT</div>
+  </header>
+  <main>
+    <div class="kh">Minhas categorias<i>3 categorias</i></div>
+    <div class="cgk">
+      <div class="cgh"><span class="cgn"><span class="cb">2F</span></span><span>Simples</span><span>Duplas</span></div>
+      <div class="cgr"><span>2F2</span><a class="cgc me">4</a><a class="cgc">2 <span class="ms f" style="font-size:12px">star</span></a></div>
+      <div class="cgr"><span>2F3</span><a class="cgc me">4</a><span class="cgx">—</span></div>
+    </div>
+    <div class="cgk">
+      <div class="cgh"><span class="cgn"><span class="cb">4F</span></span><span>Simples</span><span>Duplas</span></div>
+      <div class="cgr"><span>4F2</span><a class="cgc">8</a><span class="cgx">—</span></div>
+    </div>
+    <div class="cgk">
+      <div class="cgh"><span class="cgn"><span class="cb">50+</span></span><span>Simples</span><span>Duplas</span></div>
+      <div class="cgr"><span>50F</span><a class="cgc">5</a><a class="cgc me">2</a></div>
+      <div class="cgr"><span>DF50</span><a class="cgc">2</a><a class="cgc me">1</a></div>
+    </div>
+    <div class="more-row">Ver demais categorias <i>8</i></div>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a class="on"><span class="ms f">emoji_events</span>Categorias</a>
+    <a><span class="ms">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 5 · CADASTRO ============ -->
+<figure>
+<figcaption>5 · Cadastro <span>— viewCad (admin)</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd">
+    <div class="t"><small>28 cadastradas · 19 ativas</small><b>Cadastro</b></div>
+    <button class="mini-bt"><span class="ms">add</span>Nova</button>
+  </header>
+  <main>
+    <label class="srch"><span class="ms">search</span><input placeholder="Buscar pelo nome"></label>
+    <div class="lst">
+      <a class="item"><span class="g">Ana Beatriz Lima</span><span class="st ok">Ativa</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Camila Duarte</span><span class="st ok">Ativa</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Cinthia Toma</span><span class="st ok">Ativa</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Fernanda Souza</span><span class="st pend">Pendente</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Juliana Reis</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Marcela Prado</span><span class="st ok">Ativa</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Patricia Nogueira</span><span class="st ok">Ativa</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Renata Campos</span><span class="st ok">Ativa</span><span class="ms chev">chevron_right</span></a>
+    </div>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a class="on"><span class="ms f">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 6 · FICHA ============ -->
+<figure>
+<figcaption>6 · Ficha da jogadora <span>— fichaRO</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd">
+    <span class="bk"><span class="ms">arrow_back</span></span>
+    <div class="t"><b>Ficha da Jogadora</b></div>
+  </header>
+  <main>
+    <div class="pf">
+      <div class="pfh">
+        <div class="av">AB</div>
+        <div><h3>Ana Beatriz Lima</h3><small>Nasc. 12/03/1994 · 32 anos</small></div>
+      </div>
+      <div class="pvx">
+        <div><span>E-mail</span><b>ana.lima@email.com</b></div>
+        <div><span>RG</span><b>12.345.678-9</b></div>
+        <div><span>CPF</span><b>123.456.789-00</b></div>
+        <div><span>Veículo</span><b>Onix · ABC1D23</b></div>
+      </div>
+    </div>
+
+    <div class="kh">Códigos e anuidade</div>
+    <div class="card">
+      <div class="pfg">
+        <div><span>Código FPT</span><b>12345</b></div>
+        <div><span>Tênis Integrado</span><b>67890</b></div>
+        <div><span>Anuidade</span><b class="ok">Paga</b></div>
+      </div>
+    </div>
+
+    <div class="kh">Categorias</div>
+    <div class="card">
+      <div class="chips" style="margin-bottom:10px">
+        <span class="chip pri">2F3 <span class="ms f star">star</span></span>
+      </div>
+      <div class="chips">
+        <span class="chip">3F2D</span>
+        <span class="chip">DF50</span>
+      </div>
+    </div>
+
+    <button class="btn g" style="margin-top:16px">Editar cadastro</button>
+  </main>
+</div></div>
+</figure>
+
+<!-- ============ 7 · NOVA SENHA ============ -->
+<figure>
+<figcaption>7 · Nova senha <span>— viewChangePw (primeiro acesso)</span></figcaption>
+<div class="phone"><div class="screen login">
+  <div class="lgtop" style="flex:0;justify-content:flex-start;padding-top:54px">
+    <img src="logo_ic.png" alt="Cooper Tênis" style="width:130px;height:auto">
+    <h1 style="font-size:34px;margin-top:20px">NOVA SENHA</h1>
+    <p>Olá, Cinthia! Troque a senha provisória por uma só sua.</p>
+  </div>
+  <div class="form" style="margin-top:auto">
+    <label>Nova senha (mínimo 6 caracteres)</label>
+    <div class="in"><span class="ms">lock</span><input type="password" value="••••••••"></div>
+    <label>Repita a senha</label>
+    <div class="in"><span class="ms">lock</span><input type="password" value="••••••••"></div>
+    <button class="btn lime" style="margin-top:14px">Salvar e entrar</button>
+    <button class="lgl">Sair</button>
+  </div>
+</div></div>
+</figure>
+
+<!-- ============ 8 · BUSCAR JOGADORA ============ -->
+<figure>
+<figcaption>8 · Buscar jogadora <span>— viewSearch</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><div class="t"><small>Interclubes 2026</small><b>Jogadoras</b></div><div class="av">CT</div></header>
+  <main>
+    <input class="field" placeholder="Buscar pelo nome" style="border-radius:99px;margin-bottom:10px">
+    <div class="lst">
+      <a class="item"><span class="g">Ana Beatriz Lima</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Camila Duarte</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Cinthia Toma</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Fernanda Souza</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Juliana Reis</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Marcela Prado</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Patricia Nogueira</span><span class="ms chev">chevron_right</span></a>
+      <a class="item"><span class="g">Renata Campos</span><span class="ms chev">chevron_right</span></a>
+    </div>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a><span class="ms">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 9 · CATEGORIA (LISTA) ============ -->
+<figure>
+<figcaption>9 · Categoria <span>— viewCatV</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><span class="bk"><span class="ms">arrow_back</span></span><div class="t"><b>2F3</b></div></header>
+  <main>
+    <div style="display:grid;gap:8px;margin-bottom:4px">
+      <button class="btn g" style="margin:0;display:flex;align-items:center;justify-content:center;gap:6px"><span class="ms">account_tree</span>Ver chave</button>
+      <button class="btn g" style="margin:0;display:flex;align-items:center;justify-content:center;gap:6px"><span class="ms">open_in_new</span>Ver chave no site da FPT</button>
+    </div>
+    <div style="font:600 13px Archivo,sans-serif;color:var(--mute);margin:14px 2px 8px">4 jogadoras</div>
+    <div class="nl">
+      <a class="nr"><span class="n">Ana Beatriz Lima</span><span class="star ms f">star</span><span class="ms chev">chevron_right</span></a>
+      <a class="nr"><span class="n">Cinthia Toma (você)</span><span class="ms chev">chevron_right</span></a>
+      <a class="nr"><span class="n">Fernanda Souza</span><span class="ms chev">chevron_right</span></a>
+      <a class="nr"><span class="n">Renata Campos</span><span class="ms chev">chevron_right</span></a>
+    </div>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a class="on"><span class="ms f">emoji_events</span>Categorias</a>
+    <a><span class="ms">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 10 · FICHA COMPLETA (ADMIN) ============ -->
+<figure>
+<figcaption>10 · Ficha completa <span>— viewFicha (admin)</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><span class="bk"><span class="ms">arrow_back</span></span><div class="t"><b>Ficha da Jogadora</b></div></header>
+  <main>
+    <div class="pf">
+      <div class="pfh">
+        <div class="av">AB</div>
+        <div><h3>Ana Beatriz Lima</h3><small>Nasc. 12/03/1994 · 32 anos</small></div>
+      </div>
+      <div class="pvx">
+        <div><span>E-mail</span><b>ana.lima@email.com</b></div>
+        <div><span>RG</span><b>12.345.678-9</b></div>
+        <div><span>CPF</span><b>123.456.789-00</b></div>
+        <div><span>Veículo</span><b>Onix · ABC1D23</b></div>
+      </div>
+    </div>
+
+    <div class="kh">Códigos e anuidade</div>
+    <div class="card">
+      <div class="pfg">
+        <div><span>Código FPT</span><b>12345</b></div>
+        <div><span>Tênis Integrado</span><b>67890</b></div>
+        <div><span>Anuidade</span><b class="ok">Paga</b></div>
+      </div>
+    </div>
+
+    <div class="kh">Categorias</div>
+    <div class="card">
+      <div class="chips" style="margin-bottom:10px"><span class="chip pri">2F3 <span class="ms f star">star</span></span></div>
+      <div class="chips"><span class="chip">3F2D</span><span class="chip">DF50</span></div>
+    </div>
+
+    <div class="kh">Acesso ao app</div>
+    <div class="card">
+      <div class="pfg" style="grid-template-columns:1fr 1fr">
+        <div><span>Usuário</span><b>ana.lima</b></div>
+        <div><span>Perfil</span><b>Administradora</b></div>
+      </div>
+    </div>
+
+    <button class="btn g" style="margin-top:16px">Editar cadastro</button>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a class="on"><span class="ms f">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 11 · MEU CADASTRO ============ -->
+<figure>
+<figcaption>11 · Meu cadastro <span>— viewMyEdit (jogadora)</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><span class="bk"><span class="ms">arrow_back</span></span><div class="t"><b>Meu cadastro</b></div></header>
+  <main>
+    <div class="sect" style="margin-top:2px">Dados pessoais</div>
+    <label class="lb" style="margin-top:0">Nome</label><input class="field" value="Cinthia Toma">
+    <label class="lb">Data de nascimento</label><div class="age"><input class="field" value="1974-06-20"><b>52 anos</b></div>
+    <label class="lb">E-mail</label><input class="field" value="cinthia@email.com">
+    <div class="row2"><div><label class="lb">RG</label><input class="field" value="98.765.432-1"></div><div><label class="lb">CPF</label><input class="field" value="987.654.321-00"></div></div>
+    <div class="row2"><div><label class="lb">Modelo do veículo</label><input class="field" value="Corolla"></div><div><label class="lb">Placa</label><input class="field" value="XYZ9A87"></div></div>
+    <button class="btn" style="margin-top:16px">Salvar</button>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a class="on"><span class="ms f">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 12 · CATEGORIAS (ADMIN) ============ -->
+<figure>
+<figcaption>12 · Categorias (admin) <span>— viewCadCats</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><div class="t"><b>Cadastro</b></div><div class="av">CT</div></header>
+  <main>
+    <div class="seg s3"><a>Jogadoras</a><a class="on">Categorias</a><a>Chaves</a></div>
+    <div class="edc"><div><small>Edição ativa</small><b>Interclubes 2026</b></div><button class="btn sm"><span class="ms">content_copy</span>Criar 2027</button></div>
+    <div class="kh" style="margin-top:16px">Por classe<i>6 categorias</i></div>
+    <div class="cgk">
+      <div class="cgh"><span class="cgn"><span class="cb">2F</span></span><span>Simples</span><span>Duplas</span></div>
+      <div class="cgr"><span>2F2</span><a class="cgc">4</a><a class="cgc me">2 <span class="ms f" style="font-size:12px">star</span></a></div>
+      <div class="cgr"><span>2F3</span><a class="cgc me">4</a><span class="cgx">—</span></div>
+    </div>
+    <div class="cgk">
+      <div class="cgh"><span class="cgn"><span class="cb">4F</span></span><span>Simples</span><span>Duplas</span></div>
+      <div class="cgr"><span>4F2</span><a class="cgc">8</a><a class="cgc">3 <span class="ms f" style="font-size:12px">star</span></a></div>
+    </div>
+    <div class="addc"><input class="field" placeholder="Nova categoria, ex.: 3F3D"><button class="btn"><span class="ms">add</span>Criar</button></div>
+    <p class="hint">Criar 2027: a nova edição copia as categorias e as jogadoras de cada uma. Anuidades e jogos começam do zero.</p>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a class="on"><span class="ms f">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 13 · EDITAR CATEGORIA ============ -->
+<figure>
+<figcaption>13 · Editar categoria <span>— viewCat (admin)</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><span class="bk"><span class="ms">arrow_back</span></span><div class="t"><b>2F3</b></div></header>
+  <main>
+    <label class="lb" style="margin-top:2px">Sigla</label><input class="field" value="2F3">
+    <div class="lb">Nesta edição</div><div class="seg2"><button class="on">Ativa</button><button>Fora</button></div>
+    <div class="lb">Jogadoras</div>
+    <div class="card" style="padding:2px 14px">
+      <div class="pickrow"><span>Ana Beatriz Lima <span style="color:var(--org)">★</span></span><button class="rmx">✕</button></div>
+      <div class="pickrow"><span>Cinthia Toma <span style="color:var(--org)">★</span></span><button class="rmx">✕</button></div>
+      <div class="pickrow"><span>Fernanda Souza</span><button class="rmx">✕</button></div>
+      <div class="pickrow"><span>Renata Campos</span><button class="rmx">✕</button></div>
+    </div>
+    <div style="display:grid;gap:10px;margin-top:14px">
+      <a class="btn g" style="display:flex;align-items:center;justify-content:center;gap:6px"><span class="ms">person_add</span>Adicionar jogadora</a>
+      <button class="btn">Salvar</button>
+      <button class="btn g" style="color:var(--err);border-color:var(--err)">Excluir categoria</button>
+    </div>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a class="on"><span class="ms f">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 14 · ADICIONAR À CATEGORIA ============ -->
+<figure>
+<figcaption>14 · Adicionar jogadora à categoria <span>— viewCatAdd</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><span class="bk"><span class="ms">arrow_back</span></span><div class="t"><small>Categoria 2F3</small><b>Adicionar jogadora</b></div></header>
+  <main>
+    <label class="srch"><span class="ms">search</span><input placeholder="Buscar no cadastro"></label>
+    <div class="lst pick-list">
+      <button class="item sel"><span class="g">Ana Beatriz Lima<small>★ 2F3</small></span><span class="ckbox on">✓</span></button>
+      <button class="item sel"><span class="g">Renata Campos<small>★ 2F3</small></span><span class="ckbox on">✓</span></button>
+      <button class="item"><span class="g">Fernanda Souza<small>sem categoria</small></span><span class="ckbox"></span></button>
+      <button class="item"><span class="g">Juliana Reis<small>sem categoria</small></span><span class="ckbox"></span></button>
+      <button class="item"><span class="g">Marcela Prado<small>★ DF50</small></span><span class="ckbox"></span></button>
+      <button class="item"><span class="g">Cinthia Toma<small>já está na 2F3</small></span><span class="ckbox done">✓</span></button>
+    </div>
+    <div class="como-card">
+      <div class="lb">Entram na 2F3 como</div>
+      <div class="seg2"><button>Com ★</button><button class="on">Sem ★</button></div>
+    </div>
+    <button class="btn" style="margin-top:14px">Adicionar 2 jogadoras</button>
+    <a class="btn g" style="display:block;margin-top:10px">+ Cadastrar jogadora nova</a>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a class="on"><span class="ms f">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+<!-- ============ 15 · CHAVES (ADMIN) ============ -->
+<figure>
+<figcaption>15 · Chaves <span>— viewChaves (admin)</span></figcaption>
+<div class="phone"><div class="screen">
+  <header class="hd"><div class="t"><b>Cadastro</b></div><div class="av">CT</div></header>
+  <main>
+    <div class="seg s3"><a>Jogadoras</a><a>Categorias</a><a class="on">Chaves</a></div>
+    <div class="card" style="padding:14px 16px">
+      <label class="lb2" style="margin-top:0">Torneio Simples</label>
+      <input class="field" value="https://fpt.tenisintegrado.com.br/classes/tournament/23189/draws/762">
+      <label class="lb2">Torneio Duplas</label>
+      <input class="field" value="https://fpt.tenisintegrado.com.br/classes/tournament/23473/draws/762">
+      <p class="hint" style="margin:12px 0 10px">Última atualização: 05/12 às 14:32.</p>
+      <button class="btn" style="display:flex;align-items:center;justify-content:center;gap:6px"><span class="ms">sync</span>Atualizar agora</button>
+    </div>
+    <label class="upr"><span class="ms">upload_file</span><span style="flex:1"><b>Enviar PDF da chave</b><small>Alternativa manual por categoria</small></span><span class="btn sm g">Selecionar</span></label>
+  </main>
+  <nav class="tabs">
+    <a><span class="ms">calendar_month</span>Calendário</a>
+    <a><span class="ms">emoji_events</span>Categorias</a>
+    <a class="on"><span class="ms f">group</span>Cadastro</a>
+  </nav>
+</div></div>
+</figure>
+
+
+</div>
+<script>
+  /* duplica cada tela ao lado com a variante B (fundo quase branco + azul profundo) */
+  const gallery = document.querySelector('.gallery');
+  [...gallery.querySelectorAll('figure')].forEach(f => {
+    const pair = document.createElement('div');
+    pair.className = 'pair';
+    f.before(pair);
+    pair.appendChild(f);
+    const c = f.cloneNode(true);
+    c.classList.add('alt');
+    c.querySelector('figcaption').insertAdjacentHTML('beforeend', ' <em class="tagB">B · logo Cooper</em>');
+    pair.appendChild(c);
+  });
+</script>
+</body>
+</html>
