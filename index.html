@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="icone_ic.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=block" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#F5F5F5;--ink:#1D2228;--mute:#6B7079;--line:#e6e9ee;--blue:#2A66BF;--sky:#1399D7;--skybg:#E3F2FB;--skyink:#0B5E8E;--mag:#901D78;--org:#F47009;--teal:#248C95;--gray:#8A9099;--graphite:#3B4048}
@@ -683,6 +683,26 @@ nav.tabs a{border-radius:10px}
 .plc2 .ms{font-size:16px;color:var(--org)}
 .nx2{font:500 13px/1.35 Archivo,sans-serif;color:var(--mute);margin-top:4px;padding-top:8px;border-top:1px solid #D5DBE3}
 .nx2 b{color:#BA1A1A;font-weight:800}
+/* calendário: proposta com o plugin de design (placar da quadra) */
+.hd .t small{font:600 12px Archivo,sans-serif;letter-spacing:.2px;color:var(--mute)}
+.hero.hx{position:relative;display:block;text-align:left;background:#1B4F93;color:#fff;border:0;border-radius:18px;padding:18px 20px 16px;margin:4px 0 18px;overflow:hidden;text-decoration:none}
+.hero.hx:after{content:"";position:absolute;inset:8px;border:1.5px solid rgba(255,255,255,.22);border-radius:12px;pointer-events:none}
+.hx-l{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hx-l small{font:600 13px Archivo,sans-serif;color:rgba(255,255,255,.78)}
+.hx-c{font:800 12px Archivo,sans-serif;letter-spacing:.4px;background:rgba(255,255,255,.16);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.hx-m{display:flex;align-items:flex-end;justify-content:space-between;margin:10px 0 14px}
+.hx-d{display:flex;align-items:baseline;gap:6px}
+.hx-d b{font:800 52px/0.9 Archivo,sans-serif;font-stretch:62%;letter-spacing:-1px}
+.hx-d i{font:800 20px Archivo,sans-serif;font-stretch:70%;font-style:normal;color:rgba(255,255,255,.85)}
+.hx-d em{font:600 14px Archivo,sans-serif;font-style:normal;color:rgba(255,255,255,.7);margin-left:4px}
+.hx-t{font:800 40px/0.9 Archivo,sans-serif;font-stretch:62%;color:#fff}
+.hx-v{display:flex;align-items:baseline;gap:8px;border-top:1.5px solid rgba(255,255,255,.22);padding-top:12px;font:800 24px/1.1 Archivo,sans-serif;font-stretch:78%}
+.hx-v i{font:500 14px Archivo,sans-serif;font-style:normal;color:rgba(255,255,255,.7)}
+.hx-p{display:flex;align-items:center;gap:4px;margin-top:6px;font:500 14px Archivo,sans-serif;color:rgba(255,255,255,.85)}
+.hx-p .ms{font-size:17px;color:#FFB27A!important}
+.hx0 .hx-v b{font-size:20px;color:rgba(255,255,255,.85)}
+.seg{margin-bottom:6px}
+.mc .dA{align-self:flex-start;padding:16px 0 0}
 </style>
 <link rel="stylesheet" href="desktop.css" media="(min-width:900px)">
 </head>
@@ -903,8 +923,14 @@ function viewCal(){
   const pend = S.me ? S.games.filter(g=>g.date>=today && pollOpen(g) && mine(g) && !voteOf(g.id,S.me)).length : 0;
   const nx = up[0]; const wk=new Date(); wk.setDate(wk.getDate()+7); const wkI=wk.getFullYear()+'-'+pad(wk.getMonth()+1)+'-'+pad(wk.getDate());
   const nWeek = up.filter(g=>g.date<=wkI).length;
-  const hero = `<a class="hero" ${nx?`href="#jogo/${nx.id}"`:''}><small>${nx?(only?'Seu próximo jogo':'Próximo jogo do '+CLUB):'Próximo jogo'}</small>
-    ${nx?`<div class="big">${esc((nx.date===today?'Hoje':nx.date===tomorrow?'Amanhã':wdm(nx.date))+(nx.time?' · '+nx.time:''))}</div><p class="hvs">${cb(nx.cat)} ${vsHtml(nx)}</p>`:'<div class="big mute">Nenhum jogo marcado</div>'}</a>`;
+  const hxd = nx&&nx.date ? dobj(nx.date) : null;
+  const hxDay = !nx ? '' : nx.date===today ? 'Hoje' : nx.date===tomorrow ? 'Amanhã' : hxd ? WDL[hxd.getDay()] : 'A definir';
+  const hxPl = nx ? ((nx.place||'').trim()&&nx.place!=='A definir' ? plc(nx.place.trim()) : 'Local a definir') : '';
+  const hero = nx ? `<a class="hero hx" href="#jogo/${nx.id}">
+    <div class="hx-l"><small>${only?'Seu próximo jogo':'Próximo jogo do '+CLUBN}</small><span class="hx-c">${esc(nx.cat)}${nx.round?' · '+esc(nx.round):''}</span></div>
+    <div class="hx-m"><div class="hx-d">${hxd?`<b>${pad(hxd.getDate())}</b><i>${MES[hxd.getMonth()].toLowerCase()}</i>`:''}<em>${esc(hxDay)}</em></div><div class="hx-t">${esc(nx.time||'')}</div></div>
+    <div class="hx-v"><b>${CLUBN}</b><i>vs</i><b>${esc(nx.opp||'?').replace(/-/g,'\u2011')}</b></div>
+    <div class="hx-p">${ms('location_on',1)}${esc(hxPl)}</div></a>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
   frame({tab:'cal',
     body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
