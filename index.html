@@ -510,10 +510,15 @@ select.field{appearance:auto}
 .mc.past .dA{background:none;color:var(--mute)}
 .mc.past .dA .h{background:var(--soft);color:var(--mute)}
 .g3 .gm{padding:7px 14px 13px;justify-content:center;align-items:stretch;text-align:left;gap:12px}
-.g3 .gm .top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;line-height:1.2}
-.g3 .gm .top .tl{justify-self:start;display:inline-flex;align-items:center;gap:4px}
-.g3 .gm .top .st{justify-self:end}
-.g3 .gm .rd{margin:0;font:600 11.5px Archivo,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
+.g3 .gm .top{display:flex;align-items:center;justify-content:space-between;gap:6px;line-height:1.2}
+.g3 .gm .top .tl{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.g3 .gm .rd{margin:0;font:600 11.5px Archivo,sans-serif;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.g3 .gm .top .st{background:none;padding:0;gap:3px;font-weight:800}
+.g3 .gm .top .st.ok{color:var(--ok)}
+.g3 .gm .top .st.pend{color:var(--org)}
+.g3 .gm .top .st.x{color:var(--err)}
+.g3 .gm .top .st.t,.g3 .gm .top .st.none{color:var(--mute)}
+.g3 .gm .top .st.win{color:var(--ink)}
 .g3 .gm .tms{display:flex;align-items:center;gap:7px;justify-content:flex-start;font:800 16px Archivo,sans-serif;font-stretch:80%;white-space:nowrap;overflow:hidden;margin:0}
 .g3 .gm .tms .vsx{font:600 10px Archivo,sans-serif;color:var(--mute);background:var(--soft);border-radius:99px;padding:1px 6px;margin:0}
 .g3 .gs{display:none}
@@ -811,7 +816,7 @@ function gameCard(g, o={}){
   const past=g.date&&g.date<isoToday();
   const pill = pillFor(g, o.pid||S.me);
   return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
-  <div class="top"><span class="tl">${cb(g.cat)}${mine&&!o.nostar?`<span class="mine">${ms('star',1)}</span>`:''}</span><span class="rd">${esc(g.round||'')}</span>${pill||'<span></span>'}</div>
+  <div class="top"><span class="tl">${cb(g.cat)}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</span>${pill||'<span></span>'}</div>
   <div class="tms">${vsHtml(g)}</div></div></div>
   ${g.next?`<div class="mnx"><span class="sp"><b>Próximo:</b> ${esc(g.next)}</span></div>`:''}</a>`;
 }
