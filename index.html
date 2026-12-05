@@ -719,6 +719,17 @@ nav.tabs a{border-radius:10px}
 .hx .hx-v{justify-content:center;margin-top:4px}
 .hx-r{justify-content:center;gap:16px}
 .mc .dA{align-self:center!important;padding:0!important}
+/* destaque do próximo jogo: versão equilibrada */
+.hero.hx{padding:14px 16px 14px}
+.hx-l small{font-size:12px}
+.hx .hx-v{justify-content:center;margin:10px 0 0;font-size:24px!important;gap:10px}
+.hx .hx-v .tm{font-size:24px!important;font-weight:800}
+.hx-w{text-align:center;font:700 15px Archivo,sans-serif;color:var(--pri);margin-top:4px}
+.hx .vote{display:flex;gap:0;margin:14px auto 0;max-width:320px;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:#fff}
+.hx .vote button{flex:1;border:0!important;border-radius:0!important;min-height:36px!important;font:600 13px Archivo,sans-serif;background:none}
+.hx .vote button+button{border-left:1px solid var(--line)!important}
+.hx .vote button .ms{font-size:15px}
+.hx-r{margin-top:12px;padding-top:0;border-top:0}
 </style>
 <link rel="stylesheet" href="desktop.css?v=20261205b" media="(min-width:900px)">
 </head>
@@ -952,8 +963,7 @@ function viewCal(){
     : `<div class="vote hxv">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([v,l,i])=>`<button type="button" class="${v} ${hvMy===v?'on':''}" data-hv="${v}">${ms(i)}${l}</button>`).join('')}</div>`;
   const hero = nx ? `<div class="hero hx"><a class="hx-a" href="#jogo/${nx.id}">
     <div class="hx-l"><small>${only?'Seu próximo jogo':'Próximo jogo do '+CLUBN}</small><span class="hx-c">${esc(nx.cat)}${nx.round?' · '+esc(nx.round):''}</span></div>
-    <div class="hx-m"><div class="hx-d">${hxd?`<b>${pad(hxd.getDate())}</b><i>${MES[hxd.getMonth()].toLowerCase()}</i>`:''}<em>${esc(hxDay)}</em></div><div class="hx-t">${esc(nx.time||'')}</div></div>
-    <div class="hx-v">${teamsPin(nx)}</div></a>${hvHtml}</div>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
+    <div class="hx-v">${teamsPin(nx)}</div><div class="hx-w">${esc([hxDay!=='A definir'&&hxd&&(nx.date===today||nx.date===tomorrow)?hxDay:'', hxd?(hxd.getDate()+' '+MES[hxd.getMonth()].toLowerCase()):'', nx.time||''].filter(Boolean).join(' · '))}</div></a>${hvHtml}</div>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
   frame({tab:'cal',
     body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg seg-cal" style="grid-template-columns:1fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
