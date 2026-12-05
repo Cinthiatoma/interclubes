@@ -705,6 +705,14 @@ nav.tabs a{border-radius:10px}
 .tpin,.g3 .gm .tms .tpin{display:inline-flex;vertical-align:-2px;margin:0 0 0 3px;font-size:17px}.tpin .ms{margin:0!important;font-size:18px!important;color:var(--org)!important}.hx-v .vsx,.g3 .gm .tms .vsx{margin:0!important}
 .tplc{display:inline-flex;align-items:center;gap:2px;margin-left:8px;font:500 13px Archivo,sans-serif;color:var(--mute)}.tplc .tpin{margin:0}
 .hx-v .tm{font:inherit}.hx-v .vsx{font:500 12px Archivo,sans-serif;font-style:normal;color:var(--mute)}
+.hx-a{display:block;color:inherit;text-decoration:none}
+.hx .vote{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.hx .vote button{border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);min-height:40px;font:600 13px Archivo,sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;padding:0 4px}
+.hx .vote button .ms{font-size:16px}
+.hx .vote button.on.sim{background:var(--ok);border-color:var(--ok);color:#fff}.hx .vote button.on.talvez{background:var(--org);border-color:var(--org);color:#fff}.hx .vote button.on.nao{background:#BA1A1A;border-color:#BA1A1A;color:#fff}
+.hx-r{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.hx-r .st{font-size:13px}
+.hx-r button{background:none;border:0;padding:4px 0;font:600 13px Archivo,sans-serif;color:var(--pri);cursor:pointer}
 </style>
 <link rel="stylesheet" href="desktop.css" media="(min-width:900px)">
 </head>
@@ -931,16 +939,23 @@ function viewCal(){
   const hxd = nx&&nx.date ? dobj(nx.date) : null;
   const hxDay = !nx ? '' : nx.date===today ? 'Hoje' : nx.date===tomorrow ? 'Amanhã' : hxd ? WDL[hxd.getDay()] : 'A definir';
   const hxPl = nx ? ((nx.place||'').trim()&&nx.place!=='A definir' ? plc(nx.place.trim()) : 'Local a definir') : '';
-  const hero = nx ? `<a class="hero hx" href="#jogo/${nx.id}">
+  const hvIn = nx && S.me && inCat(nx.cat).some(p=>p.id===S.me) && pollOpen(nx), hvMy = hvIn ? voteOf(nx.id,S.me) : null;
+  const HVL={sim:['ok','✓ Você vai'],talvez:['t','Talvez'],nao:['x','Não vou']};
+  const hvHtml = !hvIn ? '' : (hvMy && !window._hxEdit)
+    ? `<div class="hx-r"><span class="st ${HVL[hvMy][0]}">${HVL[hvMy][1]}</span><button type="button" id="hxmud">Mudar resposta</button></div>`
+    : `<div class="vote hxv">${[['sim','Vou','check_circle'],['talvez','Talvez','help'],['nao','Não vou','cancel']].map(([v,l,i])=>`<button type="button" class="${v} ${hvMy===v?'on':''}" data-hv="${v}">${ms(i)}${l}</button>`).join('')}</div>`;
+  const hero = nx ? `<div class="hero hx"><a class="hx-a" href="#jogo/${nx.id}">
     <div class="hx-l"><small>${only?'Seu próximo jogo':'Próximo jogo do '+CLUBN}</small><span class="hx-c">${esc(nx.cat)}${nx.round?' · '+esc(nx.round):''}</span></div>
     <div class="hx-m"><div class="hx-d">${hxd?`<b>${pad(hxd.getDate())}</b><i>${MES[hxd.getMonth()].toLowerCase()}</i>`:''}<em>${esc(hxDay)}</em></div><div class="hx-t">${esc(nx.time||'')}</div></div>
-    <div class="hx-v">${teamsPin(nx)}</div></a>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
+    <div class="hx-v">${teamsPin(nx)}</div></a>${hvHtml}</div>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
   frame({tab:'cal',
     body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg seg-cal" style="grid-template-columns:1fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
     <details class="acc pastacc" ${showPast?'open':''}><summary>${ms('history')}<b>Ver jogos anteriores</b><span>${old.length||''}</span></summary></details>
     <div id="pastl">${showPast?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''}</div>`});
   $$('[data-f]').forEach(b=>b.onclick=()=>{ sessionStorage.setItem('ic_only',b.dataset.f); viewCal(); });
+  const hxm=$('#hxmud'); if(hxm) hxm.onclick=()=>{ window._hxEdit=true; viewCal(); };
+  $$('[data-hv]').forEach(b=>b.onclick=()=>run(async()=>{ const a = hvMy===b.dataset.hv ? '' : b.dataset.hv; const r=await sb.rpc('vote',{p_game:nx.id,p_answer:a}); if(r.error) throw r.error; await reloadVotes(nx.id); window._hxEdit=false; viewCal(); }, 'Resposta salva'));
   $$('[data-tf]').forEach(b=>b.onclick=()=>{ const v=b.dataset.tf; sessionStorage.setItem('ic_tf', v&&v!==tf?v:''); viewCal(); });
   const pa=$('.pastacc'); pa.ontoggle=()=>{ sessionStorage.setItem('ic_past',pa.open?'1':''); $('#pastl').innerHTML=pa.open?(byDay(old)||'<div class="empty">Nenhum jogo anterior.</div>'):''; };
 }
