@@ -518,6 +518,47 @@ nav.tabs button.on{background:var(--bola)!important;color:var(--ink)!important}
 .ini-f .ini-go{margin-top:4px}
 .ini-go:hover{background:#E4F77A}
 .ini-skip{color:#C9D2E8;text-decoration:none}
+/* placar do próximo jogo + dias em destaque */
+.placar{position:relative;display:block;overflow:hidden;isolation:isolate;margin:6px 0 4px;border-radius:22px;background:var(--ink);color:#fff;padding:18px 20px 20px;cursor:pointer;text-align:left}
+.placar::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:linear-gradient(#fff,#fff) 50% 0/2px 100% no-repeat,linear-gradient(#fff,#fff) 0 58%/100% 2px no-repeat,linear-gradient(#fff,#fff) 22px 0/2px 100% no-repeat,linear-gradient(#fff,#fff) calc(100% - 22px) 0/2px 100% no-repeat}
+.pc-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#B9C4DE}
+.pc-q{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600}
+.pc-pulso{width:9px;height:9px;border-radius:50%;background:var(--bola);box-shadow:0 0 0 4px rgba(217,242,75,.18)}
+.pc-hora{display:block;font-stretch:62%;font-weight:800;font-size:96px;line-height:.86;letter-spacing:-2px;margin:14px 0 12px;font-variant-numeric:tabular-nums}
+.pc-hora.pc-hora-txt{font-size:56px;letter-spacing:-1px}
+.pc-duelo{display:grid;gap:2px;border-top:1px solid rgba(255,255,255,.16);padding-top:12px}
+.pc-lado{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;min-width:0}
+.pc-adv{color:#C9D2E8;font-weight:500}
+.pc-bola{width:10px;height:10px;border-radius:50%;background:var(--bola);flex:none}.pc-vazio{width:10px;flex:none}
+.pc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pc-etq{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.1);color:#E4E9F5}
+.pc-conf{display:block;margin-top:12px;font-size:13px;font-weight:600;color:#FFB4AB}
+.placar:focus-visible{outline:3px solid var(--bola);outline-offset:2px}
+.dh{align-items:baseline;margin:22px 2px 10px}
+.dh b{display:flex;align-items:baseline;gap:8px}
+.dh b em{font-style:normal;font-stretch:62%;font-weight:800;font-size:34px;line-height:.9;color:var(--ink)}
+.dh b .dw{font-stretch:100%;font-weight:600;font-size:15px;color:var(--mute)}
+.caminho{margin-top:8px}.caminho .sec{margin-top:18px}
+.trilha{list-style:none;margin:0 0 6px;padding:0;display:grid;position:relative}
+.trilha::before{content:"";position:absolute;left:10%;right:10%;top:9px;height:2px;background:var(--line)}
+.cp{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;color:var(--mute);text-align:center}
+.cp small{font-size:12px;color:#95A0B8}
+.cpm{width:20px;height:20px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.cp.feito .cpm{background:var(--ink);border-color:var(--ink)}
+.cp.perdeu .cpm{background:#fff;border-color:#C9CEDA}.cp.perdeu{text-decoration:line-through}
+.cp.agora .cpm{background:var(--bola);border-color:var(--ink)}
+.cp.agora{color:var(--ink);font-weight:800}.cp.agora small{color:var(--ink);font-weight:600}
+.ck.ck2{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 12px 14px 16px}
+.ck-sig{font-stretch:62%;font-weight:800;font-size:36px;line-height:.9;letter-spacing:-.5px;color:var(--c);overflow-wrap:anywhere}
+.ck-sig.ck-sig-l{font-size:24px}
+.ck-b{display:flex;flex-direction:column;min-width:0}
+.ck-org{font-size:13px;font-weight:600;color:var(--mute)}
+.ck.ck2 .ckn{margin-top:2px;font-size:16px;line-height:1.25}
+.ck.ck2 .ckf{border-top:0;margin-top:4px;padding-top:0;font-size:14px;color:var(--ink)}
+.ck.ck2 .go{color:#95A0B8;font-size:22px}
+.mcard .sbx .l{color:#95A0B8}.mcard .sbx .nmx.l{color:var(--mute)}
+.mcard .sbx .w{color:var(--ink)}
+.mcard .nmx b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bola);box-shadow:0 0 0 1px #A9BF2A inset;margin-right:7px;vertical-align:1px}
 .is-home .ini{position:fixed;inset:0;margin:0;height:auto;z-index:3}
 html.home-lock{background:#0F2147}
 </style>
@@ -1191,12 +1232,28 @@ const roundTxt = g => g.roundTxt || (g.round ? roundPT(g.round) : '');
 function allGames(who) { const res = []; for (const t of openTs()) withT(t, () => res.push(...gamesOf(t, who))); return res; }
 
 // ---------- "Meus jogos": every open tournament together ----------
-const dayHead = (iso, n) => `<div class="dh"><b>${iso ? (() => { const [y, m, d] = iso.split('-').map(Number); return WDL[new Date(y, m - 1, d).getDay()] + ', ' + pad(d) + '/' + pad(m); })() : 'Sem data'}</b><span>${n} ${n === 1 ? 'jogo' : 'jogos'}</span></div>`;
+const MESC = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const dayHead = (iso, n) => `<div class="dh"><b>${iso ? (() => { const [y, m, d] = iso.split('-').map(Number); return `<em>${pad(d)}</em><span class="dw">${WDL[new Date(y, m - 1, d).getDay()]}, ${MESC[m - 1]}</span>`; })() : 'Sem data'}</b><span>${n} ${n === 1 ? 'jogo' : 'jogos'}</span></div>`;
 const byDay = (list, keyOf, render) => { const out = []; let cur = null, buf = []; const flush = () => { if (buf.length) out.push(dayHead(cur, buf.length) + buf.map(render).join('')); }; list.forEach(x => { const k = keyOf(x) || ''; if (k !== cur) { flush(); cur = k; buf = []; } buf.push(x); }); flush(); return out.join(''); };
 // sets "7-5 6-7(4)" -> [[7,5,''],[6,7,'4']]; orient so that row 0 = side that won when firstWon
 const parseSets = sc => [...String(sc || '').matchAll(/(\d+)-(\d+)(?:\((\d+)\))?/g)].map(x => [+x[1], +x[2], x[3] || '']);
 const orientSets = (sets, row0Won) => { if (!sets.length) return sets; const fw = sets.filter(x => x[0] > x[1]).length >= sets.filter(x => x[1] > x[0]).length; return fw === row0Won ? sets : sets.map(x => [x[1], x[0], x[2]]); };
 const setCell = (x, i) => `<i>${x[i]}${x[2] && x[i] < x[1 - i] ? '<sup>' + esc(x[2]) + '</sup>' : ''}</i>`;
+function placarCard(g, td) {
+  const tm = g.time ? (g.time === 'Em seguida' ? 'Em seguida' : g.time) : '';
+  const me = [g.name || curWho() || '', ...(Array.isArray(g.partner) ? g.partner : g.partner ? [g.partner] : [])].map(clean).filter(Boolean).join(' / ');
+  const court = (g.om && g.om.court) || '';
+  let quando = 'Próximo jogo';
+  if (g.date === td) quando = 'Hoje';
+  else if (g.date) { const [y, m, d] = g.date.split('-').map(Number); const dias = Math.round((new Date(y, m - 1, d) - new Date(...td.split('-').map((v, k) => k === 1 ? v - 1 : +v))) / 864e5); quando = (dias === 1 ? 'Amanhã' : WDL[new Date(y, m - 1, d).getDay()]) + ', ' + ddmm(g.date); }
+  const conf = g.conf && (S.prefs || {}).conf !== false ? `<span class="pc-conf">⚠ ${esc(g.conf)}</span>` : '';
+  return `<div class="placar" role="button" tabindex="0" data-g="0" aria-label="Próximo jogo: ${esc(quando)} ${esc(tm)}">
+    <span class="pc-top"><span class="pc-q"><span class="pc-pulso"></span>${esc(quando)}</span>${court ? `<span>${esc(court)}</span>` : ''}</span>
+    <span class="pc-hora${tm.length > 5 || !tm ? ' pc-hora-txt' : ''}">${esc(tm || 'Sem hora')}</span>
+    <span class="pc-duelo"><span class="pc-lado"><span class="pc-bola"></span>${esc(me)}</span><span class="pc-lado pc-adv"><span class="pc-vazio"></span>${esc(g.opp || 'A definir')}</span></span>
+    <span class="pc-tags"><span class="pc-etq"><span class="tdot" style="background:${corT(g.t)}"></span>${esc(curtoT(g.t))}</span>${g.code ? `<span class="pc-etq">${esc(g.code)}</span>` : ''}${roundTxt(g) ? `<span class="pc-etq">${esc(roundTxt(g))}</span>` : ''}</span>
+    ${conf}</div>`;
+}
 function gameCard(g, i) {
   const past = g.kind === 'past', late = g.kind === 'next' && g.date && g.date < todayISO();
   const tm = g.time ? (g.time === 'Em seguida' ? 'seguida' : g.time) : '';
@@ -1285,14 +1342,17 @@ function vHoje() {
   const nconf = (S.prefs || {}).conf === false ? 0 : G.filter(g => g.conf).length;
   if (nconf) $('#bbadge').innerHTML = `<span class="cfb">${nconf} ${nconf === 1 ? 'conflito' : 'conflitos'}</span>`;
   const past = G.filter(g => g.kind === 'past').sort((a, b) => (b.date || '').localeCompare(a.date || '') || roundIdx(b.round) - roundIdx(a.round));
-  S.G = [...today, ...late, ...next, ...past]; let i = 0; const cards = l => byDay(l, g => g.date, g => gameCard(g, i++));
+  const hero = today.find(g => !g.cond) || (today.length ? null : next.find(g => g.date && !g.cond)) || null;
+  if (hero) { const L = today.includes(hero) ? today : next; L.splice(L.indexOf(hero), 1); }
+  S.G = [...(hero ? [hero] : []), ...today, ...late, ...next, ...past]; let i = hero ? 1 : 0; const cards = l => byDay(l, g => g.date, g => gameCard(g, i++));
   const plain = l => l.map(g => gameCard(g, i++)).join('');
   const firstNext = next.find(g => g.date);
   const who2 = isMe(who) ? '' : `<div class="whob">Vendo os jogos de <b>${esc(clean(who))}</b><button class="lg-link" id="backme">Voltar para os meus</button></div>`;
   const nj = n => `${n} ${n === 1 ? 'jogo' : 'jogos'}`;
   main.innerHTML = who2 + tFilterBar(ts)
     + (!G.length ? `<p class="empty">${ts.length ? `Nenhum jogo de ${esc(clean(who))} nos torneios em andamento.` : 'Nenhum torneio em andamento.'}</p>` : '')
-    + (G.length ? `<div class="sec">Hoje${today.length ? ` <span class="n">${nj(today.length)}</span>` : ''}</div>` + (today.length ? plain(today) : `<div class="none"><b>Nenhum jogo hoje</b>${firstNext ? `<small>Seu próximo jogo é dia ${ddmm(firstNext.date)}.</small>` : ''}</div>`) : '')
+    + (hero ? placarCard(hero, td) : '')
+    + (G.length && (today.length || !hero || hero.date !== td) ? (today.length ? `<div class="sec">${hero && hero.date === td ? 'Também hoje' : 'Hoje'} <span class="n">${nj(today.length)}</span></div>` + plain(today) : (hero ? '' : `<div class="sec">Hoje</div><div class="none"><b>Nenhum jogo hoje</b>${firstNext ? `<small>Seu próximo jogo é dia ${ddmm(firstNext.date)}.</small>` : ''}</div>`)) : '')
     + (late.length ? `<div class="sec">Ainda sem resultado <span class="n">${nj(late.length)}</span></div>` + plain(late) : '')
     + (next.length ? `<div class="sec">Próximos</div>` + cards(next) : '')
     + (past.length ? `<button class="coll ${S.pastOpen ? 'open' : ''}" id="pastt" aria-expanded="${S.pastOpen ? 'true' : 'false'}"><span>Já jogados</span><span class="cnt">${nj(past.length)}</span><span class="chev" aria-hidden="true">⌄</span></button>` + (S.pastOpen ? `<div class="pastl">${cards(past)}</div>` : '') : '');
@@ -1302,11 +1362,27 @@ function vHoje() {
   main.querySelectorAll('[data-ip]').forEach(b => { const f = e => { e.stopPropagation(); informarPlacar(S.G[+b.dataset.ip]); }; b.addEventListener('click', f); b.addEventListener('keydown', e => { if (e.key === 'Enter') f(e); }); });
   main.querySelectorAll('[data-g]').forEach(b => { const f = () => { S.game = S.G[+b.dataset.g]; go('jogo', {}); }; b.addEventListener('click', f); b.addEventListener('keydown', e => { if (e.key === 'Enter') f(); }); });
 }
+// "Seu caminho na chave": uma marca por rodada, do começo até a final
+function caminhoHTML(g) {
+  const d = g.d; if (!d || !d.rounds || d.rounds.length < 2 || /Group/.test(d.label || '')) return '';
+  const rounds = d.rounds.filter(r => !/Group|Qual/i.test(r)); if (rounds.length < 2 || rounds.length > 7) return '';
+  const passos = rounds.map(r => {
+    const mm = d.matches.find(m => m.round === r && (sideHas(m.a, g.pkey) || sideHas(m.b, g.pkey)));
+    const first = d.matches.find(m => m.round === r && m.date);
+    let cls = '', sub = '';
+    if (mm && W(mm)) { const won = (W(mm) === 1) === sideHas(mm.a, g.pkey); cls = won ? 'feito' : 'perdeu'; sub = won ? 'Venceu' : 'Perdeu'; }
+    else if (r === g.round) { cls = 'agora'; sub = g.date ? (g.date === todayISO() ? 'Hoje' : ddmm(g.date)) : 'Este jogo'; }
+    else { const dt = (mm && mm.date) || (first && first.date) || ''; sub = dt ? ddmm(dt) : ''; }
+    return `<li class="cp ${cls}"><span class="cpm"></span>${esc(roundPT(r))}<small>${esc(sub)}</small></li>`;
+  });
+  return `<section class="caminho"><div class="sec">Seu caminho na chave</div><ol class="trilha" style="grid-template-columns:repeat(${rounds.length},minmax(0,1fr))">${passos.join('')}</ol></section>`;
+}
 function vJogo() {
   const g = S.game; if (!g) return back();
   setBar(curtoT(g.t), 'Detalhe do jogo', true);
   const past = g.kind === 'past';
-  const op = g.op && (g.op.released ? 'OP de ' + g.op.released : g.op.file ? g.op.file : '');
+  const relTxt = r => { const m = /^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/.exec(r || ''); if (!m) return r; const dt = new Date(r); return isNaN(dt) ? `${m[3]}/${m[2]}` : `${pad(dt.getDate())}/${pad(dt.getMonth() + 1)} às ${pad(dt.getHours())}:${pad(dt.getMinutes())}`; };
+  const op = g.op && (g.op.released ? (g.op.file ? g.op.file + ', ' : 'OP de ') + relTxt(g.op.released) : g.op.file ? g.op.file : '');
   const me = [g.name || curWho() || '', ...(Array.isArray(g.partner) ? g.partner : g.partner ? [g.partner] : [])].map(clean).filter(Boolean).join(' / ');
   const court = (g.om && g.om.court) || '';
   const dt = g.date ? (() => { const [y, m, d] = g.date.split('-').map(Number); return WDL[new Date(y, m - 1, d).getDay()] + ', ' + ddmm(g.date); })() : 'Sem data';
@@ -1327,6 +1403,7 @@ function vJogo() {
       <div class="ic wide"><small>Local</small><b>${esc(g.t.city || 'Local não informado')}</b></div>
       ${extra.map(([k, v]) => `<div class="ic wide"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join('')}
     </div>
+    ${g.d ? caminhoHTML(g) : ''}
     ${g.d ? `<button class="btn" id="vch">Ver a chave ›</button>` : ''}`;
   if ($('#vch')) $('#vch').onclick = () => { useT(g.t.id); go('chave', { draw: g.d.key, round: g.round, player: g.name }); };
 }
@@ -1396,10 +1473,10 @@ function vBuscar() {
   const full = d => drawSub(d) || (d.label && !/Main Draw|^Chave$/.test(d.label) ? d.label : '') || evtName(d.code);
   for (const t of openTs()) withT(t, () => { for (const d of DRAWS) { const st = who ? drawStatus(d, who) : { mine: false }; if (st.mine) mine.push({ t, d, st, full: full(d) }); else if (isFavD(t.id, d.key)) favs.push({ t, d, full: full(d) }); } });
   for (const t of allT().filter(isClosed)) withT(t, () => { for (const d of DRAWS) if (isFavD(t.id, d.key)) favs.push({ t, d, full: full(d) }); });
-  const card = (e, foot, star, cls = '') => `<div class="ck ${cls}" role="button" tabindex="0" data-t="${esc(e.t.id)}" data-dk="${esc(e.d.key)}">
-      <span class="ckh">${dotT(e.t)}<span class="jt">${esc(curtoT(e.t))}</span>${bdgT(e.t, e.d.code)}${star ? `<button class="star on" data-fd="1" aria-label="Tirar das favoritas">★</button>` : '<span class="go">›</span>'}</span>
-      ${e.full && e.full !== e.d.code ? `<span class="ckn">${esc(e.full)}</span>` : ''}
-      ${foot ? `<span class="ckf">${esc(foot)}</span>` : ''}</div>`;
+  const card = (e, foot, star, cls = '') => `<div class="ck ck2 ${cls}" role="button" tabindex="0" data-t="${esc(e.t.id)}" data-dk="${esc(e.d.key)}" style="--c:${corT(e.t)}">
+      <span class="ck-sig${(e.d.code || '').length > 5 ? ' ck-sig-l' : ''}">${esc(e.d.code || '')}</span>
+      <span class="ck-b"><span class="ck-org">${esc(curtoT(e.t))}</span>${e.full && e.full !== e.d.code ? `<span class="ckn">${esc(e.full)}</span>` : ''}${foot ? `<span class="ckf">${esc(foot)}</span>` : ''}</span>
+      ${star ? `<button class="star on" data-fd="1" aria-label="Tirar das favoritas">★</button>` : '<span class="go">›</span>'}</div>`;
   main.innerHTML = (who ? `<div class="sec">Minhas chaves <span class="n">${mine.length}</span></div>` + (mine.map(e => card(e, e.st.live ? 'Próximo: ' + e.st.txt : e.st.txt, false, e.st.today ? 'hot' : '')).join('') || '<p class="hint">Você não está em nenhuma chave dos torneios em andamento.</p>')
       : `<button class="btn ghost" id="setme">Dizer quem sou eu, para ver as minhas chaves</button>`)
     + `<div class="sec">Favoritas <span class="n">${favs.length}</span></div>` + (favs.map(e => card(e, e.t.name, true)).join('') || '<p class="hint">Toque na estrela de uma chave para ela aparecer aqui.</p>')
@@ -2073,7 +2150,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796490931';
+const APPV = '1796501598';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
