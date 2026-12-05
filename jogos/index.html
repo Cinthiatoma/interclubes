@@ -564,7 +564,7 @@ nav.tabs button svg{width:19px;height:19px}
 .mcard .sbx .l{color:#95A0B8}.mcard .sbx .nmx.l{color:var(--mute)}
 .mcard .sbx .w{color:var(--ink)}
 .mcard .nmx b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bola);box-shadow:0 0 0 1px #A9BF2A inset;margin-right:7px;vertical-align:1px}
-.is-home .ini{position:fixed;inset:0;margin:0;height:auto;z-index:3}
+.is-home .ini{position:fixed;inset:0;margin:0;height:auto;z-index:3;overflow-y:auto;-webkit-overflow-scrolling:touch}
 html.home-lock{background:#0F2147}
 </style>
 </head>
@@ -1655,16 +1655,13 @@ function vOps() {
 }
 
 function vInicio(form) {
-  form = form || S.iniForm || !DB.admin;
   const done = () => { S.iniForm = false; S.stack = []; startView(); render(); window.scrollTo(0, 0); };
-  const base = form && !DB.admin
-    ? `<form class="ini-f" id="lf" autocomplete="on">
+  const base = `<form class="ini-f" id="lf" autocomplete="on">
         <input class="ini-in2" id="lu" name="username" aria-label="Usuário" placeholder="Usuário" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
         <input class="ini-in2" id="lp" type="password" name="password" aria-label="Senha" placeholder="Senha" autocomplete="current-password" required>
         <div class="ini-err" id="lm" role="alert"></div>
         <button class="ini-go" id="lgo" type="submit">Entrar →</button>
-        <button class="ini-skip" id="lgb" type="button">Continuar sem entrar</button></form>`
-    : `<button class="ini-go" id="inigo">Entrar →</button>`;
+        ${DB.admin ? `<button class="ini-skip" id="inigo" type="button">Continuar como ${esc(DB.email || 'conta atual')} →</button>` : `<button class="ini-skip" id="lgb" type="button">Continuar sem entrar</button>`}</form>`;
   main.innerHTML = `<div class="ini">
     <svg class="ini-court" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="40" y="60" width="280" height="660"/><path d="M75 60v660M285 60v660M75 230h210M75 550h210M180 230v320M20 390h320M180 60v10M180 710v10"/></g></svg>
     <div class="ini-hero">
@@ -1673,9 +1670,12 @@ function vInicio(form) {
       <h1>Todos os seus jogos, uma tela só</h1>
     </div>
     ${base}</div>`;
-  if ($('#inigo')) $('#inigo').onclick = () => { if (DB.admin) return done(); S.iniForm = true; vInicio(); $('#lu').focus(); };
+  if ($('#inigo')) $('#inigo').onclick = done;
   if ($('#lgb')) $('#lgb').onclick = done;
-  document.querySelectorAll('.ini-in2').forEach(i => i.addEventListener('blur', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.classList.contains('ini-in2')) window.scrollTo(0, 0); }, 50)));
+  document.querySelectorAll('.ini-in2').forEach(i => {
+    i.addEventListener('blur', () => setTimeout(() => { if (!document.activeElement || !document.activeElement.classList.contains('ini-in2')) window.scrollTo(0, 0); }, 50));
+    i.addEventListener('focus', () => setTimeout(() => i.scrollIntoView({ block: 'center', behavior: 'smooth' }), 250));
+  });
   if ($('#lf')) $('#lf').addEventListener('submit', async e => {
     e.preventDefault(); const b = $('#lgo'); b.disabled = true; b.textContent = 'Entrando…'; $('#lm').textContent = '';
     const err = await DB.login($('#lu').value, $('#lp').value);
@@ -2178,7 +2178,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796514475';
+const APPV = '1796514830';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
