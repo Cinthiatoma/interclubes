@@ -877,7 +877,7 @@ function viewCal(){
   const mine = g => myCats().includes(g.cat);
   let up = S.games.filter(g=>g.date>=today), old = S.games.filter(g=>g.date<today).slice().reverse();
   if (only) { up = up.filter(mine); old = old.filter(mine); }
-  const tf=sessionStorage.getItem('ic_tf')||''; // filtro pelos quadros: 'pend' ou 'wk'
+  const tf=''; sessionStorage.removeItem('ic_tf'); // quadros removidos
   const isPend = g => S.me && pollOpen(g) && mine(g) && !voteOf(g.id,S.me);
   const wk0=new Date(); wk0.setDate(wk0.getDate()+7); const wkI0=wk0.getFullYear()+'-'+pad(wk0.getMonth()+1)+'-'+pad(wk0.getDate());
   const shown = tf==='pend' ? S.games.filter(g=>g.date>=today && isPend(g)) : tf==='wk' ? up.filter(g=>g.date<=wkI0) : up;
@@ -888,8 +888,7 @@ function viewCal(){
   const nx = up[0]; const wk=new Date(); wk.setDate(wk.getDate()+7); const wkI=wk.getFullYear()+'-'+pad(wk.getMonth()+1)+'-'+pad(wk.getDate());
   const nWeek = up.filter(g=>g.date<=wkI).length;
   const hero = `<a class="hero" ${nx?`href="#jogo/${nx.id}"`:''}><small>${nx?(only?'Seu próximo jogo':'Próximo jogo do '+CLUB):'Próximo jogo'}</small>
-    ${nx?`<div class="big">${esc((nx.date===today?'Hoje':nx.date===tomorrow?'Amanhã':wdm(nx.date))+(nx.time?' · '+nx.time:''))}</div><p class="hvs">${cb(nx.cat)} ${vsHtml(nx)}</p>`:'<div class="big mute">Nenhum jogo marcado</div>'}</a>
-    <div class="tiles"><button class="tile ${pend?'warn':''}${tf==='pend'?' on':''}" data-tf="pend"><small>Para responder</small><b>${pend}</b></button><button class="tile${tf==='wk'?' on':''}" data-tf="wk"><small>Próximos 7 dias</small><b>${pl(nWeek,'jogo')}</b></button></div>`;
+    ${nx?`<div class="big">${esc((nx.date===today?'Hoje':nx.date===tomorrow?'Amanhã':wdm(nx.date))+(nx.time?' · '+nx.time:''))}</div><p class="hvs">${cb(nx.cat)} ${vsHtml(nx)}</p>`:'<div class="big mute">Nenhum jogo marcado</div>'}</a>`;
   frame({tab:'cal',
     body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
