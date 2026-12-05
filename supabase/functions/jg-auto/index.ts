@@ -26,6 +26,8 @@ async function gravaChaves(tid: string, draws: Record<string, Row[]>) {
 }
 // troca as programações daquela fonte (mesmo arquivo + escopo) pelas novas, uma por dia
 async function gravaOps(tid: string, file: string, scope: string | null, daChave: boolean, dias: { date: string; matches: Op[] }[]) {
+  const total = dias.reduce((n, d) => n + d.matches.length, 0);
+  if (!total) return 0; // veio vazio: não apaga a programação que já está salva
   let q = db.from('jg_programacoes').delete().eq('torneio_id', tid).eq('arquivo', file);
   q = scope ? q.eq('escopo', scope) : q.is('escopo', null);
   await ck(q);

@@ -906,13 +906,14 @@ const store = {
 };
 const TCOLS = ['id', 'itfId', 'name', 'city', 'dates', 'start', 'end', 'updatedLabel', 'url', 'draws'];
 const DB = {
-  admin: false, email: '', loaded: false, error: '', snap: { t: new Map(), d: new Map(), o: new Map() }, chain: Promise.resolve(), lastLoad: 0,
-  async all(table, cols, order) {
+  admin: false, email: '', loaded: false, error: '', snap: { t: new Map(), d: new Map(), o: new Map() }, loadedIds: { t: new Set(), d: new Set(), o: new Set() }, chain: Promise.resolve(), lastLoad: 0,
+  async page(make) {
     const out = []; for (let i = 0; ; i += 1000) {
-      const { data, error } = await sb.from(table).select(cols).order(order).range(i, i + 999);
+      const { data, error } = await make().range(i, i + 999);
       if (error) throw error; out.push(...data); if (data.length < 1000) return out;
     }
   },
+  async all(table, cols, order) { return this.page(() => sb.from(table).select(cols).order(order)); },
   tRow(t) { const extra = {}; for (const [k, v] of Object.entries(t)) if (!TCOLS.includes(k)) extra[k] = v;
     return { id: t.id, nome: t.name || '', cidade: t.city || null, datas: t.dates || null, inicio: t.start || null, fim: t.end || null, url: t.url || null, itf_id: t.itfId || null, atualizado: t.updatedLabel || null, extra }; },
   dKey: (tid, nome) => tid + '\u0001' + nome,
@@ -925,11 +926,29 @@ const DB = {
   async load() {
     if (!sb) { this.error = 'Sem conexão com o servidor.'; return false; }
     try {
-      const [ts, cs, js, ps, gs] = await Promise.all([
-        this.all('jg_torneios', '*', 'id'), this.all('jg_chaves', 'id,torneio_id,nome', 'id'),
-        this.all('jg_jogos_chave', 'chave_id,posicao,rodada,lado_a,lado_b,vencedor,placar,aviso,data,hora', 'id'),
-        this.all('jg_programacoes', '*', 'id'),
-        this.all('jg_jogos', 'id,programacao_id,categoria,numero,rodada,quadra,tipo,hora,ordem,lado_a,lado_b,cabeca_a,cabeca_b,obs', 'id')]);
+      const hist = !!(S.prefs && S.prefs.hist);
+      const corte = new Date(); corte.setDate(corte.getDate() - 90);
+      const corteISO = `${corte.getFullYear()}-${pad(corte.getMonth() + 1)}-${pad(corte.getDate())}`;
+      let ts, cs, js, ps, gs;
+      if (hist) {
+        [ts, cs, js, ps, gs] = await Promise.all([
+          this.all('jg_torneios', '*', 'id'), this.all('jg_chaves', 'id,torneio_id,nome', 'id'),
+          this.all('jg_jogos_chave', 'chave_id,posicao,rodada,lado_a,lado_b,vencedor,placar,aviso,data,hora', 'id'),
+          this.all('jg_programacoes', '*', 'id'),
+          this.all('jg_jogos', 'id,programacao_id,categoria,numero,rodada,quadra,tipo,hora,ordem,lado_a,lado_b,cabeca_a,cabeca_b,obs', 'id')]);
+      } else {
+        // só o recorte atual (90 dias) + o torneio aberto agora; o histórico fica no Supabase
+        ts = await this.page(() => sb.from('jg_torneios').select('*').or(`fim.gte.${corteISO},fim.is.null`).order('id'));
+        if (S.tid && !ts.some(t => t.id === S.tid)) { const { data } = await sb.from('jg_torneios').select('*').eq('id', S.tid).maybeSingle(); if (data) ts.push(data); }
+        const ids = ts.map(t => t.id);
+        [cs, ps] = ids.length ? await Promise.all([
+          this.page(() => sb.from('jg_chaves').select('id,torneio_id,nome').in('torneio_id', ids).order('id')),
+          this.page(() => sb.from('jg_programacoes').select('*').in('torneio_id', ids).order('id'))]) : [[], []];
+        const cids = cs.map(c => c.id), pids = ps.map(p => p.id);
+        [js, gs] = await Promise.all([
+          cids.length ? this.page(() => sb.from('jg_jogos_chave').select('chave_id,posicao,rodada,lado_a,lado_b,vencedor,placar,aviso,data,hora').in('chave_id', cids).order('id')) : [],
+          pids.length ? this.page(() => sb.from('jg_jogos').select('id,programacao_id,categoria,numero,rodada,quadra,tipo,hora,ordem,lado_a,lado_b,cabeca_a,cabeca_b,obs').in('programacao_id', pids).order('id')) : []]);
+      }
       const T2 = ts.map(r => Object.assign({}, r.extra || {}, { id: r.id, itfId: r.itf_id || '', name: r.nome, city: r.cidade || '', dates: r.datas || '', start: r.inicio, end: r.fim, updatedLabel: r.atualizado || '', url: r.url || '', draws: {} }));
       const byT = new Map(T2.map(t => [t.id, t])), byC = new Map();
       for (const c of cs) { const t = byT.get(c.torneio_id); if (!t) continue; const rows = []; t.draws[c.nome] = rows; byC.set(c.id, rows); }
@@ -938,7 +957,9 @@ const DB = {
       const O2 = ps.map(p => ({ id: 'db' + p.id, dbid: p.id, tid: p.torneio_id, file: p.arquivo || '', date: p.data, released: p.publicada || '', uploadedAt: p.enviada_em, scope: p.escopo || undefined, hidden: p.oculta || undefined, manual: p.manual || undefined, fromDraw: p.da_chave || undefined, matches: [] }));
       const byP = new Map(O2.map(o => [o.dbid, o]));
       for (const g of gs) { const o = byP.get(g.programacao_id); if (!o) continue; o.matches.push({ event: g.categoria || '', num: g.numero, round: g.rodada || '', court: g.quadra || '', kind: g.tipo || '', time: g.hora, order: g.ordem, a: g.lado_a || [], b: g.lado_b || [], seedA: g.cabeca_a, seedB: g.cabeca_b, note: g.obs || '', ...(o.manual ? { manual: true } : {}) }); }
-      S.uts = T2; S.ops = O2; this.takeSnap(); this.loaded = true; this.error = ''; this.lastLoad = Date.now();
+      S.uts = T2; S.ops = O2;
+      this.loadedIds = { t: new Set(T2.map(x => x.id)), d: new Set(T2.flatMap(t => Object.keys(t.draws || {}).map(k => this.dKey(t.id, k)))), o: new Set(O2.map(o => o.dbid)) };
+      this.takeSnap(); this.loaded = true; this.error = ''; this.lastLoad = Date.now();
       store.local('uts', S.uts); store.local('ops', S.ops);
       return true;
     } catch (e) { this.error = 'Não consegui carregar os dados agora. Mostrando a última versão salva neste aparelho.'; return false; }
@@ -976,8 +997,8 @@ const DB = {
         await ins('jg_jogos_chave', rows.map((r, i) => ({ chave_id: c.id, posicao: i, rodada: r[0] || null, lado_a: r[1] || [], lado_b: r[2] || [], vencedor: Number(r[3]) || 0, placar: r[4] || null, aviso: r[5] || null, data: r[6] || null, hora: r[7] || null })));
       }
     }
-    for (const k of old.d.keys()) if (!seenD.has(k)) { const [tid, nome] = k.split('\u0001'); if (seenT.has(tid)) ck(await sb.from('jg_chaves').delete().eq('torneio_id', tid).eq('nome', nome)); }
-    for (const id of old.t.keys()) if (!seenT.has(id)) ck(await sb.from('jg_torneios').delete().eq('id', id));
+    for (const k of old.d.keys()) if (!seenD.has(k) && this.loadedIds.d.has(k)) { const [tid, nome] = k.split('\u0001'); if (seenT.has(tid)) ck(await sb.from('jg_chaves').delete().eq('torneio_id', tid).eq('nome', nome)); }
+    for (const id of old.t.keys()) if (!seenT.has(id) && this.loadedIds.t.has(id)) ck(await sb.from('jg_torneios').delete().eq('id', id));
     const seenO = new Set();
     for (const o of S.ops) {
       if (o.dbid) { seenO.add(o.dbid); if (old.o.has(o.dbid) && old.o.get(o.dbid) !== !!o.hidden) ck(await sb.from('jg_programacoes').update({ oculta: !!o.hidden }).eq('id', o.dbid)); continue; }
@@ -985,7 +1006,7 @@ const DB = {
       await ins('jg_jogos', (o.matches || []).map(m => ({ programacao_id: p.id, categoria: m.event || null, numero: m.num ?? null, rodada: m.round || null, quadra: m.court || null, tipo: m.kind || null, hora: m.time || null, ordem: m.order ?? null, lado_a: m.a || [], lado_b: m.b || [], cabeca_a: m.seedA ?? null, cabeca_b: m.seedB ?? null, obs: m.note || null })));
       o.dbid = p.id; o.id = 'db' + p.id; seenO.add(p.id);
     }
-    for (const id of old.o.keys()) if (!seenO.has(id)) ck(await sb.from('jg_programacoes').delete().eq('id', id));
+    for (const id of old.o.keys()) if (!seenO.has(id) && this.loadedIds.o.has(id)) ck(await sb.from('jg_programacoes').delete().eq('id', id));
     this.takeSnap(); store.local('uts', S.uts); store.local('ops', S.ops);
   }
 };
@@ -1670,11 +1691,13 @@ function vConta() {
   main.innerHTML = `<div class="sec">Federações conectadas</div><div class="acard lst">${feds.map(([k, l]) => `<div class="fed"><span class="tdot" style="background:${TCOR[k]}"></span><span class="grow">${l}</span></div>`).join('')}</div>
     <div class="sec">Preferências</div><div class="acard lst">
       ${tgl('pconf', pf.conf !== false, 'Alertas de conflito', 'Avisa quando dois jogos ficam a menos de 2h um do outro')}
+      ${tgl('phist', !!pf.hist, 'Histórico completo', 'Carrega também torneios antigos (mais lento)')}
       ${tgl('pauto', S.autoOn !== false, 'Atualização automática', DB.admin ? 'Atualiza os torneios ativos às 12h e às 00h' : 'Entre na conta para mudar', !DB.admin)}
     </div>
     <div class="ferr" id="cerr"></div>
     <button class="btn danger" id="csair">Sair da conta</button>`;
   $('#pconf').onchange = e => { S.prefs = { ...(S.prefs || {}), conf: e.target.checked }; store.local('prefs', S.prefs); };
+  $('#phist').onchange = async e => { S.prefs = { ...(S.prefs || {}), hist: e.target.checked }; store.local('prefs', S.prefs); e.target.disabled = true; if (await DB.load()) render(); else e.target.disabled = false; };
   $('#pauto').onchange = async e => { const v = e.target.checked; e.target.disabled = true;
     try { const r = await sb.rpc('jg_auto_ativo', { v }); if (r.error) throw r.error; S.autoOn = r.data !== false; } catch (er) { e.target.checked = !v; $('#cerr').textContent = 'Não consegui salvar: ' + (er.message || er); }
     e.target.disabled = false; };
@@ -2155,7 +2178,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796513835';
+const APPV = '1796514475';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
