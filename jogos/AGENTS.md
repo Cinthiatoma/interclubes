@@ -32,7 +32,8 @@ O Supabase JS vem de CDN; o pdf.js é carregado sob demanda em `loadPdfJs()`.
 - Só a chave publishable/anon pode aparecer no código (ela é pública). `service role key`, `LETZ_KEY` e a senha do Letzplay ficam nas variáveis de ambiente do Supabase.
 - Mudança de schema: crie um `.sql` novo e idempotente em `supabase/`, sem apagar dados existentes.
 - O app é servido na pasta `jogos/` (GitHub Pages e servidor local): mantenha caminhos relativos de ícones, manifest e imagens funcionando.
-- Não faça commit a menos que o usuário peça.
+- `jogos/index.html` é o código-fonte (não há template nem build). Ao alterá-lo, rode `python3 scripts/nova-versao.py` (na raiz) antes do commit: isso muda `const APPV` e faz o app aberto nos celulares recarregar sozinho.
+- Antes de alterar: `git pull`. Depois: commit + push conforme a seção "Sincronização" do `AGENTS.md` da raiz (`main` publica o app; rascunho vai em branch).
 
 ## Testar
 

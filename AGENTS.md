@@ -18,6 +18,18 @@ Dois apps da Cinthia que compartilham o mesmo projeto Supabase (região us-east-
 - `supabase/functions/ic-auto` — atualização automática do Interclubes.
 - `supabase/functions/jg-itf`, `jg-letz`, `jg-auto` — importação e atualização do Meus Jogos.
 - `.opencode/skills/` — skills do OpenCode (ex.: `frontend-design`, trazida do projeto Tabi).
+- `scripts/nova-versao.py` — marca versão nova do Meus Jogos (ver abaixo).
+
+## Sincronização (Claude ⇄ OpenCode)
+
+A Cinthia altera este repositório por dois caminhos: o **OpenCode** no computador dela e o **Claude** (projeto "Meus jogos" no claude.ai, que clona este repositório). O GitHub é a **única fonte da verdade**: nenhum dos dois guarda código só para si.
+
+- **Antes de qualquer alteração:** `git pull` (no branch em que for trabalhar). Se houver conflito, pare e explique à Cinthia antes de resolver.
+- **Depois de cada alteração aprovada:** `git add` + `git commit` (mensagem curta em português) + `git push`. O que não foi enviado com push o outro lado não vê.
+- **`main` = site no ar.** O GitHub Pages publica o `main` (Interclubes em https://cinthiatoma.github.io/interclubes/ e Meus Jogos em https://cinthiatoma.github.io/interclubes/jogos/). Push no `main` só com o OK da Cinthia para publicar.
+- **Trabalho ainda não aprovado:** use um branch (ex.: `rascunho/telas-novas`) e dê push nele. O outro lado vê com `git fetch` + `git switch <branch>`. Para publicar, junte no `main` (merge) com o OK da Cinthia.
+- **Meus Jogos:** o código-fonte é o próprio `jogos/index.html` (não há template nem build). Ao alterá-lo, rode `python3 scripts/nova-versao.py` antes do commit, para o app aberto nos celulares recarregar sozinho.
+- **Nada de código fora do repositório:** não deixe código só na pasta de arquivos do projeto do Claude (`/mnt/project-files`) nem só no computador. Prints, mockups e rascunhos podem ficar fora; HTML, JS, SQL e funções ficam aqui.
 
 ## Regras
 
@@ -25,10 +37,11 @@ Dois apps da Cinthia que compartilham o mesmo projeto Supabase (região us-east-
 - **Sem build:** HTML/CSS/JS puros, sem framework nem bundler. Não introduza dependências novas sem o usuário pedir.
 - **Segredos:** nunca coloque chaves no repositório. `service role key`, `anon key` e `LETZ_KEY` ficam nas variáveis de ambiente do Supabase.
 - **SQL:** os arquivos `supabase_*.sql` são aplicados manualmente no SQL Editor do Supabase. Mudanças de schema devem vir em arquivo novo (ou seção idempotente), sem apagar dados existentes.
-- **Git:** mensagens de commit curtas, em português (ex.: "Jogadora: editar só dados pessoais"). Não faça commit a menos que o usuário peça.
+- **Git:** mensagens de commit curtas, em português (ex.: "Jogadora: editar só dados pessoais"). Commit e push seguem a seção "Sincronização" acima: ao terminar uma alteração, pergunte se pode enviar (e se vai para o `main`, que publica, ou para um branch).
 - **Teste manual:** rode `python3 -m http.server 8000` e abra `http://localhost:8000` (Interclubes) e `http://localhost:8000/jogos/` (Meus Jogos). Não há suíte de testes automatizados.
 
 ## Ao terminar uma alteração
 
 1. Atualize `README.md` ou `PROJETO.md` se o comportamento ou a estrutura mudar.
-2. Rode `git status` e resuma o que mudou para o usuário.
+2. Se mexeu em `jogos/index.html`, rode `python3 scripts/nova-versao.py`.
+3. Rode `git status`, resuma o que mudou para o usuário e faça commit + push conforme a seção "Sincronização".
