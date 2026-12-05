@@ -1,0 +1,72 @@
+/* Proposta "Quadra" — azul de quadra rápida, linhas brancas, amarelo bola só para o que pede ação */
+:root{--court:#1D4F91;--court2:#163D72;--ink:#14213A;--bg:#EDF1F6;--line:#DCE3EC;--ball:#E4EE5A;--ballink:#3B4300;--mute:#5E6B7E;--win:#16794A}
+body,html{background:var(--bg)!important;font-family:Barlow,Inter,sans-serif!important;color:var(--ink)}
+body *{font-family:inherit}
+body .ms{font-family:'Material Symbols Outlined'!important}
+.app{background:var(--bg)}
+/* cabeçalho */
+.hd{background:var(--bg)!important;border:0!important;box-shadow:none!important}
+.hd .t b{font:700 30px/1 'Barlow Condensed',sans-serif!important;letter-spacing:.2px;color:var(--ink)}
+.hd.bk .t b{font:700 24px/1.1 'Barlow Condensed',sans-serif!important}
+.hd .av{background:var(--court)!important;font:700 18px 'Barlow Condensed',sans-serif!important}
+/* destaque do próximo jogo: placar */
+body .hero{padding-left:22px!important;background:var(--court)!important;color:#fff!important;border:0!important;border-radius:18px!important;position:relative;overflow:hidden;padding:16px 18px 18px!important}
+body .hero:after{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,255,255,.28);border-radius:10px;pointer-events:none}
+body .hero:before{content:"";position:absolute;left:10px;right:10px;top:50%;border-top:1.5px dashed rgba(255,255,255,.18)}
+body .hero small{color:rgba(255,255,255,.75)!important;font:500 14px Barlow,sans-serif!important}
+body .hero .big{color:#fff!important;font:700 40px/1 'Barlow Condensed',sans-serif!important;margin:4px 0 8px}
+body .hero .hvs{color:#fff!important;font:600 18px 'Barlow Condensed',sans-serif!important}
+body .hero .vsx{color:rgba(255,255,255,.7)!important}
+body .hero .pin .ms{color:var(--ball)!important}
+body .hero .cb{background:rgba(255,255,255,.16)!important;color:#fff!important}
+/* quadradinhos */
+body .tile{background:#fff!important;border:1px solid var(--line)!important;border-radius:14px!important;box-shadow:none!important}
+body .tile b{font:700 26px/1 'Barlow Condensed',sans-serif!important;color:var(--court)!important}
+body .tile.warn{background:var(--ball)!important;border-color:var(--ball)!important}
+body .tile.warn b,body .tile.warn small{color:var(--ballink)!important}
+body .tile small{font:500 13px Barlow,sans-serif!important}
+/* seletor */
+body .seg{background:#fff!important;border:1px solid var(--line)!important}
+body .seg .on,body .seg a.on,body .seg button.on{background:var(--ink)!important;color:#fff!important}
+body .seg a,body .seg button{font:600 15px Barlow,sans-serif!important}
+/* títulos de grupo: linha de fundo da quadra */
+body .grp,body .kh,body .vg{font:700 19px 'Barlow Condensed',sans-serif!important;letter-spacing:.2px}
+body .grp:before,body .kh:before{background:var(--court)!important;width:14px!important;height:3px!important;border-radius:0!important}
+body .kh.sm{font:600 14px Barlow,sans-serif!important;color:var(--mute)}
+body .kh.sm:before{display:none}
+/* cards de jogo */
+body .mc{border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important;background:#fff}
+body .mc .dA,body .dA{background:var(--court)!important;width:70px!important;position:relative}
+body .dA:after{content:"";position:absolute;right:6px;top:8px;bottom:8px;border-right:1.5px solid rgba(255,255,255,.3)}
+body .dA b{font:700 34px/0.95 'Barlow Condensed',sans-serif!important}
+body .dA i{font:600 13px 'Barlow Condensed',sans-serif!important;letter-spacing:1px}
+body .dA .h{background:none!important;font:600 15px 'Barlow Condensed',sans-serif!important;padding:0!important;margin-top:4px!important;color:#fff}
+body .g3 .gm .tms,body .g3 .gm .tms .nw{font:700 19px/1.15 'Barlow Condensed',sans-serif!important;color:var(--ink)}
+body .g3 .gm .tms .vsx{font:500 14px Barlow,sans-serif!important;color:var(--mute)}
+body .cb{font:700 14px 'Barlow Condensed',sans-serif!important;letter-spacing:.4px;border-radius:6px!important;padding:2px 7px!important}
+body .st{font:600 13px Barlow,sans-serif!important}
+body .st.pend{background:var(--ball)!important;color:var(--ballink)!important}
+body .st.ok{background:#DDF1E6!important;color:var(--win)!important}
+body .mnx{background:#F5F7FA!important;border-top:1px dashed var(--line)!important;color:var(--mute)!important;font:500 14px Barlow,sans-serif!important}
+body .mnx b{color:#BA1A1A!important}
+body .pin .ms{color:#D2642E!important}
+/* tela do jogo */
+body .gcard{border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:none!important}
+body .gcard h3.hvs,body .gcard h3.hvs .nw{font:700 28px/1.1 'Barlow Condensed',sans-serif!important}
+body .vote button{border-radius:12px!important;font:600 15px Barlow,sans-serif!important;border:1.5px solid var(--line)!important}
+body .vote .sim.on{background:var(--win)!important;color:#fff!important;border-color:var(--win)!important}
+body .nl,body .cardp,body .card,body .lst,body .pf,body .cgk{border:1px solid var(--line)!important;border-radius:16px!important;box-shadow:none!important}
+body .nr .n,body .item .g{font:500 16px Barlow,sans-serif!important}
+body .btn{border-radius:14px!important;font:600 16px Barlow,sans-serif!important;box-shadow:none!important}
+body .btn:not(.g):not(.del){background:var(--court)!important}
+/* ficha */
+body .pfh .av{background:var(--court)!important;font:700 22px 'Barlow Condensed',sans-serif!important}
+body .pfh h3{font:700 26px/1.05 'Barlow Condensed',sans-serif!important}
+body .pfg b,body .pvx b{font:700 18px 'Barlow Condensed',sans-serif!important}
+/* categorias */
+body .cgc b{font:700 22px 'Barlow Condensed',sans-serif!important}
+body .cgc.me{background:var(--court)!important;color:#fff!important;border:0!important}body .cgc.me small,body .cgc.me .ms{color:var(--ball)!important}
+/* barra inferior: linha de base */
+body nav.tabs{background:#fff!important;border-top:1px solid var(--line)!important}
+body nav.tabs a{font:600 13px Barlow,sans-serif!important;border-radius:0!important;background:none!important;color:var(--mute)!important;border-top:3px solid transparent;padding-top:6px!important}
+body nav.tabs a.on{color:var(--court)!important;border-top-color:var(--court)}
