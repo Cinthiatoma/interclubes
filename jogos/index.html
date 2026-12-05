@@ -5,15 +5,15 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Meus jogos</title>
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
-<link rel="apple-touch-icon" href="icon-180.png?v=2">
-<link rel="manifest" href="manifest.json?v=2">
-<meta name="theme-color" content="#F6F2EA">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-180.png?v=3">
+<link rel="manifest" href="manifest.json?v=3">
+<meta name="theme-color" content="#EBEFF5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Meus Jogos">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: calmo e direto,uma tarefa por tela.
@@ -457,6 +457,67 @@ nav.tabs button.on{background:var(--tint);color:var(--primary)}
 @keyframes mmin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .ini{margin:-8px -20px -128px}
 .ini-logo{background:none;padding:0;border-radius:28px;box-shadow:0 12px 28px rgba(0,0,0,.35)}.ini-logo img{width:128px;height:128px;border-radius:28px}
+
+/* ===== Visual quadra (dez/2026): azul de quadra à noite, amarelo da bolinha, Archivo ===== */
+:root{--bg:#EBEFF5;--paper:#EBEFF5;--ink:#0F2147;--txt:#0F2147;--mute:#5B6782;--gray:#5B6782;--line:#D6DCE7;--cline:#D6DCE7;--soft:#DDE3ED;--low:#E3E8F0;--teal:#0F2147;--primary:#0F2147;--primary-c:#1B3166;--tint:#D9F24B;--bola:#D9F24B;--card:#fff;--shadow:none;--r:16px;--cond:72%}
+body,body *:not(svg):not(path):not(rect):not(circle){font-family:"Archivo",system-ui,sans-serif!important}
+body{background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+.app{background:var(--bg);box-shadow:none}
+.bar{background:var(--bg)}
+.tsw{background:#fff;border-color:var(--line)}
+.av{background:var(--ink)!important;color:var(--bola)!important;font-stretch:72%;font-weight:800}
+/* títulos em estilo placar */
+.ptitle h1{font-stretch:68%;font-weight:800;font-size:40px;line-height:1;letter-spacing:-.4px}
+.ptitle small{color:var(--mute)}
+.sec,.coll{font-stretch:75%;font-weight:800;font-size:21px;letter-spacing:-.1px}
+.dh b{font-stretch:80%;font-weight:800;font-size:17px}
+.mono,.jl b,.gd b,.gd.one b,.sbx i{font-stretch:68%!important;font-weight:800!important}
+.jl b{font-size:24px;line-height:1}
+.gd.one b{font-size:22px;line-height:1}
+.sbx i{font-size:19px}
+.ah,.ckn,.ic b,.vsx b,.none b{font-stretch:80%;font-weight:800}
+/* cartões */
+.jc,.ck,.none,.hero,.ic,.acard,.gcard,.lst,.coll{background:#fff;border:0;border-radius:var(--r);box-shadow:none}
+.jc:hover,.ck:hover{box-shadow:none;border-color:transparent}
+.jc.cond{background:transparent;border:1.5px dashed #B7C1D6}
+.jc.past{background:rgba(255,255,255,.6)}
+.jl{border-right-color:var(--line)}
+.ck.hot,.mcard.me{border:0;box-shadow:inset 0 0 0 2px var(--ink)}
+.none{background:#fff}
+.res.v{background:var(--bola);color:var(--ink)}
+.found{background:#fff}
+/* filtros, abas de rodada, botões */
+.chip{background:transparent;border-color:var(--line);box-shadow:none;color:var(--mute)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg,.seg3{background:transparent;border-bottom:2px solid var(--line);border-radius:0;padding:0}
+.seg button,.seg3 button{border-radius:0;color:var(--mute);position:relative}
+.seg button.on,.seg3 button.on{background:transparent;color:var(--ink);font-weight:800;box-shadow:inset 0 -4px 0 var(--ink)}
+.btn{background:var(--ink);border-radius:16px;font-weight:700;box-shadow:none}
+.btn:hover{background:var(--primary-c)}
+.btn.ghost,.btn.dashed{background:#fff;color:var(--ink)}
+.field{border-color:var(--line)}
+.tsw.fav{background:var(--bola);border-color:#B8CF33;color:var(--ink)}
+/* barra de abas */
+nav.tabs .in{background:var(--ink)!important;border:0!important;box-shadow:0 10px 30px rgba(15,33,71,.28)!important;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs button{color:#93A0BE!important}
+nav.tabs button.on{background:var(--bola)!important;color:var(--ink)!important}
+/* tela de início: fixa, logo da bolinha em destaque */
+.is-home,.is-home body{overflow:hidden;overscroll-behavior:none}
+.ini{height:100vh;height:100dvh;min-height:0;overflow:hidden;background:var(--ink);justify-content:flex-start;padding-top:calc(clamp(28px,7vh,72px) + env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.ini-court{opacity:.12}
+.ini-hero{flex:1;justify-content:flex-start;padding:0;gap:0}
+.ini-logo{position:relative;width:auto;height:auto;margin:0;border-radius:0;box-shadow:none;background:none}
+.ini-logo::before{content:"";position:absolute;left:50%;top:50%;width:clamp(200px,36vh,300px);height:clamp(200px,36vh,300px);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,242,75,.30) 0%,rgba(217,242,75,.10) 38%,transparent 68%);z-index:-1}
+.ini-logo img{width:clamp(112px,21vh,176px);height:auto;aspect-ratio:1;border-radius:22%;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 24px 50px rgba(0,0,0,.45)}
+.ini-k{margin-top:clamp(8px,2vh,18px);font-stretch:62%;font-weight:800;font-size:clamp(24px,3.6vh,30px);letter-spacing:.5px;text-transform:none;color:#fff}
+.ini h1{margin:clamp(20px,6vh,64px) auto 0;max-width:none;font-stretch:62%;font-weight:800;font-size:clamp(38px,6.2vh,52px);line-height:.92;letter-spacing:-1px;text-wrap:balance}
+.ini-f{margin-top:clamp(14px,3.5vh,30px)}
+.ini-in2{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:14px}
+.ini-in2::placeholder{color:#7F8BA8}
+.ini-go{background:var(--bola);color:var(--ink);font-weight:800;font-size:17px;box-shadow:none;margin-top:clamp(14px,3.5vh,30px)}
+.ini-f .ini-go{margin-top:4px}
+.ini-go:hover{background:#E4F77A}
+.ini-skip{color:#C9D2E8;text-decoration:none}
 </style>
 </head>
 <body>
@@ -1021,7 +1082,7 @@ function render() {
   const loginV = v === 'login' || (!DB.admin && ['ops', 'add', 'manual', 'mtorneio', 'import'].includes(v));
   document.body.classList.toggle('is-home', v === 'inicio' || loginV);
   document.body.classList.toggle('is-form', v === 'manual' || v === 'mtorneio' || v === 'import');
-  { const top = (v === 'inicio' || loginV) ? '#002F62' : '#F6F2EA'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
+  { const top = (v === 'inicio' || loginV) ? '#0F2147' : '#EBEFF5'; document.documentElement.style.backgroundColor = top; document.body.style.backgroundColor = top; const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = top; }
   document.body.classList.toggle('is-login', loginV);
   if (v === 'inicio') return vInicio();
   if (loginV) return vInicio(true);
@@ -1043,7 +1104,7 @@ function render() {
 }
 
 const isClosed = t => { const c = (S.closed || {})[t.id]; if (c === true || c === false) return c; return !!t.end && t.end < todayISO(); };
-const ICON = "logo-mj.png?v=2";
+const ICON = "logo-mj.png?v=3";
 
 // ---------- tournaments: colour and short name by source ----------
 const TCOR = { itf: '#15803D', fpt: '#2563EB', letz: '#EA580C', manual: '#737781' };
@@ -1501,10 +1562,10 @@ function vInicio(form) {
     : `<button class="ini-go" id="inigo">Entrar →</button>`;
   main.innerHTML = `<div class="ini">
     <svg class="ini-court" viewBox="0 0 360 780" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><rect x="40" y="60" width="280" height="660"/><path d="M75 60v660M285 60v660M75 230h210M75 550h210M180 230v320M20 390h320M180 60v10M180 710v10"/></g></svg>
-    <p class="ini-k">Meus Jogos</p>
     <div class="ini-hero">
-      <div class="ini-logo"><img src="${ICON}" alt="Logo Meus Jogos" width="116" height="116"></div>
-      <h1>Seus torneios em um só lugar</h1>
+      <div class="ini-logo"><img src="${ICON}" alt="Logo Meus Jogos" width="176" height="176"></div>
+      <p class="ini-k">Meus jogos</p>
+      <h1>Todos os seus jogos, uma tela só</h1>
     </div>
     ${base}</div>`;
   if ($('#inigo')) $('#inigo').onclick = () => { if (DB.admin) return done(); S.iniForm = true; vInicio(); $('#lu').focus(); };
@@ -2009,7 +2070,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796258615';
+const APPV = '1796489824';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
