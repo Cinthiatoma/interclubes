@@ -1,0 +1,56 @@
+/* ===== v5 · visual quadra (mesma proposta do Meus jogos, com as cores do Interclubes) ===== */
+:root{--bg:#EDF1F7;--line:#D9DFE9;--navy:#12306A;--blue:#2A66BF;--org:#F47009;--mute:#5B6782;--r:16px}
+body,body *:not(.ms){font-family:"Archivo",system-ui,sans-serif!important}
+body{font-variant-numeric:tabular-nums;background:var(--bg)}
+.app{background:linear-gradient(rgba(237,241,247,.95),rgba(237,241,247,.95)),url(espiral_ic.png) center 60%/70% auto no-repeat fixed,var(--bg);box-shadow:none}
+.hd{background:rgba(237,241,247,.92)}
+/* títulos em estilo placar */
+.hd b{font-stretch:68%;font-weight:800;font-size:34px;line-height:1;letter-spacing:-.3px}
+.hd.bk b{font-stretch:75%;font-size:23px}
+.hd .av{background:var(--navy);color:#fff;font-stretch:72%;font-weight:800;font-size:18px}
+.hd .ib{background:#fff;border:0}
+.ph h2{font-stretch:68%;font-weight:800;font-size:30px;letter-spacing:-.3px}
+.grp,.kh{font-stretch:75%;font-weight:800;font-size:20px;letter-spacing:-.1px;color:var(--navy)}
+.grp:before,.kh:before{display:none}
+.hero .big{font-stretch:68%;font-weight:800;font-size:38px;line-height:1;letter-spacing:-.4px;color:var(--navy);margin:6px 0 8px}
+.tile b{font-stretch:68%!important;font-weight:800!important;font-size:28px!important;line-height:1.05;color:var(--navy)}
+.tile.warn b{color:var(--org)}
+.dA b{font-stretch:68%;font-weight:800;font-size:32px}
+.dA small,.dA i{font-stretch:80%;font-weight:700}
+.dA .h{font-stretch:80%;font-weight:700;font-size:13px;background:rgba(255,255,255,.18)}
+.tms,.gcard h3,.pfh h3,.gcard h3.hvs{font-stretch:80%;font-weight:800}
+.gcard h3.hvs{font-size:26px}
+.cb{font-stretch:85%;font-weight:800;border-radius:7px}
+/* cartões: brancos, sem borda e sem sombra */
+.card,.me,details.acc,.krow,.ro,.mc,.gcard,.pf,.cardp,.kc,.edc,.gr,.hero,.tile,.lgcard,.cgk,.nl,.lst,.kline{background:#fff;border:0!important;border-radius:var(--r);box-shadow:none!important}
+.mc .dA{background:var(--blue)}
+.mc.past{background:rgba(255,255,255,.6)}
+.mnx{background:#F3F5F9;border-top:0}
+.tile.on{box-shadow:inset 0 0 0 2px var(--navy)!important}
+.st.ok{background:#E6F4EA;color:#0B6B2E}
+/* abas, filtros e botões */
+.seg{background:transparent!important;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:0;gap:0}
+.seg a,.seg button{border-radius:0!important;background:transparent!important;color:var(--mute);min-height:44px;font-weight:600}
+.seg .on{background:transparent!important;color:var(--navy)!important;font-weight:800;box-shadow:inset 0 -4px 0 var(--blue)}
+.chip{box-shadow:none}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn{border-radius:16px;font-weight:700;box-shadow:none}
+.field,.srch input,.lgf{border-color:var(--line)}
+/* barra de abas: pílula escura flutuante, aba ativa em laranja */
+@media (max-width:899px){
+  nav.tabs{background:transparent!important;border:0!important;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 14px calc(12px + env(safe-area-inset-bottom))}
+  nav.tabs:before{content:"";position:absolute;left:14px;right:14px;top:0;bottom:calc(12px + env(safe-area-inset-bottom));background:var(--navy);border-radius:22px;box-shadow:0 10px 30px rgba(18,48,106,.30);z-index:-1}
+  nav.tabs a{margin:6px 4px;min-height:52px;border-radius:16px;color:#9FB0D3!important;font-weight:700}
+  nav.tabs a.on{background:var(--org)!important;color:#fff!important}
+}
+/* login: quadra à noite */
+.login{background:var(--navy)!important;position:relative;overflow:hidden;color:#fff}
+.login:before{content:"";position:absolute;inset:0;opacity:.12;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 360 780' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Crect x='40' y='60' width='280' height='660'/%3E%3Cpath d='M75 60v660M285 60v660M75 230h210M75 550h210M180 230v320M20 390h320'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat}
+.login>*{position:relative}
+.lgtop img.lgfull{background:#fff;border-radius:28px;padding:14px;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 24px 50px rgba(0,0,0,.45)}
+.lgcard{background:transparent!important;padding:20px 22px 10px}
+.lgcard .ll,.lgk{color:#fff}
+.lgf{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.22)}
+.lgf input{color:#fff}.lgf input::placeholder{color:#8FA0C4}.lgf .ms{color:#9FB0D3}
+.lgcard .btn{background:var(--org);color:#fff;font-weight:800;font-size:17px}
+.lgl{color:#C9D5EE}.lgft{color:#9FB0D3}
