@@ -702,6 +702,9 @@ nav.tabs a{border-radius:10px}
 .hx0 .hx-v b{font-size:16px;color:var(--mute)}
 .seg{margin-bottom:6px}
 .mc .dA{align-self:flex-start;padding:16px 0 0}
+.tpin,.g3 .gm .tms .tpin{display:inline-flex;vertical-align:-2px;margin:0 0 0 3px;font-size:17px}.tpin .ms{margin:0!important;font-size:18px!important;color:var(--org)!important}.hx-v .vsx,.g3 .gm .tms .vsx{margin:0!important}
+.tplc{display:inline-flex;align-items:center;gap:2px;margin-left:8px;font:500 13px Archivo,sans-serif;color:var(--mute)}.tplc .tpin{margin:0}
+.hx-v .tm{font:inherit}.hx-v .vsx{font:500 12px Archivo,sans-serif;font-style:normal;color:var(--mute)}
 </style>
 <link rel="stylesheet" href="desktop.css" media="(min-width:900px)">
 </head>
@@ -854,6 +857,10 @@ function vsHtml(g){ const pl=(g.place||'').trim(), op=g.opp||'?', base=x=>x.repl
   const known=pl&&pl!=='A definir', atHome=known&&base(pl)===base(CLUB), atOpp=known&&!atHome&&base(pl)===base(op.split(' ou ')[0]);
   const pin=`<span class="pin">${ms('location_on',1)}</span>`;
   return `<span class="nw">${atHome?pin:''}${CLUBN}</span><span class="vsx">vs</span><span class="nw">${atOpp?pin:''}${esc(op)}</span>${known&&!atHome&&!atOpp?` <span class="pinx">${pin}${esc(pl)}</span>`:''}`; }
+function teamsPin(g){ const pl=(g.place||'').trim(), op=g.opp||'?', base=x=>x.replace(/-[A-Z]$/,'').toUpperCase();
+  const known=pl&&pl!=='A definir', atHome=known&&base(pl)===base(CLUB), atOpp=known&&!atHome&&base(pl)===base(op.split(' ou ')[0]);
+  const pin=`<span class="tpin">${ms('location_on',1)}</span>`;
+  return `<b class="tm">${CLUBN}${atHome?pin:''}</b><i class="vsx">vs</i><b class="tm">${esc(op).replace(/-/g,'\u2011')}${atOpp?pin:''}</b>${known&&!atHome&&!atOpp?`<span class="tplc">${pin}${esc(plc(pl))}</span>`:''}`; }
 function gameCard(g, o={}){
   const mine = myCats().includes(g.cat);
   const pl=(g.place||'').trim(), op=g.opp||'?', base=x=>x.replace(/-[A-Z]$/,'').toUpperCase();
@@ -863,8 +870,7 @@ function gameCard(g, o={}){
   const pill = pillFor(g, o.pid||S.me);
   return `<a class="mc${past?' past':''}" href="#jogo/${g.id}"><div class="gcw g3">${dateCol(g)}<div class="gm">
   <div class="top"><span class="tl">${cb(g.cat)}${g.round?`<span class="rd">${esc(g.round)}</span>`:''}</span>${pill||'<span></span>'}</div>
-  <div class="tms"><b class="tm">${CLUBN}</b><i class="vsx">vs</i><b class="tm">${esc(op).replace(/-/g,'\u2011')}</b></div>
-  <div class="plc2">${ms('location_on',1)}<span>${pl&&pl!=='A definir'?esc(plc(pl)):'Local a definir'}</span></div>
+  <div class="tms">${teamsPin(g)}</div>
   ${g.next?`<div class="nx2"><b>Próximo:</b> ${esc(g.next).replace(/-/g,'\u2011')}</div>`:''}</div></div></a>`;
 }
 
@@ -928,7 +934,7 @@ function viewCal(){
   const hero = nx ? `<a class="hero hx" href="#jogo/${nx.id}">
     <div class="hx-l"><small>${only?'Seu próximo jogo':'Próximo jogo do '+CLUBN}</small><span class="hx-c">${esc(nx.cat)}${nx.round?' · '+esc(nx.round):''}</span></div>
     <div class="hx-m"><div class="hx-d">${hxd?`<b>${pad(hxd.getDate())}</b><i>${MES[hxd.getMonth()].toLowerCase()}</i>`:''}<em>${esc(hxDay)}</em></div><div class="hx-t">${esc(nx.time||'')}</div></div>
-    <div class="hx-v"><b>${CLUBN}</b><i>vs</i><b>${esc(nx.opp||'?').replace(/-/g,'\u2011')}</b><span class="hx-p">${ms('location_on',1)}${esc(hxPl)}</span></div></a>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
+    <div class="hx-v">${teamsPin(nx)}</div></a>` : `<div class="hero hx hx0"><small>Próximo jogo</small><div class="hx-v"><b>Nenhum jogo marcado</b></div></div>`;
   frame({tab:'cal',
     body: `${hero}${tf?`<div class="tfx">Mostrando: <b>${tf==='pend'?'Para responder':'Próximos 7 dias'}</b><button data-tf="">${ms('close')} Limpar</button></div>`:''}${myCats().length&&tf!=='pend'?`<div class="seg" style="grid-template-columns:1.45fr 1fr"><button class="${only?'on':''}" data-f="1">Minhas categorias</button><button class="${only?'':'on'}" data-f="0">Todos</button></div>`:''}
     ${(()=>{ const mo={}; Object.keys(by).forEach(d=>{ const k=d?d.slice(0,7):''; (mo[k]=mo[k]||[]).push(...by[d]); }); return Object.keys(mo).map(k=>`<div class="grp">${k?MESL[+k.slice(5)-1]+(k.slice(0,4)!==String(new Date().getFullYear())?' '+k.slice(0,4):''):'Sem data'}</div>${mo[k].map(g=>gameCard(g)).join('')}`).join(''); })() || `<div class="empty">Nenhum jogo marcado por enquanto.${S.admin?'<br>Envie as chaves em Cadastro › Chaves.':''}</div>`}
