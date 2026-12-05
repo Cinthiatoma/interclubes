@@ -432,7 +432,7 @@ body,body *:not(svg):not(path):not(rect):not(circle){font-family:"Archivo",syste
 .hd .who .menu{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 28px -12px rgba(27,35,64,.3)}
 .hd .who .menu button{font:500 14px Archivo,sans-serif;border-radius:10px}
 .hd .who .menu button:hover{background:var(--soft)}
-main{padding:2px 20px 108px}
+main{padding:2px 20px calc(120px + env(safe-area-inset-bottom))}
 .ph{padding:12px 20px 6px;margin:0}
 .ph h2{font:800 26px/1.1 Archivo,sans-serif;font-stretch:78%;letter-spacing:-.5px}
 .ph p{font:500 13px Archivo,sans-serif;color:var(--mute)}
@@ -441,9 +441,9 @@ main{padding:2px 20px 108px}
 .pend:before{content:"\\25CF";color:var(--org);font-size:10px}
 
 /* barra de abas flutuante */
-nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:436px;display:flex;gap:2px;padding:6px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 24px rgba(27,35,64,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:6}
-nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;padding:8px 0 7px;min-height:0;font:700 11px Archivo,sans-serif;font-stretch:74%;color:#9CA3AF;text-decoration:none}
-nav.tabs a .ms{font-size:22px}
+nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100% - 24px);max-width:436px;display:flex;gap:2px;padding:5px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 24px rgba(27,35,64,.14);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:6}
+nav.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:13px;padding:6px 0 5px;min-height:0;font:700 10.5px Archivo,sans-serif;font-stretch:74%;color:#9CA3AF;text-decoration:none}
+nav.tabs a .ms{font-size:20px}
 nav.tabs a.on{background:var(--pri);color:#fff;border:0;font-weight:700}
 
 /* botões */
