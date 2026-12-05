@@ -13,7 +13,7 @@ Dois apps da Cinthia que compartilham o mesmo projeto Supabase (região us-east-
 ## Estrutura
 
 - `index.html`, `config.js`, `draw.js`, `fpt.js`, `desktop.css` — Interclubes.
-- `jogos/index.html` — Meus Jogos.
+- `jogos/index.html` — Meus Jogos; instruções específicas do app em `jogos/AGENTS.md` (o `jogos/CLAUDE.md` importa esse arquivo).
 - `supabase_*.sql` — banco do Interclubes; `supabase/meus_jogos_schema.sql` — tabelas `jg_*` e RLS.
 - `supabase/functions/ic-auto` — atualização automática do Interclubes.
 - `supabase/functions/jg-itf`, `jg-letz`, `jg-auto` — importação e atualização do Meus Jogos.

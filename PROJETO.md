@@ -8,7 +8,7 @@
 ## Estrutura
 
 - `index.html`, `config.js`, `draw.js`, `fpt.js`, `desktop.css` — Interclubes.
-- `jogos/index.html` — Meus Jogos.
+- `jogos/index.html` — Meus Jogos. Instruções para assistentes de IA em `AGENTS.md` / `CLAUDE.md` (raiz e `jogos/`).
 - `supabase_*.sql` — banco do Interclubes; `supabase/meus_jogos_schema.sql` — tabelas `jg_*` e RLS.
 - `supabase/functions/ic-auto` — atualização automática do Interclubes.
 - `supabase/functions/jg-itf`, `jg-letz`, `jg-auto` — importação e atualização do Meus Jogos.
