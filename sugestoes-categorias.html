@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Categorias · sugestões</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..700,0..1,0&display=block" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F9; --ink:#1B2340; --mute:#5B6987; --line:#DEE7F1; --soft:#E9EFF7;
+  --pri:#1F6DA8; --skybg:#E3F1FA; --skyink:#155E8A; --org:#E8690B;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#F7F9FC;color:var(--ink);font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.ms{font-family:'Material Symbols Outlined';font-weight:400;font-style:normal;font-size:20px;line-height:1;display:inline-block;vertical-align:middle;font-variation-settings:'FILL' 0}
+.ms.f{font-variation-settings:'FILL' 1}
+.pv-head{max-width:1100px;margin:0 auto;padding:34px 28px 6px}
+.pv-head h1{margin:0;font-stretch:75%;font-weight:800;font-size:28px;letter-spacing:-.3px}
+.pv-head p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.compare{max-width:1100px;margin:0 auto;padding:24px 28px 60px;display:flex;flex-wrap:wrap;gap:32px}
+figure{margin:0}
+figcaption{display:flex;align-items:center;gap:10px;font:500 14px Archivo,sans-serif;color:var(--mute);margin:0 0 12px 2px}
+.tag{display:inline-flex;align-items:center;font:800 12px Archivo,sans-serif;font-stretch:74%;border-radius:99px;padding:4px 12px;letter-spacing:.2px}
+.tag.new{background:var(--pri);color:#fff}
+.tag.alt{background:#E7E8F0;color:#5B6987}
+.phone{width:400px;height:780px;border-radius:30px;overflow:hidden;background:var(--bg);box-shadow:0 24px 60px -30px rgba(27,35,64,.45),0 0 0 1px rgba(27,35,64,.06);display:flex;flex-direction:column;position:relative}
+.hd{display:flex;align-items:center;gap:12px;padding:20px 20px 10px}
+.hd .t{flex:1}
+.hd small{display:block;font:500 13px/1.3 Archivo,sans-serif;color:var(--mute)}
+.hd b{display:block;font-stretch:78%;font-weight:800;font-size:28px;line-height:1.02;letter-spacing:-.4px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center;font-stretch:72%;font-weight:800;font-size:14px;flex:none}
+main{flex:1;overflow:auto;padding:2px 20px 92px;scrollbar-width:none}
+main::-webkit-scrollbar{display:none}
+.kh{font:800 17px Archivo,sans-serif;font-stretch:78%;letter-spacing:-.01em;margin:18px 2px 8px;display:flex;align-items:center;gap:8px}
+.kh:before{content:"";width:4px;height:16px;border-radius:99px;background:var(--pri)}
+.kh i{margin-left:auto;font:500 12px Archivo,sans-serif;font-style:normal;color:var(--mute)}
+.sub{font:700 13px Archivo,sans-serif;margin:14px 2px 8px}
+
+/* A + B: chip neutro com marca da classe + célula-placar */
+.blk{background:#fff;border:1px solid var(--line);border-radius:10px;padding:4px 14px 8px;margin:0 0 10px}
+.bh{display:grid;grid-template-columns:1fr 74px 74px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font:600 11px Archivo,sans-serif;color:var(--mute);text-align:center}
+.bh .cls{justify-self:start;display:inline-flex;align-items:center;gap:6px;font:800 12px Archivo,sans-serif;color:var(--ink);background:var(--soft);border-radius:6px;padding:2px 8px}
+.bh .cls i{width:4px;height:12px;border-radius:2px;background:var(--c,#1F6DA8)}
+.br{display:grid;grid-template-columns:1fr 74px 74px;gap:6px;align-items:center;padding:9px 0 3px}
+.br .lbl{font:600 13px Archivo,sans-serif;color:var(--ink)}
+.cell{font-stretch:68%;font-weight:800;font-size:19px;text-align:center;font-variant-numeric:tabular-nums;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:3px}
+.cell .ms{font-size:13px;color:var(--org)}
+.cell.vazia{color:#C3C7CF;font-weight:600;font-size:14px}
+
+/* C: lista única */
+.uni{background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 14px}
+.uni .u{display:flex;align-items:center;gap:8px;padding:11px 0;border-top:1px solid var(--line);font-size:13px}
+.uni .u:first-child{border-top:0}
+.uni .u b{font:800 14px Archivo,sans-serif;font-stretch:72%;min-width:44px}
+.uni .u .par{margin-left:auto;color:var(--mute);display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
+.uni .u .par b{font-stretch:68%;font-weight:800;font-size:16px;color:var(--ink);min-width:0}
+.uni .u .par .ms{font-size:12px;color:var(--org)}
+.uni .u .par .sep{color:#C3C7CF;margin:0 2px}
+
+/* barra de abas (D: espaço reservado) */
+.tabs{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:18px;display:flex;gap:2px;padding:5px;box-shadow:0 10px 24px rgba(27,35,64,.14)}
+.tabs a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-stretch:74%;font-weight:700;font-size:10.5px;color:#9CA3AF;text-decoration:none;padding:6px 0 5px;border-radius:10px}
+.tabs a.on{background:var(--pri);color:#fff}
+.tabs .ms{font-size:20px}
+</style>
+</head>
+<body>
+
+<header class="pv-head">
+  <h1>Categorias · sugestões</h1>
+  <p>Duas propostas montadas a partir da revisão: refinada (A+B+D) e lista única (C).</p>
+</header>
+
+<div class="compare">
+
+  <!-- ===== A + B + D ===== -->
+  <figure>
+    <figcaption><span class="tag new">A + B + D</span> chip neutro, célula-placar, sem sobreposição</figcaption>
+    <div class="phone">
+      <header class="hd"><div class="t"><small>Interclubes 2027</small><b>Categorias</b></div><div class="av">C</div></header>
+      <main>
+        <div class="kh">Minhas categorias<i>6 categorias</i></div>
+        <div class="sub">Por classe</div>
+
+        <div class="blk">
+          <div class="bh"><span class="cls" style="--c:#853900"><i></i>4F</span><span>Simples</span><span>Duplas</span></div>
+          <div class="br"><span class="lbl">4F2</span><span class="cell">16</span><span class="cell">16</span></div>
+        </div>
+
+        <div class="blk">
+          <div class="bh"><span class="cls" style="--c:#006E2A"><i></i>PF</span><span>Simples</span><span>Duplas</span></div>
+          <div class="br"><span class="lbl">PF2</span><span class="cell">14 <span class="ms f">star</span></span><span class="cell">14 <span class="ms f">star</span></span></div>
+        </div>
+
+        <div class="sub">Por idade</div>
+
+        <div class="blk">
+          <div class="bh"><span class="cls" style="--c:#E8690B"><i></i>40+</span><span>Simples</span><span>Duplas</span></div>
+          <div class="br"><span class="lbl">40FB</span><span class="cell">20 <span class="ms f">star</span></span><span class="cell">16 <span class="ms f">star</span></span></div>
+        </div>
+
+        <div class="blk">
+          <div class="bh"><span class="cls" style="--c:#C79A00"><i></i>45+</span><span>Simples</span><span>Duplas</span></div>
+          <div class="br"><span class="lbl">45FB</span><span class="cell">17 <span class="ms f">star</span></span><span class="cell vazia">—</span></div>
+        </div>
+      </main>
+      <nav class="tabs">
+        <a><span class="ms">calendar_month</span>Calendário</a>
+        <a class="on"><span class="ms f">emoji_events</span>Categorias</a>
+        <a><span class="ms">group</span>Cadastro</a>
+      </nav>
+    </div>
+  </figure>
+
+  <!-- ===== C ===== -->
+  <figure>
+    <figcaption><span class="tag alt">C</span> lista única, sem caixas por classe</figcaption>
+    <div class="phone">
+      <header class="hd"><div class="t"><small>Interclubes 2027</small><b>Categorias</b></div><div class="av">C</div></header>
+      <main>
+        <div class="kh">Minhas categorias<i>6 categorias</i></div>
+        <div class="uni">
+          <div class="u"><b>4F2</b><span class="par">simples <b>16</b><span class="sep">·</span>duplas <b>16</b></span></div>
+          <div class="u"><b>PF2</b><span class="par">simples <b>14</b><span class="ms f">star</span><span class="sep">·</span>duplas <b>14</b><span class="ms f">star</span></span></div>
+          <div class="u"><b>40FB</b><span class="par">simples <b>20</b><span class="ms f">star</span><span class="sep">·</span>duplas <b>16</b><span class="ms f">star</span></span></div>
+          <div class="u"><b>45FB</b><span class="par">simples <b>17</b><span class="ms f">star</span><span class="sep">·</span>duplas <b>—</b></span></div>
+        </div>
+        <div class="kh" style="margin-top:22px">Todas<i>38</i></div>
+        <div class="uni">
+          <div class="u"><b>EF</b><span class="par">simples <b>8</b><span class="sep">·</span>duplas <b>6</b></span></div>
+          <div class="u"><b>1F2</b><span class="par">simples <b>12</b><span class="sep">·</span>duplas <b>10</b></span></div>
+          <div class="u"><b>2F3</b><span class="par">simples <b>9</b><span class="sep">·</span>duplas <b>7</b></span></div>
+        </div>
+      </main>
+      <nav class="tabs">
+        <a><span class="ms">calendar_month</span>Calendário</a>
+        <a class="on"><span class="ms f">emoji_events</span>Categorias</a>
+        <a><span class="ms">group</span>Cadastro</a>
+      </nav>
+    </div>
+  </figure>
+
+</div>
+</body>
+</html>
