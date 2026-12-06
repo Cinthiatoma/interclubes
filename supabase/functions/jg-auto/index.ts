@@ -65,13 +65,22 @@ async function fptBase(tid: string) {
   return { language: 'pt-BR', host: FPT_HOST, token: fptTok, system: '2', tournamentId: String(tid) };
 }
 const normD = (s: string) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/\s+/g, ' ');
+// mesma convenção de siglas do Interclubes (fptMapCat em fpt.js):
+// classe/principiante/especial + idade (1: 13–34, 2: 35–49, 3: 50–59, 4: 60+) + D de duplas
 function fptCode(desc: string) {
   const d = normD(desc); const dup = /dupla/.test(d) ? 'D' : '';
-  const m = d.match(/(\d)\s*[aª°º]?\s*classe/); let cls = m ? m[1] + 'F' : /principiante/.test(d) ? 'PF' : /especial/.test(d) ? 'EF' : null;
-  if (cls && !/femin/.test(d)) cls = cls.replace('F', 'M');
+  const m = d.match(/(\d)\D{0,3}classe/); let cls = m ? m[1] + 'F' : /principiante/.test(d) ? 'PF' : /especial/.test(d) ? 'EF' : null;
   if (!cls) return String(desc || '').replace(/\s+/g, ' ').trim();
-  const age = /\b60\b/.test(d) ? '4' : /\b50\b/.test(d) ? '3' : /\b35\b/.test(d) ? '2' : /\b13\b/.test(d) ? '1' : '';
-  return cls + (cls.startsWith('E') ? '' : age) + dup;
+  if (/masc/.test(d)) cls = cls.replace('F', 'M'); else if (/mista/.test(d)) cls = cls.replace('F', 'X');
+  let age = '';
+  if (!cls.startsWith('E')) {
+    if (/60/.test(d)) age = '4';
+    else if (/\b50\b/.test(d)) age = '3';
+    else if (/\b35\b/.test(d)) age = '2';
+    else if (/\b11\b|infantil/.test(d)) age = '';
+    else if (/\b13\b/.test(d)) age = '1';
+  }
+  return cls + age + dup;
 }
 async function fptCats(tid: string) {
   const base = await fptBase(tid); let reg: Record<string, unknown> = {};
