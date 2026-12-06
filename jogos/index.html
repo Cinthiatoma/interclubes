@@ -558,7 +558,6 @@ nav.tabs button svg{width:19px;height:19px}
 .ck-sig.ck-sig-l{font-size:16px}
 .ck-b{display:flex;flex-direction:column;min-width:0}
 .ck-org{font-size:11.5px;font-weight:600;color:var(--mute)}
-.ck.ck2 .ckn{margin-top:1px;font-size:14px;line-height:1.3;font-weight:600}
 .ck.ck2 .ckf{border-top:0;margin-top:2px;padding-top:0;font-size:12.5px;color:var(--mute)}
 .ck.ck2 .go{color:#95A0B8;font-size:17px}
 .mcard .sbx .l{color:#95A0B8}.mcard .sbx .nmx.l{color:var(--mute)}
@@ -1499,9 +1498,9 @@ function vBuscar() {
   const full = d => drawSub(d) || (d.label && !/Main Draw|^Chave$/.test(d.label) ? d.label : '') || evtName(d.code);
   for (const t of openTs()) withT(t, () => { for (const d of DRAWS) { const st = who ? drawStatus(d, who) : { mine: false }; if (st.mine) mine.push({ t, d, st, full: full(d) }); else if (isFavD(t.id, d.key)) favs.push({ t, d, full: full(d) }); } });
   for (const t of allT().filter(isClosed)) withT(t, () => { for (const d of DRAWS) if (isFavD(t.id, d.key)) favs.push({ t, d, full: full(d) }); });
-  const card = (e, foot, star, cls = '') => `<div class="ck ck2 ${cls}" role="button" tabindex="0" data-t="${esc(e.t.id)}" data-dk="${esc(e.d.key)}" style="--c:${corT(e.t)}">
+  const card = (e, foot, star, cls = '') => `<div class="ck ck2 ${cls}" role="button" tabindex="0" data-t="${esc(e.t.id)}" data-dk="${esc(e.d.key)}" style="--c:${corT(e.t)}" aria-label="${esc([e.d.code, e.full, curtoT(e.t), foot].filter(Boolean).join(' · '))}">
       <span class="ck-sig${(e.d.code || '').length > 5 ? ' ck-sig-l' : ''}">${esc(e.d.code || '')}</span>
-      <span class="ck-b"><span class="ck-org">${esc(curtoT(e.t))}</span>${e.full && e.full !== e.d.code ? `<span class="ckn">${esc(e.full)}</span>` : ''}${foot ? `<span class="ckf">${esc(foot)}</span>` : ''}</span>
+      <span class="ck-b"><span class="ck-org">${esc(curtoT(e.t))}</span>${foot ? `<span class="ckf">${esc(foot)}</span>` : ''}</span>
       ${star ? `<button class="star on" data-fd="1" aria-label="Tirar das favoritas">★</button>` : '<span class="go">›</span>'}</div>`;
   main.innerHTML = (who ? `<div class="sec">Minhas chaves <span class="n">${mine.length}</span></div>` + (mine.map(e => card(e, e.st.live ? 'Próximo: ' + e.st.txt : e.st.txt, false, e.st.today ? 'hot' : '')).join('') || '<p class="hint">Você não está em nenhuma chave dos torneios em andamento.</p>')
       : `<button class="btn ghost" id="setme">Dizer quem sou eu, para ver as minhas chaves</button>`)
@@ -2187,7 +2186,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796515840';
+const APPV = '1796516167';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
