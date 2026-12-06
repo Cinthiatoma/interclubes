@@ -553,14 +553,14 @@ nav.tabs button svg{width:19px;height:19px}
 .cp.perdeu .cpm{background:#fff;border-color:#C9CEDA}.cp.perdeu{text-decoration:line-through}
 .cp.agora .cpm{background:var(--bola);border-color:var(--ink)}
 .cp.agora{color:var(--ink);font-weight:800}.cp.agora small{color:var(--ink);font-weight:600}
-.ck.ck2{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 12px 14px 16px}
-.ck-sig{font-stretch:62%;font-weight:800;font-size:36px;line-height:.9;letter-spacing:-.5px;color:var(--c);overflow-wrap:anywhere}
-.ck-sig.ck-sig-l{font-size:24px}
+.ck.ck2{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px 10px 14px;border-radius:14px;margin-bottom:8px}
+.ck-sig{font-stretch:62%;font-weight:800;font-size:22px;line-height:1;letter-spacing:-.3px;color:var(--c);overflow-wrap:anywhere}
+.ck-sig.ck-sig-l{font-size:16px}
 .ck-b{display:flex;flex-direction:column;min-width:0}
-.ck-org{font-size:13px;font-weight:600;color:var(--mute)}
-.ck.ck2 .ckn{margin-top:2px;font-size:16px;line-height:1.25}
-.ck.ck2 .ckf{border-top:0;margin-top:4px;padding-top:0;font-size:14px;color:var(--ink)}
-.ck.ck2 .go{color:#95A0B8;font-size:22px}
+.ck-org{font-size:11.5px;font-weight:600;color:var(--mute)}
+.ck.ck2 .ckn{margin-top:1px;font-size:14px;line-height:1.3;font-weight:600}
+.ck.ck2 .ckf{border-top:0;margin-top:2px;padding-top:0;font-size:12.5px;color:var(--mute)}
+.ck.ck2 .go{color:#95A0B8;font-size:17px}
 .mcard .sbx .l{color:#95A0B8}.mcard .sbx .nmx.l{color:var(--mute)}
 .mcard .sbx .w{color:var(--ink)}
 .mcard .nmx b::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bola);box-shadow:0 0 0 1px #A9BF2A inset;margin-right:7px;vertical-align:1px}
@@ -2178,7 +2178,7 @@ async function readPDF(file) {
 }
 
 // ---------- auto-update ----------
-const APPV = '1796514830';
+const APPV = '1796515651';
 async function checkUpdate() {
   try {
     const r = await fetch(location.pathname + '?nv=' + Date.now(), { cache: 'no-store' });
